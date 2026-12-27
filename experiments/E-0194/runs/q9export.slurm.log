@@ -1,0 +1,15 @@
+START 1798346293 n98
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition
+04:40:37 clip counts by type {'out_proj': {'clipped': 3, 'unclipped': 0}, 'in_proj_qkv': {'clipped': 0, 'unclipped': 3}, 'in_proj_z': {'clipped': 3, 'unclipped': 0}, 'gate_proj': {'clipped': 4, 'unclipped': 0}, 'up_proj': {'clipped': 4, 'unclipped': 0}, 'down_proj': {'clipped': 4, 'unclipped': 0}, '
+04:40:38 CHECK PASS linears 25 values 864026624 other tensors 0 mismatches 0 []
+smoke ok
+04:40:58 WIKILOSS original 2.01014
+04:50:20 WIKILOSS w4 2.04871 original 2.01014
+04:50:25 clip counts by type {'out_proj': {'clipped': 24, 'unclipped': 0}, 'in_proj_qkv': {'clipped': 0, 'unclipped': 24}, 'in_proj_z': {'clipped': 24, 'unclipped': 0}, 'gate_proj': {'clipped': 32, 'unclipped': 0}, 'up_proj': {'clipped': 32, 'unclipped': 0}, 'down_proj': {'clipped': 32, 'unclipped':
+04:50:57 CHECK PASS linears 200 values 6912212992 other tensors 575 mismatches 0 []
+export ok
+04:51:12 WIKILOSS /SSD/huggingface/Qwen/Qwen3.5-4B 2.19979 nats over 131008 tokens
+loss4b_fp ok
+04:51:29 WIKILOSS /SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16 2.26171 nats over 131008 tokens
+loss4b_w4 ok
+EXIT 0 1798347090

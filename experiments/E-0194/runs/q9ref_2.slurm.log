@@ -1,0 +1,4 @@
+START 1798347442 n98
+[q9ref] shard 2 smoke: texts 8 mean 300 at cap 8 with </think> 0 415 tok/s 6 s
+[q9ref] shard 2 DONE: texts 316 mean 4476 at cap 3 with </think> 313 1784 tok/s 793 s
+EXIT 0 1798348464

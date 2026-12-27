@@ -1,0 +1,4 @@
+START 1798348596 n117
+[q9ref2] panel151b 1 smoke: texts 8 mean 300 at cap 8 with </think> 0 230 tok/s 10 s
+[q9ref2] panel151b 1 DONE: texts 204 mean 11617 at cap 13 with </think> 193 1897 tok/s 1249 s
+EXIT 0 1798350194

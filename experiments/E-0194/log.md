@@ -3305,3 +3305,41 @@
 - 2026-12-27 13:41 run E-0194-r2055 started (1 GPU x 1 h, code a7efb2660f75dd36): step 155 q9text: 9B, starts after the W4 build [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
 - 2026-12-27 13:41 run E-0194-r2056 started (1 GPU x 1 h, code a7efb2660f75dd36): step 155 q9exact: 9B, starts after the W4 build [gs14: 0 of 4 GPUs free, 1 needed; 5 of ours wait there]
 - 12-27 13:41 Step 155: W4 build of the 9B (r2049) and length shard 0 started 13:38. Parts B to D built (agent; not run on a GPU): calib, text, exact sent, held until r2049 ends well; read basis and laws after them.
+- 2026-12-27 13:52 result r2049: step 155: W4 of Qwen3.5-9B built; packed = dequantised bit for bit; next-token loss on WikiText-2 test 2.010 to 2.049 (+.039; the 4B's same build 2.200 to 2.262, +.062)
+- 12-27 13:52 Step 155 A PASS (r2049): 9B W4 packed = dequantised in 200 linears, loss +.039 nat (4B +.062). calib, text moved to A100-80GB / H200, exact to H200 (start in L40S queue was estimated for 12-28).
+- 12-27 13:54 STEP 150 codec check (r2033, r2034; report only): with every decay doubled DB7's codec follows its own doubled target about as closely as without (loss of old content summed over heads -27.1 against -23.7; median |b| .017 / .009, |c| .012 / .005; one head has no content and gives a meaningless c). Against the original decay the added loss is -29.7, not the -95.4 predicted from token means: my reading, not tested: weighted by the content held, heads that hold much decay less. The engine applies the doubling at every generated token (smoke). KD stands as built.
+- 2026-12-27 13:56 run E-0194-r2057 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155 E2: original 9B's lengths on panel151b shard 0 (for a panel of long items) [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 13:56 run E-0194-r2058 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155 E2: original 9B's lengths on panel151b shard 1 (for a panel of long items) [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 13:56 run E-0194-r2059 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155 E2: original 9B's lengths on panel151b shard 2 (for a panel of long items) [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 13:56 run E-0194-r2060 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155 E2: original 9B's lengths on panel151b shard 3 (for a panel of long items) [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 13:56 run E-0194-r2061 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155 E2: original 9B's lengths on panel140 shard 0 (for a panel of long items) [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 13:56 run E-0194-r2062 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155 E2: original 9B's lengths on panel140 shard 1 (for a panel of long items) [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 13:56 run E-0194-r2063 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155 E2: original 9B's lengths on panel140 shard 2 (for a panel of long items) [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 2026-12-27 13:56 run E-0194-r2064 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155 E2: original 9B's lengths on panel140 shard 3 (for a panel of long items) [gs14: 0 of 4 GPUs free, 1 needed; 4 of ours wait there]
+- 12-27 13:56 Step 155 E shard 0 (r2050, 159 items x 2): the uncompressed 9B writes 4,842 tokens on average (2 of 318 at 32,768): by whole text about 25 % at 2K to 4K more often than long; 6K to 10K 24 of 159, 12K to 20K 12 of 159 in seed 1. The 634 items alone would give about 95 and 45 items: more items run (panel151b, 4 shards of panel140; lengths only, nothing graded).
+- 12-27 13:59 STEP 146p AT N8's REAL CAP, JK, one text (r2028): HOLDS at all 12,286 steps, least room 0 B, torch's count = ledger; most working memory of a step 39.1 MB (at a new block near the end), at the conversion 36.5. K (r2029) still running; N16 not measured.
+- 2026-12-27 13:59 result r2028: step 146p N8 real cap, one text, JK: at or under the cap at all 12,286 steps, torch count = ledger
+- 12-27 14:01 STEP 146p AT N8, K (r2029): see runs/r2029/log.txt; read beside JK (r2028).
+- 2026-12-27 14:01 result r2029: step 146p N8 real cap, one text, KV only: at or under the cap at all 12,286 steps; same most held (77,612,896 B) and same most working memory (39.1 MB) as JK
+- 2026-12-27 14:04 run E-0194-r2065 started (1 GPU x 0.7 h, code taken when it starts): step 153 N8 arm KAr part 0 (constants A2r2, law PASS)
+- 2026-12-27 14:04 run E-0194-r2066 started (1 GPU x 0.7 h, code taken when it starts): step 153 N8 arm KAr part 1 (constants A2r2, law PASS)
+- 2026-12-27 14:04 run E-0194-r2067 started (1 GPU x 0.7 h, code taken when it starts): step 153 N8 arm KAr part 2 (constants A2r2, law PASS)
+- 2026-12-27 14:04 run E-0194-r2068 started (1 GPU x 0.7 h, code taken when it starts): step 153 N8 arm KAr part 3 (constants A2r2, law PASS)
+- 2026-12-27 14:04 run E-0194-r2069 started (1 GPU x 0.7 h, code taken when it starts): step 153 N8 arm KAr part 4 (constants A2r2, law PASS)
+- 2026-12-27 14:04 run E-0194-r2070 started (1 GPU x 0.7 h, code taken when it starts): step 153 N8 arm KAr part 5 (constants A2r2, law PASS)
+- 2026-12-27 14:04 run E-0194-r2071 started (1 GPU x 0.7 h, code taken when it starts): step 153 N8 arm KAr part 6 (constants A2r2, law PASS)
+- 2026-12-27 14:04 run E-0194-r2072 started (1 GPU x 0.7 h, code taken when it starts): step 153 N8 arm KAr part 7 (constants A2r2, law PASS)
+- 2026-12-27 14:04 run E-0194-r2073 started (1 GPU x 0.7 h, code taken when it starts): step 150 N8 arm KD part 4 (moved from Slurm)
+- 2026-12-27 14:04 run E-0194-r2074 started (1 GPU x 0.7 h, code taken when it starts): step 150 N8 arm KD part 5 (moved from Slurm)
+- 2026-12-27 14:04 run E-0194-r2075 started (1 GPU x 0.7 h, code taken when it starts): step 150 N8 arm KD part 6 (moved from Slurm)
+- 2026-12-27 14:04 run E-0194-r2076 started (1 GPU x 0.7 h, code taken when it starts): step 150 N8 arm KD part 7 (moved from Slurm)
+- 2026-12-27 14:04 result r2043: step 153 law check of A2r2 (second refit), frozen limits: PASS on texts 8-15: new writes b -.004, c -.007 against the 8-bit stage (limit .03; before +.164, +.102), decay .164 (limit .25). Development texts
+- 12-27 14:04 STEP 153 LAW CHECK, A2r2: PASS (b -.004, c -.007, a .164; median |b| .013, |c| .008). Specs bd53bKr rewritten with A2r2 (never run before); 8 parts sent to gs14, KD 04 to 07 moved there from Slurm (r2039 to r2042 cancelled by me). The end-rule spec made by gr153.sh names A2r: set to A2r2 before it runs. Owed before a causal word: law on unused texts (p80).
+- 2026-12-27 14:10 run E-0194-r2077 started (1 GPU x 0.6 h, code ba4656498d60d659): step 155: read basis of the 9B (RSR table) [gs14: 0 of 4 GPUs free, 1 needed; 13 of ours wait there]
+- 12-27 14:10 Step 155 C: damage price and column weights of the 9B done (r2054; mean cost at 2 / 3 / 4 / 6 / 8 bit 1.00 / .30 / .071 / .0038 / .00023: monotone). Read basis sent; length runs of the long pools moved to A100-80GB / H200.
+- 12-27 14:18 Step 155: 224 texts written by the W4 9B (r2055; 151 of at least 8,192 tokens) on non-benchmark prompts.
+- 12-27 14:21 Partner p81 read whole. TAKEN both points; frozen in plan.md. Its count: mean absolute residual of A2r2 .033 (b), .025 (c) on the development texts, head (12,20) alone +1.32 / +.61.
+- 2026-12-27 14:25 run E-0194-r2078 started (1 GPU x 0.5 h, code taken when it starts): step 153 law on unused texts: u
+- 2026-12-27 14:25 run E-0194-r2079 started (1 GPU x 0.5 h, code taken when it starts): step 153 law on unused texts: g
+- 12-27 14:25 Unused-text law sent (mk153u.py): 16 texts in no law spec, the 12 exact-state ones there are and 4 written with the HX1017 state.
+- 12-27 14:34 9B lengths on the 634 complete (r2050 to r2053).
