@@ -45,7 +45,7 @@ def uni_round(sl,eng):
     for i in eng.att:
         for w in(sl.cache.layers[i].wk,sl.cache.layers[i].wv):
             for r in new: w[r]=kvr(w[r])
-            if CPUT: w[a,:,p]=kvr(w[a,:,p])      # the stub engine does not call attend
+            for r in(live if CPUT else ()): w[r,:,p[r]]=kvr(w[r,:,p[r]])      # the stub engine does not call attend; row by row: a CPU product of another batch size differs in the last bit
             if ck and i==eng.att[0]: r=live[0];n=int(sl.lens[r]);l=off(w[r][:,torch.arange(max(0,n-EF.W),n,device=dev)%EF.W]);l<=.1 or J.bad.append(('KV in the window is not at its width',r,n,l))
     U.seen|={J.rows[r]['rid'] for r in new};U.n+=1
 '''
@@ -54,6 +54,7 @@ def text():
     for a,b in(("    s.j,s.M,s.np=j,M,-(-p//128);","    s.j,s.M,s.np,s.n=j,M,-(-p//128),p;"),("    def now(s): return ","    def now(s): return US+UK*s.n if UN else "),("n=int(sl.lens[r]);b=L.now();","n=L.n=int(sl.lens[r]);b=L.now();"),
         ("Y=enc(U,role,ks)","Y=(enc(U,role,ks) if what=='prompt' else U)"),("W=direct(U,role,ks)","W=(direct(U,role,ks) if what=='prompt' else U)"),
         ("        r,li,ro,f=J.cur,","        J.sg+=2;return prev(module,q,rtn(k,UN['kv']).to(k.dtype),rtn(v,UN['kv']).to(v.dtype),mask,scaling=scaling,**kw)\n        r,li,ro,f=J.cur,"),("(16 if j[r]=='SPs' and (len(ids)-1)//128>1 else 0)","16"),("chunk169.CK['w']=16 if j[r]=='PMK' else 3","chunk169.CK['w']=16"),
+        ("o=attend(q,Ly,","o=att0(q,Ly,"),      # a check only reads: attend would round the last token once more
         ("J.nst+=1;return st(sl,toks,m)","J.nst+=1;uni_round(sl,eng);return st(sl,toks,m)"),("# ---------------------------------------------------------------- driver\n",EXTRA+"# ---------------------------------------------------------------- driver\n"),
         ("stored = kvarn.signed of the exact block","stored = the uniform code of the block"),("print(f'[j107] signed 2-bit code {KSHA};","print(f'[j166u] {UN}: state {US} B, KV {UK} B a token, levels counted {U.look} times',flush=True);print(f'[j107] uniform code;"),
         ("any(ex) and print(f'[j107] OVER THE CAP","0 and print(f'[j107] OVER THE CAP"),("([r for r in i if J.ex[r]])","([])"),("real=[int(m)-LS+XB if e else int(m) for m,e in zip(mx,J.ex)]","real=mx"),

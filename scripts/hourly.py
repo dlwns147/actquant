@@ -92,13 +92,26 @@ def roots() -> list:
     return list(dict.fromkeys([str(Path.cwd().resolve()), *(str(Path(r).resolve()) for r in wake.roots() if Path(r, "experiments").is_dir())]))
 
 
-def reads() -> list:
+def finished(root: str = ".") -> tuple:
+    """(closed, old) investigations of a project: with a closing outcomes row, and all of the process before the lab: numbered below its first
+    notebook and without one. That process ended with neither row nor end times, so its investigations looked open and its runs live for ever
+    (12-27: 463 of them held every file they named)."""
+    f = Path(root, "knowledge/outcomes.jsonl")
+    rows = [json.loads(x) for x in (f.read_text(errors="replace").splitlines() if f.is_file() else []) if x.startswith("{")]
+    ids = {int(d.name[2:]): (d / "log.md").is_file() for d in Path(root, "experiments").glob("E-*") if d.name[2:].isdigit()}
+    first = min((n for n, log in ids.items() if log), default=0)
+    shut = {o.get("exp") for o in rows if not o.get("amends")}
+    return shut, {f"E-{n:04d}" for n in ids if n < first}
+
+
+def reads(old: bool = False) -> list:
     """[(this project?, code and commands, notebooks and plans)] of the open investigations of every project of this user. A closed investigation's
-    folder is still in use when an open one names it (12-23: E-0121 scored on the files of the closed E-0086; nobody had written a keep row)."""
+    folder is still in use when an open one names it (12-23: E-0121 scored on the files of the closed E-0086; nobody had written a keep row).
+    old: those of the process before the lab count as open (what removes whole folders)."""
     here, out = str(Path.cwd().resolve()), []
     for root in roots():
-        f = Path(root, "knowledge/outcomes.jsonl")
-        shut = {o.get("exp") for o in (json.loads(x) for x in (f.read_text(errors="replace").splitlines() if f.is_file() else []) if x.startswith("{")) if not o.get("amends")}
+        shut, past = finished(root)
+        shut = shut if old else shut | past
         code, rest = [], []
         for d in Path(root, "experiments").glob("E-*"):
             if d.name in shut:
@@ -163,7 +176,7 @@ def scratch() -> int:
     """Run-host scratch (user 12-21: the hourly check removes temporary files where the runs are too; since cron on the login node owns
     the check, gs14 /SSD filled to 98 %). Each `- Run scratch: <route> :: <glob>...` line of this site's block in process/sites.md
     (route: the command that reaches the host or container, e.g. `ssh gs14 docker exec -i box`; each glob names E-* folders) is
-    listed there; a folder is removed only when its investigation is closed with no check owed, no run of any investigation is live
+    listed there; a folder is removed only when its investigation is closed (`finished`) with no check owed, no run of any investigation is live
     or names it, no open investigation names it (`reads`), process/keep.jsonl does not keep it, nothing under it changed in 24 h and unused.py finds
     it unused there. A third part, `:: <file names>...` (kinds the user approved, e.g. model-*.safetensors), removes only the files of 50 MB and
     more with such a name and writes them down in the folder: for shared disks, where the folder also holds records (route `bash -c`; files a container wrote as root need a route that is root there).
@@ -186,25 +199,29 @@ def scratch() -> int:
         return 0                                       # a sweep still runs
     report = []
     print = lambda s: report.append(s)                 # noqa: A001  the result goes to process/scratch.txt
-    closed = lab.closed_exps()
+    closed, old = finished()
     f = Path("process/scratch.txt")
     before = f.read_text(errors="replace").splitlines() if f.is_file() else []
-    names = []                                         # paths named by a live run of any investigation, or kept
+    names, past = [], []                               # paths named by a live run of any investigation, or kept; past: by a run of the process before the lab
     for d in Path("experiments").glob("E-*"):
         for x in lab.runs(d).values():
-            if lab.run_state(x)[0] != "ended":
-                names += [str(x.get(k, "")) for k in ("cmd", "log", "end_file")]
-    names += [str(r.get("path", "")) for r in lab.jsonl(Path("process/keep.jsonl")) if "released" not in r]
-    texts: list = []
+            st = lab.run_state(x)[0]
+            if st != "ended":                          # one of the old process is over with it: it holds a whole folder only
+                (past if d.name in old else names).extend([str(x.get(k, "")) for k in ("cmd", "log", "end_file")])
+    def lapsed(r: dict) -> bool:                       # kept "until E-1 (and E-2) close", and they have: nobody wrote the release
+        u = str(r.get("until", "")).strip()
+        return bool(re.fullmatch(r"E-\d+(?:(?:, | and )E-\d+)* close[sd]?", u)) and set(re.findall(r"E-\d+", u)) <= closed | old
+    names += [str(r.get("path", "")) for r in lab.jsonl(Path("process/keep.jsonl")) if "released" not in r and not lapsed(r)]
+    texts: dict = {}
 
-    def wanted(path: str) -> bool:                     # read once, and only when something could go
-        if not texts:
+    def wanted(path: str, whole: bool) -> bool:        # read once, and only when something could go
+        if whole not in texts:
             try:
-                texts.extend(reads())
+                texts[whole] = reads(whole)
             except (OSError, ValueError) as e:         # what is read is not known: nothing goes
                 print(f"run scratch: failed to read the open investigations ({type(e).__name__}); nothing removed")
-                texts.append(None)
-        return texts[0] is None or named(path, texts)
+                texts[whole] = None
+        return texts[whole] is None or named(path, texts[whole])
     for spec in decl:
         route, globs, files = ([x.strip() for x in re.split(r"\s::(?:\s|$)", spec)] + ["", ""])[:3]
         globs, files = [g.rstrip(",") for g in globs.split()], files.split()
@@ -217,7 +234,7 @@ def scratch() -> int:
         if last and not any(left < 2 * need for _, left, need in room()):
             print(last)
             continue
-        listing = [(f"OK={shlex.quote(' '.join(sorted(closed)))} " if files else "") + "bash -s -- " + " ".join(shlex.quote(g) for g in ([str(len(files)), *files] if files else []) + globs)]
+        listing = [(f"OK={shlex.quote(' '.join(sorted(closed | old)))} " if files else "") + "bash -s -- " + " ".join(shlex.quote(g) for g in ([str(len(files)), *files] if files else []) + globs)]
         if not route or not globs:
             print(f"run scratch: unreadable line `{spec}` (`<route> :: <glob>...`)")
             continue
@@ -235,21 +252,23 @@ def scratch() -> int:
                   + (" (137 = killed: some clusters end a container whose name does not start with the user's: `docker run --name <user>_...`, top of templates/sites.md)"
                      if r.returncode == 137 and "docker run" in route else ""))
             continue
-        go, kept, kb, foreign, whole = [], {}, 0, [], True
+        by = names if files else names + past
+        go, kept, held, kb, foreign, whole = [], {}, 0, 0, [], True
         for ln in r.stdout.splitlines():
             path, recent, size = (ln.split("\t") + ["", "", "0"])[:3]
             m = re.match(r"(E-\d+)", Path(path).name)
             e = m.group(1) if m else ""
-            why = ("not an investigation" if not e else "open" if e not in closed
+            why = ("not an investigation" if not e else "finished before the lab, without a closing row" if e in old - closed else "open" if e not in closed
                    else "check owed" if (Path("experiments") / e).is_dir() and lab.pending(Path("experiments") / e)
-                   else "named by a live run or kept" if any(n and (path in n or n.rstrip("/") in path) for n in names if len(n) > 8)
-                   or any(re.search(re.escape("/".join(Path(path).parts[-2:])) + r"(?!\d)", n) for n in names)      # the same folder under another mount
-                   else "named by an open investigation" if recent != "recent" and wanted(path)
+                   else "named by a live run or kept" if any(n and (path in n or n.rstrip("/") in path) for n in by if len(n) > 8)
+                   or any(re.search(re.escape("/".join(Path(path).parts[-2:])) + r"(?!\d)", n) for n in by)      # the same folder under another mount
+                   else "named by an open investigation" if recent != "recent" and wanted(path, not files)
                    else "of another account" if recent == "foreign" else "changed in 24 h" if recent else "")
             if why == "of another account":
                 foreign.append(int(size))
             if why:
                 kept[why] = kept.get(why, 0) + 1
+                held += int(size) if size.isdigit() and why != "open" else 0
             else:
                 go.append((path, int(size) if size.isdigit() else 0))
         removed = 0
@@ -272,9 +291,10 @@ def scratch() -> int:
                     removed, kb = len(free), sum(s for _, s in free)
         print(f"{label}{removed} removed, {kb / 1048576:.1f} GB freed; kept "
               + (", ".join(f"{n} {w}" for w, n in sorted(kept.items())) or "none")
+              + (f"; {held / 1048576:.1f} GB of finished investigations stay" if held >= 104858 else "")
               + (f"; NOT removable by this route: {sum(foreign) / 1048576:.1f} GB of closed investigations, written by another account (a route that "
                  "is that account: top of the template's templates/sites.md)" if foreign else "")
-              + (time.strftime(f" [swept %Y-%m-%d %H:%M {key}]") if files and whole and None not in texts and not any("failed" in w for w in kept) else ""))
+              + (time.strftime(f" [swept %Y-%m-%d %H:%M {key}]") if files and whole and None not in texts.values() and not any("failed" in w for w in kept) else ""))
     Path("process/scratch.tmp").write_text(f"{time.strftime('%Y-%m-%d %H:%M')}\n" + "".join(x + "\n" for x in report))
     os.replace("process/scratch.tmp", "process/scratch.txt")
     return 0

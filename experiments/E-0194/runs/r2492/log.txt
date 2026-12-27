@@ -1,0 +1,30 @@
+QUEUED gs14 1798376585
+START 1798376875
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+settings: {"model": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16", "dtype": "auto", "kv_bits": [16, 2], "state_bits": [16, 8, 2], "kv_group": 128, "state_group": 128, "state_symmetric": false, "state_stochastic": false, "state_error_feedback": [false], "cells": null, "seeds": [0], "n_docs": 2, "prefill": 256, "decode": 16, "step": 1, "batch_size": 2, "dataset": "wikitext2", "out": "/SSD/actquant_rloop/E-0194/b/s173.jsonl"}
+6 runs (1 seeds); 0 already in /SSD/actquant_rloop/E-0194/b/s173.jsonl
+run metadata: {"git_commit": "unknown", "git_dirty": false, "transformers": "5.26.0", "torch": "2.11.0+cu128", "device": "NVIDIA L40S", "python": "3.12.3", "patches": [], "timestamp_utc": "2026-12-27T13:08:09+00:00", "config": null}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:01, 246.10it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:02, 180.86it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 228.52it/s]Loading weights:  28%|██▊       | 119/426 [00:00<00:01, 246.29it/s]Loading weights:  34%|███▍      | 146/426 [00:00<00:01, 243.71it/s]Loading weights:  40%|████      | 171/426 [00:00<00:01, 217.15it/s]Loading weights:  46%|████▌     | 194/426 [00:00<00:01, 204.24it/s]Loading weights:  50%|█████     | 215/426 [00:01<00:01, 194.46it/s]Loading weights:  55%|█████▌    | 235/426 [00:01<00:00, 194.12it/s]Loading weights:  60%|█████▉    | 255/426 [00:01<00:00, 195.63it/s]Loading weights:  65%|██████▌   | 277/426 [00:01<00:00, 195.13it/s]Loading weights:  70%|██████▉   | 297/426 [00:01<00:00, 192.93it/s]Loading weights:  74%|███████▍  | 317/426 [00:01<00:00, 175.66it/s]Loading weights:  81%|████████  | 343/426 [00:01<00:00, 195.57it/s]Loading weights:  85%|████████▌ | 363/426 [00:01<00:00, 179.79it/s]Loading weights:  90%|█████████ | 384/426 [00:01<00:00, 182.13it/s]Loading weights:  96%|█████████▌| 407/426 [00:02<00:00, 188.57it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 196.78it/s]
+model on cuda:0 dtype=bfloat16
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/actquant_rloop/E-0191/hfds/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297354 > 262144). Running this sequence through the model will result in indexing errors
+[data] wikitext2/test: 297,354 tokens -> 1093 windows of 272; loaded 2 docs (544 tokens, seed 0)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+seed 0 Kfp_Vfp_Sfp                        nll=2.5489 ±1.3705  (1s)
+seed 0 Kfp_Vfp_Sint8g128                  nll=2.5254 ±1.3507  (1s)
+seed 0 Kfp_Vfp_Sint2g128                  nll=3.3438 ±1.2128  (1s)
+seed 0 Kint2g128_Vint2g128_Sfp            nll=2.6159 ±1.1800  (1s)
+seed 0 Kint2g128_Vint2g128_Sint8g128      nll=2.6109 ±1.2485  (1s)
+seed 0 Kint2g128_Vint2g128_Sint2g128      nll=3.8000 ±0.7726  (1s)
+done: /SSD/actquant_rloop/E-0194/b/s173.jsonl
+s173 ok
+tar: E-0191/logs/s173.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s173 rc 0
+EXIT 0 1798376906

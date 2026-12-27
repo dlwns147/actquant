@@ -1,1 +1,43 @@
 QUEUED gs14 1798374827
+START 1798375947
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[refill] joint164: 200 rows, 50 slots, order longest original first
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[j107] second arena: BF16, 13312 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[j144] first stage U8a, kap 127.0, prompt scale True, second A2 + A2; charged 14598240, then 6998368 B
+[refill] 200 rows in 50 slots: 34139 steps, occupancy 0.805, 1374077 tokens, 492 tokens/s; prompts of refills 55 s
+[br185] done {"wall": 2794.394566297531, "steps": 34139, "rows": 200, "MF": 50, "Tmax": 14336, "gpu": "NVIDIA L40S", "peak_gib": 39.67943286895752, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 34138}, "hook": false}
+[j149] head-writes under the extra loss: first store 879164387, second 63826717, as counted in the graph for every head: True; rows whose thinking ended 189 of 200
+[s158] 200 rows, 2819 conversions of head groups, 39587 heads went down; rows that end with heads in both stores 137; writes by the kernels, store 1 968563840 store 2 86573744 head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 1477443584 values
+[s158] 2 bit: 28141 encodes, relative squared error median 0.11312 p99 67905.28437 max 70236.64844
+[s158] 3 bit: 8874 encodes, relative squared error median 0.04179 p99 0.10739 max 0.18437
+[s158] 4 bit: 1351 encodes, relative squared error median 0.01004 p99 0.02155 max 0.03072
+[s158] 6 bit: 1221 encodes, relative squared error median 0.00053 p99 0.00152 max 0.00191
+[j107] Tab: rows 200, largest ledger 77612896 B (budget 72230752 to 77612896; largest share 1.0000), first 2-bit block 6528 [6144, 6784], 2-bit blocks at the end 110 [0, 6592] of 55 [10, 103]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 6400 [5888, 6528], 6528 [6144, 6784], blocks at 4 / 3 / 2 bit at the end 45 [0, 76] / 0 [0, 96] / 0 [0, 103], relative squared error and slope of each lowering {('K', 3): (0.01435, 0.9969), ('V', 3): (0.03028, 0.9933), ('K', 2): (0.11952, 1.0), ('V', 2): (0.28604, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 16 times, largest relative error 7.44e-02, bit for bit 16
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 16 times, largest relative error 1.05e-01, bit for bit 16
+[j107] check KV unit 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 2 times, largest relative error 3.36e-02
+[j107] check KV unit 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 6 times, largest relative error 3.56e-02
+[j107] check KV unit to 2 bit K: stored = coded values; every other head, layer, role and block of the row as before, bits: 2 times, largest relative error 3.48e-01, bit for bit 2
+[j107] check KV unit to 2 bit V: stored = coded values; every other head, layer, role and block of the row as before, bits: 6 times, largest relative error 5.39e-01, bit for bit 6
+[j107] check KV unit to 3 bit K: stored = coded values; every other head, layer, role and block of the row as before, bits: 18 times, largest relative error 1.27e-01, bit for bit 18
+[j107] check KV unit to 3 bit V: stored = coded values; every other head, layer, role and block of the row as before, bits: 26 times, largest relative error 1.75e-01, bit for bit 26
+[j107] check KV units, new 2-bit block K: distance from kvarn.signed of the exact block: 11 times, largest relative error 8.87e-04
+[j107] check KV units, new 2-bit block V: distance from kvarn.signed of the exact block: 10 times, largest relative error 1.36e-03
+[j107] check KV units, new block K: stored = its codes at each head's width: 1736 times, largest relative error 2.08e-01, bit for bit 1736
+[j107] check KV units, new block V: stored = its codes at each head's width: 1736 times, largest relative error 4.37e-01, bit for bit 1736
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 21694 times, largest relative error 0.00e+00, bit for bit 21694
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 615 times; ALL CHECKS PASS
+q64bR0 ok
+q64bR0 bytes and block widths = the table at all 1373877 row-tokens, never over the cap; 39587 state heads down at their token and no other; 2926 table entries done PASS
+q64bR0 8822 cuts of KV units at their token and no other PASS
+q64bR0 extra loss A2F on in all 1227853 writes before a row's own </think>, off after it in 189 of 200 rows; split between the stores head by head as the table says PASS
+part q64bR0 rc 0
+EXIT 0 1798378775

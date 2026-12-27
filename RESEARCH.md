@@ -9,6 +9,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 |---|---|---|
 | ceiling: 8-bit state never lowered (7.6 MB OVER the cap), KV as KV only | N8 89.8; N16 89.2 (+3.0 [0.8, 5.2] over JK, +17.2 [12.5, 22.2] over KV only) | step 150a, read150.txt; r2298, read165.txt |
 | best static plan that fits (all KV 2 bit, 4.4-bit state) | N8 54.0 (one seed, other card); N4 69.5 | step 140 |
+| GGA+PW state + KV, fixed split fitted to the cap (KV comes out 2 bit; DB7 widths, nearest) | N4 11.8 (texts solve, then do not end); N8, N16 running | step 166, r2409, r2410 |
 | published joint KV + state quantization 2611.38968, uniform widths, static; without error feedback 8-bit state + 2-bit KV and 4-bit + 2-bit fit N16 (it keeps no exact KV window) | being built (cU8, cU4) | 2611.38968 |
 | published progressive KV, PM-KVQ (our port, no learned K scaling) | N8 72.0; N4 82.8; N16 64.5 (-7.5 [-13.2, -1.8] against KV only, -21.8 [-27.5, -16.0] against JK) | steps 140, 160 / E-0198; r2199, read160.txt; 2505.18610 |
 | rival assembled from published parts (KD; weak, 19 below KV only) | N8 59.2 | step 150, r2076 |
@@ -21,7 +22,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 | JKA against KAr | N8 +6.8 [3.0, 10.8]; fresh F16 (100 puzzles x 2 seeds) +10.5 [3.0, 18.0]: won on both; writes not shown matched | steps 153, 156; r2072, r2082, r2138 |
 | JK against STATE LAST | -1.0 [-3.8, 1.8]: open | step 152 |
 | score + search against STATE LAST and against JK (KV by token blocks, hand state plan) | N8 89.0: +0.2 [-2.8, 3.2] over gradual state last (88.8), +1.0 [-2.2, 4.2] over JK: OPEN, no room under the ceiling 89.8; the forecast percentages are withdrawn (floor counted once per unit) | step 159, read159.txt, r2244 |
-| score + search, KV by layer and state by head (user 12-27 19:29 to 19:33) | not measured; room over JK at N16 is 3 points, over KV only 17 | step 164 |
+| OUR METHOD (R): score + search, single state heads and KV heads one by one, widths A2, law A2F | N4 98.2: +5.0 [2.5, 7.8] over JK, +10.0 [6.8, 13.2] over KV only (K), +15.5 [11.8, 19.5] over PM-KVQ; order, units, widths and law not yet separated (step 174); N8, N16 running | step 164, r2393, r2394 |
 | does output damage (KL at held law, 32 fixed texts) order lowering times? | yes: JS/JK 1.83 [1.65, 2.02] at equal bytes, JI/JK 1.87, Spearman .964; not better than the trivial rivals STATE LAST .982, bytes .964 | step 157a, r2114 to r2117, read157.txt |
 
 ## Now
@@ -39,7 +40,7 @@ What the user asked for or is owed:
 - 12-27 19:33 to 20:3x: KV sensitivity by head on all 32 texts, then whether lowering a dear head really hurts more (f164h).
 - 12-27: the gradual joint test with our own score and search, answers with accuracy (main run at N16).
 - 12-27 21:0x: state fixed at 8 bit + KV 4 > 3 > 2 under the same cap (K8), N4, N8, N16: running. GGA+PW: state and KV fixed so that they fill the cap at the last token.
-- 12-27 21:4x (user): BASELINES at N4, N8, N16, same items and caps: (1) GGA+PW state + KV, fixed split fitted to the cap (comes out as 2-bit KV) (cSG): in line; (2) published joint quantization 2611.38968 (cU8, cU4): port in test; (3) PM-KVQ with 4 > 3 > 2 and the state fixed at 8 bit (P8, step 172): in line. On file: PM-KVQ 16 > 8 > 4 > 2 with our low state (N4 82.8, N8 72.0, N16 64.5). K8 (our oldest-first lowering on an 8-bit state) was NOT what the user asked: N4 82.0 kept, the rest stopped. BreadthKV at the token stage. All else goes into our method.
+- 12-27 21:4x (user): BASELINES at N4, N8, N16, same items and caps: (1) GGA+PW state + KV, fixed split fitted to the cap (comes out as 2-bit KV) (cSG): in line; (2) published joint quantization 2611.38968 on OUR width menu (KV 4/3/2 x state 8/6/4/3/2, user 21:5x): loss grid, then the pick at each cap; port in test; (3) PM-KVQ with 4 > 3 > 2 and the state fixed at 8 bit (P8, step 172): in line. On file: PM-KVQ 16 > 8 > 4 > 2 with our low state (N4 82.8, N8 72.0, N16 64.5). K8 (our oldest-first lowering on an 8-bit state) was NOT what the user asked: N4 82.0 kept, the rest stopped. BreadthKV at the token stage. All else goes into our method.
 - 12-27 18:03: published methods not measured yet: GGA+PW state + static 2-bit KV at N16 (being built), 2611.38968 (wider cap). BreadthKV: only at the token-level stage (user 20:5x).
 - 12-27 15:5x: the report draft (search/docs/progress/261214/report_draft_261226.md) rewritten once the main run is in.
 - Asked of the user, unanswered: may the no `--time` rule be lifted; AIME 32K; below 2-bit KV or dropping tokens; Search-for-problems scope; freeing /data-store1.

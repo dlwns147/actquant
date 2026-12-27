@@ -1,5 +1,5 @@
 #!/bin/bash
-# run166u.sh s166u | q66{a,b,c}{U8,U4}{0,1} | bd66{a,b,c}{U8,U4}_NN | e35_d66{a,b,c}{U8,U4}: step 166, the static cell of 2611.38968 (joint166u.py), one L40S; as run166.sh. s166u = smoke: s166v8, s166v4, s166vk (state 8, KV 4 bit), s166ve (the same + error feedback; both over the cap: is the port sane), 3 rows each, texts printed, levels counted at every token
+# run166u.sh s166u | q66{a,b,c}ARM{0,1} | bd66{a,b,c}ARM_NN | e35_d66{a,b,c}ARM (ARM = U8, U6, U2k3 .., mk166u.py): step 166, the static cell of 2611.38968 (joint166u.py), one L40S; as run166.sh. s166u = smoke: s166v8, s166vk (state 8, KV 4 bit), s166ve (the same + error feedback; both over the cap: is the port sane), 3 rows each, texts printed, levels counted at every token
 set -u; A=/SSD/actquant_rloop; X=$A/work/rloop/experiments; C=$X/E-0194/code; cd $A/E-0191 || exit 2; [ "${E170_DM:-}" = 1 ] || exit 2; O=$A/E-0194/b; SD=${T162_DIR:-$A/E-0194/triton162}; TD=/tmp/triton162; PT=${P162_DIR:-$A/E-0194/part162}; PL=/tmp/part162b; LG=/tmp/log162b; mkdir -p $O logs $TD $PL $LG; rc=0; nvidia-smi -L
 export E190_LAM=32 E190_EPS=0.2 PYTHONPATH=$X/E-0191/code:$X/E-0190/code:${PYTHONPATH:-} E194_COPY=0 PYTHONDONTWRITEBYTECODE=1; unset J157_CRC RF_MF RF_SAVE RF_STOP; ME=$(hostname)_$$; PY=; PD=; PN=; LF=; LT=; ST=; STORE=; P0=0
 pt() { case $1 in U8) echo $A/E-0194/U8.pt;; A2) echo $A/E-0194/A2.pt;; DB7) echo $A/E-0189/plans/DB7.pt;; HX1017) echo $A/E-0183/plans/HX1017.pt;; -) echo -;; *) return 3;; esac; }
@@ -34,7 +34,7 @@ run() { # SPEC old|new [NAME of the output]
  pack $K $TD/$K $n0; [ $e0 = 0 ] && pack attn126c_$G ${E126_EXTDIR:-/tmp/attn126c_ext}_s 0; [ -n "$X3" ] && [ $x0 = 0 ] && pack attn163_$X3 /tmp/attn163_ext_$X3 0; return 0; }
 verdict() { [ $2 = 0 ] && echo "$1 SMOKE PASS" || { echo "$1 SMOKE FAIL"; rc=1; }; }
 for j in "$@"; do case $j in
- s166u) b=0; ST="--stat-from 100000"; export J115_CHK=1; for s in s166vk s166ve s166v8 s166v4; do run $s old || b=1; done; unset J115_CHK; ST=; python3 $C/mk166u.py check s166vk s166ve s166v8 s166v4 || b=1; python3 $C/mk166u.py show s166vk s166ve s166v8 s166v4 || b=1; verdict $j $b;;
- q66[abc]U[48][01]) run $j new && python3 $C/mk166u.py check $j && python3 $C/mk166u.py split $j || rc=1;;
- bd66[abc]U[48]_[01][0-9]|e35_d66[abc]U[48]) run $j old && python3 $C/mk166u.py check $j || rc=1;;
+ s166u) b=0; ST="--stat-from 100000"; export J115_CHK=1; for s in s166vk s166ve s166v8; do run $s old || b=1; done; unset J115_CHK; ST=; python3 $C/mk166u.py check s166vk s166ve s166v8 || b=1; python3 $C/mk166u.py show s166vk s166ve s166v8 || b=1; verdict $j $b;;
+ q66[abc]U[23468][01]|q66[abc]U[23468]k[34][01]) run $j new && python3 $C/mk166u.py check $j && python3 $C/mk166u.py split $j || rc=1;;
+ bd66[abc]U[23468]_[01][0-9]|bd66[abc]U[23468]k[34]_[01][0-9]|e35_d66[abc]U[23468]|e35_d66[abc]U[23468]k[34]) run $j old && python3 $C/mk166u.py check $j || rc=1;;
  *) echo "$j unknown"; rc=3;; esac; done; exit $rc

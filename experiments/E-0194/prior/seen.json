@@ -1,1 +1,1 @@
-{"at": 1049091, "last": ", not in Y; ours forecasts X / Y 1.5 to 1.7. Main run arm G withdrawn before it started (r2367 to r2372): if 169 passes, G is priced with R and NO fitted constant; if not, with the refit as it stood.\n"}
+{"at": 1072874, "last": " fixed for 4k and 32k. ITS OWN 2-bit KV + 8-bit state cell without EF on 4B: GSM8K .030 (bf16 .600), dNLL +.258: the cell cU8 that fits our cap is one it reports as failing; say so beside our number.\n"}

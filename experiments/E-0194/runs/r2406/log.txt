@@ -52,3 +52,17 @@ s166g ok
 [j107] check attention of rows without a 2-bit block = the engine, bits: 16 times, largest relative error 0.00e+00, bit for bit 16
 [j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 19 times; ALL CHECKS PASS
 s166p ok
+s166gr ok
+s166g DB7: 6998368 B, widths {2: 491, 3: 69, 4: 113, 6: 76, 8: 19}, 4.449 bit a value with the queue
+   bytes, 2-bit blocks and layer widths = the formula at every one of 4832 tokens, never over the limit; 3 of 6 rows all KV 2 bit from the start PASS
+s166p DB7: 6998368 B, widths {2: 491, 3: 69, 4: 113, 6: 76, 8: 19}, 4.449 bit a value with the queue
+   bytes, 2-bit blocks and layer widths = the formula at every one of 2421 tokens, never over the limit; 0 of 3 rows all KV 2 bit from the start PASS
+s166g row 0_LzO: codec nearest = the driver of E-0189 (KV 3 bit): 966 / 966 tokens, 965 step records PASS
+s166g row 1_LzO: codec nearest = the driver of E-0189 (KV 3 bit): 214 / 214 tokens, 213 step records PASS
+s166g row 2_LzO: codec nearest = the driver of E-0189 (KV 3 bit): 1200 / 1200 tokens, 1199 step records PASS
+KV 2 bit acts: the given text is read differently in rows 0 and 3 PASS
+s166pub SMOKE PASS
+tar: E-0191/logs/s166pub.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s166pub rc 0
+EXIT 0 1798375652

@@ -7,7 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__));s=open(os.path.join(H,'ref144.py'))
 def sub(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a);s=s.replace(a,b)
-R=[("s.w=[16]*8;","s.w=[4]*8;"),("nb*PQB[16]<=min","nb*PQB[4]<=min"),("s.w[z]//=2","s.w[z]-=1"),("T1=2*8*H*D*2;","T1=2*8*H*D*2;PQB[3]=106496;"),("role,0,X,16,CHK or r==0","role,0,X,4,CHK or r==0"),("['w']=16 if j[r]=='PMK'","['w']=4 if j[r]=='PMK'"),("y=pm0(x,role,w,True);oput(i,r,role,0,y);u,v=","y=down1(x,role,w);oput(i,r,role,0,y);u,v="),
+R=[("and LS==PB;","and LS==SPEC['real'];"),("s.w=[16]*8;","s.w=[4]*8;"),("nb*PQB[16]<=min","nb*PQB[4]<=min"),("s.w[z]//=2","s.w[z]-=1"),("T1=2*8*H*D*2;","T1=2*8*H*D*2;PQB[3]=106496;"),("role,0,X,16,CHK or r==0","role,0,X,4,CHK or r==0"),("['w']=16 if j[r]=='PMK'","['w']=4 if j[r]=='PMK'"),("y=pm0(x,role,w,True);oput(i,r,role,0,y);u,v=","y=down1(x,role,w);oput(i,r,role,0,y);u,v="),
 ("def pmput(r,i,role,b,X,w,chk):",'''def down1(x,role,w):
     """stored values of w + 1 bit [heads, n, D] -> w bit: neighbouring levels to their middle; token 0 stays exact and outside the groups"""
     L=2**(w+1);Z=x.clone();Z[:,0]=Z[:,1];t=(Z.transpose(1,2) if role=='K' else Z).float();g=t.reshape(*t.shape[:-1],-1,128);lo,hi=g.amin(-1,keepdim=True),g.amax(-1,keepdim=True);u=((hi-lo)/(L-1)).clamp_min(1e-10)

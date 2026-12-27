@@ -1,0 +1,48 @@
+QUEUED gs14 1798376929
+START 1798377374
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+settings: {"model": "/SSD/actquant_rloop/models/q35_4b_w4awqclipstd_bf16", "dtype": "auto", "kv_bits": [16, 4, 3, 2], "state_bits": [16, 8, 6, 4, 3, 2], "kv_group": 128, "state_group": 128, "state_symmetric": false, "state_stochastic": false, "state_error_feedback": [false], "cells": null, "seeds": [1], "n_docs": 20, "prefill": 256, "decode": 256, "step": 1, "batch_size": 20, "dataset": "wikitext2", "out": "/SSD/actquant_rloop/E-0194/b/g173_1.jsonl"}
+24 runs (1 seeds); 0 already in /SSD/actquant_rloop/E-0194/b/g173_1.jsonl
+run metadata: {"git_commit": "unknown", "git_dirty": false, "transformers": "5.26.0", "torch": "2.11.0+cu128", "device": "NVIDIA L40S", "python": "3.12.3", "patches": [], "timestamp_utc": "2026-12-27T13:16:19+00:00", "config": null}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▌         | 25/426 [00:00<00:01, 243.92it/s]Loading weights:  12%|█▏        | 50/426 [00:00<00:02, 178.80it/s]Loading weights:  16%|█▌        | 69/426 [00:00<00:01, 182.85it/s]Loading weights:  22%|██▏       | 92/426 [00:00<00:01, 195.67it/s]Loading weights:  27%|██▋       | 113/426 [00:00<00:01, 180.49it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 172.79it/s]Loading weights:  35%|███▌      | 151/426 [00:00<00:01, 174.98it/s]Loading weights:  40%|████      | 171/426 [00:00<00:01, 182.11it/s]Loading weights:  45%|████▍     | 190/426 [00:01<00:01, 180.43it/s]Loading weights:  49%|████▉     | 209/426 [00:01<00:01, 172.49it/s]Loading weights:  55%|█████▍    | 234/426 [00:01<00:01, 187.52it/s]Loading weights:  59%|█████▉    | 253/426 [00:01<00:00, 178.68it/s]Loading weights:  64%|██████▍   | 273/426 [00:01<00:00, 182.17it/s]Loading weights:  69%|██████▊   | 292/426 [00:01<00:00, 174.74it/s]Loading weights:  73%|███████▎  | 310/426 [00:01<00:00, 173.58it/s]Loading weights:  78%|███████▊  | 331/426 [00:01<00:00, 169.97it/s]Loading weights:  83%|████████▎ | 354/426 [00:01<00:00, 183.46it/s]Loading weights:  88%|████████▊ | 373/426 [00:02<00:00, 177.48it/s]Loading weights:  93%|█████████▎| 396/426 [00:02<00:00, 189.89it/s]Loading weights:  98%|█████████▊| 416/426 [00:02<00:00, 175.48it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 179.81it/s]
+model on cuda:0 dtype=bfloat16
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/actquant_rloop/E-0191/hfds/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297354 > 262144). Running this sequence through the model will result in indexing errors
+[data] wikitext2/test: 297,354 tokens -> 580 windows of 512; loaded 20 docs (10,240 tokens, seed 1)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+seed 1 Kfp_Vfp_Sfp                        nll=2.4093 ±0.4484  (14s)
+seed 1 Kfp_Vfp_Sint8g128                  nll=2.4151 ±0.4486  (14s)
+seed 1 Kfp_Vfp_Sint6g128                  nll=2.5077 ±0.4570  (14s)
+seed 1 Kfp_Vfp_Sint4g128                  nll=3.2312 ±0.6148  (14s)
+seed 1 Kfp_Vfp_Sint3g128                  nll=3.9288 ±0.6990  (14s)
+seed 1 Kfp_Vfp_Sint2g128                  nll=4.6837 ±0.7499  (14s)
+seed 1 Kint4g128_Vint4g128_Sfp            nll=2.4137 ±0.4478  (14s)
+seed 1 Kint4g128_Vint4g128_Sint8g128      nll=2.4204 ±0.4479  (15s)
+seed 1 Kint4g128_Vint4g128_Sint6g128      nll=2.5158 ±0.4547  (15s)
+seed 1 Kint4g128_Vint4g128_Sint4g128      nll=3.2753 ±0.6190  (15s)
+seed 1 Kint4g128_Vint4g128_Sint3g128      nll=3.9568 ±0.6914  (15s)
+seed 1 Kint4g128_Vint4g128_Sint2g128      nll=4.6844 ±0.7486  (15s)
+seed 1 Kint3g128_Vint3g128_Sfp            nll=2.4592 ±0.4549  (14s)
+seed 1 Kint3g128_Vint3g128_Sint8g128      nll=2.4640 ±0.4496  (15s)
+seed 1 Kint3g128_Vint3g128_Sint6g128      nll=2.5644 ±0.4633  (15s)
+seed 1 Kint3g128_Vint3g128_Sint4g128      nll=3.3484 ±0.6463  (15s)
+seed 1 Kint3g128_Vint3g128_Sint3g128      nll=4.0863 ±0.7211  (15s)
+seed 1 Kint3g128_Vint3g128_Sint2g128      nll=4.8414 ±0.7089  (15s)
+seed 1 Kint2g128_Vint2g128_Sfp            nll=2.6844 ±0.4261  (14s)
+seed 1 Kint2g128_Vint2g128_Sint8g128      nll=2.6881 ±0.4213  (15s)
+seed 1 Kint2g128_Vint2g128_Sint6g128      nll=2.8026 ±0.4317  (15s)
+seed 1 Kint2g128_Vint2g128_Sint4g128      nll=3.7690 ±0.6751  (15s)
+seed 1 Kint2g128_Vint2g128_Sint3g128      nll=4.5802 ±0.7772  (15s)
+seed 1 Kint2g128_Vint2g128_Sint2g128      nll=5.3384 ±0.7952  (15s)
+done: /SSD/actquant_rloop/E-0194/b/g173_1.jsonl
+g173_1 ok
+tar: E-0191/logs/g173_1.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part g173_1 rc 0
+EXIT 0 1798377740
