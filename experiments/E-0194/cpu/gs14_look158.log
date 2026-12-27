@@ -1,0 +1,43 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+-rw-r--r-- 1 1002 1002 13626 Dec 27 08:02 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/cpu158.py
+-rw-r--r-- 1 1002 1002 12274 Dec 27 07:50 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/forks158.json
+-rw-r--r-- 1 1002 1002 13695 Dec 27 07:49 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/forks158.py
+-rw-r--r-- 1 1002 1002  7005 Dec 27 07:42 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint158.py
+-rw-r--r-- 1 1002 1002 16675 Dec 27 07:41 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kern158.py
+-rw-r--r-- 1 1002 1002 18726 Dec 27 07:56 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk158.py
+-rw-r--r-- 1 1002 1002 15353 Dec 27 07:52 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price158.py
+-rw-r--r-- 1 1002 1002  2480 Dec 27 07:48 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run158.sh
+-rw-r--r-- 1 1002 1002 11018 Dec 27 07:44 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/state158.py
+-rw-r--r-- 1 1002 1002  2394 Dec 27 07:46 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/wid158.json
+-rw-r--r-- 1 1002 1002 704556 Dec 26 19:51 /SSD/actquant_rloop/E-0194/panel140/N8.json
+f158_00.json
+f158_01.json
+f158_02.json
+f158_03.json
+f158_04.json
+f158_05.json
+f158_06.json
+f158_07.json
+f158_08.json
+f158_09.json
+f158_10.json
+f158_11.json
+f158_12.json
+f158_13.json
+f158_14.json
+f158_15.json
+f158_16.json
+j157_0.json
+j157_1.json
+j157_2.json
+j157_3.json
+ls: cannot access '/SSD/actquant_rloop/E-0194/bits130.npz': No such file or directory
+ls: cannot access '/SSD/actquant_rloop/E-0194/grp194.npz': No such file or directory
+ls: cannot access '/SSD/actquant_rloop/E-0194/panel140/N4.json': No such file or directory
+ls: cannot access '/SSD/actquant_rloop/E-0194/panel140/N16.json': No such file or directory
+ls: cannot access '/SSD/actquant_rloop/E-0191/out/f/p103_KIVI_s0_*.npz': No such file or directory
+ls: cannot access '/data-store1/leesangjun': No such file or directory
+1.18.1 3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0] 64
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code
+rc 0

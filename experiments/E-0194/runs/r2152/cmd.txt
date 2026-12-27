@@ -1,0 +1,1 @@
+env PART=L40S EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sjobcmd194.sh cP_07 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run140.sh bd40cP_07'

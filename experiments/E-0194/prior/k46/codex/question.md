@@ -1,0 +1,2 @@
+Method: Measure the output damage and memory savings of candidate precision cuts in a hybrid language model. Use those measurements to schedule interleaved cuts to attention-cache blocks and recurrent-state heads during generation, allowing heads to pass through intermediate bit widths while keeping their forgetting rates fixed and staying within the memory cap.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

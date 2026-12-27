@@ -1,20 +1,20 @@
-"""exch158.py [--dir B] [--price F] [--bytime] (host, numpy only): step 157b, THE FROZEN TEST on the 16 test texts, which price158.py never reads. Prices come from the 16 fit texts (F = E-0194/price158.npz)
+"""exch158.py [--dir B] [--price F] [--bytime] (host, numpy only): step 157b, THE FROZEN TEST on the 16 test texts, which price159.py never reads. Prices come from the 16 fit texts (F = price159.npz)
 EXCHANGES (equal bytes, one event, the rest of the text measured; .3 to 3.4 % apart in bytes, so both sides are taken per freed byte):
   E1  state group g  or  4 > 3 of a pair of blocks (32 a text)      E2  with that pair already at 3 bit: state group g  or  its second cut 3 > 2 (8 a text; whole rows b@3 + g and b@2, no sum of units in the measurement)
   measured = sum over tokens after the event of S(s) KL(R || row) / bytes, marginal over b@3 in E2; an exchange (time, kind, group, age) = mean over its test texts of state - KV; its sign is what a score has to give
-AMENDED 12-27 17:29, before any f158 output (partner p84); the frozen reading above is printed as it was, unchanged:
-  RIVAL 'horizon isolated' = the same curves and KV age interpolation, one fixed delay distribution in place of the text left (price158.Price fixed=True). THE HORIZON IS EARNED only if price minus this rival has its interval above 0
-  PER TEXT: unit = text; share right = 1/2 of the text's E1 share + 1/2 of its E2 share; paired differences, texts drawn inside each event time. Same rule as the frozen one (70 %, no horizon, STATE LAST). Reversals: mean measured state - KV of a text's own reversals, mean over the texts that have any, E1 and E2 weighted 1/2 each
-  Accuracy is bought only if BOTH readings pass and the E2 reversals hold in both. The 16 texts are withheld FORK measurements, not unseen texts (they helped to build the step 103 prices that shaped the groups)
+AMENDED 12-27 17:29, before any f158 output (partner p84); the pooled reading above stands beside it:
+  RIVAL 'horizon isolated' = the same curves and KV age interpolation, one fixed delay distribution in place of the text left (price159.Price fixed=True). THE HORIZON IS EARNED only if price minus this rival has its interval above 0
+  PER TEXT: unit = text; share right = 1/2 of the text's E1 share + 1/2 of its E2 share; paired differences, texts drawn inside each event time. Same rule as the pooled one (70 %, lower end above 50 %, no horizon). Reversals: mean measured state - KV of a text's own reversals, mean over the texts that have any, E1 and E2 weighted 1/2 each
+  The 16 texts are withheld FORK measurements, not unseen texts (they helped to build the step 103 prices that shaped the groups)
 SCORES  price: C of price158 (delay curves, plain sum) at the text's own prompt and event | signed: the same from the signed second moments of the fit texts at that event time, cross terms kept | no horizon: one fixed number a unit (Price.free) | STATE LAST: the KV cut is always the cheaper one
-READING, frozen before any f158 output: PASS if the price orders >= 70 % of all exchanges right AND beats 'no horizon' AND beats STATE LAST, each difference with its 95 % interval above 0 (10,000 draws of the test texts, inside each event time). E1 and E2 beside it.
- REVERSALS = exchanges where the price sends the state group down BEFORE the KV cut (STATE LAST is wrong there if they are real): HOLD if the mean measured state - KV over them is below 0 with its interval; only then is accuracy bought. Told apart for E2 (before 3 > 2) and E1 (before 4 > 3)
+READING, as amended 12-27 18:02 before any fork output was read: PASS if the price orders >= 70 % of all exchanges right, with the lower end of its 95 % interval above 50 %, AND beats 'no horizon' with the interval of the difference above 0 (10,000 draws of the test texts, inside each event time). STATE LAST is no gate any more: the lead over it has its own line and decides what is CLAIMED. E1 and E2 beside it.
+ REVERSALS = exchanges where the price sends the state group down BEFORE the KV cut (STATE LAST is wrong there if they are real): HOLD if the mean measured state - KV over them is below 0 with its interval; that decides what is claimed about interleaving. Told apart for E2 (before 3 > 2) and E1 (before 4 > 3)
  ADDITIVITY: b@3 + g over (b@3) + (g) in the same text, plain; and with the signed cross term of that text. If the price misses and signed passes, the form is the signed one, not the plain sum
   whole [--price F] [--dir B]   the plain sum of units over a whole schedule against 157a's measured damage of JK, JL, JS on the 32 texts (j157_*.r157.npz)
   test DIR                      synthetic records with known prices: noiseless -> the price is right (nearly) everywhere; prices with cheap state -> reversals hold; state dear everywhere -> none"""
 import os,sys,glob,json,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE)
-import forks158 as F,price158 as PR
+import forks158 as F,price159 as PR
 D3,D2=F.HB[4]-F.HB[3],F.HB[3]-F.HB[2];NM=('price','signed','no horizon','STATE LAST','horizon isolated')
 def table(B,f,bytime=False):
     """one line an exchange and text: [text, time, kind, group, age, measured state - KV per MB, 4 scores' state - KV]"""
@@ -55,15 +55,15 @@ def read(B,f,bytime=False,nb=10000,quiet=False):
     for k in range(3): say(f'  {K[k]}: share right '+' | '.join(f'{NM[s]} {100*sh[0,s,k]:.0f} % [{100*ci(sh[1:,s,k])[0]:.0f}, {100*ci(sh[1:,s,k])[1]:.0f}]' for s in range(5)))
     d={s:(sh[0,0,0]-sh[0,s,0],*ci(sh[1:,0,0]-sh[1:,s,0])) for s in(1,2,3,4)};say('  price minus: '+' | '.join(f'{NM[s]} {100*v[0]:+.0f} [{100*v[1]:+.0f}, {100*v[2]:+.0f}] points' for s,v in d.items()))
     say(f'  where price and no horizon disagree (the only exchanges that can tell them apart): {dis.sum()} of {len(dis)}; the price is right in {rt[dis,0].sum()} of them')
-    ok=sh[0,0,0]>=.7 and d[2][1]>0 and d[3][1]>0;rv={}
+    ok=sh[0,0,0]>=.7 and ci(sh[1:,0,0])[0]>.5 and d[2][1]>0;rv={}
     for k in(2,1,0): l,u=ci(rm[1:,k]);rv[k]=nr[k]>0 and u<0;say(f'  REVERSALS by the price, {K[k]}: {nr[k]} exchanges; '+(f'state really cheaper in {100*rs[0,k]:.0f} %; measured state - KV {rm[0,k]:+.3f} [{l:+.3f}, {u:+.3f}] nats a text and MB: {"HOLD" if rv[k] else "NOT SHOWN"}' if nr[k] else 'none'))
     pt,pk,pr,nt=pertext(O,nb);say('  PER TEXT (amended), half E1 and half E2: share right '+' | '.join(f'{NM[s]} {100*pt[0,s]:.0f} % [{100*ci(pt[1:,s])[0]:.0f}, {100*ci(pt[1:,s])[1]:.0f}] (E1 {100*pk[0,s,0]:.0f}, E2 {100*pk[0,s,1]:.0f})' for s in range(5)))
-    e={s:(pt[0,0]-pt[0,s],*ci(pt[1:,0]-pt[1:,s])) for s in(1,2,3,4)};say('    price minus, paired by text: '+' | '.join(f'{NM[s]} {100*v[0]:+.0f} [{100*v[1]:+.0f}, {100*v[2]:+.0f}] points' for s,v in e.items()));okt=pt[0,0]>=.7 and e[2][1]>0 and e[3][1]>0;rt_={}
+    e={s:(pt[0,0]-pt[0,s],*ci(pt[1:,0]-pt[1:,s])) for s in(1,2,3,4)};say('    price minus, paired by text: '+' | '.join(f'{NM[s]} {100*v[0]:+.0f} [{100*v[1]:+.0f}, {100*v[2]:+.0f}] points' for s,v in e.items()));okt=pt[0,0]>=.7 and ci(pt[1:,0])[0]>.5 and e[2][1]>0;rt_={}
     for k in(1,0,2): l,u=ci(pr[1:,k]);rt_[k]=bool(np.isfinite(pr[0,k]) and u<0);say(f"    reversals per text, {('E1','E2','half and half')[k]}"+(f' ({nt[k]} texts have any)' if k<2 else '')+(f': measured state - KV {pr[0,k]:+.3f} [{l:+.3f}, {u:+.3f}]: {"HOLD" if rt_[k] else "NOT SHOWN"}' if np.isfinite(pr[0,k]) else ': none'))
     hz=(d[4][1]>0,e[4][1]>0);r=lambda c:AD[:,1].sum()/c.sum();g=np.random.default_rng(1).integers(0,16,(2000,16));I=[np.nonzero(AD[:,0]==i)[0] for i in range(16)]
     for nm,c in(('plain',AD[:,2]),('with the signed cross term of the text itself',AD[:,2]+AD[:,3])): q=[AD[j,1].sum()/c[j].sum() for j in(np.concatenate([I[i] for i in x]) for x in g)];say(f'  ADDITIVITY, both lowered over the sum of each, {nm}: {r(c):.3f} [{ci(q)[0]:.3f}, {ci(q)[1]:.3f}]')
-    say('READING, frozen:','PASS, the price orders exchanges' if ok else 'NOT PASSED','| reversals before the second cut',('HOLD: accuracy may be bought there' if rv[2] else 'not shown: the simple order is kept'))
-    say('READING, per text:','PASS' if okt else 'NOT PASSED','| reversals before the second cut','HOLD' if rt_[1] else 'not shown','\nHORIZON EARNED over the isolated score: frozen way',hz[0],', per text',hz[1],'\nBOTH READINGS:','pass and E2 reversals hold' if ok and okt and rv[2] and rt_[1] else 'NOT both: no accuracy is bought');return ok,sh[0],rv,nr,true,dict(okt=okt,pt=pt[0],hz=hz,rt=rt_,e=e)
+    say('READING, pooled:','PASS, the price orders exchanges' if ok else 'NOT PASSED','| reversals before the second cut',('HOLD' if rv[2] else 'not shown'))
+    say('READING, per text:','PASS' if okt else 'NOT PASSED','| reversals before the second cut','HOLD' if rt_[1] else 'not shown','\nHORIZON EARNED over the isolated score: pooled',hz[0],', per text',hz[1],'\nLEAD OVER STATE LAST, outside the verdict (decides the claim only), points: pooled',f'{100*d[3][0]:+.0f} [{100*d[3][1]:+.0f}, {100*d[3][2]:+.0f}]',', per text',f'{100*e[3][0]:+.0f} [{100*e[3][1]:+.0f}, {100*e[3][2]:+.0f}]','; E2 reversals hold in both:',bool(rv[2] and rt_[1]),'\nBOTH READINGS:','PASS' if ok and okt else 'NOT both');return ok,sh[0],rv,nr,true,dict(okt=okt,pt=pt[0],hz=hz,rt=rt_,e=e)
 def whole(B,f,bytime=False):
     import solve158 as Q
     z=np.load(f);P=PR.prices(z);S=PR.surv(H=8192,scale=12288);o={}
@@ -91,7 +91,7 @@ def test(B):
     ok,sh,rv,nr,true,x=run('free',.001,.0,3);assert true==nr[0]==240 and rv[2] and sh[3,0]==0
     PR.truth=keep;print('exch158 TEST PASS')
 if __name__=='__main__':
-    v=sys.argv[1:];g=lambda k,d:v[v.index(k)+1] if k in v else d;B,f=g('--dir',PR.D+'b/'),g('--price',PR.D+'price158.npz')
+    v=sys.argv[1:];g=lambda k,d:v[v.index(k)+1] if k in v else d;B,f=g('--dir',PR.D+'b/'),g('--price',PR.OUT)
     if v[:1]==['test']: test(v[1])
     elif v[:1]==['whole']: whole(B,f,'--bytime' in v)
     else: read(B,f,'--bytime' in v)

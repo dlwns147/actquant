@@ -1,0 +1,17 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+60 small cases (1 to 3 groups, up to 5 blocks): integer program = brute force PASS; greedy over the optimum, median and largest % [3.3, 37.4]
+ N4 prompt 57: exact 10.17 gap 0e+00 in 1.3 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 57: exact 47.24 gap 7e-07 in 32.2 s; no order is below it; bytes of all orders at every token PASS
+ N4 prompt 829: exact 15.12 gap 0e+00 in 5.4 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 829: exact 57.89 gap 3e-07 in 53.7 s; no order is below it; bytes of all orders at every token PASS
+ N4 prompt 3000: exact 37.22 gap 0e+00 in 40.4 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 3000: exact 95.86 gap 9e-07 in 49.8 s; no order is below it; bytes of all orders at every token PASS
+ state costs nothing: exact 37.1, JS 49.7, JL 80.2; first KV cut 6016, groups lowered 5888 to 5888
+ KV costs nothing: exact 0.0959, JS 19.1, JL 0.631; first KV cut 5888, groups lowered 10752 to 12288
+solve158 TEST PASS
+
+real	3m23.050s
+user	3m32.456s
+sys	0m2.924s
+rc 0

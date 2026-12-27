@@ -1,1 +1,53 @@
 QUEUED gs14:0 1798360399
+START 1798361421
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[j107] second arena: BF16, 25600 tokens a row, 0.8 GiB (true bytes are in the ledger)
+[j144] first stage U8a, kap 127.0, prompt scale True, second A2 + A2; charged 14598240, then 6998368 B
+[br185] done {"wall": 245.16515731811523, "steps": 11262, "rows": 1, "MF": 1, "Tmax": 26624, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 11261}, "hook": false}
+[j149] writes under the extra loss: first store 10409, second 0, as counted in the graph in all 24 layers: True; rows whose thinking ended 1 of 1
+[two139u] rows LzU 1, converted 0, LzO 0; writes in the 8-bit store 11262, in the end plan's 0, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 0 values
+[j107] HjK: rows 1, largest ledger 127713376 B (budget 133826400 to 133826400; largest share 0.9543), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 94 [94, 94]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 94 [94, 94] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 712 times, largest relative error 7.71e-02, bit for bit 712
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 712 times, largest relative error 1.05e-01, bit for bit 712
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 5 times; ALL CHECKS PASS
+e35_d56cJA ok
+   extra loss on in all 10409 writes before the row's own </think>, off from the write of </think> on in 1 of 1 rows (others never closed), split between the stages by the token of the conversion
+e35_d56cJA bytes, widths, conversion equal the formula at every token (11262), never over the limit PASS
+part e35_d56cJA rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[j153] constants while the extra loss is on: A2r2, after: A2; heads that differ 184 of 768, mean change of bh, ch over them [-0.2519054114818573, -0.2332923859357834]
+[j153] rows with the doubled decay: 0 of 3 (decode only)
+[j107] second arena: BF16, 25600 tokens a row, 2.3 GiB (true bytes are in the ledger)
+[j144] first stage U8a, kap 127.0, prompt scale True, second A2 + A2; charged 14598240, then 6998368 B
+[br185] done {"wall": 888.0687279701233, "steps": 23873, "rows": 3, "MF": 3, "Tmax": 26624, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 23872}, "hook": false}
+[j149] writes under the extra loss: first store 0, second 53475, as counted in the graph in all 24 layers: True; rows whose thinking ended 3 of 3
+[j153] second-store writes by constants: A2r2 53475 (= writes under the extra loss in all 24 layers: True), A2 3033
+[two139u] rows LzU 0, converted 0, LzO 3; writes in the 8-bit store 0, in the end plan's 56508, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 0 values
+[j107] HKs: rows 3, largest ledger 135006560 B (budget 134424416 to 135022432; largest share 0.9999), first 2-bit block 18112 [18048, 18176], 2-bit blocks at the end 26 [0, 183] of 148 [122, 194]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 13824 [13824, 13952], 18112 [18048, 18176], blocks at 4 / 3 / 2 bit at the end 0 [0, 57] / 65 [11, 122] / 26 [0, 183], relative squared error and slope of each lowering {('K', 3): (0.01407, 0.9969), ('V', 3): (0.0305, 0.9933), ('K', 2): (0.11807, 1.0), ('V', 2): (0.28661, 1.0)}
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 65 times, largest relative error 1.32e-01, bit for bit 65
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 65 times, largest relative error 1.77e-01, bit for bit 65
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 928 times, largest relative error 7.71e-02, bit for bit 928
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 928 times, largest relative error 1.05e-01, bit for bit 928
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 28 times; ALL CHECKS PASS
+e35_d56cKr ok
+   extra loss on in all 53475 writes before the row's own </think>, off from the write of </think> on in 3 of 3 rows (others never closed), split between the stages by the token of the conversion
+   constants A2r2 in the 53475 writes under the extra loss, A2 from the write of </think> on: counts in all 24 layers PASS
+e35_d56cKr bytes, widths, conversion equal the formula at every token (56508), never over the limit PASS
+part e35_d56cKr rc 0
+EXIT 0 1798362603

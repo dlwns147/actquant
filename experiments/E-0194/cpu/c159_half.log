@@ -1,0 +1,14 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] bd59bG_00a.json 25 rows PASS
+cpu159 dry PASS
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] bd59bG_03b.json 25 rows PASS
+cpu159 dry PASS
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] bd59bL_00b.json 25 rows PASS
+cpu159 dry PASS
+NOT COMPLETE, nothing is done: a part needs both arms whole or both arms in both halves: [('00', 'on file: nothing'), ('01', 'on file: nothing'), ('02', 'on file: nothing'), ('03', 'on file: nothing'), ('04', 'on file: nothing'), ('05', 'on file: nothing'), ('06', 'on file: nothing'), ('07', 'on file: nothing')]
+syntax ok
+rc 0

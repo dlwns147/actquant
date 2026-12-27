@@ -1,0 +1,11 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+60 small cases: SL* = brute force over all state last schedules, program without the rule = solve158.exact PASS; exact strictly below SL* in 51
+ N4, state 60 times dearer: exact 28.86 (gap 0e+00) SL* 28.89 (gap 0e+00, 2 s), exact itself state last: False
+ N4, as given: exact 10.17 (gap 0e+00) SL* 16.14 (gap 3e-01, 60 s), exact itself state last: False
+sl164 TEST PASS 
+
+real	1m7.904s
+user	1m10.848s
+sys	0m0.280s
+prices /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price159.npz | last widths HX1017 | FORECAST, plain sums of prices. group@cached tokens (stored blocks at 4/3/2 bit after it). class prompt slack

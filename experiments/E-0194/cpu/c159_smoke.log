@@ -1,0 +1,16 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+0_T_p4m301605 prompt 49 limit 2048 cap 25216072 JK wrote 1744 | state heads down {512: 768} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 3, 12]
+1_T_p4z1940441 prompt 827 limit 2048 cap 30786632 JK wrote 4161 | state heads down {1408: 768} | first KV cut 1152 | blocks 4 / 3 / 2 at the limit [0, 11, 10]
+2_T_p4m305976 prompt 60 limit 2048 cap 25216072 JK wrote 4112 | state heads down {512: 768} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 3, 12]
+3_G_p4m301605 prompt 49 limit 2048 cap 25216072 JK wrote 1744 | state heads down {512: 163, 640: 108, 768: 103, 896: 100, 1024: 88, 1152: 93, 1408: 45, 1920: 50} | first KV cut 1280 | blocks 4 / 3 / 2 at the limit [0, 3, 12]
+4_G_p4z1940441 prompt 827 limit 2048 cap 30786632 JK wrote 4161 | state heads down {1152: 163, 1280: 108, 1408: 103, 1536: 100, 1664: 44, 1792: 88, 1920: 49, 2048: 45, 2688: 50} | first KV cut 1664 | blocks 4 / 3 / 2 at the limit [0, 11, 10]
+5_G_p4m305976 prompt 60 limit 2048 cap 25216072 JK wrote 4112 | state heads down {512: 163, 640: 108, 768: 103, 896: 100, 1024: 88, 1152: 93, 1408: 45, 1920: 50} | first KV cut 1280 | blocks 4 / 3 / 2 at the limit [0, 3, 12]
+6_L_p4m301605 prompt 49 limit 2048 cap 25216072 JK wrote 1744 | state heads down {640: 61, 768: 56, 896: 46, 1024: 48, 1152: 104, 1280: 55, 1408: 59, 1536: 45, 1664: 44, 1792: 44, 1920: 89, 2048: 49} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 0, 15]
+7_L_p4z1940441 prompt 827 limit 2048 cap 30786632 JK wrote 4161 | state heads down {1920: 117, 2048: 46, 2176: 48, 2304: 60, 2432: 44, 2560: 114, 2688: 45, 2816: 44} | first KV cut 1152 | blocks 4 / 3 / 2 at the limit [0, 0, 21]
+8_L_p4m305976 prompt 60 limit 2048 cap 25216072 JK wrote 4112 | state heads down {640: 61, 768: 56, 896: 46, 1024: 48, 1152: 104, 1280: 55, 1408: 59, 1536: 45, 1664: 44, 1792: 44, 1920: 89, 2048: 49} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 0, 15]
+9_T_p4m303334 prompt 56 limit 900 cap 25216072 JK wrote 1949 | state heads down {512: 768} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 6, 0]
+s159 10 rows
+s159o 10 rows
+c159 4 rows
+rc 0

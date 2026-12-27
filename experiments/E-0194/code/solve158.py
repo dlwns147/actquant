@@ -1,4 +1,4 @@
-"""solve158.py (host: numpy + scipy 1.13 milp / HiGHS): step 158, WHEN does each state group and each KV block go down. Prices: price158.py (Price); ledger, table format, converter: forks158.py
+"""solve158.py (host: numpy + scipy 1.13 milp / HiGHS): step 158, WHEN does each state group and each KV block go down. Prices: price159.py (Price); ledger, table format, converter: forks158.py
   test                      synthetic prices, small cases: integer program = brute force over all schedules; evaluator = the solver's own sum; hand orders = mk158.copy byte for byte
   report [--price F] [--out J] [--bytime] [--cases a,b] [--tl S]    all CASES: exact, greedy, baselines, reversals; J = the tables (own format and joint158's)
   one CLASS PROMPT SLACK [--price F]                         one case, prints the table
@@ -8,12 +8,14 @@ PROBLEM. Grid = the tokens at which a KV block is finished (multiples of 128) an
 ONLINE RULE 'greedy': a block comes in at 4 bit; while bytes > cap the unit with the least C(now) / freed byte goes down (needs the table of C only, no look ahead; it cannot see that waiting makes some units much cheaper than others)
 RULE 'isolated' = greedy with the isolated score of price158 (same curves and KV ages, no knowledge of the text left) in place of C
 BASELINES, all lowered as late as the cap allows: JL = STATE LAST (KV to 3, KV to 2, state) | JK (KV to 3, state, KV to 2) | JS (state, KV to 3, KV to 2), oldest block first, the state ALL AT ONCE as in the arms run; JLg, JKg = the same with the groups one by one, cheapest C / byte at the prompt's end first |
- free = one fixed ranking without horizon (price158.Price.free) | random = mean and range of 20 random orders
+ free = one fixed ranking without horizon (price159.Price.free) | random = mean and range of 20 random orders
 REVERSAL = a state group lowered at t while a KV cut of the same case comes later: 'before 3' = a later 4 > 3 cut (JK never does that), 'before 2' = a later 3 > 2 cut (STATE LAST never does that)
+WHERE STATE LAST IS RIGHT (amendment 18:02): one line a case, and a map cap x prompt over GRID at the end. 'state last' = no group goes down before a later KV cut, or the best state last order (JLg, or JLp = the same with the KV blocks by price too) is within .1 % + the solver's gap of the exact plan; else DEPARTS, with the first token, the share of the state's bytes that go down before the last KV cut,
+ and the gain over the better of JLg / JLp; the gain over JLg alone also holds the choice of KV blocks. The map is a forecast from the prices, not a measurement
 CAPS. mk140.cap(prompt, limit) = the lowest plan at the last token + 32,768 B: no cap can be tighter and still reach the limit. So 'tighter' = binding EARLIER: long prompts (KV large before the first token), and looser caps, where not all units have to go"""
 import os,sys,json,time,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE)
-import forks158 as F,price158 as PR
+import forks158 as F,price159 as PR
 from scipy.optimize import milp,LinearConstraint,Bounds
 from scipy.sparse import coo_matrix
 blk,HB,WIN,UB,PB=F.blk,F.HB,F.WIN,F.UB,F.PB;D3,D2=HB[4]-HB[3],HB[3]-HB[2];LIM=dict(N4=5120,N8=12288,N16=24576);cap=F.MK.M.cap
@@ -86,6 +88,14 @@ def ranked(seq,groups=None):
             if q=='g' and len(up): return 's',next(i for i in groups if i in up)
         raise ValueError('nothing left')
     return pick
+def kvprice(c,g):
+    """KV to 3, KV to 2, groups; inside a stage the block with the least C now"""
+    def pick(k,up,w):
+        for q in(4,3):
+            b=[i for i,v in enumerate(w) if v==q]
+            if b: return 'k',min(b,key=lambda i:c.ck[i,4-q,k])
+        return 's',next(i for i in g if i in up)
+    return queue(c,pick)
 def greedy(c,by=None):
     """by = a Case of the same problem whose costs give the ranking (isolated score)"""
     q=by or c
@@ -114,7 +124,7 @@ def signed(c,x,P,rho):
     for a,u in enumerate(U): v=s+c.p-u[0];m=v>=1;d[a,m]=A.A[v[m]-1]@u[2]
     R=rho.copy();kv=range(15,23);off=[(a,b) for a in kv for b in kv if a!=b];np.fill_diagonal(R,1);M=R[np.ix_(j,j)];same=np.array(j)[:,None]==np.array(j)[None];M[same]=np.mean([R[a,b] for a,b in off]);np.fill_diagonal(M,1);q=np.sqrt(d);return 32*float(((M@q)*q).sum(0).clip(0)@S)
 def solve(A,p,H,M,tl=120,seeds=20):
-    c=Case(A,p,H,M);X,info=exact(c,tl);g=np.argsort(c.cs[:,0]/c.B);o=dict(exact=X,greedy=greedy(c),JL=queue(c,ranked([4,3,'all'])),JK=queue(c,ranked([4,'all',3])),JS=queue(c,ranked(['all',4,3])),JLg=queue(c,ranked([4,3,'g'],g)),JKg=queue(c,ranked([4,'g',3],g)),free=nohorizon(c,A),isolated=greedy(c,Case(PR.Price(A.P,p,A.S,A.by,True),p,H,M)));o.update({f'random{i}':rand(c,i) for i in range(seeds)});return c,o,{k:c.cost(v) for k,v in o.items()},info
+    c=Case(A,p,H,M);X,info=exact(c,tl);g=np.argsort(c.cs[:,0]/c.B);o=dict(exact=X,greedy=greedy(c),JL=queue(c,ranked([4,3,'all'])),JK=queue(c,ranked([4,'all',3])),JS=queue(c,ranked(['all',4,3])),JLg=queue(c,ranked([4,3,'g'],g)),JKg=queue(c,ranked([4,'g',3],g)),free=nohorizon(c,A),JLp=kvprice(c,g),isolated=greedy(c,Case(PR.Price(A.P,p,A.S,A.by,True),p,H,M)));o.update({f'random{i}':rand(c,i) for i in range(seeds)});return c,o,{k:c.cost(v) for k,v in o.items()},info
 def verify(c,x,U,M8=None):
     """bytes at EVERY token by the ledger of forks158 (and by mk158.walk) -> table"""
     T=c.table(x,U);b,w=F.ledger(T,c.p,c.p+c.H,U);assert (b<=c.M).all(),'over the cap';f=c.top-c.freed(x)
@@ -124,22 +134,37 @@ def verify(c,x,U,M8=None):
 def cases(names=None):
     o=[]
     for k,H in LIM.items():
-        X=json.load(open(PR.D+f'panel140/{k}.json'));X=X if isinstance(X,list) else X['items'];q=np.percentile([len(x['prompt_ids']) for x in X],(10,50,90)).astype(int);o+=[(k,int(p),0.) for p in q]
+        q=np.percentile(PR.LENS[k]['prompt'],(10,50,90)).astype(int);o+=[(k,int(p),0.) for p in q]
     o+=[('N8',2048,0.),('N8',4096,0.),('N8',8192,0.),('N4',4096,0.),('N4',8192,0.)]+[(k,60,s) for k in('N4','N8') for s in(.05,.15,.3)];return [c for c in o if names is None or c[0] in names]
+GRID=[(k,p,s) for k in('N8','N4') for p in(60,1024,4096,8192) for s in(0.,.02,.05,.1,.2,.4)]
+def departs(c,o,v,gap):
+    """-> (departs?, first token, share of state bytes before the last KV cut, gain over the better state last order, over JLg)"""
+    ts,t3,t2=o['exact'];k=np.concatenate([t3,t2]);k=k[k<c.K];m=ts<(k.max() if len(k) else -1);b=min(v['JLg'],v['JLp']);g=1-v['exact']/b if b>0 else 0.;return bool(m.any() and g>1e-3+gap),int(c.n[ts[m].min()]) if m.any() else -1,float(c.B[m].sum()/c.B.sum()),float(g),float(1-v['exact']/v['JLg']) if v['JLg']>0 else 0.
 def mk8():
     try: import mk158 as M8;return M8
     except Exception as e: print('mk158.py not usable now:',repr(e)[:120])
-def report(f,out,bytime,names,tl=120):
-    z=np.load(f);P=PR.prices(z);U=F.units();rho=z['corr'];J=[];M8=mk8();print('cost in nats a text (sum over its tokens, weighted by S), prices',f,'; slack = share of the cap added to the least cap\n class prompt slack | exact (gap, s) | over exact, %: '+'greedy  JK  JL  JS  JKg  JLg  no horizon  isolated  random [range] | signed form, over exact plan %: greedy JK JL | groups before a 4>3 cut / before a 3>2 cut of 15')
-    for k,p,s in cases(names):
-        H=LIM[k];M=int(cap(p,H)*(1+s));A=PR.Price(P,p,PR.surv(k,H),bytime)
-        try: c,o,v,i=solve(A,p,H,M,tl)
-        except ValueError as e: print(f' {k:3} {p:5} {s:.2f} | {e}');continue
-        e=v['exact'];d=lambda q:100*(v[q]/e-1);r=[d(q) for q in v if q.startswith('random')];sg={q:signed(c,o[q],P,rho) for q in('exact','greedy','JK','JL')};R=c.reversals(o['exact']);T=verify(c,o['exact'],U,M8);verify(c,o['greedy'],U,M8)
-        print(f" {k:3} {p:5} {s:.2f} | {e:8.4g} ({i['gap']:.0e}, {i['seconds']:.0f}) | {d('greedy'):6.1f} {d('JK'):6.1f} {d('JL'):6.1f} {d('JS'):6.1f} {d('JKg'):6.1f} {d('JLg'):6.1f} {d('free'):6.1f} {d('isolated'):6.1f} {np.mean(r):6.1f} [{min(r):.0f}, {max(r):.0f}] | "+' '.join(f"{100*(sg[q]/sg['exact']-1):6.1f}" for q in('greedy','JK','JL'))+f' | {sum(q[2]>0 for q in R)} / {sum(q[3]>0 for q in R)}',flush=True)
-        print('     reversals of the exact plan, group @ token (later 4>3, later 3>2 cuts): '+(', '.join(f"{U['groups'][a]['name']} @ {n} ({x}, {y})" for a,n,x,y in sorted(R,key=lambda q:q[1]) if x or y) or 'none')+f"; groups never lowered {int((o['exact'][0]==c.K).sum())}")
-        J.append(dict(cls=k,prompt=p,slack=s,cap=M,limit=H,cost=v,gap=float(i['gap']),bound=float(i['bound']),reversals=R,table={q:c.table(o[q],U) for q in('exact','greedy','JK','JL')}));J[-1]['tab']={q:F.to158(t,p,p+H) for q,t in J[-1]['table'].items()}
-    out and json.dump(J,open(out,'w'))
+def onecase(a):
+    f,k,p,s,bytime,tl=a;z=np.load(f);P=PR.prices(z);U=F.units();rho=z['corr'];M8=mk8();H=LIM[k];M=int(cap(p,H)*(1+s));A=PR.Price(P,p,PR.surv(k,H),bytime)
+    try: c,o,v,i=solve(A,p,H,M,tl)
+    except (ValueError,RuntimeError) as e: return f' {k:3} {p:5} {s:.2f} | not solved: {e}',None
+    e=v['exact']
+    if e<=0: return f' {k:3} {p:5} {s:.2f} | nothing has to go down under this cap',None
+    d=lambda q:100*(v[q]/e-1);r=[d(q) for q in v if q.startswith('random')];sg={q:signed(c,o[q],P,rho) for q in('exact','greedy','JK','JL')};R=c.reversals(o['exact']);verify(c,o['exact'],U,M8);verify(c,o['greedy'],U,M8);D=departs(c,o,v,i['gap'])
+    t=f" {k:3} {p:5} {s:.2f} | {e:8.4g} ({i['gap']:.0e}, {i['seconds']:.0f}) | {d('greedy'):6.1f} {d('JK'):6.1f} {d('JL'):6.1f} {d('JS'):6.1f} {d('JKg'):6.1f} {d('JLg'):6.1f} {d('free'):6.1f} {d('isolated'):6.1f} {np.mean(r):6.1f} [{min(r):.0f}, {max(r):.0f}] | "+' '.join(f"{100*(sg[q]/sg['exact']-1):6.1f}" for q in('greedy','JK','JL'))+f' | {sum(q[2]>0 for q in R)} / {sum(q[3]>0 for q in R)}'
+    nv=int((o['exact'][0]==c.K).sum());t+=f"\n     {'DEPARTS from state last at '+str(D[1])+' cached' if D[0] else 'STATE LAST is right here'+(': no group ever goes down' if nv==c.G else '')}; {100*D[2]:.0f} % of the state's bytes go down before the last KV cut; gain over the best state last order {100*D[3]:.1f} %, over JLg {100*D[4]:.1f} %"
+    t+='\n     reversals of the exact plan, group @ token (later 4>3, later 3>2 cuts): '+(', '.join(f"{U['groups'][a]['name']} @ {n} ({x}, {y})" for a,n,x,y in sorted(R,key=lambda q:q[1]) if x or y) or 'none')+f"; groups never lowered {nv}"
+    J=dict(cls=k,prompt=p,slack=s,cap=M,limit=H,cost={q:float(x) for q,x in v.items()},gap=float(i['gap']),bound=float(i['bound']),reversals=R,departs=D,table={q:c.table(o[q],U) for q in('exact','greedy','JK','JL','JLg')});J['tab']={q:F.to158(x,p,p+H) for q,x in J['table'].items()};return t,J
+def report(f,out,bytime,names,tl=60):
+    import multiprocessing as mp
+    print('cost in nats a text (sum over its tokens, weighted by S), prices',f,'; slack = share of the cap added to the least cap\n class prompt slack | exact (gap, s) | over exact, %: greedy  JK  JL  JS  JKg  JLg  no horizon  isolated  random [range] | signed form, over exact plan %: greedy JK JL | groups before a 4>3 cut / before a 3>2 cut of 15')
+    C=list(dict.fromkeys(cases(names)+[g for g in GRID if names is None or g[0] in names]));J=[];n=min(len(os.sched_getaffinity(0)),16,max(len(C),1))
+    with mp.get_context('fork').Pool(n) as q:
+        for t,j in q.imap(onecase,[(f,*c,bytime,tl) for c in C],1): print(t,flush=True);j and J.append(j)
+    g={(j['cls'],j['prompt'],j['slack']):j['departs'] for j in J}
+    for k in('N8','N4'):
+        S=sorted({s for a,_,s in GRID if a==k})
+        if any(a==k for a,_,_ in g): print(f'MAP {k}, forecast from the prices: L = state last is right, else first token of departure (gain over the best state last order, %)\n  prompt | cap above the least: '+'  '.join(f'{100*s:>9.0f} %  ' for s in S));[print(f'  {p:6} | '+' '*22+'  '.join(f"{'-' if (k,p,s) not in g else 'L' if not g[k,p,s][0] else str(g[k,p,s][1])+f' ({100*g[k,p,s][3]:.1f})':>13}" for s in S)) for p in sorted({p for a,p,_ in GRID if a==k})]
+    if out: json.dump(J,open(out+'.new','w'));os.replace(out+'.new',out)
 # ---------------------------------------------------------------- tests
 class Toy:
     def __init__(s,r,G,p,H):
@@ -189,8 +214,8 @@ def synthetic(seed=0):
     """price table straight from price158.truth, no records"""
     fs,fk,_,_=PR.truth(seed);W=lambda f:np.array([f(np.arange(a,b)).mean() for a,b in PR.WINS]);st=np.array([W(lambda u:fs(0,g,u)) for g in range(15)]);kv=np.array([[W(lambda u:fk(0,c,b,u)) for b in range(4)] for c in(0,1)]);return dict(iso=PR.iso([(1152,60),(4224,60)],PR.surv(H=8192,scale=12288)),pool=st,st=np.stack([st,st]),kv=np.stack([kv,kv]),ages=np.array([[128,384,640,900],[128,1400,2700,4000]],float),t=np.array([1150.,4250.]),bytes=np.array([g['bytes'] for g in F.units()['groups']],float))
 if __name__=='__main__':
-    v=sys.argv[1:];g=lambda k,d=None:v[v.index(k)+1] if k in v else d;f=g('--price',PR.D+'price158.npz')
+    v=sys.argv[1:];g=lambda k,d=None:v[v.index(k)+1] if k in v else d;f=g('--price',PR.OUT)
     if v[0]=='test': test()
-    elif v[0]=='report': report(f,g('--out'),'--bytime' in v,g('--cases') and g('--cases').split(','),float(g('--tl',120)))
+    elif v[0]=='report': report(f,g('--out'),'--bytime' in v,g('--cases') and g('--cases').split(','),float(g('--tl',60)))
     elif v[0]=='one':
         z=np.load(f);k,p,s=v[1],int(v[2]),float(v[3]);A=PR.Price(PR.prices(z),p,PR.surv(k,LIM[k]),'--bytime' in v);c,o,w,i=solve(A,p,LIM[k],int(cap(p,LIM[k])*(1+s)));U=F.units();print({q:round(x,4) for q,x in w.items()},i);[print(e if e[1]!='S' else [e[0],'S',next(q['name'] for q in U['groups'] if q['heads']==e[2])]) for e in c.table(o['exact'],U)]

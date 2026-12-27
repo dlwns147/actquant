@@ -1,0 +1,71 @@
+START 1798363836 n98
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-1b1f85d3-eb5a-c9da-7f80-791207d16abe)
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[j107] second arena: BF16, 3072 tokens a row, 0.9 GiB (true bytes are in the ledger)
+[j144] first stage U8a, kap 127.0, prompt scale True, second A2 + A2; charged 14598240, then 6998368 B
+[br185] done {"wall": 205.85204982757568, "steps": 2047, "rows": 10, "MF": 10, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[j149] head-writes under the extra loss: first store 6378955, second 6498869, as counted in the graph for every head: True; rows whose thinking ended 3 of 10; matrix read by the kernel = stored x (1 + x) in 4246 samples with the loss (largest difference of slope 3.6e-04, smallest slope 0.9449), = stored in 207 without
+[s158] 10 rows, 79 conversions of head groups, 6927 heads went down; rows that end with heads in both stores 6; writes by the kernels, store 1 6494168 store 2 6983464 head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 28835840 values
+[s158] 2 bit: 2699 encodes, relative squared error median 0.11466 p99 0.22760 max 69053.69531
+[s158] 3 bit: 2770 encodes, relative squared error median 0.04389 p99 0.10449 max 0.13588
+[s158] 4 bit: 768 encodes, relative squared error median 0.01070 p99 0.02154 max 0.03153
+[s158] 6 bit: 650 encodes, relative squared error median 0.00051 p99 0.00155 max 0.00169
+[s158] 8 bit: 40 encodes, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[j107] Tab: rows 10, largest ledger 30785632 B (budget 25216072 to 30786632; largest share 1.0000), first 2-bit block 1408 [512, 2560], 2-bit blocks at the end 10 [0, 21] of 15 [6, 21]; state 8 bit + queue (14598240 B) at the start, converted in 4 rows, at 512 [512, 1408] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 768 [512, 1664], 1408 [512, 2560], blocks at 4 / 3 / 2 bit at the end 0 [0, 4] / 4 [0, 11] / 10 [0, 21], relative squared error and slope of each lowering {('K', 3): (0.01511, 0.9967), ('V', 3): (0.03075, 0.9934), ('K', 2): (0.12485, 0.9999), ('V', 2): (0.2855, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 90 times, largest relative error 3.61e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 90 times, largest relative error 4.90e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 90 times, largest relative error 3.76e-01, bit for bit 90
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 90 times, largest relative error 5.54e-01, bit for bit 90
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 50 times, largest relative error 1.30e-01, bit for bit 50
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 50 times, largest relative error 1.77e-01, bit for bit 50
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 720 times, largest relative error 1.66e-01, bit for bit 720
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 336 times, largest relative error 7.56e-02, bit for bit 336
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 720 times, largest relative error 2.23e-01, bit for bit 720
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 336 times, largest relative error 1.05e-01, bit for bit 336
+[j107] check HK stored K before a lowering = what was written last: 140 times, largest relative error 0.00e+00, bit for bit 140
+[j107] check HK stored V before a lowering = what was written last: 140 times, largest relative error 0.00e+00, bit for bit 140
+[j107] check attention against dense torch, rows with 2-bit blocks: 2896 times, largest relative error 1.14e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 128 times, largest relative error 1.08e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check state head: codes = those of the whole conversion, whatever the other heads hold, bytes: 1421 times, largest relative error 0.00e+00, bit for bit 1421
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 1421 times, largest relative error 0.00e+00, bit for bit 1421
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 129 times; ALL CHECKS PASS
+s161 ok
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[j107] second arena: BF16, 3072 tokens a row, 0.9 GiB (true bytes are in the ledger)
+[j144] first stage U8a, kap 127.0, prompt scale True, second A2 + A2; charged 14598240, then 6998368 B
+[br185] done {"wall": 184.0858850479126, "steps": 2047, "rows": 10, "MF": 10, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[j149] writes under the extra loss: first store 4810, second 12235, as counted in the graph in all 24 layers: True; rows whose thinking ended 3 of 10
+[two139u] rows LzU 10, converted 10, LzO 0; writes in the 8-bit store 4810, in the end plan's 13126, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 5242880 values
+[two139u] re-encode into 2 bit, from wider: 315 heads x 10 rows, relative squared error median 0.11739 p99 0.23381 max 69025.25000
+[two139u] re-encode into 3 bit, from wider: 299 heads x 10 rows, relative squared error median 0.04364 p99 0.10265 max 0.13588
+[two139u] re-encode into 4 bit, from wider: 78 heads x 10 rows, relative squared error median 0.01062 p99 0.02288 max 0.02380
+[two139u] re-encode into 6 bit, from wider: 66 heads x 10 rows, relative squared error median 0.00050 p99 0.00163 max 0.00167
+[two139u] re-encode into 8 bit, same width: 10 heads x 10 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 0 of 7680
+[j107] HjK: rows 10, largest ledger 30785632 B (budget 25216072 to 30786632; largest share 1.0000), first 2-bit block 2112 [1664, 2560], 2-bit blocks at the end 10 [0, 12] of 15 [6, 21]; state 8 bit + queue (14598240 B) at the start, converted in 10 rows, at 512 [512, 1408] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 512 [512, 1152], 2112 [1664, 2560], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 11 [3, 11] / 10 [0, 12], relative squared error and slope of each lowering {('K', 3): (0.01512, 0.9967), ('V', 3): (0.03079, 0.9934), ('K', 2): (0.12799, 0.9999), ('V', 2): (0.28589, 1.0)}
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 3 times, largest relative error 1.21e-01, bit for bit 3
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 3 times, largest relative error 1.76e-01, bit for bit 3
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 64 times, largest relative error 1.56e-01, bit for bit 64
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 7.29e-02, bit for bit 24
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 64 times, largest relative error 2.20e-01, bit for bit 64
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 1.03e-01, bit for bit 24
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 3 times; ALL CHECKS PASS
+s161o ok
+s161 bytes and block widths = the table at all 17549 row-tokens, never over the cap; 6927 state heads down at their token and no other; 85 table entries done PASS
+s161 extra loss A2F on in all 16768 writes before a row's own </think>, off after it in 3 of 10 rows; split between the stores head by head as the table says PASS
+   extra loss on in all 17045 writes before the row's own </think>, off from the write of </think> on in 3 of 10 rows (others never closed), split between the stages by the token of the conversion
+s161o bytes, widths and the conversion of the state equal the formula at every token (17936), never over the limit PASS
+0_T_p4m306108 JK by table = JK of joint144.py: tokens, step records, bytes, widths, conversion : the same 1586 tokens, 1585 step records of 1586 / 1586 PASS
+1_T_p4z1940418 JK by table = JK of joint144.py: tokens, step records, bytes, widths, conversion : the same 2048 tokens, 2047 step records of 2048 / 2048 PASS
+2_T_p4m303259 JK by table = JK of joint144.py: tokens, step records, bytes, widths, conversion : the same 2048 tokens, 2047 step records of 2048 / 2048 PASS
+3_G_p4m306108 = JK up to the first event (456 written tokens), other text after it : the same 649 tokens, 456 step records of 1327 / 1586 PASS
+4_G_p4z1940418 = JK up to the first event (316 written tokens), other text after it : the same 404 tokens, 316 step records of 2048 / 2048 PASS
+5_G_p4m303259 = JK up to the first event (423 written tokens), other text after it : the same 481 tokens, 423 step records of 2048 / 2048 PASS
+6_L_p4m306108 = JK up to the first event (456 written tokens), other text after it : the same 458 tokens, 456 step records of 1458 / 1586 PASS
+7_L_p4z1940418 = JK up to the first event (316 written tokens), other text after it : the same 498 tokens, 444 step records of 2048 / 2048 PASS
+8_L_p4m303259 = JK up to the first event (423 written tokens), other text after it : the same 463 tokens, 423 step records of 2048 / 2048 PASS
+9_T_fm300430 JK by table = JK of joint144.py: tokens, step records, bytes, widths, conversion : the same 900 tokens, 899 step records of 900 / 900 PASS
+rows by table with an event inside the text: 4
+s161 SMOKE PASS
+EXIT 0 1798364310

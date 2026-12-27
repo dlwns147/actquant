@@ -1,0 +1,35 @@
+[replay187] codec fit = statecodecs(E-0067)
+[replay187] codec fit = statecodecs(E-0067)
+[replay187] codec fit = statecodecs(E-0067)
+[replay187] codec fit = statecodecs(E-0067)
+[replay187] codec fit = statecodecs(E-0067)
+[replay187] codec fit = statecodecs(E-0067)
+[replay187] codec fit = statecodecs(E-0067)
+[replay187] codec fit = statecodecs(E-0067)
+jobs 672 writes 257
+jobs 628 writes 257
+jobs 594 writes 257
+jobs 594 writes 257
+jobs 638 writes 257
+jobs 638 writes 257
+jobs 628 writes 257
+jobs 672 writes 257
+9 11.5 s
+9 13.7 s
+9 23.2 s
+9 24.1 s
+9 25.9 s
+9 27.8 s
+9 27.8 s
+9 30.1 s
+99 237.3 s
+99 250.6 s
+99 313.5 s
+99 331.2 s
+99 331.6 s
+99 377.8 s
+99 387.7 s
+99 387.8 s
+written /tmp/r159b2/b_0.npz 459 s
+written /tmp/r159b2/a_3.npz 465 s
+rc 0

@@ -1,0 +1,160 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+forecast on fit prompts, nats a text, slack: SEARCH, JLg, gain: {0.0: (np.float64(23.418), np.float64(41.657), '43.8 %'), 0.05: (np.float64(17.808), np.float64(33.908), '47.5 %'), 0.15: (np.float64(9.696), np.float64(20.804), '53.4 %'), 0.3: (np.float64(3.238), np.float64(8.182), '60.4 %')}
+cap B: slack 0.15
+forecast damage x 1,000 a token (plain sum of prices) and mean MB in use, weighted by S:
+  cap A SEARCH  4.317  42.89 MB
+  cap A GREEDY  4.484  42.89 MB
+  cap A JLg     7.695  42.90 MB
+  cap A JL      7.805  42.81 MB
+  cap A JK      6.883  42.47 MB
+  cap A RANDOM  6.664  42.87 MB
+  cap B SEARCH  1.780  45.06 MB
+  cap B GREEDY  1.823  45.05 MB
+  cap B JLg     3.825  45.05 MB
+  cap B JL      3.825  45.05 MB
+  cap B JK      3.460  44.86 MB
+  cap B RANDOM  3.093  45.05 MB
+RANDOM - SEARCH bytes: largest at any token, mean {'A': (466688, -13829), 'B': (470272, -17420)} ; largest gap of the integer program 1e-03
+6 specs; at 825 s a batch (52 or 56 rows, not timed at that size) 1.38 GPU-h, the 16 withheld texts alone 0.92
+
+16 WITHHELD TEXTS (decides), cap A = N8 scaled
+  damage x 1,000: SEARCH 5.637 [4.619, 6.726]  GREEDY 5.854 [4.798, 6.986]  JLg 10.092 [8.271, 12.044]  JL 10.232 [8.384, 12.209]  JK 9.010 [7.384, 10.749]  RANDOM 8.636 [7.051, 10.333]
+  SEARCH / GREEDY 0.963 [0.962, 0.963], lower in 16 of 16 texts; forecast 0.963
+  SEARCH / JLg    0.559 [0.557, 0.560], lower in 16 of 16 texts; forecast 0.561; 97.5 % interval [0.557, 0.560]
+  SEARCH / JL     0.551 [0.550, 0.552], lower in 16 of 16 texts; forecast 0.553
+  SEARCH / JK     0.626 [0.625, 0.626], lower in 16 of 16 texts; forecast 0.627
+  SEARCH / RANDOM 0.653 [0.640, 0.667], lower in 16 of 16 texts; forecast 0.656
+  GREEDY / SEARCH 1.039 [1.038, 1.039], lower in 0 of 16 texts; forecast 1.039
+  GREEDY / JLg    0.580 [0.578, 0.582], lower in 16 of 16 texts; forecast 0.583
+  GREEDY / JL     0.572 [0.571, 0.574], lower in 16 of 16 texts; forecast 0.574
+  GREEDY / JK     0.650 [0.649, 0.651], lower in 16 of 16 texts; forecast 0.651
+  GREEDY / RANDOM 0.678 [0.665, 0.693], lower in 16 of 16 texts; forecast 0.681
+  JLg    / SEARCH 1.790 [1.786, 1.795], lower in 0 of 16 texts; forecast 1.783
+  JLg    / GREEDY 1.724 [1.719, 1.729], lower in 0 of 16 texts; forecast 1.717
+  JLg    / JL     0.986 [0.986, 0.987], lower in 16 of 16 texts; forecast 0.986
+  JLg    / JK     1.120 [1.118, 1.122], lower in 0 of 16 texts; forecast 1.118
+  JLg    / RANDOM 1.169 [1.146, 1.195], lower in 0 of 16 texts; forecast 1.170
+  VERDICT cap A: SEARCH against gradual state last: WIN
+
+16 WITHHELD TEXTS (decides), cap B = chosen from the prices
+  damage x 1,000: SEARCH 2.309 [1.893, 2.757]  GREEDY 2.365 [1.939, 2.823]  JLg 4.990 [4.089, 5.956]  JL 4.990 [4.089, 5.956]  JK 4.513 [3.699, 5.386]  RANDOM 4.063 [3.288, 4.891]
+  SEARCH / GREEDY 0.976 [0.976, 0.977], lower in 16 of 16 texts; forecast 0.976
+  SEARCH / JLg    0.463 [0.462, 0.464], lower in 16 of 16 texts; forecast 0.465; 97.5 % interval [0.462, 0.464]
+  SEARCH / JL     0.463 [0.462, 0.464], lower in 16 of 16 texts; forecast 0.465
+  SEARCH / JK     0.512 [0.511, 0.513], lower in 16 of 16 texts; forecast 0.514
+  SEARCH / RANDOM 0.568 [0.556, 0.583], lower in 16 of 16 texts; forecast 0.576
+  GREEDY / SEARCH 1.024 [1.024, 1.024], lower in 0 of 16 texts; forecast 1.024
+  GREEDY / JLg    0.474 [0.473, 0.475], lower in 16 of 16 texts; forecast 0.477
+  GREEDY / JL     0.474 [0.473, 0.475], lower in 16 of 16 texts; forecast 0.477
+  GREEDY / JK     0.524 [0.523, 0.525], lower in 16 of 16 texts; forecast 0.527
+  GREEDY / RANDOM 0.582 [0.569, 0.597], lower in 16 of 16 texts; forecast 0.590
+  JLg    / SEARCH 2.161 [2.157, 2.166], lower in 0 of 16 texts; forecast 2.149
+  JLg    / GREEDY 2.110 [2.106, 2.115], lower in 0 of 16 texts; forecast 2.098
+  JLg    / JL     1.000 [1.000, 1.000], lower in 0 of 16 texts; forecast 1.000
+  JLg    / JK     1.106 [1.105, 1.106], lower in 0 of 16 texts; forecast 1.106
+  JLg    / RANDOM 1.228 [1.202, 1.260], lower in 0 of 16 texts; forecast 1.237
+  VERDICT cap B: SEARCH against gradual state last: WIN
+
+all 32 texts (beside it; half of them gave the prices), cap A = N8 scaled
+  damage x 1,000: SEARCH 4.897 [4.231, 5.632]  GREEDY 5.086 [4.395, 5.850]  JLg 8.763 [7.569, 10.083]  JL 8.885 [7.676, 10.222]  JK 7.826 [6.763, 9.002]  RANDOM 7.577 [6.544, 8.712]
+  SEARCH / GREEDY 0.963 [0.962, 0.963], lower in 32 of 32 texts; forecast 0.963
+  SEARCH / JLg    0.559 [0.558, 0.560], lower in 32 of 32 texts; forecast 0.561; 97.5 % interval [0.558, 0.560]
+  SEARCH / JL     0.551 [0.550, 0.552], lower in 32 of 32 texts; forecast 0.553
+  SEARCH / JK     0.626 [0.625, 0.626], lower in 32 of 32 texts; forecast 0.627
+  SEARCH / RANDOM 0.646 [0.637, 0.656], lower in 32 of 32 texts; forecast 0.648
+  GREEDY / SEARCH 1.039 [1.038, 1.039], lower in 0 of 32 texts; forecast 1.039
+  GREEDY / JLg    0.580 [0.579, 0.582], lower in 32 of 32 texts; forecast 0.583
+  GREEDY / JL     0.572 [0.571, 0.574], lower in 32 of 32 texts; forecast 0.575
+  GREEDY / JK     0.650 [0.649, 0.651], lower in 32 of 32 texts; forecast 0.652
+  GREEDY / RANDOM 0.671 [0.662, 0.682], lower in 32 of 32 texts; forecast 0.673
+  JLg    / SEARCH 1.789 [1.786, 1.793], lower in 0 of 32 texts; forecast 1.782
+  JLg    / GREEDY 1.723 [1.719, 1.727], lower in 0 of 32 texts; forecast 1.716
+  JLg    / JL     0.986 [0.986, 0.987], lower in 32 of 32 texts; forecast 0.986
+  JLg    / JK     1.120 [1.119, 1.121], lower in 0 of 32 texts; forecast 1.118
+  JLg    / RANDOM 1.157 [1.140, 1.175], lower in 0 of 32 texts; forecast 1.155
+  same words, no verdict cap A: SEARCH against gradual state last: WIN
+forecast on fit prompts, nats a text, slack: SEARCH, JLg, gain: {0.0: (np.float64(41.063), np.float64(49.179), '16.5 %'), 0.05: (np.float64(28.184), np.float64(35.208), '19.9 %'), 0.15: (np.float64(15.7), np.float64(20.804), '24.5 %'), 0.3: (np.float64(5.818), np.float64(8.182), '28.9 %')}
+cap B: slack 0.15
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+forecast damage x 1,000 a token (plain sum of prices) and mean MB in use, weighted by S:
+  cap A SEARCH  7.524  42.75 MB
+  cap A GREEDY  7.622  42.89 MB
+  cap A JLg     9.030  42.90 MB
+  cap A JL      17.213  42.81 MB
+  cap A JK      79.166  42.47 MB
+  cap A RANDOM  94.003  42.74 MB
+  cap B SEARCH  2.884  45.06 MB
+  cap B GREEDY  2.907  45.06 MB
+  cap B JLg     3.825  45.05 MB
+  cap B JL      3.825  45.05 MB
+  cap B JK      27.014  44.86 MB
+  cap B RANDOM  36.395  45.05 MB
+RANDOM - SEARCH bytes: largest at any token, mean {'A': (472576, -10567), 'B': (420864, -18404)} ; largest gap of the integer program 2e-06
+6 specs; at 825 s a batch (52 or 56 rows, not timed at that size) 1.38 GPU-h, the 16 withheld texts alone 0.92
+
+16 WITHHELD TEXTS (decides), cap A = N8 scaled
+  damage x 1,000: SEARCH 9.621 [7.897, 11.470]  GREEDY 9.746 [8.000, 11.619]  JLg 11.606 [9.523, 13.842]  JL 22.150 [18.197, 26.416]  JK 103.384 [84.913, 123.260]  RANDOM 120.708 [97.848, 146.586]
+  SEARCH / GREEDY 0.987 [0.987, 0.987], lower in 16 of 16 texts; forecast 0.987
+  SEARCH / JLg    0.829 [0.827, 0.831], lower in 16 of 16 texts; forecast 0.833; 97.5 % interval [0.826, 0.831]
+  SEARCH / JL     0.434 [0.433, 0.436], lower in 16 of 16 texts; forecast 0.437
+  SEARCH / JK     0.093 [0.093, 0.093], lower in 16 of 16 texts; forecast 0.095
+  SEARCH / RANDOM 0.080 [0.072, 0.091], lower in 16 of 16 texts; forecast 0.080
+  GREEDY / SEARCH 1.013 [1.013, 1.013], lower in 0 of 16 texts; forecast 1.013
+  GREEDY / JLg    0.840 [0.837, 0.842], lower in 16 of 16 texts; forecast 0.844
+  GREEDY / JL     0.440 [0.438, 0.442], lower in 16 of 16 texts; forecast 0.443
+  GREEDY / JK     0.094 [0.094, 0.094], lower in 16 of 16 texts; forecast 0.096
+  GREEDY / RANDOM 0.081 [0.073, 0.092], lower in 16 of 16 texts; forecast 0.081
+  JLg    / SEARCH 1.206 [1.203, 1.210], lower in 0 of 16 texts; forecast 1.200
+  JLg    / GREEDY 1.191 [1.188, 1.194], lower in 0 of 16 texts; forecast 1.185
+  JLg    / JL     0.524 [0.521, 0.528], lower in 16 of 16 texts; forecast 0.525
+  JLg    / JK     0.112 [0.112, 0.113], lower in 16 of 16 texts; forecast 0.114
+  JLg    / RANDOM 0.096 [0.086, 0.109], lower in 16 of 16 texts; forecast 0.096
+  VERDICT cap A: SEARCH against gradual state last: WIN
+
+16 WITHHELD TEXTS (decides), cap B = chosen from the prices
+  damage x 1,000: SEARCH 3.755 [3.077, 4.482]  GREEDY 3.786 [3.103, 4.518]  JLg 4.990 [4.089, 5.956]  JL 4.990 [4.089, 5.956]  JK 35.038 [28.761, 41.790]  RANDOM 46.856 [37.487, 56.950]
+  SEARCH / GREEDY 0.992 [0.992, 0.992], lower in 16 of 16 texts; forecast 0.992
+  SEARCH / JLg    0.753 [0.752, 0.753], lower in 16 of 16 texts; forecast 0.754; 97.5 % interval [0.752, 0.753]
+  SEARCH / JL     0.753 [0.752, 0.753], lower in 16 of 16 texts; forecast 0.754
+  SEARCH / JK     0.107 [0.106, 0.108], lower in 16 of 16 texts; forecast 0.107
+  SEARCH / RANDOM 0.080 [0.071, 0.092], lower in 16 of 16 texts; forecast 0.079
+  GREEDY / SEARCH 1.008 [1.008, 1.008], lower in 0 of 16 texts; forecast 1.008
+  GREEDY / JLg    0.759 [0.757, 0.760], lower in 16 of 16 texts; forecast 0.760
+  GREEDY / JL     0.759 [0.757, 0.760], lower in 16 of 16 texts; forecast 0.760
+  GREEDY / JK     0.108 [0.107, 0.109], lower in 16 of 16 texts; forecast 0.108
+  GREEDY / RANDOM 0.081 [0.071, 0.092], lower in 16 of 16 texts; forecast 0.080
+  JLg    / SEARCH 1.329 [1.327, 1.330], lower in 0 of 16 texts; forecast 1.326
+  JLg    / GREEDY 1.318 [1.316, 1.320], lower in 0 of 16 texts; forecast 1.316
+  JLg    / JL     1.000 [1.000, 1.000], lower in 0 of 16 texts; forecast 1.000
+  JLg    / JK     0.142 [0.141, 0.144], lower in 16 of 16 texts; forecast 0.142
+  JLg    / RANDOM 0.107 [0.094, 0.122], lower in 16 of 16 texts; forecast 0.105
+  VERDICT cap B: SEARCH against gradual state last: WIN
+
+all 32 texts (beside it; half of them gave the prices), cap A = N8 scaled
+  damage x 1,000: SEARCH 8.371 [7.243, 9.627]  GREEDY 8.480 [7.337, 9.752]  JLg 10.093 [8.727, 11.607]  JL 19.287 [16.682, 22.175]  JK 89.986 [77.871, 103.450]  RANDOM 105.850 [90.099, 123.123]
+  SEARCH / GREEDY 0.987 [0.987, 0.987], lower in 32 of 32 texts; forecast 0.987
+  SEARCH / JLg    0.829 [0.828, 0.831], lower in 32 of 32 texts; forecast 0.833; 97.5 % interval [0.828, 0.831]
+  SEARCH / JL     0.434 [0.433, 0.435], lower in 32 of 32 texts; forecast 0.437
+  SEARCH / JK     0.093 [0.093, 0.093], lower in 32 of 32 texts; forecast 0.095
+  SEARCH / RANDOM 0.079 [0.074, 0.086], lower in 32 of 32 texts; forecast 0.080
+  GREEDY / SEARCH 1.013 [1.013, 1.013], lower in 0 of 32 texts; forecast 1.013
+  GREEDY / JLg    0.840 [0.838, 0.842], lower in 32 of 32 texts; forecast 0.844
+  GREEDY / JL     0.440 [0.439, 0.441], lower in 32 of 32 texts; forecast 0.443
+  GREEDY / JK     0.094 [0.094, 0.094], lower in 32 of 32 texts; forecast 0.096
+  GREEDY / RANDOM 0.080 [0.075, 0.087], lower in 32 of 32 texts; forecast 0.081
+  JLg    / SEARCH 1.206 [1.204, 1.208], lower in 0 of 32 texts; forecast 1.200
+  JLg    / GREEDY 1.190 [1.188, 1.193], lower in 0 of 32 texts; forecast 1.185
+  JLg    / JL     0.523 [0.521, 0.526], lower in 32 of 32 texts; forecast 0.525
+  JLg    / JK     0.112 [0.112, 0.113], lower in 32 of 32 texts; forecast 0.114
+  JLg    / RANDOM 0.095 [0.089, 0.104], lower in 32 of 32 texts; forecast 0.096
+  same words, no verdict cap A: SEARCH against gradual state last: WIN
+sched158 / read158 TEST PASS
+
+real	2m2.392s
+user	17m17.527s
+sys	0m18.482s
+rc 0

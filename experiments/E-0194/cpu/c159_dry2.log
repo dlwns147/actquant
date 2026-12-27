@@ -1,0 +1,20 @@
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] bd59bG_00.json 50 rows PASS
+cpu159 dry PASS
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] bd59bL_00.json 50 rows PASS
+cpu159 dry PASS
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] bd59bT_00.json 50 rows PASS
+cpu159 dry PASS
+NOT COMPLETE, nothing is graded: []
+s159 against the table FAIL [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0194/b/s159.jsonl.j107.npz'
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk159.py", line 115, in <module>
+    elif w in('end','grade'): assert v[0] in('bG','bL','bT');globals()[w](v[0])
+                                                             ^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk159.py", line 99, in end
+    assert N==400,N;print(a,len(o),'of',N,'ended inside the thinking')
+           ^^^^^^
+AssertionError: 0
+rc 1

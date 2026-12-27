@@ -1,0 +1,182 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+windows of the state groups over the truth (token noise only): 0.956 to 1.006
+C over the double loop with the true d: [1.0, 0.996, 0.997, 0.999, 0.999, 0.999, 1.006, 1.013, 1.012]
+kappa 0.9990339747387916 , mean correlation off the diagonal 0.00039315921251749516
+price159 TEST PASS
+
+real	0m2.813s
+user	0m3.501s
+sys	0m0.337s
+d(u) x 1,000 nats a token, by delay window (95 % interval over texts); unit, both times pooled
+                        1-64              65-256             257-512             513-1024            1025-2048            2049-4096            4097-7168          
+  g00 fast 0             0.126 [0.10, 0.15]    0.281 [0.23, 0.33]    0.466 [0.38, 0.54]    0.672 [0.55, 0.78]    0.822 [0.68, 0.96]    0.878 [0.72, 1.03]    0.891 [0.74, 1.04]
+  g01 fast 1             0.307 [0.25, 0.36]    0.801 [0.65, 0.94]    1.177 [0.97, 1.38]    1.388 [1.14, 1.62]    1.424 [1.17, 1.66]    1.425 [1.17, 1.67]    1.435 [1.19, 1.67]
+  g02 fast 2             0.131 [0.11, 0.15]    0.303 [0.25, 0.35]    0.500 [0.41, 0.58]    0.702 [0.58, 0.82]    0.830 [0.68, 0.97]    0.869 [0.72, 1.02]    0.878 [0.73, 1.02]
+  g03 fast 3             0.033 [0.03, 0.04]    0.085 [0.07, 0.10]    0.130 [0.11, 0.15]    0.161 [0.13, 0.19]    0.170 [0.14, 0.20]    0.170 [0.14, 0.20]    0.171 [0.14, 0.20]
+  g04 fast 4             0.276 [0.23, 0.32]    0.697 [0.57, 0.81]    1.100 [0.91, 1.28]    1.416 [1.16, 1.65]    1.533 [1.26, 1.79]    1.549 [1.27, 1.81]    1.560 [1.29, 1.82]
+  g05 middle 0           0.111 [0.09, 0.13]    0.190 [0.15, 0.22]    0.299 [0.25, 0.35]    0.465 [0.38, 0.54]    0.674 [0.55, 0.79]    0.867 [0.71, 1.01]    0.963 [0.80, 1.12]
+  g06 middle 1           0.064 [0.05, 0.07]    0.159 [0.13, 0.19]    0.253 [0.21, 0.30]    0.330 [0.27, 0.39]    0.361 [0.30, 0.42]    0.366 [0.30, 0.43]    0.369 [0.31, 0.43]
+  g07 middle 2           0.154 [0.13, 0.18]    0.336 [0.27, 0.39]    0.557 [0.46, 0.65]    0.816 [0.67, 0.95]    1.021 [0.84, 1.19]    1.108 [0.91, 1.30]    1.127 [0.93, 1.31]
+  g08 middle 3           0.093 [0.08, 0.11]    0.131 [0.11, 0.15]    0.186 [0.15, 0.22]    0.280 [0.23, 0.33]    0.425 [0.35, 0.50]    0.618 [0.51, 0.72]    0.785 [0.65, 0.91]
+  g09 middle 4           0.087 [0.07, 0.10]    0.125 [0.10, 0.15]    0.178 [0.15, 0.21]    0.270 [0.22, 0.32]    0.410 [0.34, 0.48]    0.591 [0.49, 0.69]    0.743 [0.61, 0.87]
+  g10 slow 0             0.074 [0.06, 0.09]    0.130 [0.11, 0.15]    0.206 [0.17, 0.24]    0.320 [0.26, 0.37]    0.460 [0.38, 0.54]    0.582 [0.48, 0.68]    0.637 [0.53, 0.74]
+  g11 slow 1             0.142 [0.12, 0.16]    0.294 [0.24, 0.34]    0.487 [0.40, 0.57]    0.728 [0.60, 0.85]    0.946 [0.78, 1.10]    1.059 [0.87, 1.24]    1.088 [0.90, 1.27]
+  g12 slow 2             0.052 [0.04, 0.06]    0.131 [0.11, 0.15]    0.209 [0.17, 0.24]    0.271 [0.22, 0.32]    0.296 [0.24, 0.35]    0.300 [0.25, 0.35]    0.302 [0.25, 0.35]
+  g13 slow 3             0.110 [0.09, 0.13]    0.286 [0.23, 0.33]    0.428 [0.35, 0.50]    0.514 [0.42, 0.60]    0.532 [0.44, 0.62]    0.532 [0.44, 0.62]    0.536 [0.44, 0.62]
+  g14 slow 4             0.040 [0.03, 0.05]    0.057 [0.05, 0.07]    0.081 [0.07, 0.09]    0.122 [0.10, 0.14]    0.186 [0.15, 0.22]    0.269 [0.22, 0.31]    0.340 [0.28, 0.40]
+  KV 4>3 age 128 t1      1.139 [0.83, 1.42]    1.050 [0.75, 1.31]    0.902 [0.65, 1.12]    0.817 [0.59, 1.02]    0.798 [0.58, 0.99]    0.787 [0.57, 0.98]    0.792 [0.58, 0.99]
+  KV 4>3 age 384 t1      1.367 [1.00, 1.71]    1.260 [0.90, 1.57]    1.082 [0.79, 1.35]    0.980 [0.71, 1.22]    0.957 [0.69, 1.19]    0.944 [0.69, 1.17]    0.950 [0.69, 1.18]
+  KV 4>3 age 656 t1      1.709 [1.24, 2.13]    1.575 [1.13, 1.96]    1.353 [0.98, 1.68]    1.225 [0.89, 1.53]    1.197 [0.87, 1.49]    1.180 [0.86, 1.47]    1.188 [0.87, 1.48]
+  KV 4>3 age 912 t1      2.506 [1.83, 3.13]    2.310 [1.65, 2.88]    1.984 [1.44, 2.47]    1.797 [1.30, 2.24]    1.755 [1.27, 2.18]    1.730 [1.26, 2.15]    1.742 [1.27, 2.17]
+  KV 3>2|3 age 128 t1    2.231 [1.63, 2.79]    2.057 [1.47, 2.56]    1.766 [1.28, 2.20]    1.599 [1.16, 1.99]    1.562 [1.13, 1.94]    1.540 [1.12, 1.92]    1.551 [1.13, 1.93]
+  KV 3>2|3 age 384 t1    2.677 [1.95, 3.34]    2.468 [1.77, 3.08]    2.119 [1.54, 2.63]    1.919 [1.39, 2.39]    1.875 [1.36, 2.33]    1.848 [1.34, 2.30]    1.861 [1.36, 2.32]
+  KV 3>2|3 age 656 t1    3.346 [2.44, 4.18]    3.085 [2.21, 3.84]    2.649 [1.92, 3.29]    2.399 [1.74, 2.99]    2.344 [1.70, 2.91]    2.311 [1.68, 2.87]    2.326 [1.70, 2.90]
+  KV 3>2|3 age 912 t1    4.908 [3.58, 6.13]    4.524 [3.24, 5.64]    3.886 [2.82, 4.83]    3.519 [2.55, 4.38]    3.437 [2.49, 4.27]    3.389 [2.46, 4.21]    3.412 [2.49, 4.25]
+  KV 4>3 age 128 t2      0.828 [0.67, 1.01]    0.745 [0.59, 0.92]    0.622 [0.49, 0.75]    0.597 [0.47, 0.73]    0.552 [0.44, 0.67]    0.554 [0.44, 0.68]    0.554 [0.44, 0.68]
+  KV 4>3 age 1408 t2     0.993 [0.80, 1.22]    0.894 [0.71, 1.10]    0.746 [0.59, 0.90]    0.716 [0.56, 0.88]    0.662 [0.53, 0.81]    0.665 [0.53, 0.81]    0.665 [0.53, 0.81]
+  KV 4>3 age 2720 t2     1.241 [1.00, 1.52]    1.118 [0.88, 1.38]    0.933 [0.74, 1.13]    0.895 [0.70, 1.10]    0.827 [0.66, 1.01]    0.832 [0.66, 1.02]    0.832 [0.66, 1.02]
+  KV 4>3 age 4000 t2     1.821 [1.47, 2.23]    1.640 [1.29, 2.02]    1.368 [1.08, 1.65]    1.313 [1.03, 1.61]    1.213 [0.96, 1.48]    1.220 [0.97, 1.49]    1.220 [0.97, 1.49]
+  KV 3>2|3 age 128 t2    1.621 [1.31, 1.99]    1.460 [1.15, 1.80]    1.218 [0.96, 1.47]    1.168 [0.92, 1.43]    1.080 [0.86, 1.32]    1.086 [0.86, 1.33]    1.086 [0.86, 1.33]
+  KV 3>2|3 age 1408 t2   1.945 [1.57, 2.38]    1.751 [1.38, 2.16]    1.461 [1.15, 1.77]    1.402 [1.10, 1.72]    1.296 [1.03, 1.59]    1.303 [1.04, 1.59]    1.303 [1.04, 1.59]
+  KV 3>2|3 age 2720 t2   2.431 [1.96, 2.98]    2.189 [1.73, 2.70]    1.826 [1.44, 2.21]    1.753 [1.37, 2.15]    1.620 [1.29, 1.98]    1.629 [1.30, 1.99]    1.629 [1.30, 1.99]
+  KV 3>2|3 age 4000 t2   3.566 [2.87, 4.37]    3.211 [2.53, 3.96]    2.679 [2.11, 3.24]    2.570 [2.01, 3.15]    2.376 [1.89, 2.91]    2.389 [1.90, 2.92]    2.389 [1.90, 2.92]
+windows below 0 (set to 0 in C): 0 of 112
+C per freed MB, N8 lengths, prompt 60, at 1152 cached, cheapest first: g03 2.29 [1.93, 2.65] < g14 3.63 [3.05, 4.20] < g12 4.02 [3.38, 4.66] < g06 4.89 [4.11, 5.65] < g13 7.11 [5.97, 8.22] < g10 7.42 [6.23, 8.57] < g09 7.98 [6.70, 9.23] < g08 8.34 [7.00, 9.63] < KV new 4>3 9.20 [7.71, 10.64] < g05 11.05 [9.28, 12.77] < g02 11.38 [9.56, 13.16] < g00 11.39 [9.57, 13.18] < g11 13.69 [11.50, 15.83] < g07 14.28 [12.00, 16.51] < KV old 4>3 16.34 [13.22, 19.29] < KV new 3>2 18.59 [15.60, 21.50] < g01 19.29 [16.21, 22.31] < g04 20.66 [17.36, 23.90] < KV old 3>2 33.02 [26.73, 39.00]
+C per freed MB, N8 lengths, prompt 60, at 4096 cached, cheapest first: g03 1.30 [1.09, 1.50] < g14 1.78 [1.49, 2.06] < g12 2.26 [1.90, 2.61] < g06 2.75 [2.30, 3.17] < g10 3.84 [3.22, 4.44] < g09 3.91 [3.28, 4.53] < g13 4.04 [3.39, 4.66] < g08 4.07 [3.41, 4.71] < KV new 4>3 5.42 [4.54, 6.26] < g05 5.69 [4.77, 6.57] < g00 6.26 [5.25, 7.23] < g02 6.30 [5.28, 7.28] < g11 7.40 [6.20, 8.55] < g07 7.80 [6.54, 9.01] < KV new 3>2 10.95 [9.19, 12.65] < g01 10.98 [9.21, 12.68] < g04 11.64 [9.76, 13.44] < KV old 4>3 11.89 [9.96, 13.73] < KV old 3>2 24.03 [20.14, 27.76]
+C per freed MB, N8 lengths, prompt 60, at 6144 cached, cheapest first: g03 0.65 [0.55, 0.75] < g14 0.78 [0.65, 0.90] < g12 1.13 [0.94, 1.30] < g06 1.37 [1.14, 1.57] < g09 1.72 [1.44, 1.99] < g10 1.76 [1.48, 2.03] < g08 1.79 [1.50, 2.06] < g13 2.03 [1.70, 2.35] < g05 2.59 [2.17, 3.00] < KV new 4>3 2.87 [2.41, 3.31] < g00 3.03 [2.54, 3.50] < g02 3.08 [2.58, 3.55] < g11 3.52 [2.95, 4.07] < g07 3.75 [3.15, 4.33] < g01 5.54 [4.65, 6.40] < g04 5.80 [4.86, 6.69] < KV new 3>2 5.81 [4.87, 6.70] < KV old 4>3 6.32 [5.30, 7.29] < KV old 3>2 12.78 [10.72, 14.74]
+C per freed MB, N8 lengths, prompt 60, at 8192 cached, cheapest first: g03 0.22 [0.18, 0.25] < g14 0.23 [0.19, 0.26] < g12 0.37 [0.31, 0.43] < g06 0.45 [0.38, 0.52] < g09 0.51 [0.42, 0.58] < g08 0.52 [0.44, 0.60] < g10 0.54 [0.45, 0.62] < g13 0.68 [0.57, 0.78] < g05 0.79 [0.66, 0.91] < g00 0.97 [0.81, 1.12] < g02 0.99 [0.83, 1.14] < KV new 4>3 1.02 [0.86, 1.18] < g11 1.11 [0.93, 1.28] < g07 1.19 [1.00, 1.38] < g01 1.86 [1.56, 2.14] < g04 1.91 [1.60, 2.20] < KV new 3>2 2.07 [1.73, 2.38] < KV old 4>3 2.25 [1.89, 2.59] < KV old 3>2 4.54 [3.81, 5.24]
+C per freed MB, N8 lengths, prompt 60, at 10240 cached, cheapest first: g14 0.04 [0.03, 0.05] < g03 0.05 [0.04, 0.05] < g12 0.08 [0.06, 0.09] < g09 0.09 [0.07, 0.10] < g08 0.09 [0.08, 0.11] < g06 0.09 [0.08, 0.11] < g10 0.10 [0.08, 0.11] < g13 0.14 [0.12, 0.16] < g05 0.14 [0.12, 0.16] < g00 0.19 [0.16, 0.22] < g02 0.20 [0.17, 0.23] < g11 0.21 [0.18, 0.25] < KV new 4>3 0.23 [0.19, 0.27] < g07 0.23 [0.20, 0.27] < g01 0.39 [0.33, 0.45] < g04 0.40 [0.33, 0.46] < KV new 3>2 0.47 [0.39, 0.54] < KV old 4>3 0.51 [0.43, 0.59] < KV old 3>2 1.03 [0.86, 1.18]
+stationarity: late / early event, same delays (to 4,096), by group (different texts at the two times; only the SPREAD speaks against one curve a unit): [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] median 0.706
+signed form: KAPPA = KL / half the mean square of log p differences, all rows 0.996 (1 = tokens drawn from R and small damage); by row quartiles [0.98, 0.999, 1.02]
+  mean correlation of the signed effects: state x state -0.000, state x first cut -0.000, state x second cut 0.001, first x second 0.002, KV x KV 0.001 (0 = the plain sum is right)
+--- plain: state prices x 0.6, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 210
+  all: share right price 99 % [99, 100] | signed 100 % [100, 100] | no horizon 99 % [99, 100] | STATE LAST 12 % [11, 14] | horizon isolated 100 % [99, 100]
+  E1: state or 4 > 3: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 99 % [99, 99] | STATE LAST 12 % [12, 13] | horizon isolated 99 % [99, 99]
+  E2: state or 3 > 2 given the first: share right price 98 % [97, 100] | signed 100 % [100, 100] | no horizon 99 % [98, 100] | STATE LAST 12 % [9, 16] | horizon isolated 100 % [100, 100]
+  price minus: signed -1 [-1, +0] points | no horizon +0 [-1, +1] points | STATE LAST +87 [+85, +89] points | horizon isolated -0 [-1, +1] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 4 of 240; the price is right in 2 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 107 exchanges; state really cheaper in 98 %; measured state - KV -4.126 [-4.701, -3.583] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 105 exchanges; state really cheaper in 100 %; measured state - KV -3.204 [-3.231, -3.182] nats a text and MB: HOLD
+  REVERSALS by the price, all: 212 exchanges; state really cheaper in 99 %; measured state - KV -3.670 [-3.817, -3.342] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 99 % [98, 100] (E1 100, E2 98) | signed 100 % [100, 100] (E1 100, E2 100) | no horizon 99 % [98, 100] (E1 99, E2 99) | STATE LAST 13 % [10, 17] (E1 13, E2 13) | horizon isolated 100 % [99, 100] (E1 99, E2 100)
+    price minus, paired by text: signed -1 [-2, +0] points | no horizon +0 [-1, +1] points | STATE LAST +86 [+82, +90] points | horizon isolated -0 [-1, +0] points
+    reversals per text, E2 (16 texts have any): measured state - KV -4.229 [-4.512, -3.965]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -3.218 [-3.265, -3.170]: HOLD
+    reversals per text, half and half: measured state - KV -3.724 [-3.883, -3.569]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 0.998 [0.997, 1.001]
+READING, frozen: NOT PASSED | reversals before the second cut HOLD: accuracy may be bought there
+READING, per text: NOT PASSED | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: frozen way False , per text False 
+BOTH READINGS: NOT both: no accuracy is bought
+--- crossing: state prices x 1.0, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 122
+  all: share right price 92 % [90, 93] | signed 100 % [99, 100] | no horizon 50 % [47, 55] | STATE LAST 49 % [46, 54] | horizon isolated 72 % [69, 75]
+  E1: state or 4 > 3: share right price 92 % [90, 93] | signed 99 % [98, 100] | no horizon 54 % [53, 57] | STATE LAST 54 % [53, 57] | horizon isolated 72 % [72, 74]
+  E2: state or 3 > 2 given the first: share right price 92 % [90, 94] | signed 100 % [100, 100] | no horizon 46 % [36, 55] | STATE LAST 44 % [34, 53] | horizon isolated 71 % [65, 78]
+  price minus: signed -8 [-9, -6] points | no horizon +42 [+36, +46] points | STATE LAST +43 [+37, +46] points | horizon isolated +20 [+17, +23] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 107 of 240; the price is right in 104 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 58 exchanges; state really cheaper in 100 %; measured state - KV -1.598 [-1.803, -1.428] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 51 exchanges; state really cheaper in 94 %; measured state - KV -0.978 [-1.028, -0.958] nats a text and MB: HOLD
+  REVERSALS by the price, all: 109 exchanges; state really cheaper in 97 %; measured state - KV -1.308 [-1.342, -1.158] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 92 % [89, 94] (E1 92, E2 91) | signed 99 % [99, 100] (E1 99, E2 100) | no horizon 49 % [45, 54] (E1 54, E2 45) | STATE LAST 48 % [44, 53] (E1 54, E2 43) | horizon isolated 72 % [68, 76] (E1 74, E2 71)
+    price minus, paired by text: signed -8 [-10, -6] points | no horizon +42 [+37, +47] points | STATE LAST +43 [+38, +48] points | horizon isolated +19 [+16, +23] points
+    reversals per text, E2 (11 texts have any): measured state - KV -2.180 [-2.825, -1.524]: HOLD
+    reversals per text, E1 (13 texts have any): measured state - KV -2.070 [-2.356, -1.539]: HOLD
+    reversals per text, half and half: measured state - KV -2.125 [-2.546, -1.668]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 1.000 [0.997, 1.002]
+READING, frozen: PASS, the price orders exchanges | reversals before the second cut HOLD: accuracy may be bought there
+READING, per text: PASS | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: frozen way True , per text True 
+BOTH READINGS: pass and E2 reversals hold
+--- age: state prices x 1.0, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 114
+  all: share right price 94 % [93, 95] | signed 99 % [99, 100] | no horizon 86 % [84, 88] | STATE LAST 52 % [50, 56] | horizon isolated 94 % [93, 95]
+  E1: state or 4 > 3: share right price 93 % [93, 93] | signed 100 % [100, 100] | no horizon 86 % [86, 86] | STATE LAST 57 % [57, 57] | horizon isolated 93 % [93, 93]
+  E2: state or 3 > 2 given the first: share right price 94 % [92, 97] | signed 98 % [97, 100] | no horizon 86 % [82, 90] | STATE LAST 48 % [39, 52] | horizon isolated 94 % [92, 97]
+  price minus: signed -5 [-7, -5] points | no horizon +8 [+6, +9] points | STATE LAST +41 [+38, +44] points | horizon isolated +0 [+0, +0] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 19 of 240; the price is right in 19 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 62 exchanges; state really cheaper in 95 %; measured state - KV -2.434 [-2.753, -2.119] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 49 exchanges; state really cheaper in 94 %; measured state - KV -1.811 [-1.832, -1.793] nats a text and MB: HOLD
+  REVERSALS by the price, all: 111 exchanges; state really cheaper in 95 %; measured state - KV -2.159 [-2.240, -1.947] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 94 % [91, 97] (E1 94, E2 95) | signed 99 % [98, 100] (E1 100, E2 98) | no horizon 87 % [83, 91] (E1 87, E2 87) | STATE LAST 50 % [43, 57] (E1 55, E2 45) | horizon isolated 94 % [91, 97] (E1 94, E2 95)
+    price minus, paired by text: signed -5 [-8, -3] points | no horizon +7 [+5, +10] points | STATE LAST +44 [+36, +52] points | horizon isolated +0 [+0, +0] points
+    reversals per text, E2 (16 texts have any): measured state - KV -2.489 [-2.855, -2.141]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -1.870 [-2.045, -1.683]: HOLD
+    reversals per text, half and half: measured state - KV -2.179 [-2.424, -1.942]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 0.999 [0.996, 1.003]
+READING, frozen: PASS, the price orders exchanges | reversals before the second cut HOLD: accuracy may be bought there
+READING, per text: PASS | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: frozen way False , per text False 
+BOTH READINGS: pass and E2 reversals hold
+--- noisy: state prices x 0.6, text noise 0.6
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 219
+  all: share right price 98 % [98, 99] | signed 99 % [99, 100] | no horizon 95 % [94, 96] | STATE LAST 9 % [8, 10] | horizon isolated 98 % [98, 99]
+  E1: state or 4 > 3: share right price 99 % [99, 99] | signed 99 % [99, 99] | no horizon 95 % [95, 95] | STATE LAST 10 % [10, 10] | horizon isolated 98 % [98, 98]
+  E2: state or 3 > 2 given the first: share right price 98 % [96, 100] | signed 99 % [98, 100] | no horizon 96 % [94, 98] | STATE LAST 8 % [5, 11] | horizon isolated 98 % [97, 100]
+  price minus: signed -1 [-1, +0] points | no horizon +3 [+3, +4] points | STATE LAST +90 [+88, +91] points | horizon isolated +0 [+0, +1] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 9 of 240; the price is right in 8 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 110 exchanges; state really cheaper in 99 %; measured state - KV -4.300 [-5.579, -2.845] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 107 exchanges; state really cheaper in 100 %; measured state - KV -3.384 [-4.695, -2.118] nats a text and MB: HOLD
+  REVERSALS by the price, all: 217 exchanges; state really cheaper in 100 %; measured state - KV -3.848 [-4.850, -2.447] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 98 % [97, 99] (E1 99, E2 98) | signed 99 % [98, 100] (E1 99, E2 98) | no horizon 95 % [93, 97] (E1 94, E2 95) | STATE LAST 9 % [6, 12] (E1 10, E2 8) | horizon isolated 98 % [97, 99] (E1 98, E2 98)
+    price minus, paired by text: signed -0 [-2, +1] points | no horizon +4 [+2, +5] points | STATE LAST +89 [+86, +93] points | horizon isolated +0 [-1, +0] points
+    reversals per text, E2 (16 texts have any): measured state - KV -4.281 [-5.997, -2.853]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -3.442 [-5.009, -2.205]: HOLD
+    reversals per text, half and half: measured state - KV -3.862 [-5.499, -2.521]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 1.002 [0.999, 1.004]
+READING, frozen: PASS, the price orders exchanges | reversals before the second cut HOLD: accuracy may be bought there
+READING, per text: PASS | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: frozen way False , per text False 
+BOTH READINGS: pass and E2 reversals hold
+--- dear: state prices x 60.0, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 0
+  all: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 100 % [100, 100] | horizon isolated 100 % [100, 100]
+  E1: state or 4 > 3: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 100 % [100, 100] | horizon isolated 100 % [100, 100]
+  E2: state or 3 > 2 given the first: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 100 % [100, 100] | horizon isolated 100 % [100, 100]
+  price minus: signed +0 [+0, +0] points | no horizon +0 [+0, +0] points | STATE LAST +0 [+0, +0] points | horizon isolated +0 [+0, +0] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 0 of 240; the price is right in 0 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 0 exchanges; none
+  REVERSALS by the price, E1: state or 4 > 3: 0 exchanges; none
+  REVERSALS by the price, all: 0 exchanges; none
+  PER TEXT (amended), half E1 and half E2: share right price 100 % [100, 100] (E1 100, E2 100) | signed 100 % [100, 100] (E1 100, E2 100) | no horizon 100 % [100, 100] (E1 100, E2 100) | STATE LAST 100 % [100, 100] (E1 100, E2 100) | horizon isolated 100 % [100, 100] (E1 100, E2 100)
+    price minus, paired by text: signed +0 [+0, +0] points | no horizon +0 [+0, +0] points | STATE LAST +0 [+0, +0] points | horizon isolated +0 [+0, +0] points
+    reversals per text, E2 (0 texts have any): none
+    reversals per text, E1 (0 texts have any): none
+    reversals per text, half and half: none
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 1.000 [0.999, 1.000]
+READING, frozen: NOT PASSED | reversals before the second cut not shown: the simple order is kept
+READING, per text: NOT PASSED | reversals before the second cut not shown 
+HORIZON EARNED over the isolated score: frozen way False , per text False 
+BOTH READINGS: NOT both: no accuracy is bought
+--- free: state prices x 0.001, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 240
+  all: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 0 % [0, 0] | horizon isolated 100 % [100, 100]
+  E1: state or 4 > 3: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 0 % [0, 0] | horizon isolated 100 % [100, 100]
+  E2: state or 3 > 2 given the first: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 0 % [0, 0] | horizon isolated 100 % [100, 100]
+  price minus: signed +0 [+0, +0] points | no horizon +0 [+0, +0] points | STATE LAST +100 [+100, +100] points | horizon isolated +0 [+0, +0] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 0 of 240; the price is right in 0 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 120 exchanges; state really cheaper in 100 %; measured state - KV -5.318 [-5.977, -4.642] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 120 exchanges; state really cheaper in 100 %; measured state - KV -4.306 [-4.343, -4.271] nats a text and MB: HOLD
+  REVERSALS by the price, all: 240 exchanges; state really cheaper in 100 %; measured state - KV -4.812 [-4.981, -4.422] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 100 % [100, 100] (E1 100, E2 100) | signed 100 % [100, 100] (E1 100, E2 100) | no horizon 100 % [100, 100] (E1 100, E2 100) | STATE LAST 0 % [0, 0] (E1 0, E2 0) | horizon isolated 100 % [100, 100] (E1 100, E2 100)
+    price minus, paired by text: signed +0 [+0, +0] points | no horizon +0 [+0, +0] points | STATE LAST +100 [+100, +100] points | horizon isolated +0 [+0, +0] points
+    reversals per text, E2 (16 texts have any): measured state - KV -5.315 [-5.489, -5.168]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -4.305 [-4.337, -4.277]: HOLD
+    reversals per text, half and half: measured state - KV -4.810 [-4.903, -4.734]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 1.000 [1.000, 1.000]
+READING, frozen: NOT PASSED | reversals before the second cut HOLD: accuracy may be bought there
+READING, per text: NOT PASSED | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: frozen way False , per text False 
+BOTH READINGS: NOT both: no accuracy is bought
+exch158 TEST PASS
+cost in nats a text (sum over its tokens, weighted by S), prices /tmp/tmp.cV5BHC9hMY/q/price.npz ; slack = share of the cap added to the least cap
+ class prompt slack | exact (gap, s) | over exact, %: greedy  JK  JL  JS  JKg  JLg  no horizon  isolated  random [range] | signed form, over exact plan %: greedy JK JL | groups before a 4>3 cut / before a 3>2 cut of 15
+rc 0

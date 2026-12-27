@@ -1,0 +1,24 @@
+W1227 09:09:19.910000 913005 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[sw194] plan B: 0.11 MiB per row beside A; heads narrower / same / wider in B [8, 0, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [8, 0, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [5, 1, 2]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [0, 8, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [8, 0, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [5, 1, 2]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [0, 8, 0]; copy False
+[sw194] plan B: 0.11 MiB per row beside A; heads narrower / same / wider in B [8, 0, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [6, 1, 1]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [0, 8, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [7, 1, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [0, 8, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [7, 1, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [0, 8, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [7, 1, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [7, 1, 0]; copy False
+[sw194] plan B: 0.11 MiB per row beside A; heads narrower / same / wider in B [8, 0, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [8, 0, 0]; copy False
+[kern] 192 head-steps against chains of the unchanged code: 0 differ; writes by the kernels = the paths True; checks inside {'state head: codes = those of the whole conversion, whatever the other heads hold, bytes': (10, True), 'state heads left alone at a conversion, and all other rows = before; the other stores not written, bytes': (10, True), 'kernel decode = torch decode of whichever store': (6, True)} ; the paths differ from each other True ; 15 moved heads differ from the unmoved run
+[kern] PASS
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+rc 0

@@ -1,0 +1,10 @@
+#!/bin/bash
+# go161.sh [PRICE.npz [OUTDIR]]: step 161 (GRAD-A, JLg-A: last widths A2), from the prices to finished specs in one command (CPU of gs14 through gs14cpu.sh, 8 cores; log cpu/go161.log). Default: code/price161.npz (from: python3 as161.py price159 fit) or its copy E-0194/price161.npz -> E-0191/specs/bd61b{G,L}_00..07 with halves a, b, bd61bT_00, tab161.json, on gs14 and here
+# OUTDIR (tests): a folder below /SSD/actquant_rloop. The modules of step 157b / 158 / 159 are read through as161.py; gs14cpu.sh stops if gs14 holds another version of one. What is on file with other content is never replaced: mk159.py stops
+set -u; H=$(cd "$(dirname "$0")" && pwd); P=/data-store1/leesangjun/SSD/SJ/actquant_rloop; f=${1:-}; [ -n "$f" ] || { a=$H/price161.npz; b=$P/E-0194/price161.npz; [ -f $a ] && [ -f $b ] && ! cmp -s $a $b && { echo "two price files, name one: $a $b"; exit 2; }; f=$a; [ -f $a ] || f=$b; }; o=${2:-E-0191/specs}; [ -f "$f" ] || { echo "no $f yet"; exit 2; }
+S="ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14"; T=/SSD/actquant_rloop/e185/assets; h=$(md5sum < "$f" | cut -c1-8); L=$H/../cpu/go161.log
+$S "mkdir -p $T/E-0194/price161 $T/$o && cat > $T/E-0194/price161/$h.npz" < "$f" || exit 2
+tar cf - -C $P E-0194/panel140/N8.json | $S "tar xf - --skip-old-files -C $T" || exit 2
+bash "$H/gs14cpu.sh" "$L" "export OMP_NUM_THREADS=1; python3 -u \$C/as161.py mk159 go --price \$A/E-0194/price161/$h.npz --out \$A/$o/ --jobs ${JOBS:-8} --tl ${TL:-120}" as161.py wid161.json forks161.json mk157.py mk158.py mk159.py forks158.py price159.py solve158.py lens159.json > /dev/null; rc=$?
+grep -v "^mux_\|^ControlSocket" "$L"; [ $rc = 0 ] || exit $rc
+mkdir -p "$P/$o"; $S -n "cd $T/$o && tar cf - tab161.json bd61b*.json" | tar xf - --skip-old-files -C "$P/$o" && (cd "$P/$o" && md5sum tab161.json bd61b*.json) | sort > /tmp/go161_$$; $S -n "cd $T/$o && md5sum tab161.json bd61b*.json" | sort | cmp - /tmp/go161_$$ && echo "specs here = specs on gs14 PASS" || { echo "specs here and on gs14 differ FAIL"; rc=1; }; rm -f /tmp/go161_$$; exit $rc

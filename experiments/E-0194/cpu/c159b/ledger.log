@@ -1,0 +1,8 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+tables without middle widths: fill and walk = mk158 in 80 cases; 75 schedules with middle widths (groups in stairs, ladders, mixed orders) never over the cap, Row of joint159b.py = walk() at 22500 tokens, swap() equal to the byte: PASS
+
+real	0m4.767s
+user	0m4.733s
+sys	0m0.032s
+rc 0

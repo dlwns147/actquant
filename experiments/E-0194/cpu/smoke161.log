@@ -1,0 +1,14 @@
+0_T_p4m306108 prompt 56 limit 2048 cap 25216072 JK wrote 1032 | state heads down {512: 768} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 3, 12]
+1_T_p4z1940418 prompt 836 limit 2048 cap 30786632 JK wrote 4127 | state heads down {1408: 768} | first KV cut 1152 | blocks 4 / 3 / 2 at the limit [0, 11, 10]
+2_T_p4m303259 prompt 89 limit 2048 cap 25216072 JK wrote 4033 | state heads down {512: 768} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 3, 12]
+3_G_p4m306108 prompt 56 limit 2048 cap 25216072 JK wrote 1032 | state heads down {512: 170, 640: 110, 768: 103, 896: 100, 1024: 88, 1152: 92, 1408: 47, 1920: 48} | first KV cut 1280 | blocks 4 / 3 / 2 at the limit [0, 3, 12]
+4_G_p4z1940418 prompt 836 limit 2048 cap 30786632 JK wrote 4127 | state heads down {1152: 170, 1280: 110, 1408: 103, 1536: 100, 1664: 44, 1792: 88, 1920: 48, 2048: 47, 2688: 48} | first KV cut 1664 | blocks 4 / 3 / 2 at the limit [0, 11, 10]
+5_G_p4m303259 prompt 89 limit 2048 cap 25216072 JK wrote 4033 | state heads down {512: 170, 640: 110, 768: 103, 896: 100, 1024: 44, 1152: 88, 1280: 48, 1408: 47, 1920: 48} | first KV cut 1024 | blocks 4 / 3 / 2 at the limit [0, 3, 12]
+6_L_p4m306108 prompt 56 limit 2048 cap 25216072 JK wrote 1032 | state heads down {640: 65, 768: 55, 896: 50, 1024: 48, 1152: 106, 1280: 56, 1408: 59, 1536: 44, 1664: 44, 1792: 44, 1920: 91, 2048: 48} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 0, 15]
+7_L_p4z1940418 prompt 836 limit 2048 cap 30786632 JK wrote 4127 | state heads down {1920: 120, 2048: 50, 2176: 48, 2304: 62, 2432: 44, 2560: 115, 2688: 44, 2816: 44} | first KV cut 1152 | blocks 4 / 3 / 2 at the limit [0, 0, 21]
+8_L_p4m303259 prompt 89 limit 2048 cap 25216072 JK wrote 4033 | state heads down {640: 65, 768: 55, 896: 50, 1024: 48, 1152: 106, 1280: 56, 1408: 59, 1536: 44, 1664: 44, 1792: 44, 1920: 91, 2048: 48} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 0, 15]
+9_T_fm300430 prompt 55 limit 900 cap 25216072 JK wrote 1294 | state heads down {512: 768} | first KV cut 512 | blocks 4 / 3 / 2 at the limit [0, 6, 0]
+s161 10 rows
+s161o 10 rows
+c161g 4 rows
+rc 0

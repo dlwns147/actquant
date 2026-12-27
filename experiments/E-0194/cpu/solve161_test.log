@@ -1,0 +1,154 @@
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[cpu dry] s161.json 10 rows PASS
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[cpu dry] bd61bG_00.json 50 rows PASS
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[cpu dry] bd61bL_03b.json 25 rows PASS
+cpu161 dry PASS
+60 small cases (1 to 3 groups, up to 5 blocks): integer program = brute force PASS; greedy over the optimum, median and largest % [3.3, 37.4]
+ N4 prompt 57: exact 10.17 gap 0e+00 in 1.1 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 57: exact 47.24 gap 0e+00 in 32.0 s; no order is below it; bytes of all orders at every token PASS
+ N4 prompt 829: exact 15.11 gap 0e+00 in 2.2 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 829: exact 57.87 gap 8e-07 in 39.0 s; no order is below it; bytes of all orders at every token PASS
+ N4 prompt 3000: exact 37.2 gap 0e+00 in 15.8 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 3000: exact 95.83 gap 0e+00 in 11.4 s; no order is below it; bytes of all orders at every token PASS
+ state costs nothing: exact 37.2, JS 49.8, JL 80.2; first KV cut 6016, groups lowered 5888 to 5888
+ KV costs nothing: exact 0.0959, JS 19.1, JL 0.631; first KV cut 5888, groups lowered 10752 to 12288
+solve158 TEST PASS
+--- plain: state prices x 0.6, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 210
+  all: share right price 99 % [99, 100] | signed 100 % [100, 100] | no horizon 99 % [99, 100] | STATE LAST 12 % [11, 14] | horizon isolated 100 % [99, 100]
+  E1: state or 4 > 3: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 99 % [99, 99] | STATE LAST 12 % [12, 13] | horizon isolated 99 % [99, 99]
+  E2: state or 3 > 2 given the first: share right price 98 % [97, 100] | signed 100 % [100, 100] | no horizon 99 % [98, 100] | STATE LAST 12 % [9, 16] | horizon isolated 100 % [100, 100]
+  price minus: signed -1 [-1, +0] points | no horizon +0 [-1, +1] points | STATE LAST +87 [+85, +89] points | horizon isolated -0 [-1, +1] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 4 of 240; the price is right in 2 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 107 exchanges; state really cheaper in 98 %; measured state - KV -4.127 [-4.701, -3.583] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 105 exchanges; state really cheaper in 100 %; measured state - KV -3.204 [-3.231, -3.182] nats a text and MB: HOLD
+  REVERSALS by the price, all: 212 exchanges; state really cheaper in 99 %; measured state - KV -3.670 [-3.817, -3.342] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 99 % [98, 100] (E1 100, E2 98) | signed 100 % [100, 100] (E1 100, E2 100) | no horizon 99 % [98, 100] (E1 99, E2 99) | STATE LAST 13 % [10, 17] (E1 13, E2 13) | horizon isolated 100 % [99, 100] (E1 99, E2 100)
+    price minus, paired by text: signed -1 [-2, +0] points | no horizon +0 [-1, +1] points | STATE LAST +86 [+82, +90] points | horizon isolated -0 [-1, +0] points
+    reversals per text, E2 (16 texts have any): measured state - KV -4.229 [-4.512, -3.966]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -3.219 [-3.266, -3.170]: HOLD
+    reversals per text, half and half: measured state - KV -3.724 [-3.883, -3.570]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 0.998 [0.997, 1.001]
+READING, pooled: NOT PASSED | reversals before the second cut HOLD
+READING, per text: NOT PASSED | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: pooled False , per text False 
+LEAD OVER STATE LAST, outside the verdict (decides the claim only), points: pooled +87 [+85, +89] , per text +86 [+82, +90] ; E2 reversals hold in both: True 
+BOTH READINGS: NOT both
+--- crossing: state prices x 1.0, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 121
+  all: share right price 92 % [91, 93] | signed 100 % [99, 100] | no horizon 50 % [47, 55] | STATE LAST 50 % [46, 55] | horizon isolated 72 % [70, 75]
+  E1: state or 4 > 3: share right price 92 % [91, 93] | signed 100 % [98, 100] | no horizon 55 % [54, 57] | STATE LAST 55 % [54, 57] | horizon isolated 73 % [72, 74]
+  E2: state or 3 > 2 given the first: share right price 92 % [90, 94] | signed 100 % [100, 100] | no horizon 46 % [36, 55] | STATE LAST 44 % [34, 53] | horizon isolated 71 % [65, 78]
+  price minus: signed -8 [-9, -6] points | no horizon +42 [+36, +46] points | STATE LAST +42 [+37, +46] points | horizon isolated +20 [+17, +23] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 106 of 240; the price is right in 103 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 58 exchanges; state really cheaper in 100 %; measured state - KV -1.598 [-1.803, -1.427] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 50 exchanges; state really cheaper in 94 %; measured state - KV -1.004 [-1.036, -0.960] nats a text and MB: HOLD
+  REVERSALS by the price, all: 108 exchanges; state really cheaper in 97 %; measured state - KV -1.323 [-1.353, -1.162] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 91 % [89, 94] (E1 91, E2 91) | signed 99 % [99, 100] (E1 99, E2 100) | no horizon 49 % [45, 54] (E1 54, E2 45) | STATE LAST 48 % [44, 53] (E1 54, E2 43) | horizon isolated 72 % [68, 76] (E1 74, E2 71)
+    price minus, paired by text: signed -8 [-10, -6] points | no horizon +42 [+37, +47] points | STATE LAST +43 [+38, +48] points | horizon isolated +19 [+16, +23] points
+    reversals per text, E2 (11 texts have any): measured state - KV -2.181 [-2.824, -1.524]: HOLD
+    reversals per text, E1 (13 texts have any): measured state - KV -2.074 [-2.358, -1.546]: HOLD
+    reversals per text, half and half: measured state - KV -2.127 [-2.548, -1.672]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 1.000 [0.997, 1.002]
+READING, pooled: PASS, the price orders exchanges | reversals before the second cut HOLD
+READING, per text: PASS | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: pooled True , per text True 
+LEAD OVER STATE LAST, outside the verdict (decides the claim only), points: pooled +42 [+37, +46] , per text +43 [+38, +48] ; E2 reversals hold in both: True 
+BOTH READINGS: PASS
+--- age: state prices x 1.0, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 114
+  all: share right price 94 % [93, 95] | signed 99 % [99, 100] | no horizon 86 % [84, 88] | STATE LAST 52 % [50, 56] | horizon isolated 94 % [93, 95]
+  E1: state or 4 > 3: share right price 93 % [93, 93] | signed 100 % [100, 100] | no horizon 86 % [86, 86] | STATE LAST 57 % [57, 57] | horizon isolated 93 % [93, 93]
+  E2: state or 3 > 2 given the first: share right price 95 % [92, 99] | signed 98 % [97, 100] | no horizon 86 % [82, 90] | STATE LAST 48 % [39, 52] | horizon isolated 95 % [92, 99]
+  price minus: signed -5 [-7, -4] points | no horizon +8 [+7, +9] points | STATE LAST +42 [+38, +44] points | horizon isolated +0 [+0, +0] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 20 of 240; the price is right in 20 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 61 exchanges; state really cheaper in 97 %; measured state - KV -2.485 [-2.773, -2.190] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 49 exchanges; state really cheaper in 94 %; measured state - KV -1.810 [-1.831, -1.791] nats a text and MB: HOLD
+  REVERSALS by the price, all: 110 exchanges; state really cheaper in 95 %; measured state - KV -2.184 [-2.251, -1.972] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 95 % [92, 97] (E1 94, E2 95) | signed 99 % [98, 100] (E1 100, E2 98) | no horizon 87 % [83, 91] (E1 87, E2 87) | STATE LAST 50 % [43, 57] (E1 55, E2 45) | horizon isolated 95 % [92, 97] (E1 94, E2 95)
+    price minus, paired by text: signed -5 [-7, -2] points | no horizon +8 [+5, +10] points | STATE LAST +45 [+37, +52] points | horizon isolated +0 [+0, +0] points
+    reversals per text, E2 (16 texts have any): measured state - KV -2.516 [-2.862, -2.179]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -1.869 [-2.045, -1.682]: HOLD
+    reversals per text, half and half: measured state - KV -2.193 [-2.427, -1.966]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 0.999 [0.996, 1.003]
+READING, pooled: PASS, the price orders exchanges | reversals before the second cut HOLD
+READING, per text: PASS | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: pooled False , per text False 
+LEAD OVER STATE LAST, outside the verdict (decides the claim only), points: pooled +42 [+38, +44] , per text +45 [+37, +52] ; E2 reversals hold in both: True 
+BOTH READINGS: PASS
+--- noisy: state prices x 0.6, text noise 0.6
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 219
+  all: share right price 98 % [98, 99] | signed 99 % [99, 100] | no horizon 95 % [94, 96] | STATE LAST 9 % [8, 10] | horizon isolated 98 % [97, 99]
+  E1: state or 4 > 3: share right price 99 % [99, 99] | signed 99 % [99, 99] | no horizon 95 % [95, 95] | STATE LAST 10 % [10, 10] | horizon isolated 98 % [98, 98]
+  E2: state or 3 > 2 given the first: share right price 98 % [96, 100] | signed 99 % [98, 100] | no horizon 96 % [94, 98] | STATE LAST 8 % [5, 11] | horizon isolated 98 % [96, 99]
+  price minus: signed -1 [-1, +0] points | no horizon +3 [+3, +4] points | STATE LAST +90 [+88, +91] points | horizon isolated +0 [+0, +1] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 9 of 240; the price is right in 8 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 110 exchanges; state really cheaper in 99 %; measured state - KV -4.301 [-5.580, -2.846] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 107 exchanges; state really cheaper in 100 %; measured state - KV -3.384 [-4.695, -2.118] nats a text and MB: HOLD
+  REVERSALS by the price, all: 217 exchanges; state really cheaper in 100 %; measured state - KV -3.849 [-4.850, -2.448] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 98 % [97, 99] (E1 99, E2 98) | signed 99 % [98, 100] (E1 99, E2 98) | no horizon 95 % [93, 97] (E1 94, E2 95) | STATE LAST 9 % [6, 12] (E1 10, E2 8) | horizon isolated 98 % [96, 99] (E1 98, E2 97)
+    price minus, paired by text: signed -0 [-2, +1] points | no horizon +4 [+2, +5] points | STATE LAST +89 [+86, +93] points | horizon isolated +1 [-0, +2] points
+    reversals per text, E2 (16 texts have any): measured state - KV -4.282 [-5.999, -2.854]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -3.442 [-5.009, -2.206]: HOLD
+    reversals per text, half and half: measured state - KV -3.862 [-5.499, -2.522]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 1.002 [0.999, 1.004]
+READING, pooled: PASS, the price orders exchanges | reversals before the second cut HOLD
+READING, per text: PASS | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: pooled False , per text False 
+LEAD OVER STATE LAST, outside the verdict (decides the claim only), points: pooled +90 [+88, +91] , per text +89 [+86, +93] ; E2 reversals hold in both: True 
+BOTH READINGS: PASS
+--- dear: state prices x 60.0, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 0
+  all: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 100 % [100, 100] | horizon isolated 100 % [100, 100]
+  E1: state or 4 > 3: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 100 % [100, 100] | horizon isolated 100 % [100, 100]
+  E2: state or 3 > 2 given the first: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 100 % [100, 100] | horizon isolated 100 % [100, 100]
+  price minus: signed +0 [+0, +0] points | no horizon +0 [+0, +0] points | STATE LAST +0 [+0, +0] points | horizon isolated +0 [+0, +0] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 0 of 240; the price is right in 0 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 0 exchanges; none
+  REVERSALS by the price, E1: state or 4 > 3: 0 exchanges; none
+  REVERSALS by the price, all: 0 exchanges; none
+  PER TEXT (amended), half E1 and half E2: share right price 100 % [100, 100] (E1 100, E2 100) | signed 100 % [100, 100] (E1 100, E2 100) | no horizon 100 % [100, 100] (E1 100, E2 100) | STATE LAST 100 % [100, 100] (E1 100, E2 100) | horizon isolated 100 % [100, 100] (E1 100, E2 100)
+    price minus, paired by text: signed +0 [+0, +0] points | no horizon +0 [+0, +0] points | STATE LAST +0 [+0, +0] points | horizon isolated +0 [+0, +0] points
+    reversals per text, E2 (0 texts have any): none
+    reversals per text, E1 (0 texts have any): none
+    reversals per text, half and half: none
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 1.000 [0.999, 1.000]
+READING, pooled: NOT PASSED | reversals before the second cut not shown
+READING, per text: NOT PASSED | reversals before the second cut not shown 
+HORIZON EARNED over the isolated score: pooled False , per text False 
+LEAD OVER STATE LAST, outside the verdict (decides the claim only), points: pooled +0 [+0, +0] , per text +0 [+0, +0] ; E2 reversals hold in both: False 
+BOTH READINGS: NOT both
+--- free: state prices x 0.001, text noise 0.0
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 240
+  all: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 0 % [0, 0] | horizon isolated 100 % [100, 100]
+  E1: state or 4 > 3: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 0 % [0, 0] | horizon isolated 100 % [100, 100]
+  E2: state or 3 > 2 given the first: share right price 100 % [100, 100] | signed 100 % [100, 100] | no horizon 100 % [100, 100] | STATE LAST 0 % [0, 0] | horizon isolated 100 % [100, 100]
+  price minus: signed +0 [+0, +0] points | no horizon +0 [+0, +0] points | STATE LAST +100 [+100, +100] points | horizon isolated +0 [+0, +0] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 0 of 240; the price is right in 0 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 120 exchanges; state really cheaper in 100 %; measured state - KV -5.318 [-5.977, -4.642] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 120 exchanges; state really cheaper in 100 %; measured state - KV -4.306 [-4.343, -4.271] nats a text and MB: HOLD
+  REVERSALS by the price, all: 240 exchanges; state really cheaper in 100 %; measured state - KV -4.812 [-4.981, -4.422] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 100 % [100, 100] (E1 100, E2 100) | signed 100 % [100, 100] (E1 100, E2 100) | no horizon 100 % [100, 100] (E1 100, E2 100) | STATE LAST 0 % [0, 0] (E1 0, E2 0) | horizon isolated 100 % [100, 100] (E1 100, E2 100)
+    price minus, paired by text: signed +0 [+0, +0] points | no horizon +0 [+0, +0] points | STATE LAST +100 [+100, +100] points | horizon isolated +0 [+0, +0] points
+    reversals per text, E2 (16 texts have any): measured state - KV -5.315 [-5.489, -5.168]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -4.305 [-4.337, -4.277]: HOLD
+    reversals per text, half and half: measured state - KV -4.810 [-4.903, -4.734]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 1.000 [1.000, 1.000]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 1.000 [1.000, 1.000]
+READING, pooled: NOT PASSED | reversals before the second cut HOLD
+READING, per text: NOT PASSED | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: pooled False , per text False 
+LEAD OVER STATE LAST, outside the verdict (decides the claim only), points: pooled +100 [+100, +100] , per text +100 [+100, +100] ; E2 reversals hold in both: True 
+BOTH READINGS: NOT both
+exch158 TEST PASS
+rc 0
