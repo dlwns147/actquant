@@ -8,3 +8,21 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 24576 tokens a row, 18.8 GiB (true bytes are in the ledger)
+[br185] done {"wall": 793.2455327510834, "steps": 22558, "rows": 25, "MF": 25, "Tmax": 25600, "gpu": "NVIDIA L40S", "peak_gib": 35.2518744468689, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 22557}, "hook": false}
+[j107] PMK: rows 25, largest ledger 134627424 B (budget 129640288 to 135620448; largest share 0.9956), first 2-bit block 16256 [16128, 17024], 2-bit blocks at the end 0 [0, 178] of 90 [41, 178]; PM-KVQ {'fin': [2, 2, 2, 2, 2, 2, 2, 2], 'nb': 180}, codec 6456ad4932b9a834, cached tokens at which a layer reaches 8, 4, 2 bit: never, never, 16256 [16128, 17024], relative squared error and slope of each halving {('K', 3): (0.0142, 0.9969), ('V', 3): (0.03034, 0.9933), ('K', 2): (0.05794, 0.9935), ('V', 2): (0.12221, 0.9904)}
+[j107] check PMK halved to 2 bit K: stored = drv3.fq of the stored values, first token kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check PMK halved to 2 bit V: stored = drv3.fq of the stored values, first token kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check PMK halved to 3 bit K: stored = drv3.fq of the stored values, first token kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check PMK halved to 3 bit V: stored = drv3.fq of the stored values, first token kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check PMK new block K at 2 bit: stored = drv3.fq of the exact block: 256 times, largest relative error 0.00e+00, bit for bit 256
+[j107] check PMK new block K at 3 bit: stored = drv3.fq of the exact block: 232 times, largest relative error 0.00e+00, bit for bit 232
+[j107] check PMK new block K at 4 bit: stored = drv3.fq of the exact block: 768 times, largest relative error 0.00e+00, bit for bit 768
+[j107] check PMK new block V at 2 bit: stored = drv3.fq of the exact block: 256 times, largest relative error 0.00e+00, bit for bit 256
+[j107] check PMK new block V at 3 bit: stored = drv3.fq of the exact block: 232 times, largest relative error 0.00e+00, bit for bit 232
+[j107] check PMK new block V at 4 bit: stored = drv3.fq of the exact block: 768 times, largest relative error 0.00e+00, bit for bit 768
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 141 times; ALL CHECKS PASS
+bd72cP8_15 ok
+bd72cP8_15 widths of every layer and bytes = the formula at every token, 8-bit state charged, never over the cap PASS 300758
+part bd72cP8_15 rc 0
+EXIT 0 1798383053

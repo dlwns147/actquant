@@ -50,7 +50,7 @@ def here(e: dict) -> str:
 
 def env(r: str = "") -> None:
     """Claude Code runs the lines of CLAUDE_ENV_FILE before every Bash command of the session, its agents' too: each command's shell first
-    joins the user's limited slice on a capped login node; in a project `sbatch` is the kit's (scripts/slurm/sbatch: the job log on the node, 12-24). It never fails or prints; elsewhere login_cap.sh does nothing. The file is read
+    joins the user's limited slice on a capped login node; in a project `sbatch` is the kit's (scripts/slurm/sbatch: no job on the project's disk, 12-27). It never fails or prints; elsewhere login_cap.sh does nothing. The file is read
     once per Claude Code process: it holds from a start or resume on, compactions included; a running process never takes a new line (12-22)."""
     f, sc = os.environ.get("CLAUDE_ENV_FILE"), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts")
     cap, sb = os.path.join(sc, "login_cap.sh"), os.path.join(sc, "slurm")

@@ -4,7 +4,8 @@ the block of the machine the session runs on (scripts/sites.py: $KIT_SITE, else 
 the first one also match, e.g. a container's id). Only machine facts here; research state stays in the other files.
 "Claude binary: auto" = the one found on the machine. "Download:" = how models and datasets are fetched on this
 machine (the kit guard prints it when it refuses a download on a capped login node).
-"Run scratch: <route> :: <folders> [:: <file names>]" = what the hourly check removes of a CLOSED investigation once no open one (code, commands,
+"Assets: <folder>/<E>" = where investigations write large files, "Run scratch: <route> :: <folders>" = any other such place (a run host, a second disk) and how it is reached: of an investigation
+whose log.md says `- Storage:`, everything there but keep/ goes a day after its close. For those opened before it, "Run scratch: <route> :: <folders> [:: <file names>]" = what the hourly check removes of a CLOSED investigation once no open one (code, commands,
 notebook, any project of the user) names its folder: two parts, the WHOLE folder (copies on a run host); three parts, only the files of 50 MB and
 more with these names, written down in the folder (a shared disk that also holds records; route `bash -c`): only kinds that can be made again and
 the user approved. The route must be the account that owns the files: those a container wrote as root go only through a container, e.g.
@@ -23,10 +24,9 @@ memory or directives. -->
 - First GPUs: server-b :: 4-7 :: ssh -F /home/user/.ssh/cfg server-b
 - Compute: the First GPUs, then shared: Slurm partitions p1, p2 (48 GB cards); never another GPU
 - Ssh server-b: ssh -F /home/user/.ssh/cfg server-b (how watch.py reaches a server for ssh runs' end_file; default `ssh <host>`)
-- Job scratch: /local/user/job_<job id> on each compute node (a path first, `<user>` and `<job id>` filled in: `sbatch` of a run, of cpu_job.sh and of your own
-  commands then writes the job's log there and once a minute adds what is new to where `-o` asked, by itself, scripts/slurm/sbatch; `kjob` puts the job's
-  outputs, home and temporary files there too and brings the outputs back)
-- Job storage: /data/user (what a `kjob` job may write besides its own folder on the node, never the project's disk; without this line the user's folder on the disk of `Assets:`)
+- Job scratch: /local/user/job_<job id> on each compute node (a path first, `<user>` and `<job id>` filled in: where `kjob` puts a job's outputs, home and temporary files while it runs)
+- Job storage: /data/user (a disk other than the project's, seen here and on the nodes: with these two lines no job uses the project's disk; the kit keeps the copy jobs run on, their logs and outputs in its kit_jobs/ (scripts/slurm/disk.py);
+  a `kjob` job may write there. Without this line the user's folder on the disk of `Assets:`)
 - Job defaults: --image name=/data/user/images/name.tar --mount /data/user/assets:/assets (put before the options of every `kjob`; may be left out)
 - Shared queue: p1 at most 4 jobs queued or running per user, p2 at most 2 (the cluster's limits; keep them filled)
 - Assets: /data/user/proj-assets (never > 1 GB under the project root)

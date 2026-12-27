@@ -122,7 +122,9 @@ def new(q: str, goal: str, budget: float) -> int:
         (d / s).mkdir(parents=True, exist_ok=True)
     (d / "prior" / "seen.json").write_text('{"at": 0}\n')      # look() reads the notebook from its first line
     (d / "log.md").write_text(f"# {e} (lab investigation)\n- Question: {q.strip()}\n- Goal line: {goal.strip()}\n"
-                              f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n\n## Notebook\n")
+                              f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n"
+                              f"- Storage: <any storage>/{e}/ (and {e}_<name>/) is temporary, whatever lies in it: it goes a day after the close. What must outlive it (answers and per-item scores a claim rests on, "
+                              f"a build a later test needs) goes to experiments/{e}/ or into its keep/\n\n## Notebook\n")
     print(e)
     print(f"next: experiments/{e}/plan.md (Open decisions first; what is on record already and what is left to decide, what is measured first, against what, what each result changes); the first GPU run hands it to the partner. "
           f"`lab.py ideas {e}` when a loss or a cause is in hand, or earlier if you want it", file=sys.stderr)
@@ -658,13 +660,9 @@ def first_gpus(n: int, elsewhere: str = "") -> tuple:
     return "", "; ".join(seen)
 
 
-JOB_SINCE = "2026-12-26 08:00"                                 # investigations opened since then: their Slurm jobs start with kjob (scripts/slurm/kjob)
-
-
-def job_env(d: Path, to: Path) -> dict:
+def job_env(to: Path) -> dict:
     """What a run's command finds in its environment: the kit's sbatch and kjob first on PATH, and where this run's outputs go."""
-    m = re.search(r"^- Opened: (.*)", (d / "log.md").read_text(errors="replace"), re.M)
-    return {"KIT_ROOT": str(Path.cwd()), "KIT_RUN_DIR": str(to.resolve()), **({"KIT_JOB_ONLY": "1"} if m and m.group(1) >= JOB_SINCE else {}),
+    return {"KIT_ROOT": str(Path.cwd()), "KIT_RUN_DIR": str(to.resolve()), "KIT_JOB_ONLY": "1",      # its Slurm jobs start with kjob, whenever it was opened (user 12-27)
             "PATH": f"{HERE / 'slurm'}{os.pathsep}{os.environ.get('PATH', '')}"}
 
 
@@ -742,7 +740,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
     add(d / "jobs.jsonl", row)                         # recorded before it starts: a fast run's end row never precedes its launch
     with logf.open("a") as out:
         p = subprocess.Popen(["bash", "-c", sh], stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True,
-                             env={**os.environ, **job_env(d, to)})
+                             env={**os.environ, **job_env(to)})
     add(d / "jobs.jsonl", {"run_id": rid, "event": "started", "pid": p.pid})
     keep({"path": str(to), "for": f"{e} evidence until it closes", "until": "close", "added": now()})
     t = track_of(e)
@@ -785,6 +783,8 @@ def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
         time.sleep(gap)
         kids = watch.see_jobs(r)
     news(drop=f"GPU IDLE {rid} ")
+    if subprocess.run([sys.executable, str(HERE / "slurm/disk.py"), "wait", *kids], capture_output=True, env={**os.environ, "KIT_ROOT": str(Path.cwd())}).returncode:     # the outputs are here before the run is told as ended
+        print("kit: outputs of these jobs are not here after half an hour; tried further, `python3 scripts/slurm/disk.py ensure` says why")
     print("Slurm " + " ".join(f"{j}={'GONE (its end was not seen)' if k.get('gone') else k['state']}" for j, k in kids.items()) + f"\nEXIT {rc} {int(time.time())}", flush=True)
     return 0
 
@@ -899,6 +899,9 @@ def close(e: str, text: str) -> int:
     log(e, f"closed: {text}" + (f" (provisional until answered: {', '.join(f'{c} {v}' for c, v in p)})" if p else ""))
     tell_partner(e)
     look_soon(e)                                         # what was written since the last hourly check
+    import hourly
+    if e in hourly.temporary() and (g := hourly.going(e)):
+        print(f"{e} closed. Its storage is temporary and goes in a day; move what a claim or a later test needs into its keep/ (or experiments/{e}/) now:\n" + "\n".join(g))
     return 0
 
 

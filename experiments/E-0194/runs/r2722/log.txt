@@ -1,0 +1,4 @@
+START 1798384375
+kit: NOT SUBMITTED: no job of this project uses /login2-data (the cluster's rule; the admin's check names every running job whose script holds such a path): `X=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098`. In place of sbatch, start it with `kjob [sbatch options] --image NAME -- <command>` (`kjob --help`): the job then sees a copy of the project at its own path, and the kit brings its outputs back
+kit: NOT SUBMITTED: no job of this project uses /login2-data (the cluster's rule; the admin's check names every running job whose script holds such a path): `X=/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0098`. In place of sbatch, start it with `kjob [sbatch options] --image NAME -- <command>` (`kjob --help`): the job then sees a copy of the project at its own path, and the kit brings its outputs back
+EXIT 2 1798384375

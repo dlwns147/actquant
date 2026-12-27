@@ -22,7 +22,7 @@ def send():
     for r,d in R.items():
         m=re.search(r"gs14b\.sh '?\{gpu\}'? (run\w+\.sh) (\w+)$",d.get('cmd',''))
         if not m or m[2] in T or where(r,R)!='waits': continue
-        e=[f'{k}={v}' for k,v in pool(m[2]).items()];q=sp.run([sys.executable,'scripts/lab.py','run','E-0194','--gpus','1','--hours',str(d['hours']),'--note',f'Slurm twin of {r} ({m[2]}): whichever starts first runs, the other is taken back','--','env',*e,'bash',H+'/sjobcmd194q.sh',m[2],f'bash {X}{m[1]} {m[2]}'],capture_output=True,text=True);k=re.search(r'(E-0194-r\d+) started',q.stdout+q.stderr)
+        e=[f'{k}={v}' for k,v in pool(m[2]).items()];q=sp.run([sys.executable,'scripts/lab.py','run','E-0194','--gpus','1','--hours',str(d['hours']),'--note',f'Slurm twin of {r} ({m[2]}): whichever starts first runs, the other is taken back','--','env',*e,'bash',H+'/kjob194.sh',m[2],f'bash {X}{m[1]} {m[2]}'],capture_output=True,text=True);k=re.search(r'(E-0194-r\d+) started',q.stdout+q.stderr)
         if not k: print(m[2],'NOT SENT',(q.stdout+q.stderr)[-300:]);break
         T[m[2]]=[r,k[1]];json.dump(T,open(F+'.new','w'),indent=0);os.replace(F+'.new',F);print(m[2],r,k[1],e[0],flush=True)
 def watch():

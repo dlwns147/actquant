@@ -1,0 +1,20 @@
+QUEUED gs14 1798384026
+START 1798384109
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 24576 tokens a row, 0.8 GiB (true bytes are in the ledger)
+[br185] done {"wall": 237.04883074760437, "steps": 11714, "rows": 1, "MF": 1, "Tmax": 24576, "gpu": "NVIDIA L40S", "peak_gib": 14.73814582824707, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 11713}, "hook": false}
+[j107] PMK: rows 1, largest ledger 133316704 B (budget 135022432 to 135022432; largest share 0.9874), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 99 [99, 99]; PM-KVQ {'fin': [2, 2, 2, 2, 2, 2, 2, 2], 'nb': 189}, codec 6456ad4932b9a834, cached tokens at which a layer reaches 8, 4, 2 bit: never, never, never, relative squared error and slope of each halving {}
+[j107] check PMK new block K at 4 bit: stored = drv3.fq of the exact block: 736 times, largest relative error 0.00e+00, bit for bit 736
+[j107] check PMK new block V at 4 bit: stored = drv3.fq of the exact block: 736 times, largest relative error 0.00e+00, bit for bit 736
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 6 times; ALL CHECKS PASS
+e35_d72cP8 ok
+e35_d72cP8 widths of every layer and bytes = the formula at every token, 8-bit state charged, never over the cap PASS 11714
+part e35_d72cP8 rc 0
+EXIT 0 1798384365

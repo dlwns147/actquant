@@ -32,10 +32,12 @@ if [ "${CPU_STAGE:-}" = gpu ]; then soonest "${G[@]}"; P=("${L[@]}"); gpu=1
 else soonest "${C[@]}"; w=$W P=("${L[@]}")
   if [ "$w" -gt "${CPU_WAIT_S:-600}" ] && [ ${#G[@]} -gt 0 ]; then soonest "${G[@]}"
     [ "$W" -lt "$w" ] && { P=("${L[@]}"); gpu=1; echo "cpu_job: the CPU partitions would wait $((w / 60)) min: a GPU node instead" >&2; }; fi; fi
-S=$H/slurm/sbatch; [ -x "$S" ] || S=sbatch     # the log is written on the node; <log> gets what is new once a minute
-j=$(KIT_JOB=1 "$S" --parsable "${P[@]}" "${O[@]}" -J "$n" -o "$log" --wrap "$cmd") || exit 1; echo "$j"
+python3 "$H/slurm/disk.py" on; on=$?; [ $on -le 1 ] || exit 1
+if [ $on = 0 ]; then K=1      # the command works in a copy of the project; what it changed is here when the job has left the queue (scripts/slurm/kjob --work)
+  j=$("$H/slurm/kjob" --work --parsable "${P[@]}" "${O[@]}" -J "$n" -o "$log" -- "$cmd") || exit 1
+else K=0; j=$(sbatch --parsable "${P[@]}" "${O[@]}" -J "$n" -o "$log" --wrap "$cmd") || exit 1; fi; echo "$j"
 WS=${CPU_WATCH_S:-900}; [ "$WS" -gt 0 ] || exit 0
 next=local; [ $gpu = 0 ] && [ ${#G[@]} -gt 0 ] && next=gpu
 setsid nohup bash -c 'sleep "$1"; s=$(squeue -h -j "$2" -o "%T %r" 2>/dev/null); case $s in PENDING*Dependency*|"") exit 0;; PENDING*) ;; *) exit 0;; esac
-  scancel "$2"; echo "cpu_job: job $2 still pending after $1 s ($s): cancelled, next: $3" >> "$4"; shift 2; st=$1; shift 2
+  scancel "$2"; [ '"$K"' = 0 ] || python3 "$(dirname "$5")/slurm/disk.py" wait "$2"; echo "cpu_job: job $2 still pending after $1 s ($s): cancelled, next: $3" >> "$4"; shift 2; st=$1; shift 2
   CPU_STAGE=$st CPU_DIR=$PWD exec bash "$@"' _ "$WS" "$j" "$next" "$log" "$0" "$n" "$log" "$cmd" "${X[@]}" > /dev/null 2>&1 < /dev/null &

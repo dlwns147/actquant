@@ -1,29 +1,28 @@
 #!/usr/bin/env python3
-"""sbatch, with the job's log written on the node it runs on (user 12-24: the admin's notice about jobs writing to the login node's disk came
-back three times, because each investigation writes its own submit script and the place of the log was left to each). First on PATH in `lab.py run`,
-cpu_job.sh and the project sessions' commands; it hands everything to the real sbatch, which it finds behind itself.
+"""sbatch for a project whose jobs keep off the disk it is on (user 12-24, 12-27: the admin's notice about jobs on the login nodes' disks came five times).
+First on PATH in `lab.py run`, cpu_job.sh and the project sessions' commands; it hands everything to the real sbatch, which it finds behind itself.
 
-Where the machine's block in process/sites.md has a `Job scratch:` line: the log the submission asked for (-o / -e, #SBATCH, or slurm-%j.out) is written under
-that folder, and once a minute what is new in it is appended to the place it asked for (user 12-24: a log that comes only at the end is lost when the job is killed), the
-rest when the script has ended. A job killed hard loses at most the last minute there.
-The script itself runs unchanged, as a child: its own traps, exit code, arguments and signals stay its own. Left alone: a job whose log is already on
-a local disk, a script that is no shell script, an array whose elements
-share one log, a machine without that line. What the job itself writes: kjob, beside this file, writes the whole job script; for an investigation opened since then
-(KIT_JOB_ONLY, set by `lab.py run`) this one takes no other (user 12-26)."""
+Where disk.py says so (a storage folder on another disk, a `Job scratch:` line in process/sites.md): the log a submission asks for on the project's disk
+is written on the storage; a link stands at the asked place while the job runs, the log itself once it has ended (disk.py, the collector; also after a hard kill).
+A job script that holds a path of the project's disk is not submitted, by the measure of the notice (a line that is no comment), nor one of a `lab.py run` that is
+not kjob's: kjob, beside this file, writes the job script. Elsewhere the submission goes as it was given."""
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
-import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE))
+import disk  # noqa: E402
 ARG = set("aAbcdDeiJLMmnNopqStCFwxBGs") - set("s")          # short options that take a value
 FLAG = {"contiguous", "exclusive", "get-user-env", "help", "hold", "ignore-pbs", "no-kill", "nice", "no-requeue", "overcommit", "oversubscribe", "parsable", "propagate",
         "quiet", "reboot", "requeue", "resv-ports", "spread-job", "test-only", "usage", "use-min-nodes", "verbose", "version", "wait", "oom-kill-step"}   # long ones with none (or only `=value`)
 SHORT = {"o": "output", "e": "error", "J": "job-name", "D": "chdir", "h": "help", "V": "version"}
-LOCAL = ("/dev/", "/tmp/", "/scratch/")
 
 
 def options(a: list) -> tuple:
@@ -68,48 +67,10 @@ def shell(p: str) -> str:
     return '"' + out + re.sub(r'([\\"$`])', r"\\\1", p[at:]) + '"'
 
 
-KIT = r'''
-# --- added at submission by the research kit (scripts/slurm/sbatch): the log is written on this node; once a minute what is new goes to where it was asked for
-if [ "${KIT_LOG_JOB:-}" != "$SLURM_JOB_ID" ]; then
-  set +e; KIT_LOG_JOB=$SLURM_JOB_ID; export KIT_LOG_JOB
-  kit_copy() {  # from, to, size of `to` at the start: what is new is appended (its size says how far the last copy came)
-    kit_n=$(stat -c %s "$2") && tail -c +$((kit_n - $3 + 1)) "$1" >> "$2"; }
-@START@
-  ( trap 'kill $kit_w 2>/dev/null; exit' TERM
-    while :; do sleep @EVERY@ & kit_w=$!; wait $kit_w
-@COPY@
-    done ) & kit_l=$!
-  @INTERP@ "$0" "$@" <&0 & kit_p=$!
-  for kit_s in TERM HUP USR1 USR2 CONT; do trap "kill -$kit_s $kit_p 2>/dev/null" $kit_s; done; trap "kill -TERM $kit_p 2>/dev/null" INT
-  while :; do wait $kit_p; kit_rc=$?; kill -0 $kit_p 2>/dev/null && continue
-    wait $kit_p 2>/dev/null; kit_r=$?; [ $kit_r = 127 ] || kit_rc=$kit_r; break; done
-  kill $kit_l 2>/dev/null; wait $kit_l 2>/dev/null; kit_bad=0
-@LAST@
-  [ $kit_bad = 0 ] || [ $kit_rc != 0 ] || kit_rc=74
-  exit $kit_rc
-fi
-# --- end of what the kit added
-'''
-
-
-def staged(text: str, pairs: list, append: bool) -> str:
-    """The script with the kit's lines after its leading comments (Slurm reads #SBATCH only there). pairs: (local, asked for) patterns."""
-    ls = text.splitlines(True)
-    n = next((i for i, ln in enumerate(ls) if ln.strip() and not ln.lstrip().startswith("#")), len(ls))
-    start = "\n".join(f'  mkdir -p "$(dirname {shell(to)})"; {":" if append else ""} >{">" if append else ""} {shell(to)}; kit_b{k}=$(stat -c %s {shell(to)})' for k, (_, to) in enumerate(pairs))
-    one = [f'kit_copy {shell(at)} {shell(to)} "${{kit_b{k}:-0}}"' for k, (at, to) in enumerate(pairs)]
-    copy = "\n".join(f"      {c} 2>/dev/null" for c in one)
-    last = "\n".join(f'  {c} || {{ sleep 5; {c}; }} || {{ kit_bad=1; echo "kit: the log was not copied; it is on $(hostname -s):"{shell(at)}; }}' for c, (at, _) in zip(one, pairs))
-    head = "".join(ls[:n])
-    return ((head if not head or head.endswith("\n") else head + "\n") + KIT.replace("@INTERP@", ls[0][2:].strip()).replace("@START@", start).replace("@EVERY@", os.environ.get("KIT_LOG_EVERY") or "60")
-            .replace("@COPY@", copy).replace("@LAST@", last)
-            + "".join(ls[n:]))
-
-
 def real() -> str:
     for d in os.environ.get("PATH", "").split(os.pathsep):
         p = Path(d or ".") / "sbatch"
-        if os.access(p, os.X_OK) and p.is_file() and p.resolve() != HERE / "sbatch" and "added at submission by the research kit" not in p.read_bytes()[:20000].decode(errors="replace"):
+        if os.access(p, os.X_OK) and p.is_file() and p.resolve() != HERE / "sbatch" and b"cpu_job.sh and the project sessions' commands" not in p.read_bytes()[:3000]:
             return str(p)
     sys.exit("sbatch: not found on this machine")
 
@@ -121,89 +82,111 @@ def scratch() -> str:
     return s.rstrip("/") if s.startswith("/") and "%j" in s else ""
 
 
+def refused(say: str) -> None:
+    print(say, file=sys.stderr)
+    if os.path.isdir(os.environ.get("KIT_RUN_DIR", "")):   # a submit script that keeps only `Submitted` of what sbatch says
+        with open(os.path.join(os.environ["KIT_RUN_DIR"], "log.txt"), "a") as f:
+            f.write(say + "\n")
+    sys.exit(2)
+
+
+def held(text: str, a: list, rx: str) -> str:
+    """The first line of the script (no comment), or the option, that holds a path of the project's disk."""
+    return next((ln.strip()[:160] for ln in [*(x for x in text.splitlines() if not x.lstrip().startswith("#") or x.startswith("#SBATCH")), *a] if re.search(rx, ln)), "")
+
+
 def main(a: list) -> None:
-    sb, piped = real(), None
+    sb, root = real(), os.path.realpath(os.environ.get("KIT_ROOT") or ".")
     go = lambda *x: os.execv(sb, [sb, *(x or a)])
-    try:
-        o, i = options(a)
-        base = scratch() if not {"help", "usage", "version", "test-only"} & set(o) else ""
-        if not base:
-            go()
-        if os.environ.get("KIT_JOB_ONLY") and not os.environ.get("KIT_JOB"):
-            why = os.environ.get("KIT_OWN_JOB", "").strip()
-            say = (f"kit: a job script of its own, because: {why}" if why else "kit: NOT SUBMITTED. The Slurm jobs of this investigation start with `kjob [sbatch options] --image NAME -- <command>` in place of sbatch and a "
-                   "job script (`kjob --help`): the job then works on the node's disk and the kit brings $KIT_OUT back. Only where it cannot do the job: KIT_OWN_JOB=\"<why>\" before the command")
-            print(say, file=sys.stderr)
-            if os.path.isdir(os.environ.get("KIT_RUN_DIR", "")):   # a submit script that keeps only `Submitted` of what sbatch says
-                with open(os.path.join(os.environ["KIT_RUN_DIR"], "log.txt"), "a") as f:
-                    f.write(say + "\n")
-            if not why:
-                sys.exit(2)
-        if "wrap" in o:
-            text, name = "#!/bin/sh\n" + o["wrap"] + "\n", "wrap"
-        elif i < len(a):
-            f = Path(o.get("chdir") or ".") / a[i]                    # Slurm looks for it from --chdir
-            text, name = (f if f.is_file() else Path(a[i])).read_text(), Path(a[i]).name
-        elif sys.stdin.isatty():
-            go()
-        else:
-            text, name = sys.stdin.read(), "sbatch"
-            piped = text
-        said: dict = {}
-        for ln in text.splitlines():
-            if ln.strip() and not ln.lstrip().startswith("#"):
-                break
-            if ln.startswith("#SBATCH"):
-                for k, v in options(shlex.split(ln[7:], comments=True))[0].items():
-                    said[k] = v
-        want = {**said, **{k: os.environ[e] for k, e in (("output", "SBATCH_OUTPUT"), ("error", "SBATCH_ERROR"), ("job-name", "SBATCH_JOB_NAME"), ("open-mode", "SBATCH_OPEN_MODE")) if os.environ.get(e)}, **o}
-        arr = "array" in want or "a" in want
-        out = want.get("output") or ("slurm-%A_%a.out" if arr else "slurm-%j.out")
-        err = want.get("error") or out
-        at = os.path.abspath(want.get("chdir") or ".")
-        disk = "/" + base.split("/")[1] + "/"      # anywhere on the nodes' disk is local already (12-24: `%u` in one and the name in the other was read as another
-                                                  # place: the log was moved and the script's own copy at its end took a file a minute old)
-        interp = re.match(r"#!\s*(?:/usr/bin/env\s+)?(\S+)", text)
-        near = lambda p: p.startswith((disk, *LOCAL))
-        shared = arr and not all(re.search(r"%\d*[ajJ]", f) for f in (out, err))      # one log of all elements: each copy would replace the last
-        if near(out) and near(err) or shared or not interp or Path(interp.group(1)).name not in ("sh", "bash", "dash", "ksh", "zsh") or "\\" in out + err:
-            if "wrap" in o or i < len(a):
-                go()
-            body, a, i = text, [*([] if "job-name" in want else [f"--job-name={name}"]), *a], None   # read from stdin already: handed on as it is
-        else:
-            pairs, new = [], []
-            for f, k, end in ((out, "output", "out"), (err, "error", "err")):
-                if k == "error" and err == out:
-                    continue
-                if near(f):
-                    new += [f"--{k}={f}"]
-                    continue
-                here = f"{base}/slurm/%j.{end}"
-                pairs.append((here, os.path.join(at, f)))
-                new += [f"--{k}={here}"]
-            if err == out and ("error" in said or os.environ.get("SBATCH_ERROR")):
-                new += [f"--error={base}/slurm/%j.out"]
-            a, i = [*new, *([] if "job-name" in want else [f"--job-name={name}"]), *drop(a, i)], None
-            body = staged(text, pairs, str(want.get("open-mode", "")).startswith("a"))
-        k = options(a)[1]
-        opts, rest = a[:k], a[k + 1:]
-        fd, tmp = tempfile.mkstemp(prefix=f"{name[:40]}.".replace("/", "_"))
-        with os.fdopen(fd, "w") as f:
-            f.write(body)
-    except (OSError, ValueError, IndexError, UnicodeDecodeError) as x:   # never the reason why a job does not start
-        print(f"kit sbatch: {x}; submitted as it was given", file=sys.stderr)
-        if piped is not None:
-            sys.exit(subprocess.run([sb, *sys.argv[1:]], input=piped, text=True).returncode)
+    o, i = options(a)
+    here = os.getcwd()
+    if {"help", "usage", "version", "test-only", "h", "V"} & set(o) or not os.path.isdir(root):
         go()
+    os.chdir(root)
     try:
-        rc = subprocess.run([sb, *opts, tmp, *rest]).returncode
-    finally:
-        os.unlink(tmp)
+        s, m = disk.store(root), disk.mount(root)
+    except disk.No as x:
+        refused(f"kit: NOT SUBMITTED: {x}")
+    os.chdir(here)
+    if not s:
+        go()
+    if "wrap" in o:
+        text, name = "#!/bin/sh\n" + o["wrap"] + "\n", "wrap"
+    elif i < len(a):
+        f = Path(o.get("chdir") or ".") / a[i]                    # Slurm looks for it from --chdir
+        try:
+            text, name = (f if f.is_file() else Path(a[i])).read_text(errors="replace"), Path(a[i]).name
+        except OSError as x:
+            sys.exit(f"sbatch: {x}")
+    elif sys.stdin.isatty():
+        go()
+    else:
+        text, name = sys.stdin.read(), "sbatch"
+    said: dict = {}
+    for ln in text.splitlines():
+        if ln.strip() and not ln.lstrip().startswith("#"):
+            break
+        if ln.startswith("#SBATCH"):
+            try:
+                said.update(options(shlex.split(ln[7:], comments=True))[0])
+            except ValueError:
+                pass
+    want = {**said, **{k: os.environ[e] for k, e in (("output", "SBATCH_OUTPUT"), ("error", "SBATCH_ERROR"), ("job-name", "SBATCH_JOB_NAME"), ("open-mode", "SBATCH_OPEN_MODE")) if os.environ.get(e)}, **o}
+    opts, rest = [x for x in drop(a, i) if x not in ("-Q", "--quiet")], a[i + 1:] if "wrap" not in o else []
+    rx, how = disk.pattern(m), "start it with `kjob [sbatch options] --image NAME -- <command>` (`kjob --help`): the job then sees a copy of the project at its own path, and the kit brings its outputs back"
+    text = re.sub(r"(?m)^#SBATCH\s+(-[oe]\b|--(output|error)\b).*$", "#", text)                   # its log is given anew below
+    if bad := held(text, [*opts, *rest], rx):
+        shutil.rmtree(os.environ.get("KIT_JOB_DIR") or "/nonexistent", ignore_errors=True)
+        refused(f"kit: NOT SUBMITTED: no job of this project uses {m} (the cluster's rule; the admin's check names every running job whose script holds such a path): `{bad}`. In place of sbatch, {how}")
+    if not os.environ.get("KIT_JOB"):
+        why = os.environ.get("KIT_OWN_JOB", "").strip()
+        if os.environ.get("KIT_JOB_ONLY") and not why:
+            refused(f"kit: NOT SUBMITTED. In place of sbatch and a job script, {how}. Only where it cannot do the job, a script that neither reads nor writes {m}: KIT_OWN_JOB=\"<why>\" before the command")
+        if not want.get("chdir", "").startswith("/") and (os.path.realpath(here) + "/").startswith(m + "/"):
+            refused(f"kit: NOT SUBMITTED: this script would run in {here}, on the project's disk: --chdir=<a folder on the storage> for what it writes there, or {how}")
+    arr = "array" in want or "a" in want
+    out = want.get("output") or ("slurm-%A_%a.out" if arr else "slurm-%j.out")
+    at = os.path.abspath(want.get("chdir") or ".")
+    j, logs, new = os.environ.get("KIT_JOB_DIR") or disk.new(s, root, time.time()), {}, []
+    for f, k in ((out, "output"), (want.get("error") or out, "error")):
+        if k == "error" and f == out:
+            continue
+        full = os.path.join(at, f)
+        if (os.path.realpath(os.path.dirname(full)) + "/").startswith(m + "/"):
+            to, pat = os.path.split(full)
+            if "%" in to:
+                shutil.rmtree(j, ignore_errors=True)
+                refused(f"kit: NOT SUBMITTED: --{k} {f}: % only in the name of the file, not in its folder")
+            logs[pat] = to
+            full = f"{j}/log/{pat}"
+            if str(want.get("open-mode", "")).startswith("a") and "%" not in pat and os.path.isfile(f"{to}/{pat}"):
+                Path(full).write_bytes(Path(to, pat).read_bytes())
+        new.append(f"--{k}={full}")
+    if "error" in want and want["error"] == out:
+        new.append(f"--error={new[0].split('=', 1)[1]}")
+    if os.environ.get("KIT_JOB"):
+        new.append(f"--chdir={j}")                                  # not the folder on the project's disk it is sent from
+    disk.save(j, logs=logs)
+    jname = want.get("job-name") or name
+    t = Path(j, "script")
+    t.write_text(text)
+    p = subprocess.Popen([sb, *new, *([] if "job-name" in want else [f"--job-name={name}"]), *opts, str(t), *rest], stdout=subprocess.PIPE, text=True)
+    id_ = ""
+    for ln in p.stdout:                                            # said at once: with --wait sbatch itself stays to the job's end
+        print(ln, end="", flush=True)
+        if not id_ and (g := re.match(r"(?:Submitted batch job )?(\d+)(?:;\S+)?\s*$", ln)):
+            id_ = g.group(1)
+            disk.sent(j, id_, jname)
+    rc = p.wait()
+    if not id_:
+        shutil.rmtree(j, ignore_errors=True)
+    elif os.environ.get("KIT_JOB") != "work" and ("wait" in want or "W" in want):
+        disk.wait(s, {id_})
     sys.exit(rc)
 
 
 def drop(a: list, i: int) -> list:
-    """a without its --output / --error / --wrap (they are given anew); everything else as it was."""
+    """The options without --output / --error / --wrap (they are given anew); everything else as it was."""
     out, k = [], 0
     while k < i:
         o, _ = options(a[k:k + 1])
@@ -216,7 +199,7 @@ def drop(a: list, i: int) -> list:
             c = next(j for j, x in enumerate(a[k]) if x in "oe")
             out += [a[k][:c]] if c > 1 else []
         k += n
-    return out + a[i:]
+    return out
 
 
 if __name__ == "__main__":
