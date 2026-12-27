@@ -1,0 +1,19 @@
+unusable variants (head x text): {}
+half: factor all widths 2, at 2 bit 5; heads with x other than 0: by width 438, one x a head 395; share x < 0 of them 0.88
+half: factor all widths 2, at 3 bit 2; heads with x other than 0: by width 413, one x a head 395; share x < 0 of them 0.87
+half: factor all widths 2, at 4 bit 1.25; heads with x other than 0: by width 350, one x a head 395; share x < 0 of them 0.83
+half: factor all widths 2, at 6 bit 1; heads with x other than 0: by width 233, one x a head 395; share x < 0 of them 0.75
+half: factor all widths 2, at 2 bit 5; heads with x other than 0: by width 452, one x a head 401; share x < 0 of them 0.87
+half: factor all widths 2, at 3 bit 3; heads with x other than 0: by width 412, one x a head 401; share x < 0 of them 0.85
+half: factor all widths 2, at 4 bit 1.5; heads with x other than 0: by width 345, one x a head 401; share x < 0 of them 0.86
+half: factor all widths 2, at 6 bit 1; heads with x other than 0: by width 229, one x a head 401; share x < 0 of them 0.76
+8 texts, 4 draws; damage summed over heads, nats a window, held out
+2 bit: P0 150.20  PG 126.57  PGW 117.16  PH 117.03  PHW 113.60 | PHW saves over P0 +36.60 [+27.89, +46.62], over PG +12.97 [+5.14, +19.28], over PGW +3.56 [-2.45, +9.58], over PH +3.44 [+0.47, +6.60] | same choice in both halves 0.36, among heads chosen in either 0.20
+3 bit: P0 55.33  PG 49.12  PGW 49.38  PH 39.76  PHW 41.34 | PHW saves over P0 +14.00 [+11.08, +17.70], over PG +7.78 [+3.87, +11.85], over PGW +8.04 [+4.11, +12.12], over PH -1.57 [-3.51, +0.04] | same choice in both halves 0.35, among heads chosen in either 0.14
+4 bit: P0 33.53  PG 32.72  PGW 32.29  PH 24.03  PHW 23.07 | PHW saves over P0 +10.45 [+7.28, +13.65], over PG +9.65 [+7.38, +11.79], over PGW +9.22 [+6.86, +11.78], over PH +0.96 [+0.04, +1.86] | same choice in both halves 0.43, among heads chosen in either 0.14
+6 bit: P0 7.29  PG 16.76  PGW 7.29  PH 12.44  PHW 7.15 | PHW saves over P0 +0.14 [-0.25, +0.53], over PG +9.61 [+7.89, +11.51], over PGW +0.14 [-0.25, +0.53], over PH +5.29 [+3.61, +7.62] | same choice in both halves 0.58, among heads chosen in either 0.11
+every head at the same x, damage by width (rows) and x [-0.03, -0.01, -0.003, -0.001, 0.0, 0.001]
+[[109.08 119.55 130.19 140.08 150.2  151.02]
+ [ 66.89  51.56  46.85  49.    55.33 111.48]
+ [ 65.9   43.01  29.35  27.48  33.53  92.25]
+ [ 65.95  40.48  19.9   10.09   7.29  76.76]]

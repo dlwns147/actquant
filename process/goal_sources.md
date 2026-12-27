@@ -357,3 +357,24 @@
 - 12-28 05:29 user: "최대한 빨리해봐" (the width x forgetting test) [for: D1; how to work]
 - 12-28 05:33 user: "이거랑 실험 재측정 최대한 빠르게 해봐" -> the width x forgetting test and our arm measured again without added forgetting [for: D1; how to work]
 - 12-28 05:42 user: "좀 자세히 설명해봐 보정이라고만하면 뭔지 모르뎃는데"; "쉽게설명하지말라고 너무" [for: all; how to work]
+
+- 12-28 05:55 user: "그니가 왤케 휴리스틱이 많지? 5퍼센트도 휴리스틱잉가?" [for: D1; question]
+- 12-28 05:55 user: "실험 결과들 좀 최대한 빨리 보고 싶은데" [for: D1; how to work]
+
+- 12-28 06:00 user: "state 를 점차 낮추는 건 우리가 거의 처음 아님? 여기서 우리만의 기여점을 만들수 잇지 않나" [for: D1; direction | question]
+
+- 12-28 06:10 user: "다른 베이스라인들 실험은 언제끝나지? 이거는 한번 재면 바꿀거 없어서 지금 빨리 다재는게 낫지않나" [for: D1; direction | question]
+
+- 12-28 06:13 user: "그니까 왜 계속 기존 연구도 아니고 무슨 휴리스틱으로 찾은 걸가져와서 이거랑 비교안되면 기여점이 안된다고 주장하는거지? 단계적으로 낮추는게 의미가 있는게 아니라 어떤 기준을 가지고 state 와 kv를 낮출지를 결정할 수 있는게 우리 기여점이라니까?" [for: D1; direction] -> reading: contribution = the criterion that decides which state head or KV head is lowered next; rivals = published methods; our own variants (state at once, fixed x, hand orders) are ablations at most, never a condition for the contribution
+
+- 12-28 06:19 user: "아 추가망각이 뭔데 다시설명해봐"; "그니까 넣을거면 휴리스틱을 빼고 넣으면 되지 않나?" [for: D1; direction] -> added forgetting may stay if it is derived, not picked by the end-of-thinking token
+
+- 12-28 06:21 user: "그리고 70퍼를 측정할 이유가 있나? 기존 결과는 약 55%만 쟀던거 아님?" [for: D1; question] -> no strong reason; .70 stopped
+
+- 12-28 06:2x user: "50%나 60%중 하나만 먼저 빨리 측정해" -> reading: ONE cap first; .50 taken (at .60 an 8-bit state with 2-bit KV nearly reaches the target at N8, so the methods separate less). .60 only after .50 is complete. [for: D1; direction]
+
+- 12-28 06:3x user: "자 다시, state 를 낮출떄 발생하는 문제가 따로잇나? 거기에 대한 해결책을 기여점으로 제안할 수 잇나?" -> consult c147, then answer. [for: D1; question]
+
+- 12-28 06:3x user: "지금 우리 방법이 한번의 탐색으로 임의의 메모리 제한에 다 적용할수 잇는 방법인가?" -> yes for the full criterion arm: prices once, order rebuilt per cap; see log. [for: D1; question]
+
+- 12-28 06:4x user: "다시 우리 방법을 설명하고 기여점도 설명해" -> method and contribution told. [for: D1; question]

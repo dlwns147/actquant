@@ -1,0 +1,7 @@
+unusable variants (head x text): {}
+half: factor all widths 0.8, at 8 bit 0.8; heads with x other than 0: by width 208, one x a head 208; share x < 0 of them 1.00
+half: factor all widths 0.8, at 8 bit 0.8; heads with x other than 0: by width 223, one x a head 223; share x < 0 of them 1.00
+12 texts, 4 draws; damage summed over heads, nats a window, held out
+8 bit: P0 1.32  PG 1.32  PGW 1.32  PH 1.31  PHW 1.31 | PHW saves over P0 +0.01 [-0.03, +0.05], over PG +0.01 [-0.03, +0.05], over PGW +0.01 [-0.03, +0.05], over PH +0.00 [+0.00, +0.00] | same choice in both halves 0.53, among heads chosen in either 0.04
+every head at the same x, damage by width (rows) and x [-0.01, -0.003, -0.001, -0.0003, -0.0001, 0.0]
+[[38.01 17.49  6.48  2.1   1.44  1.32]]

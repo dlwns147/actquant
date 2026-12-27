@@ -1,1 +1,18 @@
-/data-store1/leesangjun/kit_jobs/job/1228-054259-ddc1ccc4/log/aqrl_E-0194-slurm-s186e8-10_1938199.log
+slurmstepd-n97: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n97: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA L40S (UUID: GPU-cec119ca-bed0-10e1-2d4e-b4ae75659852)
+texts 32 taken 2 cut [1152] window 2048 variants 12 draws 4
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:02<15:38,  2.21s/it]Loading weights:  14%|█▍        | 60/426 [00:02<00:10, 35.59it/s]Loading weights:  20%|██        | 87/426 [00:03<00:09, 34.21it/s]Loading weights:  24%|██▍       | 103/426 [00:04<00:13, 23.39it/s]Loading weights:  27%|██▋       | 117/426 [00:04<00:11, 27.81it/s]Loading weights:  30%|██▉       | 126/426 [00:05<00:13, 22.13it/s]Loading weights:  31%|███       | 133/426 [00:05<00:13, 21.69it/s]Loading weights:  34%|███▎      | 143
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/replay186.py", line 40, in <module>
+    if __name__=='__main__': main186()
+                             ^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/replay186.py", line 32, in main186
+    C.st=C.kv=C.past=C.pS=None;torch.cuda.empty_cache();t1=time.time();s,en,lg=closed(1);assert np.isfinite(s).all();o.append((s[0],en[0],lg[0],N));z=(s[0]**2).mean(-1).sum((0,1))/2
+                                                                                                ^^^^^^^^^^^^^^^^^^^^
+AssertionError
+f186_e8-10 FAIL
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

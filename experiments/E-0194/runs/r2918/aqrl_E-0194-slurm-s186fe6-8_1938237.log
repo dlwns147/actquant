@@ -1,0 +1,9 @@
+slurmstepd-n94: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n94: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA L40S (UUID: GPU-addf95b0-598e-5828-278b-e96b38387e04)
+texts 32 taken 2 cut [1152] window 2048 variants 12 draws 4
+0 n038_E gradients 159 s, codec 443 s, peak 29 GB, N [-1437.7, -1479.1, -1403.4, -1470.8] damage, sum over heads, by width (rows) and x [[212.2, 217.82, 348.06, 2457.9, 127.8, 128.51], [72.14, 54323.24, 2.4291355397919508e+16, 2.5840171535190947e+17, 98.62, 121.22]]
+1 n045_E gradients 160 s, codec 443 s, peak 29 GB, N [-649.7, -588.2, -613.0, -616.9] damage, sum over heads, by width (rows) and x [[269.06, 263.95, 439.85, 2594.64, 123.19, 132.79], [127.92, 30079.32, 6337542936586386.0, 7.579334692670993e+18, 76.49, 106.31]]
+f186_e6-8 ok
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

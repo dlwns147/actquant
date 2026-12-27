@@ -1,0 +1,1 @@
+env bash -c 'bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh {gpu} k184.sh q179a50M1'

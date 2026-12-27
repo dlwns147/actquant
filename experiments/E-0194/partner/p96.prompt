@@ -1,0 +1,77 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's quotes in process/goal_sources.md alongside CHARTER.md. Compare the planned or implemented method, conditions and scope with the quote, and report a mismatch even if the plan, Queue and code agree. For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included. For ended runs and results, judge
+  apart whether the numbers are right, what the comparison isolates and whether the decision follows. That it agrees with the plan or is the same for every arm
+  does not make it valid. Where selection, omissions or limits could matter, count what is affected in each arm and whether that could change the conclusion.
+  Check a rebuilt published method against its paper or released code before a result is attributed to it.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-28 06:05)
+
+The plan changed since an answer last read it: experiments/E-0194/partner/p96.plan.diff (whole: p96.plan). For each new or changed step: which earlier result already answers it or changes how it will be read?
+
+New or changed code behind a GPU run: E-0194-r2884 (0.8 GPU-h, code_at ff1cd4df9993), E-0194-r2886 (1.2 GPU-h, code_at fd398983d342), E-0194-r2888 (1.4 GPU-h, code_at e21d0083b1de), E-0194-r2896 (0.2 GPU-h, code_at fac6c2ca37c6), E-0194-r2891 (0.5 GPU-h, code_at 284e3151ed1b), E-0194-r2911 (0.4 GPU-h, code_at db742ed2bf08), E-0194-r2915 (0.4 GPU-h, code_at d620e328370e), E-0194-r2919 (0.4 GPU-h, code_at 2fb0bd550154). Read what ran at its code_at: `git show <code_at>:./experiments/E-0194/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/E-0194/code` (the same for another investigation's code/ that the command calls).
+
+Ended runs, read their raw outputs first:
+- E-0194-r2795 done: step 179 MAIN, r = .60, N8, arm U seed 2, 200 items, packed KV store, 100 slots (2611.38968: KV 2 + state 8 bit) | log experiments/E-0194/runs/r2795/log.txt
+- E-0194-r2882 done: step 179, r = .50, N4: end rule for the 7 texts of R, Q, P, G that ended inside the thinking | log experiments/E-0194/runs/r2882/log.txt
+- E-0194-r2843 done: step 179 MAIN, r = .60, N16, arm G seed 1, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2843/log.txt
+- E-0194-r2852 done: step 179 MAIN, r = .50, N8, arm P seed 1, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2852/log.txt
+- E-0194-r2839 failed: step 179 MAIN, r = .50, N4, arm U seed 2, 200 items, packed KV store, 100 slots (sent again; nothing had run) | log experiments/E-0194/runs/r2839/log.txt
+- E-0194-r2874 failed: step 183: state write kernels for PM-KVQ and for one store a width: bits and ms a step, then old against new in the engine | log experiments/E-0194/runs/r2874/log.txt
+- E-0194-r2853 done: step 179 MAIN, r = .50, N8, arm G seed 1, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2853/log.txt
+- E-0194-r2857 done: step 179 MAIN, r = .50, N8, arm G seed 2, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2857/log.txt
+- E-0194-r2856 done: step 179 MAIN, r = .50, N8, arm P seed 2, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2856/log.txt
+- E-0194-r2883 done: step 179 MAIN, r = .50, N8, arm R seed 1, packed KV, fused state write, 100 slots | log experiments/E-0194/runs/r2883/log.txt
+- E-0194-r2885 done: step 179 MAIN, r = .50, N8, arm R seed 2, packed KV, fused state write, 100 slots | log experiments/E-0194/runs/r2885/log.txt
+- E-0194-r2896 done: step 186 smoke on Slurm (same) | log experiments/E-0194/runs/r2896/log.txt
+- E-0194-r2854 failed: step 179 MAIN, r = .50, N8, arm U seed 1, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2854/log.txt
+- E-0194-r2889 done: step 181: is the parity miss of the smoke batch rounding? the old price program at batch 1 on the same text | log experiments/E-0194/runs/r2889/log.txt
+- E-0194-r2888 failed: step 178 / 179: NEW METHOD Q, r = .60, N16, seed 2, packed KV, fused state write, 100 slots | log experiments/E-0194/runs/r2888/log.txt
+- E-0194-r2891 done: step 182 smoke again: exact read check in place of the slope limit | log experiments/E-0194/runs/r2891/log.txt
+- E-0194-r2895 failed: step 186 smoke: damage under (width, forgetting) in closed loop, then parity on one text | log experiments/E-0194/runs/r2895/log.txt
+- E-0194-r2847 done: step 179 MAIN, r = .60, N16, arm G seed 2, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2847/log.txt
+- E-0194-r2858 failed: step 179 MAIN, r = .50, N8, arm U seed 2, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2858/log.txt
+- E-0194-r2875 done: step 178 / 179: NEW METHOD Q, r = .50, N8, seed 1, packed KV, fused state write, 100 slots | log experiments/E-0194/runs/r2875/log.txt
+- E-0194-r2884 done: step 178 / 179: NEW METHOD Q, r = .50, N8, seed 2, packed KV, fused state write, 100 slots | log experiments/E-0194/runs/r2884/log.txt
+- E-0194-r2842 done: step 179 MAIN, r = .60, N16, arm P seed 1, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2842/log.txt
+- E-0194-r2841 done: step 179 MAIN, r = .60, N16, arm R seed 1, 200 items, packed KV store, 100 slots, Slurm (first job through kjob194.sh) | log experiments/E-0194/runs/r2841/log.txt
+- E-0194-r2903 done: step 179 N8 .50: end rule for 6 texts of P, G | log experiments/E-0194/runs/r2903/log.txt
+- E-0194-r2911 failed: step 186, wider grid, texts e6-8 on Slurm | log experiments/E-0194/runs/r2911/log.txt
+- E-0194-r2901 done: step 186 main: texts c8-10 on Slurm | log experiments/E-0194/runs/r2901/log.txt
+- E-0194-r2902 done: step 186 main: texts c10-12 on Slurm | log experiments/E-0194/runs/r2902/log.txt
+- E-0194-r2846 done: step 179 MAIN, r = .60, N16, arm P seed 2, 200 items, packed KV store, 100 slots, Slurm | log experiments/E-0194/runs/r2846/log.txt
+- E-0194-r2912 failed: step 186, wider grid, texts e8-10 on Slurm | log experiments/E-0194/runs/r2912/log.txt
+- E-0194-r2913 failed: step 186, wider grid, texts e10-12 on Slurm | log experiments/E-0194/runs/r2913/log.txt
+- E-0194-r2907 done: step 185: arm Z, N4 .50 seed 2 on Slurm (at risk) | log experiments/E-0194/runs/r2907/log.txt
+- E-0194-r2886 done: step 179 MAIN, r = .60, N16, arm R seed 2, packed KV, fused state write (same bits), 100 slots | log experiments/E-0194/runs/r2886/log.txt
+- E-0194-r2917 done: step 186, wider grid with overflow kept as unusable, texts e4-6 on Slurm | log experiments/E-0194/runs/r2917/log.txt
+
+6 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md, experiments/E-0194/partner/p54.md, experiments/E-0194/partner/p55.md, experiments/E-0194/partner/p56.md, experiments/E-0194/partner/p57.md, experiments/E-0194/partner/p58.md, experiments/E-0194/partner/p59.md, experiments/E-0194/partner/p60.md, experiments/E-0194/partner/p61.md, experiments/E-0194/partner/p62.md, experiments/E-0194/partner/p63.md, experiments/E-0194/partner/p64.md, experiments/E-0194/partner/p65.md, experiments/E-0194/partner/p66.md, experiments/E-0194/partner/p67.md, experiments/E-0194/partner/p68.md, experiments/E-0194/partner/p69.md, experiments/E-0194/partner/p70.md, experiments/E-0194/partner/p71.md, experiments/E-0194/partner/p72.md, experiments/E-0194/partner/p73.md, experiments/E-0194/partner/p74.md, experiments/E-0194/partner/p75.md, experiments/E-0194/partner/p76.md, experiments/E-0194/partner/p77.md, experiments/E-0194/partner/p78.md, experiments/E-0194/partner/p79.md, experiments/E-0194/partner/p80.md, experiments/E-0194/partner/p81.md, experiments/E-0194/partner/p82.md, experiments/E-0194/partner/p83.md, experiments/E-0194/partner/p84.md, experiments/E-0194/partner/p85.md, experiments/E-0194/partner/p86.md, experiments/E-0194/partner/p87.md, experiments/E-0194/partner/p88.md, experiments/E-0194/partner/p89.md, experiments/E-0194/partner/p90.md, experiments/E-0194/partner/p91.md, experiments/E-0194/partner/p92.md, experiments/E-0194/partner/p93.md, experiments/E-0194/partner/p94.md, experiments/E-0194/partner/p95.md

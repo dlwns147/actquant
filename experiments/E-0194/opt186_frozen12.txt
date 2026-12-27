@@ -1,0 +1,9 @@
+12 texts, 4 draws; damage summed over heads, nats a window, held out
+2 bit: P0 158.26  PG 129.37  PGW 121.43  PH 117.30  PHW 110.53 | PHW saves over P0 +47.73 [+35.03, +62.69], over PG +18.84 [+12.57, +24.83], over PGW +10.90 [+5.09, +18.08], over PH +6.77 [+4.27, +9.49] | same choice in both halves 0.39, among heads chosen in either 0.23
+3 bit: P0 58.95  PG 50.59  PGW 50.04  PH 40.80  PHW 37.87 | PHW saves over P0 +21.08 [+13.41, +33.57], over PG +12.72 [+9.12, +16.58], over PGW +12.17 [+9.04, +15.46], over PH +2.93 [-0.22, +7.45] | same choice in both halves 0.42, among heads chosen in either 0.17
+4 bit: P0 38.01  PG 33.02  PGW 34.63  PH 23.31  PHW 22.14 | PHW saves over P0 +15.87 [+8.07, +28.80], over PG +10.88 [+8.56, +13.69], over PGW +12.50 [+7.45, +20.74], over PH +1.18 [+0.42, +2.11] | same choice in both halves 0.45, among heads chosen in either 0.15
+6 bit: P0 6.91  PG 16.84  PGW 6.91  PH 10.48  PHW 6.39 | PHW saves over P0 +0.52 [+0.26, +0.83], over PG +10.45 [+9.04, +11.92], over PGW +0.52 [+0.26, +0.83], over PH +4.09 [+3.47, +4.79] | same choice in both halves 0.59, among heads chosen in either 0.10
+[[158.26 144.74 134.12 122.94 111.59 157.5 ]
+ [ 58.95  49.52  48.52  50.42  65.42 122.79]
+ [ 38.01  27.    29.35  42.06  64.26 111.81]
+ [  6.91   9.89  19.42  39.05  64.23  78.85]]

@@ -1,0 +1,7 @@
+R - PM-KVQ, state 8 bit  right +13.8 [8.2, 19.2] simultaneous | not ended -14.0 [-18.8, -9.0] | full -14.0 [-18.8, -9.0] | tokens -150.3 [-381.4, 78.1] | maths +13.2 [5.7, 20.5] | puzzles +14.2 [7.5, 20.9] | texts both ended 284: right 96.1 against 96.1 | right in one arm only 75 / 20
+R - GGA+PW + KV 2 bit    right +86.2 [81.7, 90.8] simultaneous | not ended -89.0 [-92.5, -85.5] | full -89.0 [-92.5, -85.5] | tokens -4263.3 [-4565.7, -3965.8] | maths +80.8 [73.6, 87.2] | puzzles +90.8 [86.0, 95.2] | texts both ended 2: right 100.0 against 0.0 | right in one arm only 345 / 0
+one length or a pair of arms: told beside, no word
+Mon Dec 28 05:54:38 KST 2026
+tail: option used in invalid context -- 3
+
+[exited with code 0]

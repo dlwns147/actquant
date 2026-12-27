@@ -1,0 +1,9 @@
+slurmstepd-n99: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n99: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-a1da88ff-818d-7ab1-0c53-aab996c69b0f)
+texts 32 taken 2 cut [1152] window 2048 variants 12 draws 4
+0 n031_E gradients 106 s, codec 190 s, peak 29 GB, N [-1322.1, -1319.5, -1287.2, -1240.5] damage, sum over heads, by width (rows) and x [[170.39, 189.18, 317.95, 2954.05, 119.98, 119.68], [57.43, 79185.13, 2.6986326519971456e+16, 1.6637865838406775e+19, 92.71, 112.17]]
+1 n037_E gradients 106 s, codec 191 s, peak 29 GB, N [-731.3, -766.7, -785.9, -707.5] damage, sum over heads, by width (rows) and x [[146.96, 164.73, 279.31, 2430.9, 103.63, 99.49], [53.44, 58391.24, 3.1637347752786572e+16, 5.0722124021974726e+17, 81.38, 95.05]]
+f186_e4-6 ok
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

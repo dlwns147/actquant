@@ -1,0 +1,7 @@
+slurmstepd-n94: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n94: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA L40S (UUID: GPU-61ea3168-f23a-9737-d30a-57a60738840b)
+slurmstepd-n94: error: *** JOB 1938270 ON n94 CANCELLED AT 2026-12-28T06:21:13 ***
+kjob: the command ended with 143 (stopped: cancelled or out of time)
+kjob: nothing in $KIT_OUT

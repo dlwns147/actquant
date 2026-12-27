@@ -1,0 +1,39 @@
+n011_E 2 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n011_E 3 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n018_E 2 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n018_E 3 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n026_E 2 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n026_E 3 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n028_E 2 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n028_E 3 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n031_E 2 bit, x = 0 in both grids: r 0.7094, energy 1.059
+n031_E 3 bit, x = 0 in both grids: r 0.6501, energy 1.053
+n037_E 2 bit, x = 0 in both grids: r 0.7189, energy 1.123
+n037_E 3 bit, x = 0 in both grids: r 0.6338, energy 0.988
+n038_E 2 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n038_E 3 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n045_E 2 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n045_E 3 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n055_E 2 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n055_E 3 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n058_E 2 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n058_E 3 bit, x = 0 in both grids: r 1.0000, energy 1.000
+n060_E 2 bit, x = 0 in both grids: r 0.6304, energy 1.123
+n060_E 3 bit, x = 0 in both grids: r 0.6457, energy 0.971
+n062_E 2 bit, x = 0 in both grids: r 0.6234, energy 0.995
+n062_E 3 bit, x = 0 in both grids: r 0.5346, energy 0.927
+unusable variants (head x text): {(3, 0.01): 12, (3, 0.03): 4070}
+half: factor all widths 2, at 2 bit 5; heads with x other than 0: by width 526, one x a head 501; share x < 0 of them 0.81
+half: factor all widths 2, at 3 bit 2; heads with x other than 0: by width 437, one x a head 501; share x < 0 of them 0.78
+half: factor all widths 3, at 2 bit 5; heads with x other than 0: by width 539, one x a head 480; share x < 0 of them 0.79
+half: factor all widths 3, at 3 bit 1.5; heads with x other than 0: by width 430, one x a head 480; share x < 0 of them 0.79
+12 texts, 4 draws; damage summed over heads, nats a window, held out
+2 bit: P0 158.26  PG 128.42  PGW 123.65  PH 101.27  PHW 107.79 | PHW saves over P0 +50.46 [+40.02, +61.69], over PG +20.63 [+4.48, +34.49], over PGW +15.86 [+1.98, +26.38], over PH -6.52 [-29.56, +7.31] | same choice in both halves 0.25, among heads chosen in either 0.15
+3 bit: P0 58.95  PG 54.24  PGW 54.02  PH 38.79  PHW 38.73 | PHW saves over P0 +20.22 [+13.07, +31.36], over PG +15.51 [+11.65, +19.44], over PGW +15.29 [+10.38, +21.60], over PH +0.06 [-2.96, +2.08] | same choice in both halves 0.32, among heads chosen in either 0.11
+every head at the same x, damage by width (rows) and x [-0.1, -0.05, -0.03, -0.01, -0.003, -0.001, 0.0, 0.001, 0.003, 0.01, 0.03]
+[[1.09470000e+02 1.09360000e+02 1.11590000e+02 1.22940000e+02
+  1.34120000e+02 1.44740000e+02 1.58260000e+02 1.57500000e+02
+  1.67430000e+02 2.76270000e+02 2.59594000e+03]
+ [9.73700000e+01 7.83600000e+01 6.54200000e+01 5.04200000e+01
+  4.85200000e+01 4.95200000e+01 5.89500000e+01 1.22790000e+02
+  5.18159500e+04 2.63746374e+08 3.68133788e+08]]

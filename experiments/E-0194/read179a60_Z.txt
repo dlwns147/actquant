@@ -1,0 +1,7 @@
+STEP 179, cap .60 of the memory with nothing lowered, N4, 200 items x 2 seeds
+R ours                 right 97.2 | not ended 2.8 (full memory 0.0, at the target length 2.8) | right among ended 100.0 of 389 | mean tokens 2303 | maths 100.0 (not ended 0.0) | puzzles 96.9 (not ended 3.1) | seeds 98.0 / 96.5 | end rule 0
+Z ours, nothing added  right 73.5 | not ended 26.5 (full memory 0.0, at the target length 26.5) | right among ended 100.0 of 294 | mean tokens 3632 | maths 70.0 (not ended 30.0) | puzzles 74.0 (not ended 26.0) | seeds 76.0 / 71.0 | end rule 0
+PM-KVQ, state 8 bit    right 87.5 | not ended 12.5 (full memory 12.5, at the target length 0.0) | right among ended 100.0 of 350 | mean tokens 2550 | maths 92.0 (not ended 8.0) | puzzles 86.9 (not ended 13.1) | seeds 85.5 / 89.5 | end rule 0
+R - Z ours, nothing added right +23.8 [18.4, 29.1] simultaneous | not ended -23.8 [-28.5, -19.2] | full +0.0 [0.0, 0.0] | tokens -1329.2 [-1463.4, -1191.0] | maths +30.0 [17.5, 43.2] | puzzles +22.9 [17.9, 28.0] | texts both ended 287: right 100.0 against 100.0 | right in one arm only 102 / 7
+R - PM-KVQ, state 8 bit  right +9.8 [6.0, 13.5] simultaneous | not ended -9.8 [-13.0, -6.5] | full -12.5 [-16.0, -9.2] | tokens -247.8 [-339.9, -151.4] | maths +8.0 [1.7, 15.8] | puzzles +10.0 [6.5, 13.7] | texts both ended 342: right 100.0 against 100.0 | right in one arm only 47 / 8
+one length or a pair of arms: told beside, no word

@@ -1,0 +1,45 @@
+QUEUED gs14 1798406218
+START 1798406667
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j166] codec quad + RSR + constants U8a, U8a while the extra loss is on (heads that differ 0); extra loss A2F: 187 heads, sum -8.21 a row, off at a row's own </think>
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[w179] row 2 s2m307163_79m02: memory full, ends with 639 cached tokens; ledger 21184608 of 21184608, the next block does not fit
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.819, 13103 tokens, 136 tokens/s; prompts of refills 4 s
+[j166] writes under the extra loss and under U8a: 13087, as counted in the graph in all 24 layers: True; rows whose thinking ended 0 of 16; matrix read = stored x (1 + x) in 3308 samples (largest difference 3.6e-04, smallest slope 0.9450), = stored in 0 without
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 12932 V tokens left it one by one; 916 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9953; rows ended by full memory 1 of 16
+[w179] memory: torch peak from the decode slice on 11.52 GiB | ledger: largest row 26493024 B, the 8 largest rows together 0.20 GiB | not packed: KV values lie in BF16 arenas of 0.50 GiB, engine 3-bit arena (unused) 0.10, ring of 256 0.06
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 102 times; ALL CHECKS PASS
+[mk179] s179m.jsonl: bytes and widths = the formula at all 13087 row-tokens, never over the cap; 1 of 16 rows ended by full memory, each at the last token that fits: PASS
+s179m SMOKE PASS
+part s179m rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+Terminated
+[refill] joint184: 200 rows, 50 slots, order longest original first
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[j166] codec quad + RSR + constants U8a, U8a while the extra loss is on (heads that differ 0); extra loss A2F: 187 heads, sum -8.21 a row, off at a row's own </think>
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:14,  5.72it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:03, 113.28it/s]Loading weights:  11%|█         | 45/426 [00:00<00:02, 136.93it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:02, 155.39it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 169.05it/s]Loading weights:  25%|██▌       | 107/426 [00:00<00:01, 165.84it/s]Loading weights:  31%|███       | 131/426 [00:00<00:01, 187.55it/s]Loading weights:  35%|███▌      | 151/426
+[br190] table /SSD/actquant_rloop/E-0190/out/basis_all/rsr_table_all.npz: 24 histories, 6.8 MiB shared by all rows, lam 32.0
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[j107] second arena: BF16, 6144 tokens a row, 9.4 GiB (true bytes are in the ledger)
+[br185] rows 200 MF 50 Tmax 6144 per_row 109 MiB free 24.9 GiB need 5.3 GiB hook False
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+q179a60M0 FAIL
+part q179a60M0 rc 1
+EXIT 1 1798406807

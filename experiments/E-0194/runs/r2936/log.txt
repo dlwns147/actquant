@@ -1,0 +1,45 @@
+QUEUED gs14 1798405864
+START 1798405874
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] row 43 fz194484_79a50U2e: memory full, ends with 5887 cached tokens; ledger 34275328 of 34660400, the next block does not fit
+[refill] 147 rows in 50 slots: 11928 steps, occupancy 0.693, 413216 tokens, 340 tokens/s; prompts of refills 36 s
+[br185] done {"wall": 1216.3327713012695, "steps": 11928, "rows": 147, "MF": 50, "Tmax": 6144, "gpu": "NVIDIA L40S", "peak_gib": 24.91239595413208, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 11927}, "hook": false}
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 412374 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 27 of 147
+[p163] BF16 store, 147 rows x 6144 tokens: allocated before the slice 19.01, peak from there on 24.91 GiB (model load 21.68)
+[w179] memory: torch peak from the decode slice on 24.91 GiB | ledger: largest row 34275328 B, the 50 largest rows together 1.45 GiB | not packed: KV values lie in BF16 arenas of 9.38 GiB, engine 3-bit arena (unused) 1.90, ring of 256 0.39
+[j166u] {'b': 2, 'kv': 2, 'ef': 0}: state 3538944 B, levels of the stored state counted 48 times
+[cmp191] HX1017_u2: head-writes 0; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[j107] SPs: rows 147, largest ledger 34275328 B (budget 31121456 to 34660400; largest share 0.9889), first 2-bit block 707 [128, 839], 2-bit blocks at the end 23 [10, 45] of 23 [10, 45]
+[j107] check w179 prompt K: stored = its codes, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check w179 prompt V: stored = its codes, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 170 times; FAIL (output written), 4: [('stored blocks', 37, 32, 32), ('state levels', 23, 128), ('state levels', 23, 128), ('state levels', 23, 128)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179w.py", line 7, in <module>
+    exec(compile(_t,_g,'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179.py", line 10, in <module>
+    exec(compile(_q,_f,'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 245, in <module>
+    _t,__file__=text(RF.driver);__name__='refill162_driver';exec(compile(_t,f'refill162c({RF.driver}.py)','exec'),globals());setup(globals());main()
+                                                                                                                                              ^^^^^^
+  File "refill162c(joint179u.py)", line 303, in main
+  File "refill162c(joint179u.py)", line 292, in finish
+AssertionError
+[d170] DM 1 joins {"rows": 147, "layers_checked": 3528} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+e179a50U FAIL
+part e179a50U rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)

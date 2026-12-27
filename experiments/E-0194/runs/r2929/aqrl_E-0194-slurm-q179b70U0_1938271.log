@@ -1,0 +1,7 @@
+slurmstepd-n101: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n101: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-72ce7026-0a71-9e7c-bed3-db91ea4df0ef)
+slurmstepd-n101: error: *** JOB 1938271 ON n101 CANCELLED AT 2026-12-28T06:21:13 ***
+kjob: the command ended with 143 (stopped: cancelled or out of time)
+kjob: nothing in $KIT_OUT

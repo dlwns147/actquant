@@ -1,0 +1,32 @@
+slurmstepd-n99: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n99: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-4aa10068-2114-ebb3-ac7e-f6b503d54e8e)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint187.py)", line 432, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 223, in main185
+    MF=BR.EF.MF;assert MF==RF.MF;model,tok,rt,wck=BR.lib97.load();att=BR.H.Engine(model).att;label,kv_pick,state,entry=BR.G98.resolve('K3P');eng,ctx=BR.EI.build(model,tok,att,label,kv_pick,state,graph=not a.no_graph);TE=tok.convert_tokens_to_ids('</think>');smp=BR.ET.Sampler('prod');Tmax=((end()+16+1023)//1024)*1024
+                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill162c(joint187.py)", line 331, in build
+  File "state179(state159b.py)", line 59, in build
+  File "state179(state159b.py)", line 55, in build_mid
+  File "state179(state159b.py)", line 50, in pplan
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0194/V178w6.pt'
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k183] launched by python: {'fused': 0, 'fused_row': 0, 'old': 0, 'f32': 0, 'launches': 0, 'direct': 0, 'loss_in_kernel': 1}
+q179b50Y1 FAIL
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT
