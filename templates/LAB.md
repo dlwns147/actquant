@@ -23,8 +23,8 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   on record is not run again; where the charter's acceptance is not a win (a proof, a bound, an explanation), that is the end point.
 - How far the search may go is the user's (CHARTER.md `Search for problems`). No answer of theirs written there: ask them once (inside the goal / adjacent areas / anywhere) and write it; until then inside the goal.
   Where the user chooses the topic, the choice waits for them, the first useful measurement does not (user 12-26): for the one or two strongest candidates you put before them, after the usual comparison with
-  published work and within the usual number of open investigations, open one for the measurement alone (`lab.py new ... --budget 2`: at most 2 GPU-h each, `--hours` to match) and run the cheapest test of the candidate's
-  weakest side that could change the choice, on code that exists. The number goes to the user with the candidate, and that investigation closes. No test fits, or the answer is on record: say so instead. Nothing more is
+  published work and within the usual number of open investigations, open one for the measurement alone (`lab.py new ... --budget 3`: about 3 GPU-h each, `--hours` to match) and run the cheapest test of the candidate's
+  weakest side that could change the choice, on code that exists. A run that a fault made void is repaired and repeated once without asking, the total raised by what that takes (`lab.py budget`, with why); a loss, or another setting, is no fault. The number goes to the user with the candidate, and that investigation closes. No test fits, or the answer is on record: say so instead. Nothing more is
   built or run on a topic they have not chosen, and what they say against running holds.
 - Keep questions in flight: get to a measured number fast, on the goal's own measure and code that exists, before building anything large. The first
   runs may only measure: the strongest methods tuned, or a grid of conditions with the raw outputs read; say in the plan what ends the tuning. Run independent conditions at once wherever compatible GPUs and
@@ -67,7 +67,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   Where the two are not both `GO` you weigh both and decide: `lab.py prior E-NNNN kN --decide "<take the published one / change the claim / set it aside / go on for the loss that
   remains, and why>"`; a difference from the published work is not a reason, the loss that remains is. Ask the user only what is theirs: a change of the goal, the scope or a
   direction they gave. What you recommend to the user names the loss with its source ("size unknown" when unmeasured), the closest work, and both verdicts; when nothing holds, say so.
-- Write experiments/E-NNNN/plan.md: question, what is on record already that bears on it (run or paper) and what is left for a test to decide, what is measured first and against what, what each result changes, budget. Before a step changes the question, the comparison or its reading, update what changes there, with the run or paper it rests on: the partner's next answer reads what changed. The first `lab.py run` with a GPU hands it to
+- Write experiments/E-NNNN/plan.md: question, what is on record already that bears on it (run or paper) and what is left for a test to decide, what is measured first and against what, what each result changes, budget. Each new comparison names the row of RESEARCH.md `Compare against` it is to move and the number expected (nothing measured yet: the range, and where the choice would change). Before a step changes the question, the comparison or its reading, update what changes there, with the run or paper it rests on: the partner's next answer reads what changed. The first `lab.py run` with a GPU hands it to
   the partner and asks you to run again after its answer (about 2 minutes; go on with independent work). No idea is needed to start measuring.
 - Ideas come from `lab.py ideas E-NNNN` (user 12-21), when a loss, a failure or a cause is in hand, or earlier when you want them: blind authors on the angles of
   prompts/idea_angles.md. Write experiments/E-NNNN/facts.md first (the strongest methods with our numbers, the measured loss, raw failures): they start from it. The first round
@@ -114,13 +114,13 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 Only when the user gives a direction of work to a second window or tab opened at the same folder; otherwise one session has the whole project. That session
 takes it as a track before anything else: `python3 scripts/lab.py track take <name> "<what it covers>" [E-NNNN ...]`; every other session is or follows the lead.
 - The track's session owns its investigations like any researcher (those named, and each `lab.py new` it runs) and gets their news. It writes in their folders and in
-  process/goal_sources.md (the user's words to it), and nothing else of the project: not RESEARCH.md, CHARTER.md, the review answers, shared code (a copy in its investigation's
+  process/goal_sources.md (the user's words to it), and nothing else of the project: not RESEARCH.md (a number that changes its table is told to the lead), CHARTER.md, the review answers, shared code (a copy in its investigation's
   code/ instead) or git (the hourly check commits). What changes the project's picture (a checked result, a close, a change of course, a finding the other side could use) it says
   once: `lab.py tell lead "<text>"`; what the user tells it that reaches beyond the track, at once.
 - The lead has everything else, the 6-hour reviews too: a review's part about the track goes there with `lab.py tell <name> "<text>"`, as do the user's words that change the
   common goal, the GPUs or the shared code. It keeps the track in RESEARCH.md Now (`lab.py status`) and never continues its research, not when the track has no session either.
 - While the lead has no session (its window closed for an hour), the oldest track with one stands in: reviews, checks and kit steps reach it by themselves, and it answers them (`choose`, `close`, a line in those notebooks) and
-  keeps RESEARCH.md Now; what a review asks of its own work it does, the lead's research waits. A lead that opens again has all of it back.
+  keeps RESEARCH.md; what a review asks of its own work it does, the lead's research waits. A lead that opens again has all of it back.
 - `TOLD` is such a word from the other session: weigh it, act on it, no reply unless it asks. GPUs are shared by what the user said about them.
 - A window opened again with the same conversation, and one after /clear, still has its track (what ended meanwhile is read from the records); a new conversation takes it again (`lab.py track take <name>`). When the user ends the
   track: `lab.py track drop <name>`, and its investigations are the lead's.
@@ -131,12 +131,13 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   the same in one line each. After a start or a compaction with no "# Resume" above: `bash hooks/session-start.sh . --all` (every record whole: Now, each
   investigation's last notebook lines, directives with the user's rejections, open jobs, the goal and process/memory.md); act from
   those, read an investigation's whole log.md before changing its course, and never rebuild state from code or logs.
-- RESEARCH.md Now: Goal status (the charter criterion, met / not, the best checked result against the reference), Investigations
-  (id, question, where it stands), Running, Next, Results (checked findings with their level). Keep it current at every turn end; commit
+- RESEARCH.md opens with `Compare against`, one table per goal: the ideal version, the strongest published method, the simplest remedy, our best, and our choice against each simpler one, each number with its
+  setting and run. A row is rewritten when a better or corrected number arrives, before the next comparison is designed. Then Now, the present only: Goal status (the charter criterion, met / not, our best against the row that counts),
+  Reply owed, Investigations (id, question, where it stands), Running, Next, Results (checked findings that hold, with their level). A dated result goes to the notebook and `lab.py result`, never to Now. Keep both current at every turn end; commit
   and push the records (`git add -A && git commit -m ... && git push`).
 - While runs, calls or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's lead, process/owner.json, until it is closed; a track's to its own; hooks/status-hook.py):
-  `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it and take the next step), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+  `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it and take the next step; runs launched within a minute of each other speak once, when the last has ended, a failure at once, and at the latest the hourly check says what is done), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for; `IDLE GPUs <host>`: cards of ours empty for an hour beside the work that runs: start what is ready, or write what keeps them free), `GPU WAIT` (a run 6 h in line for a card), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
   for an hour: look inside; end it, or let it go on if it is at work without them), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then

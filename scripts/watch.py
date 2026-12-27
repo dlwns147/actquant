@@ -448,10 +448,10 @@ def reconcile():
         with open(f, "a") as fh:
             fh.write(json.dumps(line) + "\n")
         wrote.append(f"{line['exp']} {line['run_id']} -> {line['status']} rc={line.get('rc')} ({line['from']})")
-        if line.get("status") != "unknown" or line.get("slurm"):           # said at once to the owning session (hooks/status-hook.py)
-            sys.path.insert(0, str(Path(__file__).resolve().parent))
-            import lab
-            lab.news(lab.ended_text(line))
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import lab
+        for ln in lab.end_news(line["run_id"]):          # said at once to the owning session (hooks/status-hook.py); runs launched together: with the last of them
+            lab.news(ln)
     runs = open_runs()      # every experiment: one with an outcomes row (a probe result) still has runs to close (261217-1040)
     ids = {}
     for exp, rid, x, f in runs:

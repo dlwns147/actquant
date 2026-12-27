@@ -921,6 +921,8 @@ def status(resume: bool = False) -> int:
         if resume:                                     # after a compaction: where the researcher stood, from the notebook itself
             for ln in [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")][-4:]:
                 print(f"  {ln}")
+            if res := jsonl(d / "results.jsonl")[-5:]:
+                print("  Last results (the partner may not have read them; all: results.jsonl):\n" + "\n".join(f"  * {x.get('t')} {x.get('run') or ''} {x.get('result')}" for x in res))
         shown += 1
     if not shown:
         print("no open investigation: `lab.py new \"<question>\" --goal \"<charter sentence>\" --budget <GPU-h>`")
@@ -1073,15 +1075,83 @@ def ended_text(x: dict) -> str:
             f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'it was withdrawn before it started: nothing ran, 0 GPU-h' if x.get('status') == 'cancelled' else 'read its result and take the next step'}")
 
 
+GROUP_S, GROUP_SINCE = 60, os.environ.get("KIT_GROUP_SINCE", "2026-12-27T18:00:00")      # runs launched before it are told one by one
+
+
+def groups(rows: list) -> list:
+    """The runs of an investigation that were launched together, from its jobs.jsonl in the order written: each within GROUP_S seconds of the one before, while one of
+    them was open (all ended = closed: what comes after is another group). [{"runs": [ids], "ends": [end rows]}]; one run alone is a group of one."""
+    out, of, last = [], {}, 0.0
+    for x in rows:
+        r = x.get("run_id")
+        if x.get("event") == "launch":
+            try:
+                t = time.mktime(time.strptime(x.get("launched") or "", "%Y-%m-%dT%H:%M:%S"))
+            except ValueError:
+                t = 0.0
+            g = out[-1] if out else None
+            if not (g and t and str(x["launched"]) >= GROUP_SINCE and 0 <= t - last <= GROUP_S and g["since"] and len(g["ends"]) < len(g["runs"])):
+                g = {"runs": [], "ends": [], "since": str(x.get("launched") or "") >= GROUP_SINCE}
+                out.append(g)
+            g["runs"].append(r)
+            of[r], last = g, t
+        elif x.get("event") == "end":
+            g = of.get(r)
+            if g is None:                                # a hand-written or older row
+                g = of[r] = {"runs": [r], "ends": [], "since": False}
+                out.insert(0, g)
+            g["ends"] = [y for y in g["ends"] if y["run_id"] != r] + [x]
+    return out
+
+
+def short(ids: list) -> str:
+    """r3-r6, r9: every number is in it."""
+    ns, out = sorted(int(i.rsplit("-r", 1)[1]) for i in ids), []
+    for n in ns:
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ", ".join(f"r{a}" if a == b else f"r{a}-r{b}" for a, b in out)
+
+
+def group_ends(g: dict, hourly: bool = False) -> list:
+    """[(when, ENDED line)] of a group, the same from the end row at once and from the hourly check. Alone: its end. Together: a run that did not end well at once,
+    the others in one line with the last end (actquant 12-26: 768 runs in a day woke the researcher 349 times; so about 170). `hourly`: what is done of a group still open, so nothing is held over an hour."""
+    ends, at = g["ends"], lambda x: float(x.get("end") or 0)
+    said = [x for x in ends if x.get("status") != "unknown" or x.get("slurm")]
+    if len(g["runs"]) == 1:
+        return [(at(x), ended_text(x)) for x in said]
+    whole = len(ends) == len(g["runs"])
+    out = [(at(x), ended_text(x)) for x in said if x.get("status") != "done" and not (whole and x is ends[-1])]
+    done = [x["run_id"] for x in ends if x.get("status") == "done"]
+    if not (whole or hourly and done):
+        return out
+    t = max(at(x) for x in ends if whole or x.get("status") == "done")
+    e, _, k = g["runs"][-1].rpartition("-r")
+    by = {}
+    for x in ends:
+        by.setdefault("done" if x.get("status") == "done" else f"{x.get('status')} rc={x.get('rc')}", []).append(x["run_id"])
+    text = f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(t))} {e} {len(g['runs'])} runs launched together ({short(g['runs'])})"
+    text += (", all ended: " + "; ".join(f"{s} {short(i)}" for s, i in by.items()) + ": read their results together and take the next step") if whole else \
+        f", done so far: {short(done)}; the others are still open, one line comes when the last has ended"
+    return out + [(t, text)]
+
+
+def end_news(rid: str) -> list:
+    """What the end row just written says to the session."""
+    d = Path("experiments") / rid.rpartition("-r")[0]
+    g = next((g for g in groups(jsonl(d / "jobs.jsonl")) if rid in g["runs"]), None)
+    if not g:
+        return []
+    lines = [ln for _, ln in group_ends(g)]
+    return lines[-1:] if len(g["ends"]) == len(g["runs"]) else [ln for ln in lines if f" {rid} " in ln]
+
+
 def recent_ends(hours: float = 3) -> list:
-    """ENDED lines of the runs whose end row is younger than `hours` (end rows are the durable record: a line lost between the row
+    """The ENDED lines younger than `hours`, from the end rows (the durable record: a line lost between the row
     and the news comes back at the next hourly check). A submit-only wrapper's end is no run end."""
-    out = []
-    for f in Path("experiments").glob("E-*/jobs.jsonl"):
-        for x in jsonl(f):
-            if x.get("event") == "end" and (x.get("status") != "unknown" or x.get("slurm")) and time.time() - float(x.get("end") or 0) < hours * 3600:
-                out.append(ended_text(x))
-    return sorted(out)
+    return sorted(ln for f in Path("experiments").glob("E-*/jobs.jsonl") for g in groups(jsonl(f)) for t, ln in group_ends(g, True) if time.time() - t < hours * 3600)
 
 
 def idle_gpus() -> list:

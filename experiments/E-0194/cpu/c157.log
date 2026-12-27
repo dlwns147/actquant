@@ -1,0 +1,4 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+Row = the formulas at every token, cases {'JK': 72, 'R': 90, 'JC': 90, 'JL': 72, 'JI': 72, 'JS': 72, 'K': 90, 'S': 90} PASS
+slurmstepd-n6: error: *** JOB 1931301 ON n6 CANCELLED AT 2026-12-27T15:56:00 ***

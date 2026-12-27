@@ -1,0 +1,90 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+W1227 07:09:28.292000 93 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] - s157 18 rows: checks of the driver, its install and the records' PASS
+W1227 07:11:54.857000 165 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] - j157_0 64 rows: checks of the driver, its install and the records' PASS
+W1227 07:12:02.662000 179 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] joint144.py s157k 18 rows: checks of the driver, its install and the records' PASS
+W1227 07:12:10.435000 193 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] joint148.py s157i 18 rows: checks of the driver, its install and the records' PASS
+W1227 07:12:18.418000 207 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] joint152.py s157l 18 rows: checks of the driver, its install and the records' PASS
+W1227 07:12:26.383000 221 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants HX1017_u2: heads with a correction 762 of 768, kap 0.5, tau 0.05
+[cpu dry] joint138.py s157s 18 rows: checks of the driver, its install and the records' PASS
+W1227 07:12:34.295000 235 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] ref144.py s157c 18 rows: checks of the driver, its install and the records' PASS
+W1227 07:12:41.977000 251 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[br190] table /SSD/actquant_rloop/E-0190/out/basis_all/rsr_table_all.npz: 24 histories, 6.8 MiB shared by all rows, lam 32.0
+[sw194] plan B: 6.67 MiB per row beside A; heads narrower / same / wider in B [750, 18, 0]; copy False
+[j107] second arena: BF16, 2048 tokens a row, 0.6 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br190] row 0: rsr from token 1
+[br190] row 1: rsr from token 1
+[br190] row 2: rsr from token 1
+[br190] row 3: rsr from token 1
+[br190] row 4: rsr from token 1
+[br190] row 5: rsr from token 1
+[br190] row 6: rsr from token 1
+[br190] row 7: rsr from token 1
+[br190] row 8: rsr from token 1
+[sw194] row 4: plan B from token 327, phase 327, error median 0.14728 max 0.19325, 3.30 s
+[j107] row 4 n011_JI: state converted at 384 tokens, KV blocks at 4 / 3 / 2 bit [0, 2, 0], ledger 17090400, relative squared error median 0.14728 max 0.19325
+[sw194] row 5: plan B from token 327, phase 327, error median 0.14728 max 0.19325, 3.25 s
+[j107] row 5 n011_JS: state converted at 384 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 17614688, relative squared error median 0.14728 max 0.19325
+[sw194] row 0: plan B from token 455, phase 455, error median 0.14713 max 0.19073, 3.14 s
+[j107] row 0 n011_JK: state converted at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.14713 max 0.19073
+[sw194] row 3: plan B from token 583, phase 583, error median 0.14728 max 0.19330, 3.16 s
+[j107] row 3 n011_JL: state converted at 640 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 4], ledger 17778528, relative squared error median 0.14728 max 0.19330
+/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py:84: RuntimeWarning: invalid value encountered in divide
+  if i.any(): print(f'[br190] {n}: {i.sum()} rows, {w[i].sum()} writes, codes changed {(st[i][..., 0].sum((1, 2)) / (w[i] * st.shape[1] * st.shape[2])).mean():.4f}, error energy x {st[i][..., 2].sum() / max(st[i][..., 1].sum(), 1e-30):.3f}', flush=True)
+[br190] rsr: 9 rows, 6921 writes, codes changed nan, error energy x 0.000
+[r157] 1 texts, 9 rows, 1743 steps; mean KL x 1,000 by arm {'JK': 15.912, 'R': 0.0, 'JC': 3.628, 'JL': 24.653, 'JI': 16.343, 'JS': 10.032, 'K': 10.718, 'S': 42.356, 'R2': 0.0} ; records complete
+[cmp191] U8h: head-writes 5315328; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[two139u] rows LzU 7, converted 4, LzO 2; writes in the 8-bit store 6921, in the end plan's 8766, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 2097152 values
+[two139u] re-encode into 2 bit, from wider: 421 heads x 4 rows, relative squared error median 0.15567 p99 0.17884 max 0.19330
+[two139u] re-encode into 3 bit, from wider: 163 heads x 4 rows, relative squared error median 0.05337 p99 0.07437 max 0.07876
+[two139u] re-encode into 4 bit, from wider: 98 heads x 4 rows, relative squared error median 0.01066 p99 0.01262 max 0.01302
+[two139u] re-encode into 6 bit, from wider: 68 heads x 4 rows, relative squared error median 0.00057 p99 0.00066 max 0.00066
+[two139u] re-encode into 8 bit, same width: 18 heads x 4 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 0 of 3072
+[j107] HjK: rows 1, largest ledger 24758112 B (budget 24781896 to 24781896; largest share 0.9990), first 2-bit block 1664 [1664, 1664], 2-bit blocks at the end 7 [7, 7] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 1 rows, at 512 [512, 512] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 384 [384, 384], 1664 [1664, 1664], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 6 [6, 6] / 7 [7, 7], relative squared error and slope of each lowering {('K', 3): (0.02163, 0.9956), ('V', 3): (0.06325, 0.9846), ('K', 2): (0.17235, 1.0), ('V', 2): (0.28854, 1.0)}
+[j107] HkR: rows 2, largest ledger 37470304 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 13 [13, 13] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] HkC: rows 1, largest ledger 24758112 B (budget 24781896 to 24781896; largest share 0.9990), first 2-bit block 1664 [1664, 1664], 2-bit blocks at the end 7 [7, 7] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 1280 [1280, 1280], 1664 [1664, 1664], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 6 [6, 6] / 7 [7, 7], relative squared error and slope of each lowering {('K', 3): (0.02182, 0.9947), ('V', 3): (0.06259, 0.9856), ('K', 2): (0.17171, 1.0), ('V', 2): (0.28963, 1.0)}
+[j107] HjL: rows 1, largest ledger 24780896 B (budget 24781896 to 24781896; largest share 1.0000), first 2-bit block 512 [512, 512], 2-bit blocks at the end 7 [7, 7] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 1 rows, at 640 [640, 640] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 384 [384, 384], 512 [512, 512], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 6 [6, 6] / 7 [7, 7], relative squared error and slope of each lowering {('K', 3): (0.02163, 0.9956), ('V', 3): (0.06325, 0.9846), ('K', 2): (0.17235, 1.0), ('V', 2): (0.28854, 1.0)}
+[j107] HjI: rows 1, largest ledger 24758112 B (budget 24781896 to 24781896; largest share 0.9990), first 2-bit block 1664 [1664, 1664], 2-bit blocks at the end 7 [7, 7] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 1 rows, at 384 [384, 384] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 384 [384, 384], 1664 [1664, 1664], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 6 [6, 6] / 7 [7, 7], relative squared error and slope of each lowering {('K', 3): (0.02163, 0.9956), ('V', 3): (0.06325, 0.9846), ('K', 2): (0.17235, 1.0), ('V', 2): (0.28854, 1.0)}
+[j107] HjS: rows 1, largest ledger 24758112 B (budget 24781896 to 24781896; largest share 0.9990), first 2-bit block 1664 [1664, 1664], 2-bit blocks at the end 7 [7, 7] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 1 rows, at 384 [384, 384] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 1280 [1280, 1280], 1664 [1664, 1664], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 6 [6, 6] / 7 [7, 7], relative squared error and slope of each lowering {('K', 3): (0.02182, 0.9947), ('V', 3): (0.06259, 0.9856), ('K', 2): (0.17171, 1.0), ('V', 2): (0.28963, 1.0)}
+[j107] HKs: rows 1, largest ledger 24758112 B (budget 24781896 to 24781896; largest share 0.9990), first 2-bit block 1664 [1664, 1664], 2-bit blocks at the end 7 [7, 7] of 13 [13, 13]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 1280 [1280, 1280], 1664 [1664, 1664], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 6 [6, 6] / 7 [7, 7], relative squared error and slope of each lowering {('K', 3): (0.02182, 0.9947), ('V', 3): (0.06259, 0.9856), ('K', 2): (0.17171, 1.0), ('V', 2): (0.28963, 1.0)}
+[j107] SPs: rows 1, largest ledger 23160672 B (budget 24781896 to 24781896; largest share 0.9346), first 2-bit block 256 [256, 256], 2-bit blocks at the end 13 [13, 13] of 13 [13, 13]
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 42 times, largest relative error 3.82e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 42 times, largest relative error 3.63e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 42 times, largest relative error 4.16e-01, bit for bit 42
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 42 times, largest relative error 5.39e-01, bit for bit 42
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 39 times, largest relative error 1.49e-01, bit for bit 39
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 39 times, largest relative error 2.55e-01, bit for bit 39
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 312 times, largest relative error 1.86e-01, bit for bit 312
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 520 times, largest relative error 8.66e-02, bit for bit 520
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 312 times, largest relative error 3.16e-01, bit for bit 312
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 520 times, largest relative error 1.47e-01, bit for bit 520
+[j107] check HK stored K before a lowering = what was written last: 81 times, largest relative error 0.00e+00, bit for bit 81
+[j107] check HK stored V before a lowering = what was written last: 81 times, largest relative error 0.00e+00, bit for bit 81
+[j107] check window K: error of the code against the exact block: 13 times, largest relative error 4.19e-01
+[j107] check window K: stored = kvarn.signed of the exact block: 13 times, largest relative error 0.00e+00, bit for bit 13
+[j107] check window V: error of the code against the exact block: 13 times, largest relative error 5.46e-01
+[j107] check window V: stored = kvarn.signed of the exact block: 13 times, largest relative error 0.00e+00, bit for bit 13
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 117 times; ALL CHECKS PASS
+[cpu] run: (15687, 7576600)
+[cpu] prompt codes of both plans = their own encode; conversions 4 from the 8-bit codes alone (exact slab NaN), queue kept; ALL PASS
+[cpu] KL and first choice: R2 = R exactly; schedules leave R at position {'JK': [384], 'R': [-1], 'JC': [1280], 'JL': [384], 'JI': [384], 'JS': [384], 'K': [56], 'S': [56], 'R2': [-1]} as the formulas say
+[cpu] stored codes: R2 = R; JC state = R, KV = K; JI KV = JK; every schedule = R up to its own first lowering, state and KV each; ALL PASS
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+glue exit 0
