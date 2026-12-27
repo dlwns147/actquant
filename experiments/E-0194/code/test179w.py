@@ -15,6 +15,7 @@ _me=__name__;__name__='test179_part';_file=__file__;exec(compile(_q,F1,'exec'),g
 import numpy as np;_load=load
 MID=[[f'V178w{w}',f'V178cw{w}'] for w in(6,4,3,2)];HC={};ENC=[0,0,{}]
 def HEADS(S,W_,lay,st,r,name,MD):
+    if W_ is None: return      # static state: one store, its crc is in DIG
     P=[(lay,st),(W_.L,W_.d)]+([(m.L,m.d) for m in S.X.M] if MD else []);o=[]
     if MD and os.environ.get('T179W_OLD'): assert not any(m.d[q][k].any() for m in S.X.M for q in m.d for k in('codes','aux','qp','qv')),'a new store is not empty'
     for q in range(24):
@@ -34,10 +35,12 @@ def load(S):
         for x in hs: q,h=divmod(x,32);Q.setdefault(q,[]).append(h)
         X0={q:S9_.own_mat(S9_.stores(st),r,q,t) for q in Q};o=f(eng,sl,r,gr,n,*a);Z=S9_.stores(st)
         for q,hh in Q.items():
-            L=Z[1 if w is None else 2+S9_.X.wid.index(w)];L,d_=L[0][q],L[1][q];wt=torch.as_tensor(np.asarray(pw[q][1])).float()
+            L=Z[1 if w is None else 2+S9_.X.wid.index(w)];L,d_=L[0][q],L[1][q];wt=torch.as_tensor(np.asarray(pw[q][1])).float();FC={}      # one coding of the layer a width, not one a head
             for h in hh:
                 b,c,ao,nb,na=L.heads[h];assert w is None or b==w;keep=dict(S9_.d170.CUR);S9_.d170.CUR.update(layer=q,t=t)
-                try: _,z,rf,cc,_=SC.fit_codes(X0[q][None],torch.full((32,),b),wt,32,None);z,rf,cc=(v[:,h:h+1] for v in(z,rf,cc))      # the layer at this one width, all 32 at once: the 2-bit phases go by the head's place in the layer
+                try:
+                    if b not in FC: FC[b]=SC.fit_codes(X0[q][None],torch.full((32,),b),wt,32,None)[1:4]
+                    z,rf,cc=FC[b];z,rf,cc=(v[:,h:h+1] for v in(z,rf,cc))      # the layer at this one width, all 32 at once: the 2-bit phases go by the head's place in the layer
                 finally: S9_.d170.CUR.clear();S9_.d170.CUR.update(keep)
                 u=P.unpack_codes(d_['codes'][r,c:c+nb].reshape(1,128,-1),b).float();u=u*2-3 if b==2 else u-(2**(b-1)-1);s=torch.cat([(rf[0,0][:,::32] if b==2 else rf[0,0][:,:1]).half().reshape(-1),cc[0,0].half().reshape(-1)]);ok=torch.equal(u[0],z[0,0]) and torch.equal(s,d_['aux'][r,ao:ao+na]);ENC[0]+=ok;ENC[1]+=not ok;ENC[2][b]=ENC[2].get(b,0)+1
         return o
@@ -51,7 +54,7 @@ def build():
     for x in C_['rows']:
         for _,e in x['meta']['tab']:
             if 's' in e: g=e.pop('s')[0];e['m']=[[w,q] for w in(6,4,3,2) if (q:=[a for a in g if A2[a]==w])]
-    D=json.loads(json.dumps(S));r=random.Random(5)
+    D=json.loads(json.dumps(S));r=random.Random(5);ends=[]
     for i,x in enumerate(D['rows']):
         cur=[8]*768;p=len(x['prompt_ids'])
         for n,e in x['meta']['tab']:
@@ -60,7 +63,9 @@ def build():
                 c=[w for w in(6,4,3,2) if w<cur[a] and (ok[w][a] or A2[a]==w)]
                 if c: w=c[0] if r.random()<.8 else r.choice(c);mv.setdefault(w,[]).append(a);cur[a]=w
             e['m']=sorted([[w,g] for w,g in mv.items()],reverse=True)
-        if x['meta']['M']<1<<40: x['meta']['M']=1<<40;x['meta']['M']=walkm(x)[511][0]+1000
+        if x['meta']['M']<1<<40:      # a row that must end by full memory: cap over all it held up to 511 and over its prompt before anything goes down (the driver asks for that first); nothing more goes down
+            m=x['meta'];m['tab']=[t for t in m['tab'] if t[0]<512];m['M']=1<<40;w=walkm(x);m['M']=max([w[n][0] for n in w if n<512]+[K.UB+K.WIN+K.kvb(p//128,[4]*64)])+1000;ends=ends+[max(walkm(x))<p+x['n_end']]
+    assert ends==[False,True],ends      # one capped row reaches its limit (its prompt needs more than its later path), one ends by full memory
     return dict(a=old,b=dict(old,**h),c=dict(C_,mf=3,**h),d=dict(D,mf=3,**h),e=dict(D,mf=12,**h))
 def statics():
     S=spec3('s');w=json.load(open(HERE+'/wid179g.json'))['G79a60'];b=96+sum(K.c(v) for v in w)
@@ -92,15 +97,21 @@ def refused():
     assert not o,o;import state179 as Z;Z.W.L={q:type('L',(),dict(bits=K.W2[32*q:32*q+32])) for q in range(24)};Z.menu(dict(cells='cells178.npz',drop=[6],mid=MID));A=np.array(K.W2).reshape(24,32);assert (Z.allowed(6,'')==(A==6)).all() and Z.allowed(4,'').sum()>=(A==4).sum() and not (Z.allowed(4,'')&~(np.load(HERE+'/cells178.npz')['s4'].reshape(24,32)|(A==4))).any()
     print('[test179w] 4: refused up, same width, not served, twice at a token; a dropped width stays at the heads A2 has there: PASS',flush=True)
 def allw():
-    os.makedirs(W,exist_ok=True);fail=0;V=dict(os.environ,OMP_NUM_THREADS='2',MKL_NUM_THREADS='2');V.pop('RF_SAVE',None);[os.remove(f) for f in glob.glob(W+'/*') if os.path.isfile(f)];shutil.rmtree(W+'/keep',ignore_errors=True)
+    os.makedirs(W,exist_ok=True);fail=0;th=str(8//max(2,min(4,len(os.environ.get('T179W_PARTS') or 'four'))));V=dict(os.environ,OMP_NUM_THREADS=th,MKL_NUM_THREADS=th);V.pop('RF_SAVE',None);H=lambda *f:__import__('hashlib').sha256(b''.join(open(HERE+'/'+x,'rb').read() for x in f)).hexdigest();src=H('joint179w.py','state179.py','refill179w.py','joint179f.py','verify179.py')      # a part that is whole and of this code is not run again: a call lasts 15 min at most; start again until ALL PASS
+    if not(os.path.exists(W+'/src') and open(W+'/src').read()==src): [os.remove(f) for f in glob.glob(W+'/*') if os.path.isfile(f)];shutil.rmtree(W+'/keep',ignore_errors=True);open(W+'/src','w').write(src)
     for k,s in {**build(),**statics()}.items(): json.dump(s,open(f'{W}/{k}.json','w'))
     refused()
-    def go(k,sp,want=0,log='',**e): q=subprocess.Popen([sys.executable,'-u',HERE+'/test179w.py','one',k,f'{W}/{sp}.json',f'{W}/{k}.jsonl'],stdout=open(f'{W}/{k}{log}.log','w'),stderr=subprocess.STDOUT,env=dict(V,**e));q.w=(k,log,want);return q
+    done=lambda k:os.path.exists(f'{W}/{k}.jsonl.hc.json')
+    def go(k,sp,want=0,log='',**e):
+        if done(k) or want and os.path.exists(f'{W}/{k}.jsonl.hc0.json'): return
+        q=subprocess.Popen([sys.executable,'-u',HERE+'/test179w.py','one',k,f'{W}/{sp}.json',f'{W}/{k}.jsonl'],stdout=open(f'{W}/{k}{log}.log','w'),stderr=subprocess.STDOUT,env=dict(V,**e));q.w=(k,log,want);return q
     def end(P):
         nonlocal fail
-        for q in P:
+        for q in filter(None,P):
             k,log,want=q.w
             if q.wait()!=want: fail+=1;print('[test179w] FAIL',k,'\n'+'\n'.join(l[:900] for l in open(f'{W}/{k}{log}.log').read().splitlines()[-22:]),flush=True)
+    one=os.environ.get('T179W_PARTS')      # f = the killed half of part f
+    if one: end([go('f','d',9,'0',CPU162_KILL='900',RF_SAVE=W+'/keep') if k=='f' else go(k,k) for k in one]);print('[test179w] parts',one,'FAIL' if fail else 'done');sys.exit(fail)
     end([go('a','a'),go('b','b',T179W_OLD='1'),go('c','c'),go('d','d')]);end([go('e','e'),go('f','d',9,'0',CPU162_KILL='900',RF_SAVE=W+'/keep'),go('g','g'),go('h','h')])
     end([go('f','d',RF_SAVE=W+'/keep')])
     if fail: print('[test179w] FAIL');sys.exit(1)

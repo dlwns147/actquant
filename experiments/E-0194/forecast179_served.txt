@@ -1,0 +1,65 @@
+KV prices {'kv': ['p179h_k1_0-1.npz', 'p179h_k1_1-6.npz', 'p179h_k1_11-16.npz', 'p179h_k1_16-21.npz', 'p179h_k1_21-26.npz', 'p179h_k1_26-32.npz', 'p179h_k1_6-11.npz'], 'kvsign': 1, 'new': True, 'sha': 'faa03ceb927642cb'} | state prices p164h | widths left out none | floor 6998368
+KV a token, sum over units, 4>3, 3>2: [0.001668 0.00893 ]
+
+N4 r 0.60: cap 37.3 MB + prompt; nats a text over the common range | whole own range | tokens held of 5,120, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       1.03 = state  0.20 + KV   0.83 to   4040 |    1.94 |   5120   0.0 | 4.19 2.06  8.82 MB | 1866 2762
+  Q queue, no floor             0.83 = state  0.16 + KV   0.67 to   4040 |    1.63 |   5120   0.0 | 4.08 2.08  8.62 MB | 1866 2311
+  F queue, floor                0.83 = state  0.16 + KV   0.67 to   4040 |    1.63 |   5120   0.0 | 4.08 2.08  8.62 MB | 1866 2311
+  L state last, same menu       2.45 = state  0.00 + KV   2.45 to   4040 |    3.88 |   5120   0.0 | 4.70 2.00  9.56 MB | 4041 4617
+  P PM-KVQ, 8-bit state         7.62 = state  0.00 + KV   7.62 to   4040 |    7.62 |   4040  20.6 | 8.00 2.00 14.60 MB | 5120 5120
+
+N4 r 0.50: cap 31.1 MB + prompt; nats a text over the common range | whole own range | tokens held of 5,120, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       1.01 = state  0.27 + KV   0.74 to   2632 |    5.61 |   4296  15.8 | 3.31 2.00  7.46 MB | 1159 2265
+  Q queue, no floor             0.76 = state  0.20 + KV   0.56 to   2632 |    5.26 |   4424  13.9 | 2.91 2.00  6.87 MB | 1159 1888
+  F queue, floor                0.76 = state  0.20 + KV   0.56 to   2632 |    4.72 |   4296  15.8 | 3.32 2.00  7.46 MB | 1159 1656
+  L state last, same menu       3.36 = state  0.00 + KV   3.36 to   2632 |   10.85 |   4424  13.9 | 2.91 2.00  6.87 MB | 2633 3529
+  P PM-KVQ, 8-bit state         9.82 = state  0.00 + KV   9.82 to   2632 |    9.82 |   2632  64.6 | 8.00 2.00 14.60 MB | 5120 5120
+
+N4 r 0.70: cap 43.6 MB + prompt; nats a text over the common range | whole own range | tokens held of 5,120, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       0.48 = state  0.08 + KV   0.41 to   5120 |    0.48 |   5120   0.0 | 5.21 2.46 10.40 MB | 2567 2984
+  Q queue, no floor             0.40 = state  0.07 + KV   0.33 to   5120 |    0.40 |   5120   0.0 | 4.87 2.51  9.82 MB | 2567 2906
+  F queue, floor                0.40 = state  0.07 + KV   0.33 to   5120 |    0.40 |   5120   0.0 | 4.87 2.51  9.82 MB | 2567 2906
+  L state last, same menu       0.95 = state  0.00 + KV   0.95 to   5120 |    0.95 |   5120   0.0 | 8.00 2.10 14.60 MB | 5120 5120
+  P PM-KVQ, 8-bit state         4.01 = state  0.00 + KV   4.01 to   5120 |    4.01 |   5120   0.0 | 8.00 2.00 14.60 MB | 5120 5120
+
+N8 r 0.60: cap 74.8 MB + prompt; nats a text over the common range | whole own range | tokens held of 12,288, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       1.92 = state  0.14 + KV   1.78 to  12085 |    1.97 |  12288   0.0 | 5.23 2.13 10.44 MB | 6190 7097
+  Q queue, no floor             1.76 = state  0.15 + KV   1.61 to  12085 |    1.81 |  12288   0.0 | 4.87 2.15  9.83 MB | 6190 6676
+  F queue, floor                1.76 = state  0.15 + KV   1.61 to  12085 |    1.81 |  12288   0.0 | 4.87 2.15  9.83 MB | 6190 6676
+  L state last, same menu       2.57 = state  0.00 + KV   2.57 to  12085 |    2.64 |  12288   0.0 | 7.59 2.00 13.96 MB | 12086 12214
+  P PM-KVQ, 8-bit state        10.09 = state  0.00 + KV  10.09 to  12085 |   10.09 |  12085   3.5 | 8.00 2.00 14.60 MB | 12288 12288
+
+N8 r 0.50: cap 62.3 MB + prompt; nats a text over the common range | whole own range | tokens held of 12,288, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       4.51 = state  0.41 + KV   4.10 to   9397 |    7.03 |  11061   8.5 | 3.27 2.00  7.39 MB | 4777 8699
+  Q queue, no floor             4.06 = state  0.38 + KV   3.68 to   9397 |    6.36 |  11061   8.5 | 3.27 2.00  7.39 MB | 4777 6303
+  F queue, floor                4.06 = state  0.38 + KV   3.68 to   9397 |    6.36 |  11061   8.5 | 3.27 2.00  7.39 MB | 4777 6303
+  L state last, same menu       6.52 = state  0.00 + KV   6.52 to   9397 |    9.30 |  11061   8.5 | 3.27 2.00  7.39 MB | 9398 10166
+  P PM-KVQ, 8-bit state        20.23 = state  0.00 + KV  20.23 to   9397 |   20.23 |   9397  21.8 | 8.00 2.00 14.60 MB | 12288 12288
+
+N8 r 0.70: cap 87.2 MB + prompt; nats a text over the common range | whole own range | tokens held of 12,288, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       0.45 = state  0.03 + KV   0.43 to  12288 |    0.45 |  12288   0.0 | 5.87 2.57 11.42 MB | 7630 8040
+  Q queue, no floor             0.42 = state  0.04 + KV   0.38 to  12288 |    0.42 |  12288   0.0 | 5.35 2.60 10.55 MB | 7630 7925
+  F queue, floor                0.42 = state  0.04 + KV   0.38 to  12288 |    0.42 |  12288   0.0 | 5.35 2.60 10.55 MB | 7630 7925
+  L state last, same menu       0.59 = state  0.00 + KV   0.59 to  12288 |    0.59 |  12288   0.0 | 8.00 2.45 14.60 MB | 12288 12288
+  P PM-KVQ, 8-bit state         3.51 = state  0.00 + KV   3.51 to  12288 |    3.51 |  12288   0.0 | 8.00 2.00 14.60 MB | 12288 12288
+
+N16 r 0.60: cap 139.0 MB + prompt; nats a text over the common range | whole own range | tokens held of 24,576, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       1.87 = state  0.06 + KV   1.81 to  24576 |    1.87 |  24576   0.0 | 5.75 2.19 11.24 MB | 13528 14297
+  Q queue, no floor             1.81 = state  0.10 + KV   1.70 to  24576 |    1.81 |  24576   0.0 | 5.25 2.21 10.40 MB | 13528 14247
+  F queue, floor                1.81 = state  0.10 + KV   1.70 to  24576 |    1.81 |  24576   0.0 | 5.25 2.21 10.40 MB | 13528 14247
+  L state last, same menu       2.12 = state  0.00 + KV   2.12 to  24576 |    2.12 |  24576   0.0 | 8.00 2.13 14.60 MB | 24576 24576
+  P PM-KVQ, 8-bit state        10.24 = state  0.00 + KV  10.24 to  24576 |   10.24 |  24576   0.0 | 8.00 2.00 14.60 MB | 24576 24576
+
+N16 r 0.50: cap 115.8 MB + prompt; nats a text over the common range | whole own range | tokens held of 24,576, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       6.54 = state  0.25 + KV   6.29 to  21044 |    7.56 |  22708   3.7 | 3.14 2.00  7.19 MB | 10889 21216
+  Q queue, no floor             6.24 = state  0.31 + KV   5.93 to  21044 |    7.18 |  22708   3.7 | 3.14 2.00  7.20 MB | 10889 16573
+  F queue, floor                6.24 = state  0.31 + KV   5.93 to  21044 |    7.18 |  22708   3.7 | 3.14 2.00  7.20 MB | 10889 16573
+  L state last, same menu       7.63 = state  0.00 + KV   7.63 to  21044 |    8.64 |  22708   3.7 | 3.14 2.00  7.20 MB | 21045 21813
+  P PM-KVQ, 8-bit state        26.25 = state  0.00 + KV  26.25 to  21044 |   26.25 |  21044   7.7 | 8.00 2.00 14.60 MB | 24576 24576
+
+N16 r 0.70: cap 162.1 MB + prompt; nats a text over the common range | whole own range | tokens held of 24,576, texts cut % | at the end: mean code bits of state, KV; state bytes | first, median state step
+  R R: 8 bit > A2 at once       0.39 = state  0.01 + KV   0.38 to  24576 |    0.39 |  24576   0.0 | 6.27 2.63 12.03 MB | 16182 16505
+  Q queue, no floor             0.38 = state  0.03 + KV   0.35 to  24576 |    0.38 |  24576   0.0 | 5.66 2.65 11.04 MB | 16182 16553
+  F queue, floor                0.38 = state  0.03 + KV   0.35 to  24576 |    0.38 |  24576   0.0 | 5.66 2.65 11.04 MB | 16182 16553
+  L state last, same menu       0.44 = state  0.00 + KV   0.44 to  24576 |    0.44 |  24576   0.0 | 8.00 2.58 14.60 MB | 24576 24576
+  P PM-KVQ, 8-bit state         2.98 = state  0.00 + KV   2.98 to  24576 |    2.98 |  24576   0.0 | 8.00 2.00 14.60 MB | 24576 24576

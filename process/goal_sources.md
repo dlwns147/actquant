@@ -337,3 +337,7 @@
 - 2026-12-28 01:45 user: "하..그럼 다시 측정해야 되지 않나? 왜그러는 거지 계속? KIVI 기존 코드에도 rotation 까지 적용한게 있잖아"; "두번쨰 scale 이 큰의미가 있나 애초에 그만큼 비트를 더 먹는건데" -> reading: use the KIVI + rotation code on file for all arms, measure again with it. [for: D1; direction]
 - 2026-12-28 01:49 user: "뭐 어쩌라는거지? 넣으면 좋은건데 빼야하는건가?" -> reading: keep what helps, in all arms alike. [for: D1; direction]
 - 2026-12-28 02:39 user: "그냥 커널 새로 만들어서 빠르게 실험 돌리면 안되나" -> reading: build the packed KV kernel for the new code now and run the experiments on it. [for: D1, D3; direction]
+- 2026-12-28 03:03 user: "기여가 될수 있지 않나? 우리꺼에서 없앤거만 보여주면될거같은데 당장 중요해보이진 않고" -> reading: the write correction may be told as part of our contribution, shown by one ablation (ours without it); low priority [for: D1; direction]
+- 2026-12-28 03:19 user: "패킹 커널을 완료했나? 패킹커널이 되면 배치를 늘려야지 그만큼" -> reading: use the memory the packed store frees for more rows at once, as far as it fits and speeds up [for: D1; how to work]
+- 2026-12-28 03:23 user (on leaving out head x bit choices whose correction fits badly): "하나도 뺴지 않아도 괜찮아 보이는데?" -> reading: try the method without the hand-set limit [for: D1; direction]
+- 2026-12-28 03:38 user: "커널패킹 병목 빨리 해결해봐" (after: the bottleneck is the state write) -> reading: make the state write kernels faster now [for: D1, D3; how to work]

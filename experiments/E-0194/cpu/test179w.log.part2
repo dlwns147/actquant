@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/test179w.py", line 138, in <module>
+    else: allw()
+          ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/test179w.py", line 101, in allw
+    for k,s in {**build(),**statics()}.items(): json.dump(s,open(f'{W}/{k}.json','w'))
+                  ^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/test179w.py", line 67, in build
+    m=x['meta'];m['tab']=[t for t in m['tab'] if t[0]<512];m['M']=1<<40;w=walkm(x);m['M']=max([w[n][0] for n in w if n<512]+[K.UB+K.WIN+K.kvb(p//128,[4]*64)])+1000;assert 511<=max(walkm(x))<p+x['n_end'],(x['rid'],max(walkm(x)))
+                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('r7_j', 680)
+rc 1

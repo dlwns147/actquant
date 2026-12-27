@@ -25,10 +25,11 @@ class Store:
     def __init__(s,layers,rows,blocks,cap,dev,first=False):
         s.layers=list(layers);s.li={i:a for a,i in enumerate(s.layers)};A=s.A=len(s.layers);s.rows,s.NB,s.cap,s.dev=rows,blocks,tuple(map(int,cap)),dev;c,d=(max(1,v) for v in s.cap);z=lambda *n,t=I32:torch.zeros(*n,dtype=t,device=dev)
         s.C=z(c,1024);s.S=z(d,512,t=I16);s.tab=z(A,rows,H,blocks,12);s.wt=z(A,rows,H,2);s.F=z(A,rows if first else 1,2,H,D,t=BF);s.pm=z(rows);s.first=first      # entry: 4 code pages, side page, 0 of K, then of V
-        s.h=np.zeros((A,rows,H,blocks,12),np.int32);s.w=np.zeros((A,rows,H,2),np.int32);s.n=np.zeros((A,rows,H,2),np.int32);s.p=np.zeros(rows,bool);s.free=[np.arange(v,dtype=np.int32)[::-1].copy() for v in s.cap];s.nf=list(s.cap);s.low=list(s.cap);s.by=np.zeros(rows,np.int64);s.ver=np.zeros(rows,np.int64);s.seen={};s.ring=None      # ring(layer) -> its V ring
+        s.h=np.zeros((A,rows,H,blocks,12),np.int32);s.w=np.zeros((A,rows,H,2),np.int32);s.n=np.zeros((A,rows,H,2),np.int32);s.p=np.zeros(rows,bool);s.free=[np.arange(v,dtype=np.int32)[::-1].copy() for v in s.cap];s.nf=list(s.cap);s.low=list(s.cap);s.by=np.zeros(rows,np.int64);s.ver=np.zeros(rows,np.int64);s.seen={};s.lay={}      # lay: the engine's layers, for the V ring
     def __iter__(s): return iter(s.layers)
     def __len__(s): return len(s.layers)
     def values(s): return [Clear(s)]      # refill162c.renew: a[0][r] = 0
+    def ring(s,i): return s.lay[i].wv
     def t(s,x): return torch.as_tensor(np.ascontiguousarray(x),dtype=torch.long).to(s.dev)
     def _take(s,k,n):
         if s.nf[k]<n: raise Full(f'packed KV store full: {("code","side")[k]} pages {s.cap}, free {s.nf}, wanted {n}')
@@ -118,7 +119,6 @@ def make(g,eng,rows):
     names(g);J=g['J'];MF=g['EF'].MF;X=g['RF'].rows if 'RF' in g else rows;R=g['Row']
     def need(x): m=x['meta'];p=len(x['prompt_ids']);return needs(g['TAB'](p//128,m['M'],p,m['tab']) if m['j']=='Tab' else R(m['j'],p//128,m['M'],p,m.get('pmk'),m.get('kvw',2)),p,p+x['n_end'])
     st=Store(eng.att,MF,J.T2//128,capacity([need(x) for x in X],MF),eng.dev,any(x['meta']['j']=='PMK' for x in X));slim(g['P']);f0=J.f0;h=st.held();J.f0=lambda q,Ly,meta,done,*a:f0(q,Ly,meta,torch.where(J.a2[:len(done)]>0,0,done),*a)
-    st.ring=lambda i:W9.S.lay[i].wv
     print(f'[pkv179k] packed KV store: {MF} slots x {J.T2} tokens, pages {st.cap} = {h["pools"]/2**30:.3f} GiB (the most the {MF} hungriest rows can hold together) in place of {MF*32768*J.T2/2**30:.1f} GiB BF16',flush=True);return st
 def bind(g):
     names(g);J=g['J']
@@ -129,6 +129,7 @@ def bind(g):
         """the prompt's end; after a new block L.ev is empty"""
         ev,L.ev=L.ev,[];lowers(s,r,L,[(ro,l,h,w) for ro,l,hs,w in ev for h in hs],chk)
     g.update(oget=oget,oput=no,down=down,halve=no,attend=attend)
+def sums(J,L,ro,w,x,y): x,y=x.float(),y.float();J.pq.setdefault((ro,w) if L.j=='PMK' else (L.j,ro,w),torch.zeros(3,device=x.device,dtype=torch.float64)).add_(torch.stack([(x-y).square().sum(),(x*y).sum(),x.square().sum()]))      # the driver's record of what lowering costs
 def ring(r,b): return r,slice(None),slice((128*b)%256,(128*b)%256+128)
 def lowers(s,r,L,ev,chk):
     """ev: [(role, layer place, head, width)], every unit one width at a time"""
@@ -136,9 +137,9 @@ def lowers(s,r,L,ev,chk):
     for (w,ro),U in sorted(q.items()):
         w=-w;a,h=np.array(U).T;n=int(st.n[a[0],r,h[0],RO[ro]])
         if not n: continue
-        m=128*n if ro=='K' else W9.nv(L.nc);al=lambda:{(i,o):st.pages(o,i,r,0,n) for i in st.layers for o in 'KV'};old=al() if chk else None;tot=J.pq.setdefault((ro,w) if L.j=='PMK' else (L.j,ro,w),torch.zeros(3,device=st.dev,dtype=torch.float64))
+        m=128*n if ro=='K' else W9.nv(L.nc);al=lambda:{(i,o):st.pages(o,i,r,0,n) for i in st.layers for o in 'KV'};old=al() if chk else None
         def seen(I,x,y):
-            c=128*st.t(I[2])[:,None]+torch.arange(128,device=st.dev);k=((c>0)&(c<m))[...,None];u,v=x.float()*k,y.float()*k;tot.add_(torch.stack([(u-v).square().sum(),(u*v).sum(),u.square().sum()]))
+            c=128*st.t(I[2])[:,None]+torch.arange(128,device=st.dev);k=((c>0)&(c<m))[...,None];sums(J,L,ro,w,x*k,y*k)
             if chk:
                 for z,(l,e,b) in enumerate(zip(*(i.tolist() for i in I))): old[st.layers[l],ro][e,b]=y[z];
         st.lower(r,ro,a,h,w,seen)
@@ -151,7 +152,7 @@ def lowers(s,r,L,ev,chk):
             new=al();ok=all(torch.equal(old[x],new[x]) for x in old);G['g']['tally'](f'pkv179k {ro} to {w} bit: pages = coded values, every other unit of the row untouched',0,ok);ok or J.bad.append(('pkv179k lowering',r,ro,w,U))
 def join(Ly,i,r,role,X,p,j,chk):
     """win179.join: a prompt's tokens 0 .. 128 (p // 128) - 1"""
-    g=G['g'];J=g['J'];st=J.ov;q=p//128;assert X.shape[1]==128*q;w=W9.w0(J.rows[r]);d=W9.nv(p);l=st.li[i];pm=j=='PMK';u=np.arange(H);x=X.clone()
+    g=G['g'];J=g['J'];st=J.ov;q=p//128;assert X.shape[1]==128*q;w=W9.w0(J.rows[r]);d=W9.nv(p);l=st.li[i];st.lay[i]=Ly;pm=j=='PMK';u=np.arange(H);x=X.clone()
     if role=='V': x[:,d:]=0
     if pm: st.setpm(r,True);st.F[l,r,RO[role]]=X[:,0];x[:,0]=0 if role=='V' else X[:,1]
     st.ensure(r,role,np.full(H,l),u,0,q,w);I=(np.full(H*q,l),np.repeat(u,q),np.tile(np.arange(q),H));x=x.reshape(H*q,128,D)
@@ -164,12 +165,12 @@ def join(Ly,i,r,role,X,p,j,chk):
     if chk: a=torch.cat([st.pages(role,i,r,0,q-1).flatten(1,2),Ly.wv[ring(r,q-1)]],1) if role=='V' else st.get(role,i,r,0,q);Y=X.clone();d=128*q if role=='K' else d;Y[:,:d]=W9.code(X[:,:d],role,w,pm);ok=torch.equal(a,Y);g['tally'](f'pkv179k prompt {role}: what a reader sees = win179.code, exact tail kept',0,ok);ok or J.bad.append(('pkv179k prompt',r,i,role))
 def leave(s,sl):
     """win179.leave: the V token that has just become the 129th newest; code to its page, value to the ring"""
-    J=G['g']['J'];st=J.ov;q=[];W9.S.lay=sl.cache.layers
+    J=G['g']['J'];st=J.ov;q=[];W9.S.lay=st.lay=sl.cache.layers
     for r,L in J.led.items():
         if sl.items[r] is None: continue
         n=L.nc=int(sl.lens[r]);n>128 and not(L.j=='PMK' and n==129) and q.append((r,n-129))
     if not q: return
-    R,T=np.array(q).T;A=[st.ring(i) for i in s.att];z=st.t(np.stack([R,T%256]));X=torch.stack([a[z[0],:,z[1]] for a in A]);Y=st.token(R,T,st.w[:,R,:,1],X)
+    R,T=np.array(q).T;A=[st.ring(i) for i in s.att];z=st.t(np.stack([R,T%256]));X=torch.stack([a[z[0],:,z[1]] for a in A]);Y=st.token(R,T,st.w[:,R][...,1],X)
     for a,y in zip(A,Y): a[z[0],:,z[1]]=y
     W9.S.moved+=len(q)
 def new(s,sl,r,k,a1,p,L,chk):
@@ -181,7 +182,7 @@ def new(s,sl,r,k,a1,p,L,chk):
     x=x.reshape(32,128,D);out=x.clone()
     for w0,w1 in sorted({*zip(W0.tolist(),W1[:32].tolist())}):
         z=np.nonzero((W0==w0)&(W1[:32]==w1))[0];t=st.t(z);c=enc(x[t],'K',w0)
-        for w in range(w0-1,w1-1,-1): c=enc(mid(dec(*c,'K',w+1),'K',w),'K',w)
+        for w in range(w0-1,w1-1,-1): v=dec(*c,'K',w+1);c=enc(mid(v,'K',w),'K',w);sums(J,L,'K',w,v[:,int(k==0):],dec(*c,'K',w)[:,int(k==0):])
         st.ensure(r,'K',a[z],h[z],k,1,w1);st.store(r,'K',(a[z],h[z],np.full(len(z),k)),w1,*c)
         if chk: out[t]=dec(*c,'K',w1)
     for w in np.unique(W1[32:]): z=np.nonzero(W1[32:]==w)[0];st.ensure(r,'V',a[z],h[z],k,1,int(w))

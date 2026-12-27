@@ -1,0 +1,34 @@
+[w179] row 2 r7_u: memory full, ends with 511 cached tokens; ledger 18939904 of 18940904, the next block does not fit
+[w179] row 0 r10_u: memory full, ends with 511 cached tokens; ledger 18939904 of 18940904, the next block does not fit
+[w179] KVSIGN 0; window: K n % 128, V 128 tokens; 5043 V tokens left it one by one; 940 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9992; rows ended by full memory 2 of 12
+[j107] check attention against dense torch, rows with 2-bit blocks: 2600 times, largest relative error 7.01e-06
+[j107] check attention against dense torch, rows without 2-bit blocks: 120 times, largest relative error 1.15e-07
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 470 times, largest relative error 0.00e+00, bit for bit 470
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 470 times, largest relative error 0.00e+00, bit for bit 470
+[j107] check w179 bytes held, counted token by token, <= the ledger: 5298 times, largest relative error 0.00e+00, bit for bit 5298
+[j107] check w179 prompt K: stored = its codes, exact tail kept: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] check w179 prompt V: stored = its codes, exact tail kept: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 39 times; ALL CHECKS PASS
+[test179] u n 127: K coded / exact [(0, 127)], V coded / exact [(0, 127)]; rows ['decode r0_u', 'decode r10_u']
+[test179] u n 128: K coded / exact [(128, 0)], V coded / exact [(0, 128)]; rows ['decode r0_u', 'decode r10_u', 'prompt r2_u']
+[test179] u n 129: K coded / exact [(128, 1)], V coded / exact [(1, 128)]; rows ['decode r0_u', 'decode r10_u', 'decode r2_u', 'prompt r4_u']
+[test179] u n 255: K coded / exact [(128, 127)], V coded / exact [(127, 128)]; rows ['decode r0_u', 'decode r10_u', 'decode r11_twin', 'decode r2_u', 'decode r4_u', 'decode r6_u']
+[test179] u n 256: K coded / exact [(256, 0)], V coded / exact [(128, 128)]; rows ['decode r0_u', 'decode r10_u', 'decode r11_twin', 'decode r2_u', 'decode r4_u', 'decode r6_u', 'prompt r8_u']
+[test179] u n 257: K coded / exact [(256, 1)], V coded / exact [(129, 128)]; rows ['decode r0_u', 'decode r10_u', 'decode r11_twin', 'decode r2_u', 'decode r4_u', 'decode r6_u', 'decode r8_u', 'prompt r9_u']
+[test179] u n 300: K coded / exact [(256, 44)], V coded / exact [(172, 128)]; rows ['decode r0_u', 'decode r10_u', 'decode r11_twin', 'decode r2_u', 'decode r4_u', 'decode r5_u', 'decode r6_u', 'decode r8_u', 'decode r9_u']
+[test179] u n 640: K coded / exact [(640, 0)], V coded / exact [(512, 128)]; rows ['decode r0_u', 'decode r11_twin', 'decode r1_u', 'decode r2_u', 'decode r4_u', 'decode r5_u', 'decode r6_u', 'decode r9_u']
+[test179] u: prompt attention at T = (127, 128, 129, 255, 256, 257, 300, 640), KV (2,) bit, KVSIGN 0 and 1 = every query alone over what the reference holds: largest relative error 1.7e-03 PASS
+[test179] u: a slot right after a prompt of n tokens = the reference, coded / exact: n 1: K 0 / 1, V 0 / 1; n 127: K 0 / 127, V 0 / 127; n 128: K 128 / 0, V 0 / 128; n 129: K 128 / 1, V 1 / 128; n 255: K 128 / 127, V 127 / 128; n 256: K 256 / 0, V 128 / 128; n 257: K 256 / 1, V 129 / 128; n 300: K 256 / 44, V 172 / 128; n 640: K 640 / 0, V 512 / 128 PASS
+[test179] u: fresh code, KVSIGN 0, against the user's rotated fake_quant: K 4 bit: codes that differ 8.1e-04 (all ties, at most 5e-07 of a step off .5), others' values within 3.9e-03 (BF16 half step 3.9e-03); whole path: squared error against exact 0.00996, the user's in FP32 0.00996, in BF16 0.01007; K 3 bit: codes that differ 4.7e-04 (all ties, at most 2e-07 of a step off .5), others' values within 3.3e-03 (BF16 ha
+[test179] u: fresh code, KVSIGN 1, against the user's x D H, fake_quant, back: K 4 bit: codes that differ 7.9e-04 (all ties, at most 1e-06 of a step off .5), others' values within 3.7e-03 (BF16 half step 3.9e-03); whole path: squared error against exact 0.01001, the user's in FP32 0.01000, in BF16 0.01012; K 3 bit: codes that differ 4.3e-04 (all ties, at most 2e-07 of a step off .5), others' values within 3.3e-03 (BF
+[test179] u: one width down = the same step on the stored integer codes and ends, no exact value: K 4 > 3 True, K 3 > 2 True, V 4 > 3 True, V 3 > 2 True PASS
+[test179] u: a V token coded alone = coded in its block, bit for bit: 4 bit True, 3 bit True, 2 bit True, 4 > 3 True, 3 > 2 True PASS
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[test179] u: exact KV through the engine's update and attend, KVSIGN 1 against 0: 5.2e-03, after slot 1 went to another question 5.2e-03; each against dense in the plain basis 4.1e-03; 32 of 32 patterns differ; KVSIGN 0 leaves update, attend, prefill the engine's own objects PASS
+[test179] run complete u
+[mk179] u_a.jsonl: bytes and widths = the formula at all 5298 row-tokens, never over the cap; 2 of 12 rows ended by full memory, each at the last token that fits: PASS
+[test179] u: 3 slots with refill = 12 slots, no refill: tokens [679, 380, 553, 140, 552, 423, 551, 212, 334, 424, 511, 551], 39 states and caches, 26 record arrays, rows taken over 0, ended by full memory 2: the same PASS
+[test179] u: 3 slots with refill = killed and started again: tokens [679, 380, 553, 140, 552, 423, 551, 212, 334, 424, 511, 551], 39 states and caches, 26 record arrays, rows taken over 4, ended by full memory 2: the same PASS
+[test179] u: 3 slots with refill = KVSIGN 1 (stub writes stored values), patterns checked in every slot: tokens [679, 380, 553, 140, 552, 423, 551, 212, 334, 424, 511, 551], 39 states and caches, 26 record arrays, rows taken over 0, ended by full memory 2: the same PASS
+[test179] ALL PASS
+rc 0

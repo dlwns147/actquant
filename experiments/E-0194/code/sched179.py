@@ -112,7 +112,7 @@ LOSS={8:.274,6:.394,4:1.452,3:2.254,2:3.017}      # 2611.38968's own grid on our
 def static(r,k):
     """-> (state plan of GGA + PW that fills the cap beside KV 2 bit, its bytes), (uniform state width of 2611.38968: least loss that fits)"""
     q=LIM[k]//128;M=cap(r,k,0);lo=96+768*K9.c(2);assert lo+WIN+q*64*13312>M,'KV 3 bit fits: not looked at here';room=M-WIN-q*B2;w=gga(room) if room>=lo else np.full(768,2);by=96+sum(K9.c(int(v)) for v in w)
-    ok=[b for b in LOSS if K9.US(b)+WIN+(q-1)*B2<=M];b=min(ok,key=LOSS.get) if ok else 2      # q - 1 = the plan's own count of blocks: such a row may end up to 128 tokens before the limit
+    ok=[b for b in LOSS if K9.US(b)+WIN+q*B2<=M];b=min(ok,key=LOSS.get) if ok else 2      # q = every block of the target length (partner p93, 12-28; before: q - 1). The specs q179a60U were written before: state 6 bit, up to 128 tokens short; the 4 bit this gives is arm V (mkV179.py)
     if room<lo or not ok: print(f'{k} r {r}: no static split holds the target length; taken: the one that reaches farthest')
     return w,by,b,(M-WIN-K9.US(b))//B2>=q
 def specs(a):

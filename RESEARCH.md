@@ -38,6 +38,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 
 ## Queue
 What the user asked for or is owed:
+- 12-28 03:0x (user, on the correction of low-bit state writes): "기여가 될수 있지 않나? 우리꺼에서 없앤거만 보여주면될거같은데 당장 중요해보이진 않고". Owed, NOT URGENT: one ablation, our method with and without the write correction, same widths, order, cap, items; after the .60 / .50 / .70 runs. On file: HX1017 static, 634 items x 2 seeds, 93.6 with, 90.3 without (+3.3 [2.1, 4.6], r590). Limit: strengthening lost writes is published (BDR 2610.15709; stochastic rounding 2612.29580, 2611.01864; decision k4, k9), so a part of ours, not a claim by itself without them as rivals.
 - 12-27: the gradual joint test with our own score and search, answers with accuracy (main run at N16).
 - 12-28 (user): residual window and state floor. Our engine keeps the last 128 to 255 tokens exact and charges 256 (8.4 MB); KIVI keeps 0 to 127 (4.2 MB). The state's floor of 4.45 bit (3.01 code + .40 scale + 1.03 queue) is the hand-set 7 MB budget of E-0136 on, not chosen by our method. User 12-28: keep 256 for now, do not re-measure; state the difference from KIVI in the report. Owed: the floor chosen by the score.
 - 12-28 (user, DECIDED): cap = a ratio of the memory with nothing lowered at the target length, exact window at most 128 tokens; how: plan.md step 179 (with Codex c136): engine fix, new prices, then r = .60, .50, .70 (user) at three lengths, ours and the three baselines, about 98 GPU-h.

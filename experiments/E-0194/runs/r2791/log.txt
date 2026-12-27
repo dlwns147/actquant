@@ -1,0 +1,35 @@
+QUEUED gs14 1798395775
+START 1798396464
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[mk179k] s179ku: 16 rows, given tokens [1000, 1000, 603, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600]
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (12928, 6464) = 0.055 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.819, 13103 tokens, 36 tokens/s; prompts of refills 4 s
+[w179] KVSIGN 0; window: K n % 128, V 128 tokens; 12934 V tokens left it one by one; 916 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 16
+[pkv179k] pools 56.8 MiB for 8 rows (7.10 a row), least free pages (code, side) [768, 384] of [12928, 6464]; held now 53.4 MiB; beside it table 0.19, exact first tokens 0.03 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 16 rows x 2048 tokens: allocated before the slice 9.69, peak from there on 10.86 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.86 GiB (weights in it) | ledger: largest row 24838144 B, the 8 largest rows together 0.18 GiB | allocated: KV pages 0.06 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[j107] check attention against dense torch, rows with 2-bit blocks: 4376 times, largest relative error 2.50e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 104 times, largest relative error 9.44e-05
+[j107] check attention of rows without a 2-bit block = the engine, bits: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k new K block: pages = its codes: 102 times, largest relative error 0.00e+00, bit for bit 102
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 458 times, largest relative error 0.00e+00, bit for bit 458
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 458 times, largest relative error 0.00e+00, bit for bit 458
+[j107] check w179 bytes held, counted token by token, <= the ledger: 13087 times, largest relative error 0.00e+00, bit for bit 13087
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 102 times; ALL CHECKS PASS
+[mk179] s179ku.jsonl: bytes and widths = the formula at all 13087 row-tokens, never over the cap; 0 of 16 rows ended by full memory, each at the last token that fits: PASS
+[mk179k] s179ku: log-prob of the token, distance packed - BF16 engine over 12088 forced tokens: median, 90 %, 99 %, largest [0.0003, 0.0946, 0.4287, 3.3614]; last 200 tokens of each row [0.0009, 0.149, 0.5633, 1.5875]; two slots of the packed run, one text [0.0, 0.0, 0.0, 0.0]
+[mk179k] s179ku: of </think>, distance packed - BF16 engine over 12088 forced tokens: median, 90 %, 99 %, largest [0.1606, 0.5587, 1.3119, 5.0781]; last 200 tokens of each row [0.2425, 0.7092, 1.5119, 4.7694]; two slots of the packed run, one text [0.0, 0.0, 0.0, 0.0]
+[mk179k] s179ku: entropy, distance packed - BF16 engine over 12088 forced tokens: median, 90 %, 99 %, largest [0.002, 0.0748, 0.2426, 0.6936]; last 200 tokens of each row [0.0048, 0.1087, 0.2979, 0.6338]; two slots of the packed run, one text [0.0, 0.0, 0.0, 0.0]
+[mk179k] s179ku: mean signed distance -0.00566 nats a token (standard error 0.00089) PASS
+s179ku SMOKE PASS
+part s179ku rc 0
+EXIT 0 1798396854

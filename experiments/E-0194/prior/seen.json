@@ -1,1 +1,1 @@
-{"at": 1165717, "last": ": R, G 5,120; U 4,992 to 5,119; P 3,968 to 4,095. Forecast damage up to 4,040 tokens: R 1.03, queue .83, state last 2.45, P 7.62 nats. LAUNCHED r2773 to r2780. Verdict read only when all 8 are whole.\n"}
+{"at": 1177114, "last": " over p's own tokens is minus the KL, never positive; so they are the size of numerical noise in distribution terms (KL .0002 to .006), not a loss of quality. Bigger where the texts are damaged more.\n"}
