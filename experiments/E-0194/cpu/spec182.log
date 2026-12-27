@@ -1,0 +1,30 @@
+f182_00: 45 rows; prompts [27, 27, 28, 44, 53]
+f182_01: 45 rows; prompts [57, 59, 61, 64, 69]
+f182_02: 45 rows; prompts [70, 73, 75, 76, 78]
+f182_03: 45 rows; prompts [83, 92, 95, 103, 106]
+f182_04: 45 rows; prompts [108, 110, 114, 127, 132]
+arm R at 0.6: table = that of q179a60R0.json for 2 texts (the others have a prompt length that is not in it)
+arm Q at 0.6: table = that of q179a60Q0.json for 2 texts (the others have a prompt length that is not in it)
+arm R at 0.5: table = that of q179a50R0.json for 2 texts (the others have a prompt length that is not in it)
+arm Q at 0.5: table = that of q179a50Q0.json for 2 texts (the others have a prompt length that is not in it)
+s182 tokens held by arm {'REF': (1536, 1536), 'F60': (1536, 1536), 'R60': (1536, 1536), 'Q60': (1536, 1536), 'A60': (1536, 1536), 'F50': (1536, 1536), 'R50': (1536, 1536), 'Q50': (1536, 1536), 'A50': (1536, 1536)} head steps {'A 2': 1025, 'A 3': 1436, 'A 4': 1664, 'A 6': 2156, 'F A2': 40, 'Q 2': 1009, 'Q 3': 1351, 'Q 4': 1594, 'Q 6': 1663, 'R A2': 2363}
+f182_00 tokens held by arm {'REF': (5120, 5120), 'F60': (5120, 5120), 'R60': (5120, 5120), 'Q60': (5120, 5120), 'A60': (5120, 5120), 'F50': (5120, 5120), 'R50': (4299, 4325), 'Q50': (4427, 4453), 'A50': (4555, 4581)} head steps {'A 2': 3420, 'A 3': 4885, 'A 4': 5020, 'A 6': 5880, 'F A2': 100, 'Q 2': 3005, 'Q 3': 4315, 'Q 4': 4490, 'Q 6': 4480, 'R A2': 6395}
+f182_01 tokens held by arm {'REF': (5120, 5120), 'F60': (5120, 5120), 'R60': (5120, 5120), 'Q60': (5120, 5120), 'A60': (5120, 5120), 'F50': (5120, 5120), 'R50': (4283, 4295), 'Q50': (4411, 4423), 'A50': (4539, 4551)} head steps {'A 2': 3420, 'A 3': 4885, 'A 4': 5020, 'A 6': 5880, 'F A2': 100, 'Q 2': 3005, 'Q 3': 4315, 'Q 4': 4490, 'Q 6': 4480, 'R A2': 6395}
+f182_02 tokens held by arm {'REF': (5120, 5120), 'F60': (5120, 5120), 'R60': (5120, 5120), 'Q60': (5120, 5120), 'A60': (5120, 5120), 'F50': (5120, 5120), 'R50': (4274, 4282), 'Q50': (4402, 4410), 'A50': (4530, 4538)} head steps {'A 2': 3420, 'A 3': 4885, 'A 4': 5020, 'A 6': 5880, 'F A2': 100, 'Q 2': 3005, 'Q 3': 4315, 'Q 4': 4490, 'Q 6': 4480, 'R A2': 6395}
+f182_03 tokens held by arm {'REF': (5120, 5120), 'F60': (5120, 5120), 'R60': (5120, 5120), 'Q60': (5120, 5120), 'A60': (5120, 5120), 'F50': (5120, 5120), 'R50': (4246, 4269), 'Q50': (4374, 4397), 'A50': (4502, 4525)} head steps {'A 2': 3420, 'A 3': 4885, 'A 4': 5020, 'A 6': 5880, 'F A2': 100, 'Q 2': 3005, 'Q 3': 4315, 'Q 4': 4490, 'Q 6': 4480, 'R A2': 6395}
+f182_04 tokens held by arm {'REF': (5120, 5120), 'F60': (5120, 5120), 'R60': (5120, 5120), 'Q60': (5120, 5120), 'A60': (5120, 5120), 'F50': (5120, 5120), 'R50': (4225, 4348), 'Q50': (4353, 4476), 'A50': (4481, 4604)} head steps {'A 2': 3420, 'A 3': 4888, 'A 4': 5025, 'A 6': 5869, 'F A2': 100, 'Q 2': 3004, 'Q 3': 4315, 'Q 4': 4492, 'Q 6': 4475, 'R A2': 6391}
+write law off its target, |d| of a, b, c, weighted by tokens x heads in the cell; share off by more than .05 / .1 in b or c
+  Q60: all [0.0034 0.0125 0.0069] off > .05 3.7 %, > .1 1.0 %
+  A60: all [0.0034 0.0196 0.0122] off > .05 9.0 %, > .1 3.4 % | cells the menu refuses: 11 % of the use, [0.0028 0.076  0.0556] off > .05 52.7 %, > .1 22.9 %
+  Q50: all [0.003  0.0121 0.007 ] off > .05 4.1 %, > .1 1.2 %
+  A50: all [0.0032 0.0202 0.0129] off > .05 9.6 %, > .1 3.8 % | cells the menu refuses: 14 % of the use, [0.0026 0.0699 0.0501] off > .05 44.9 %, > .1 20.7 %
+2 Q - R, r .60, END: -1.97 [-2.24, -1.69] nats, 2 % of R's damage each way; Q lower in 25 of 25; forecast -1.48; weight S -0.37 [-0.42, -0.31], forecast -0.28  BELOW (primary)
+2 Q - R, r .50, END: -3.23 [-3.77, -2.69] nats, 2 % of R's damage each way; Q lower in 25 of 25; forecast -2.34; weight S -1.14 [-1.32, -0.96], forecast -0.84  BELOW (second)
+3 A - Q, r .60, END: -0.36 [-0.44, -0.28] nats, 0 % of R's damage each way; A lower in 25 of 25; forecast -0.24; weight S -0.05 [-0.06, -0.04], forecast -0.04  NOT WORSE
+3 A - Q, r .50, END: -0.98 [-1.10, -0.87] nats, 1 % of R's damage each way; A lower in 25 of 25; forecast -0.77; weight S -0.27 [-0.30, -0.24], forecast -0.21  NOT WORSE
+--- TEST as forecast -> {'rank': np.True_, ('Q', '60'): 'BELOW', ('Q', '50'): 'BELOW', ('A', '60'): 'NOT WORSE', ('A', '50'): 'NOT WORSE'}
+--- TEST A 3 nats worse -> {'rank': np.True_, ('Q', '60'): 'BELOW', ('Q', '50'): 'BELOW', ('A', '60'): 'WORSE', ('A', '50'): 'WORSE'}
+--- TEST Q = R -> {'rank': np.True_, ('Q', '60'): 'NOT SHOWN', ('Q', '50'): 'NOT SHOWN', ('A', '60'): 'NOT WORSE', ('A', '50'): 'NOT WORSE'}
+read182 TEST PASS
+-rw-r--r-- 1 1002 1002 123765 Dec 27 19:32 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fore182.json
+rc 0

@@ -1,2 +1,181 @@
-W1227 18:40:16.054000 1047567 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+W1227 18:58:21.331000 1053342 torch/utils/cpp_extension.py:140] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
 [test179w] 4: refused up, same width, not served, twice at a token; a dropped width stays at the heads A2 has there: PASS
+[test179w] 1: tables of today: joint179w = joint179 in tokens, records, bytes, KV crc, codes and queue of all 768 heads at 39 block ends, 12 rows, loss writes first / later store 3948848 / 120016: the same PASS
+[test179w] 2: straight to A2 widths through the new stores: joint179w = joint179 in tokens, records, bytes, KV crc, codes and queue of all 768 heads at 39 block ends, 12 rows, loss writes first / later store 3948848 / 120016: the same PASS
+[test179w] 3: bytes and KV widths = verify179.walk at 5466 row-tokens, 1 rows ended by full memory; heads that made 1, 2, 3, 4 steps [4452, 1588, 317, 28]: PASS
+[test179w] 3: 3 slots = 12 slots, 41 states and caches, 50 record arrays: the same PASS
+[test179w] 3: 3 slots = killed and started again, 41 states and caches, 50 record arrays: the same PASS
+[mk179] g.jsonl: bytes and widths = the formula at all 5298 row-tokens, never over the cap; 2 of 12 rows ended by full memory, each at the last token that fits: PASS
+[test179w] 5: GGA + PW plan of N4 at .60 in joint179f, 3 slots = 12 slots, 39 states and caches, 32 record arrays: the same PASS
+[test179w] b: 532 head codings = a fresh coding at that width, by width {2: 203, 3: 208, 4: 66, 6: 55}
+[test179w] c: 532 head codings = a fresh coding at that width, by width {2: 203, 3: 208, 4: 66, 6: 55}
+[s159] row 1 r1_j: 169 state heads to 6 bit at 300 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19286880, relative squared error median 0.00055
+[s159] row 1 r1_j: 55 state heads to 4 bit at 300 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19286880, relative squared error median 0.01049
+[s159] row 1 r1_j: 26 state heads to 3 bit at 300 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19286880, relative squared error median 0.05255
+[s159] row 1 r1_j: 9 state heads to 2 bit at 300 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19286880, relative squared error median 0.15149
+[s159] row 1 r1_j: 106 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18805088, relative squared error median 0.00055
+[s159] row 1 r1_j: 91 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18805088, relative squared error median 0.01056
+[s159] row 1 r1_j: 35 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18805088, relative squared error median 0.05334
+[s159] row 1 r1_j: 10 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18805088, relative squared error median 0.15591
+[s159] row 2 r2_j: 169 state heads to 6 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19383136, relative squared error median 0.00055
+[s159] row 2 r2_j: 53 state heads to 4 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19383136, relative squared error median 0.01055
+[s159] row 2 r2_j: 27 state heads to 3 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19383136, relative squared error median 0.05092
+[s159] row 2 r2_j: 9 state heads to 2 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19383136, relative squared error median 0.15305
+[s159] row 1 r1_j: 70 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18538592, relative squared error median 0.00054
+[s159] row 1 r1_j: 72 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18538592, relative squared error median 0.01045
+[s159] row 1 r1_j: 56 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18538592, relative squared error median 0.05294
+[s159] row 1 r1_j: 21 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18538592, relative squared error median 0.14858
+[s159] row 0 r0_j: 167 state heads to 6 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19348832, relative squared error median 0.00055
+[s159] row 0 r0_j: 51 state heads to 4 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19348832, relative squared error median 0.01070
+[s159] row 0 r0_j: 22 state heads to 3 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19348832, relative squared error median 0.05220
+[s159] row 0 r0_j: 15 state heads to 2 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19348832, relative squared error median 0.15578
+[s159] row 2 r2_j: 105 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 19005792, relative squared error median 0.00054
+[s159] row 2 r2_j: 80 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 19005792, relative squared error median 0.01053
+[s159] row 2 r2_j: 34 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 19005792, relative squared error median 0.05231
+[s159] row 2 r2_j: 18 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 19005792, relative squared error median 0.15390
+[s159] row 1 r1_j: 46 state heads to 6 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18424160, relative squared error median 0.00055
+[s159] row 1 r1_j: 66 state heads to 4 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18424160, relative squared error median 0.01036
+[s159] row 1 r1_j: 54 state heads to 3 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18424160, relative squared error median 0.05241
+[s159] row 1 r1_j: 27 state heads to 2 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18424160, relative squared error median 0.14952
+[s159] row 0 r0_j: 107 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18883168, relative squared error median 0.00054
+[s159] row 0 r0_j: 71 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18883168, relative squared error median 0.01040
+[s159] row 0 r0_j: 39 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18883168, relative squared error median 0.05286
+[s159] row 0 r0_j: 15 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18883168, relative squared error median 0.15823
+[s159] row 2 r2_j: 75 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18781536, relative squared error median 0.00055
+[s159] row 2 r2_j: 80 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18781536, relative squared error median 0.01045
+[s159] row 2 r2_j: 39 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18781536, relative squared error median 0.05251
+[s159] row 2 r2_j: 12 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18781536, relative squared error median 0.15163
+[s159] row 1 r3_j: 162 state heads to 6 bit at 768 tokens, KV blocks at 4 / 3 / 2 bit [6, 0, 0], ledger 23455584, relative squared error median 0.00055
+[s159] row 1 r3_j: 50 state heads to 4 bit at 768 tokens, KV blocks at 4 / 3 / 2 bit [6, 0, 0], ledger 23455584, relative squared error median 0.01054
+[s159] row 1 r3_j: 30 state heads to 3 bit at 768 tokens, KV blocks at 4 / 3 / 2 bit [6, 0, 0], ledger 23455584, relative squared error median 0.05325
+[s159] row 1 r3_j: 13 state heads to 2 bit at 768 tokens, KV blocks at 4 / 3 / 2 bit [6, 0, 0], ledger 23455584, relative squared error median 0.15549
+[s159] row 0 r0_j: 71 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18634848, relative squared error median 0.00055
+[s159] row 0 r0_j: 82 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18634848, relative squared error median 0.01056
+[s159] row 0 r0_j: 38 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18634848, relative squared error median 0.05307
+[s159] row 0 r0_j: 18 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18634848, relative squared error median 0.14790
+[s159] row 2 r2_j: 57 state heads to 6 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18540896, relative squared error median 0.00055
+[s159] row 2 r2_j: 68 state heads to 4 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18540896, relative squared error median 0.01046
+[s159] row 2 r2_j: 52 state heads to 3 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18540896, relative squared error median 0.05280
+[s159] row 2 r2_j: 20 state heads to 2 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18540896, relative squared error median 0.14903
+[s159] row 2 r5_j: 154 state heads to 6 bit at 257 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19331424, relative squared error median 0.00054
+[s159] row 2 r5_j: 64 state heads to 4 bit at 257 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19331424, relative squared error median 0.01058
+[s159] row 2 r5_j: 27 state heads to 3 bit at 257 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19331424, relative squared error median 0.05323
+[s159] row 2 r5_j: 11 state heads to 2 bit at 257 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19331424, relative squared error median 0.15612
+[s159] row 0 r0_j: 51 state heads to 6 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18396256, relative squared error median 0.00054
+[s159] row 0 r0_j: 62 state heads to 4 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18396256, relative squared error median 0.01036
+[s159] row 0 r0_j: 52 state heads to 3 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18396256, relative squared error median 0.05202
+[s159] row 0 r0_j: 20 state heads to 2 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18396256, relative squared error median 0.15111
+[s159] row 1 r4_j: 172 state heads to 6 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19369824, relative squared error median 0.00055
+[s159] row 1 r4_j: 48 state heads to 4 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19369824, relative squared error median 0.01055
+[s159] row 1 r4_j: 25 state heads to 3 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19369824, relative squared error median 0.05241
+[s159] row 1 r4_j: 13 state heads to 2 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19369824, relative squared error median 0.15096
+[s159] row 0 r6_j: 149 state heads to 6 bit at 129 tokens, KV blocks at 4 / 3 / 2 bit [1, 0, 0], ledger 18199136, relative squared error median 0.00055
+[s159] row 0 r6_j: 63 state heads to 4 bit at 129 tokens, KV blocks at 4 / 3 / 2 bit [1, 0, 0], ledger 18199136, relative squared error median 0.01049
+[s159] row 0 r6_j: 33 state heads to 3 bit at 129 tokens, KV blocks at 4 / 3 / 2 bit [1, 0, 0], ledger 18199136, relative squared error median 0.05241
+[s159] row 0 r6_j: 14 state heads to 2 bit at 129 tokens, KV blocks at 4 / 3 / 2 bit [1, 0, 0], ledger 18199136, relative squared error median 0.15225
+[s159] row 2 r5_j: 116 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18926432, relative squared error median 0.00055
+[s159] row 2 r5_j: 75 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18926432, relative squared error median 0.01046
+[s159] row 2 r5_j: 32 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18926432, relative squared error median 0.05291
+[s159] row 2 r5_j: 14 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18926432, relative squared error median 0.15549
+[s159] row 1 r4_j: 114 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18965600, relative squared error median 0.00055
+[s159] row 1 r4_j: 77 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18965600, relative squared error median 0.01050
+[s159] row 1 r4_j: 32 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18965600, relative squared error median 0.05249
+[s159] row 1 r4_j: 7 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18965600, relative squared error median 0.15428
+[s159] row 0 r6_j: 110 state heads to 6 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 17908832, relative squared error median 0.00054
+[s159] row 0 r6_j: 75 state heads to 4 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 17908832, relative squared error median 0.01050
+[s159] row 0 r6_j: 27 state heads to 3 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 17908832, relative squared error median 0.05382
+[s159] row 0 r6_j: 14 state heads to 2 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 17908832, relative squared error median 0.15413
+[s159] row 2 r5_j: 69 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18631264, relative squared error median 0.00054
+[s159] row 2 r5_j: 79 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18631264, relative squared error median 0.01052
+[s159] row 2 r5_j: 51 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18631264, relative squared error median 0.05309
+[s159] row 2 r5_j: 21 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18631264, relative squared error median 0.15558
+[s159] row 1 r4_j: 77 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18639968, relative squared error median 0.00055
+[s159] row 1 r4_j: 78 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18639968, relative squared error median 0.01044
+[s159] row 1 r4_j: 44 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18639968, relative squared error median 0.05274
+[s159] row 1 r4_j: 16 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18639968, relative squared error median 0.14801
+[s159] row 0 r6_j: 73 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 17725280, relative squared error median 0.00055
+[s159] row 0 r6_j: 77 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 17725280, relative squared error median 0.01046
+[s159] row 0 r6_j: 38 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 17725280, relative squared error median 0.05214
+[s159] row 0 r6_j: 17 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 17725280, relative squared error median 0.15531
+[s159] row 2 r5_j: 42 state heads to 6 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18463072, relative squared error median 0.00056
+[s159] row 2 r5_j: 66 state heads to 4 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18463072, relative squared error median 0.01039
+[s159] row 2 r5_j: 61 state heads to 3 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18463072, relative squared error median 0.05246
+[s159] row 2 r5_j: 21 state heads to 2 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18463072, relative squared error median 0.14701
+[s159] row 2 r7_j: 170 state heads to 6 bit at 300 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19368800, relative squared error median 0.00055
+[s159] row 2 r7_j: 51 state heads to 4 bit at 300 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19368800, relative squared error median 0.01043
+[s159] row 2 r7_j: 28 state heads to 3 bit at 300 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19368800, relative squared error median 0.05359
+[s159] row 2 r7_j: 9 state heads to 2 bit at 300 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19368800, relative squared error median 0.15775
+[s159] row 1 r4_j: 49 state heads to 6 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18449248, relative squared error median 0.00055
+[s159] row 1 r4_j: 66 state heads to 4 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18449248, relative squared error median 0.01040
+[s159] row 1 r4_j: 56 state heads to 3 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18449248, relative squared error median 0.05254
+[s159] row 1 r4_j: 21 state heads to 2 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 18449248, relative squared error median 0.15376
+[s159] row 2 r7_j: 110 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18971488, relative squared error median 0.00055
+[s159] row 2 r7_j: 74 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18971488, relative squared error median 0.01059
+[s159] row 2 r7_j: 37 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18971488, relative squared error median 0.05271
+[s159] row 2 r7_j: 16 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18971488, relative squared error median 0.15349
+[s159] row 0 r6_j: 50 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 17661792, relative squared error median 0.00055
+[s159] row 0 r6_j: 68 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 17661792, relative squared error median 0.01054
+[s159] row 0 r6_j: 40 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 17661792, relative squared error median 0.05254
+[s159] row 0 r6_j: 24 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 17661792, relative squared error median 0.15125
+[s159] row 1 r8_j: 171 state heads to 6 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19350624, relative squared error median 0.00055
+[s159] row 1 r8_j: 56 state heads to 4 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19350624, relative squared error median 0.01057
+[s159] row 1 r8_j: 18 state heads to 3 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19350624, relative squared error median 0.05463
+[s159] row 1 r8_j: 12 state heads to 2 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19350624, relative squared error median 0.15301
+[s159] row 0 r6_j: 37 state heads to 6 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 17570144, relative squared error median 0.00055
+[s159] row 0 r6_j: 48 state heads to 4 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 17570144, relative squared error median 0.01035
+[s159] row 0 r6_j: 61 state heads to 3 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 17570144, relative squared error median 0.05171
+[s159] row 0 r6_j: 22 state heads to 2 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 17570144, relative squared error median 0.14529
+[s159] row 1 r8_j: 117 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18973280, relative squared error median 0.00054
+[s159] row 1 r8_j: 86 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18973280, relative squared error median 0.01042
+[s159] row 1 r8_j: 32 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18973280, relative squared error median 0.05427
+[s159] row 1 r8_j: 10 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18973280, relative squared error median 0.15327
+[s159] row 1 r8_j: 66 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18692704, relative squared error median 0.00054
+[s159] row 1 r8_j: 87 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18692704, relative squared error median 0.01045
+[s159] row 1 r8_j: 49 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18692704, relative squared error median 0.05272
+[s159] row 1 r8_j: 16 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 18692704, relative squared error median 0.15453
+[s159] row 0 r9_j: 168 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 20424544, relative squared error median 0.00055
+[s159] row 0 r9_j: 55 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 20424544, relative squared error median 0.01045
+[s159] row 0 r9_j: 22 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 20424544, relative squared error median 0.05318
+[s159] row 0 r9_j: 13 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 20424544, relative squared error median 0.15205
+[s159] row 0 r9_j: 106 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 19930208, relative squared error median 0.00055
+[s159] row 0 r9_j: 70 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 19930208, relative squared error median 0.01034
+[s159] row 0 r9_j: 41 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 19930208, relative squared error median 0.05286
+[s159] row 0 r9_j: 15 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [4, 0, 0], ledger 19930208, relative squared error median 0.15341
+[s159] row 2 r10_j: 177 state heads to 6 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19412832, relative squared error median 0.00055
+[s159] row 2 r10_j: 47 state heads to 4 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19412832, relative squared error median 0.01052
+[s159] row 2 r10_j: 22 state heads to 3 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19412832, relative squared error median 0.05189
+[s159] row 2 r10_j: 13 state heads to 2 bit at 256 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 19412832, relative squared error median 0.15169
+[s159] row 0 r9_j: 76 state heads to 6 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 19560800, relative squared error median 0.00055
+[s159] row 0 r9_j: 81 state heads to 4 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 19560800, relative squared error median 0.01060
+[s159] row 0 r9_j: 38 state heads to 3 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 19560800, relative squared error median 0.05168
+[s159] row 0 r9_j: 23 state heads to 2 bit at 640 tokens, KV blocks at 4 / 3 / 2 bit [5, 0, 0], ledger 19560800, relative squared error median 0.15071
+[s159] row 1 r11_twin: 170 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 19847776, relative squared error median 0.00055
+[s159] row 1 r11_twin: 46 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 19847776, relative squared error median 0.01044
+[s159] row 1 r11_twin: 26 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 19847776, relative squared error median 0.05249
+[s159] row 1 r11_twin: 14 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 19847776, relative squared error median 0.16031
+[s159] row 2 r10_j: 102 state heads to 6 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18949472, relative squared error median 0.00054
+[s159] row 2 r10_j: 73 state heads to 4 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18949472, relative squared error median 0.01052
+[s159] row 2 r10_j: 39 state heads to 3 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18949472, relative squared error median 0.05285
+[s159] row 2 r10_j: 18 state heads to 2 bit at 384 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 18949472, relative squared error median 0.15681
+[s159] row 1 r11_twin: 114 state heads to 6 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 4], ledger 18377312, relative squared error median 0.00055
+[s159] row 1 r11_twin: 78 state heads to 4 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 4], ledger 18377312, relative squared error median 0.01046
+[s159] row 1 r11_twin: 28 state heads to 3 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 4], ledger 18377312, relative squared error median 0.05275
+[s159] row 1 r11_twin: 16 state heads to 2 bit at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 4], ledger 18377312, relative squared error median 0.15091
+[j149] head-writes under the extra loss: first store 2466943, second 0, middle [871462, 481805, 257490, 120188], as counted in the graph for every head: True; rows whose thinking ended 0 of 12; matrix read by the kernel = stored x (1 + x) in 1414 samples with the loss (largest difference of slope 2.2e-04, smallest slope 0.9452), = stored in 0 without
+[s159] 12 rows, 152 conversions of head groups; heads that arrived in the last / middle stores [6, 4, 3, 2]: [0, 4114, 2569, 1411, 597]; writes by the kernels, stores first / last / middle [2466943, 0, 871462, 481805, 257490, 120188] head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 19922944 values
+[s159] store 2, 6 bit: 4114 encodes, relative squared error median 0.00055 p99 0.00069 max 0.00084
+[s159] store 3, 4 bit: 2569 encodes, relative squared error median 0.01048 p99 0.01318 max 0.01493
+[s159] store 4, 3 bit: 1411 encodes, relative squared error median 0.05265 p99 0.06766 max 0.07779
+[s159] store 5, 2 bit: 597 encodes, relative squared error median 0.15219 p99 0.17931 max 0.20347
+[s159] V178w6: 871462 head-writes; share in which the brake put the plain codes back: mean 0.00000, largest head 0.0000
+[s159] V178w4: 481805 head-writes; share in which the brake put the plain codes back: mean 0.00000, largest head 0.0000
+[s159] V178w3: 257490 head-writes; share in which the brake put the plain codes back: mean 0.00000, largest head 0.0000
+[s159] V178w2: 120188 head-writes; share in which the brake put the plain codes back: mean 0.00000, largest head 0.0000
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 41 times; ALL CHECKS PASS
+[test179w] d: 8691 head codings = a fresh coding at that width, by width {2: 597, 3: 1411, 4: 2569, 6: 4114}
+[test179w] e: 8691 head codings = a fresh coding at that width, by width {2: 597, 3: 1411, 4: 2569, 6: 4114}
+[test179w] f: 5744 head codings = a fresh coding at that width, by width {2: 390, 3: 907, 4: 1688, 6: 2759}
+[test179w] ALL PASS
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+rc 0

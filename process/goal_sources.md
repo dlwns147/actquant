@@ -341,3 +341,8 @@
 - 2026-12-28 03:19 user: "패킹 커널을 완료했나? 패킹커널이 되면 배치를 늘려야지 그만큼" -> reading: use the memory the packed store frees for more rows at once, as far as it fits and speeds up [for: D1; how to work]
 - 2026-12-28 03:23 user (on leaving out head x bit choices whose correction fits badly): "하나도 뺴지 않아도 괜찮아 보이는데?" -> reading: try the method without the hand-set limit [for: D1; direction]
 - 2026-12-28 03:38 user: "커널패킹 병목 빨리 해결해봐" (after: the bottleneck is the state write) -> reading: make the state write kernels faster now [for: D1, D3; how to work]
+- 2026-12-28 03:53 user (asked whether the state-last arm may be measured at N8, 3 GPU-h): "아니 안재도됨" -> reading: no accuracy run of state last; the order is not claimed against it [for: D1; answer]
+- 2026-12-28 03:55 user (on state last): "왜 그거에 꽂힌거임? 휴리스틱해서 논문에 넣을수도 없는데 그냥 실험 비교용일뿐" -> reading: state last is dropped altogether, also from the fixed-text test; evidence for the score = published rivals, predicted against measured damage, parts of ours removed [for: D1; direction]
+- 2026-12-28 03:57 user: "2611은 왜 아무것도 못햇지 맞는 조합이 없었나?" -> reading: explain why 2611.38968 has 0 right; does another combination fit [for: D1; question]
+- 2026-12-28 03:57 user: "지금 decay 를 반영한 점수를 왜 안쓰지 우리만의 기여점이 될수 있지 않나?" -> reading: score with decay explicit, as our own contribution; checked with Codex (c140) and prior work first [for: D1; question, direction]
+- 2026-12-28 04:43 user: "8비트 decay 가 그냥 8비트보다 성능이 좋게 나오는게 뭔지 설명해봐" -> reading: explain step 142 (8 bit with faster forgetting held against plain 8 bit) [for: D1; question]

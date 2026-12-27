@@ -1,0 +1,61 @@
+read182.py (step 182): measured damage of R, Q, A on 25 fresh fixed texts. QUESTIONS AND READINGS FROZEN BEFORE ANY OUTPUT (margin of question 3: see there)
+MEASURE   cumulative KL(REF || path) in nats a text, full vocabulary; REF = the same text with nothing lowered (8-bit state, KV 4 bit). Counted from the cap's first lowering (the same token for R, Q, A): the first 256 and 2,048 reads, and END = to the last token that R, Q and A all hold at that cap. One text = one value; 95 % = t interval over texts, paired
+FLOOR     any change costs some nats once the numbers move (1.8 in 2,048 tokens in f164f, f169). F = heads recoded at 8 bit at the same token, no byte freed. It cancels in Q - R and A - Q; the forecast does not hold it, so question 1 takes it off
+1 FORECAST  measured (minus F) over forecast (prices of 32 other texts, summed over the same reads), per path and cap. CALIBRATED: ratio of the means within 1/1.5 to 1.5 and its interval (texts resampled) within 1/2 to 2 (rule of fresh164.py F3).
+            RANK: Spearman over the 6 paths (3 x 2 caps) inside a text at END, mean over texts; PASS if its interval is above 0. Beside it, told: rank over texts inside a path (the forecast of a path differs between texts only by the prompt's length, so little can be expected), and how often the forecast's order of R, Q, A at a cap is right pair by pair
+2 Q BELOW R?     Q - R at END, r = .60 (primary) and r = .50 (second): BELOW if the upper end is under 0, ABOVE if the lower end is over 0, else NOT SHOWN
+3 A NOT WORSE THAN Q?   A - Q at END, both caps: NOT WORSE if the upper end is under DELTA, WORSE if the lower end is over DELTA, else OPEN. The limit on cells may go only if both caps say NOT WORSE
+            DELTA = 1.0 nat a text -- PROPOSED, TO BE FIXED WITH CODEX BEFORE READING. Reason: the forecast gain of Q over R at END is about 1.5 (.60) and 2.3 nats (.50), so a harm of 1.0 would leave Q's gain over R in part; on record 5 points of accuracy went with 20 to 45 nats, so 1.0 nat is about .1 to .25 points, far under the 3 points of the frozen accuracy margin; and it is about the half-width 25 texts give, so a smaller one could not be shown
+TOLD      256 reads: the queue takes the cheapest steps first, its forecast there is 0.00 nats, so this horizon shows only the floor and decides nothing. Weight S (share of N4 answers longer than t), as in forecast179. Reach of each path. Conversion error by width from OUT.s159.npz
+LIMITS    given texts, one model, damage and not accuracy; written by other state plans, not by these paths; REF is not the original model. A pays for cells whose write law is off, and pays it here for real
+usage     read182.py [--dir B] | test DIR (synthetic records)
+====================================================================================================
+
+r = .60: 25 texts; first lowering after 2104 new tokens; END after 5119; reach of 5,120: R 5120, Q 5120, A 5120
+   measured nats a text (floor F included) | minus F | forecast | ratio of the means [95 %]
+  256 reads: F 0.25
+    R    0.25 | -0.00 [-0.01, +0.00] |   0.00 | no forecast to speak of
+    Q    0.25 | -0.00 [-0.00, +0.00] |   0.00 | no forecast to speak of
+    A    0.25 | -0.00 [-0.00, +0.00] |   0.00 | no forecast to speak of
+  2048 reads: F 2.01
+    R    5.72 | +3.72 [+3.16, +4.28] |   2.73 | 1.36 [1.18, 1.56]
+    Q    5.00 | +2.99 [+2.54, +3.45] |   2.19 | 1.37 [1.18, 1.57]
+    A    4.90 | +2.90 [+2.46, +3.33] |   2.12 | 1.36 [1.18, 1.56]
+  END reads: F 2.95
+    R   16.39 | +13.44 [+11.47, +15.41] |   9.91 | 1.36 [1.18, 1.55]  1: CALIBRATED; rank over texts, told -0.13
+    Q   14.43 | +11.47 [+9.77, +13.18] |   8.43 | 1.36 [1.18, 1.56]  1: CALIBRATED; rank over texts, told -0.12
+    A   14.07 | +11.11 [+9.46, +12.77] |   8.19 | 1.36 [1.17, 1.56]  1: CALIBRATED; rank over texts, told -0.11
+
+r = .50: 25 texts; first lowering after 1459 new tokens; END after 4279; reach of 5,120: R 4279, Q 4407, A 4535
+   measured nats a text (floor F included) | minus F | forecast | ratio of the means [95 %]
+  256 reads: F 0.25
+    R    0.25 | +0.00 [-0.00, +0.00] |   0.00 | no forecast to speak of
+    Q    0.25 | +0.00 [-0.00, +0.01] |   0.00 | no forecast to speak of
+    A    0.25 | -0.00 [-0.01, +0.00] |   0.00 | no forecast to speak of
+  2048 reads: F 2.01
+    R    8.83 | +6.81 [+5.77, +7.86] |   5.00 | 1.36 [1.18, 1.56]
+    Q    7.45 | +5.44 [+4.61, +6.28] |   3.99 | 1.37 [1.18, 1.57]
+    A    7.21 | +5.20 [+4.39, +6.01] |   3.82 | 1.36 [1.18, 1.56]
+  END reads: F 2.78
+    R   23.41 | +20.63 [+17.51, +23.74] |  15.17 | 1.36 [1.18, 1.56]  1: CALIBRATED; rank over texts, told +0.08
+    Q   20.18 | +17.40 [+14.81, +19.99] |  12.83 | 1.36 [1.18, 1.55]  1: CALIBRATED; rank over texts, told +0.08
+    A   19.20 | +16.42 [+13.92, +18.91] |  12.05 | 1.36 [1.18, 1.56]  1: CALIBRATED; rank over texts, told +0.08
+
+1 RANK over the 6 paths inside a text: Spearman +1.00 [+1.00, +1.00]: PASS; pairs of paths at one cap in the forecast's order: R60 / Q60 100 %, R60 / A60 100 %, Q60 / A60 100 %, R50 / Q50 100 %, R50 / A50 100 %, Q50 / A50 100 %
+2 Q - R, r .60, 256: +0.00 [-0.00, +0.01] nats, 1 % of R's damage each way; Q lower in 10 of 25; forecast -0.00; weight S +0.00 [-0.00, +0.00], forecast -0.00
+2 Q - R, r .60, 2048: -0.72 [-0.83, -0.61] nats, 2 % of R's damage each way; Q lower in 25 of 25; forecast -0.54; weight S -0.24 [-0.27, -0.20], forecast -0.18
+2 Q - R, r .60, END: -1.97 [-2.24, -1.69] nats, 2 % of R's damage each way; Q lower in 25 of 25; forecast -1.48; weight S -0.37 [-0.42, -0.31], forecast -0.28  BELOW (primary)
+2 Q - R, r .50, 256: +0.00 [-0.00, +0.00] nats, 1 % of R's damage each way; Q lower in 16 of 25; forecast -0.00; weight S +0.00 [-0.00, +0.00], forecast -0.00
+2 Q - R, r .50, 2048: -1.37 [-1.59, -1.16] nats, 2 % of R's damage each way; Q lower in 25 of 25; forecast -1.01; weight S -0.73 [-0.84, -0.61], forecast -0.54
+2 Q - R, r .50, END: -3.23 [-3.77, -2.69] nats, 2 % of R's damage each way; Q lower in 25 of 25; forecast -2.34; weight S -1.14 [-1.32, -0.96], forecast -0.84  BELOW (second)
+3 A - Q, r .60, 256: -0.00 [-0.01, +0.01] nats, 2 % of R's damage each way; A lower in 10 of 25; forecast -0.00; weight S -0.00 [-0.00, +0.00], forecast -0.00
+3 A - Q, r .60, 2048: -0.10 [-0.12, -0.07] nats, 0 % of R's damage each way; A lower in 25 of 25; forecast -0.06; weight S -0.03 [-0.04, -0.02], forecast -0.02
+3 A - Q, r .60, END: -0.36 [-0.44, -0.28] nats, 0 % of R's damage each way; A lower in 25 of 25; forecast -0.24; weight S -0.05 [-0.06, -0.04], forecast -0.04  NOT WORSE
+3 A - Q, r .50, 256: -0.00 [-0.00, -0.00] nats, 1 % of R's damage each way; A lower in 17 of 25; forecast -0.00; weight S -0.00 [-0.00, -0.00], forecast -0.00
+3 A - Q, r .50, 2048: -0.24 [-0.29, -0.20] nats, 1 % of R's damage each way; A lower in 24 of 25; forecast -0.16; weight S -0.11 [-0.14, -0.09], forecast -0.08
+3 A - Q, r .50, END: -0.98 [-1.10, -0.87] nats, 1 % of R's damage each way; A lower in 25 of 25; forecast -0.77; weight S -0.27 [-0.30, -0.24], forecast -0.21  NOT WORSE
+--- TEST as forecast -> {'rank': np.True_, ('Q', '60'): 'BELOW', ('Q', '50'): 'BELOW', ('A', '60'): 'NOT WORSE', ('A', '50'): 'NOT WORSE'}
+--- TEST A 3 nats worse -> {'rank': np.True_, ('Q', '60'): 'BELOW', ('Q', '50'): 'BELOW', ('A', '60'): 'WORSE', ('A', '50'): 'WORSE'}
+--- TEST Q = R -> {'rank': np.True_, ('Q', '60'): 'NOT', ('Q', '50'): 'NOT', ('A', '60'): 'NOT WORSE', ('A', '50'): 'NOT WORSE'}
+read182 TEST PASS
+rc 0

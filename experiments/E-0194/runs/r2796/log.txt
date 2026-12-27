@@ -8,3 +8,12 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[refill] 26 rows in 26 slots: 5119 steps, occupancy 0.932, 124123 tokens, 508 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 123972 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 26
+[w179] memory: torch peak from the decode slice on 17.73 GiB | ledger: largest row 38010880 B, the 26 largest rows together 0.86 GiB | not packed: KV values lie in BF16 arenas of 4.88 GiB, engine 3-bit arena (unused) 0.99, ring of 256 0.20
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 51 times; ALL CHECKS PASS
+[mk179] e179a60V.jsonl: bytes and widths = the formula at all 124097 row-tokens, never over the cap; 0 of 26 rows ended by full memory, each at the last token that fits: PASS
+e179a60V complete
+part e179a60V rc 0
+EXIT 0 1798397288

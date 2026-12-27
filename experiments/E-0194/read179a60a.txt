@@ -1,1 +1,12 @@
-NOT COMPLETE, nothing is read: ['aV not graded']
+STEP 179, cap .60 of the memory with nothing lowered, N4, 200 items x 2 seeds
+  N4, 2611.38968 U = KV 2 + state 6 bit: right 0.0 (maths 0.0, puzzles 0.0), not ended 100.0, full memory 98.5, mean tokens 5063; R - U +97.2 [95.5, 98.8]
+  N4, 2611.38968 V = KV 2 + state 4 bit: right 0.0 (maths 0.0, puzzles 0.0), not ended 55.2, full memory 0.0, mean tokens 4381; R - V +97.2 [95.5, 98.8]
+  the rival for N4 is U = state 6 bit, the one with more right answers (0 against 0 of 400)
+R ours                 right 97.2 | not ended 2.8 (full memory 0.0, at the target length 2.8) | right among ended 100.0 of 389 | mean tokens 2303 | maths 100.0 (not ended 0.0) | puzzles 96.9 (not ended 3.1) | seeds 98.0 / 96.5 | end rule 0
+PM-KVQ, state 8 bit    right 87.5 | not ended 12.5 (full memory 12.5, at the target length 0.0) | right among ended 100.0 of 350 | mean tokens 2550 | maths 92.0 (not ended 8.0) | puzzles 86.9 (not ended 13.1) | seeds 85.5 / 89.5 | end rule 0
+GGA+PW + KV 2 bit      right 47.0 | not ended 52.8 (full memory 0.0, at the target length 52.8) | right among ended 99.5 of 189 | mean tokens 4307 | maths 60.0 (not ended 38.0) | puzzles 45.1 (not ended 54.9) | seeds 44.0 / 50.0 | end rule 0
+2611.38968 (N4: U)     right 0.0 | not ended 100.0 (full memory 98.5, at the target length 1.5) | right among ended nan of 0 | mean tokens 5063 | maths 0.0 (not ended 100.0) | puzzles 0.0 (not ended 100.0) | seeds 0.0 / 0.0 | end rule 0
+R - PM-KVQ, state 8 bit  right +9.8 [5.8, 13.8] simultaneous | not ended -9.8 [-13.0, -6.5] | full -12.5 [-16.0, -9.2] | tokens -247.8 [-339.9, -151.4] | maths +8.0 [1.7, 15.8] | puzzles +10.0 [6.5, 13.7] | texts both ended 342: right 100.0 against 100.0 | right in one arm only 47 / 8
+R - GGA+PW + KV 2 bit    right +50.2 [43.5, 57.0] simultaneous | not ended -50.0 [-55.5, -44.5] | full +0.0 [0.0, 0.0] | tokens -2004.4 [-2136.2, -1867.1] | maths +40.0 [25.0, 55.2] | puzzles +51.7 [45.7, 57.5] | texts both ended 188: right 100.0 against 99.5 | right in one arm only 202 / 1
+R - 2611.38968 (N4: U)   right +97.2 [95.3, 99.2] simultaneous | not ended -97.2 [-98.8, -95.5] | full -98.5 [-100.0, -96.5] | tokens -2760.5 [-2886.9, -2627.9] | maths +100.0 [100.0, 100.0] | puzzles +96.9 [94.9, 98.6] | texts both ended 0: right nan against nan | right in one arm only 389 / 0
+one length or a pair of arms: told beside, no word

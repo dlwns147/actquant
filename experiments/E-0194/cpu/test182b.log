@@ -1,0 +1,22 @@
+[verify179] t182: bytes and widths = the table at all 11982 row-tokens, never over the cap; 0 of 18 rows ended by full memory: PASS
+[mk182] t182: every path = REF bit for bit before its first lowering (256 to 384 cached tokens), off it afterwards: PASS
+[verify179] t182: bytes and widths = the table at all 11982 row-tokens, never over the cap; 0 of 18 rows ended by full memory: PASS
+[mk182] t182: every path = REF bit for bit before its first lowering (256 to 384 cached tokens), off it afterwards: FAIL [('t0_Q60', 'differs from REF before anything is lowered', 383, 384)]
+[test182] 3: a path off REF one read too early is refused: PASS
+[test182] ALL PASS
+ed18b23e39e31532ddf08e27437d1470  cells182.npz
+80bc9acb8ff8b6cba104603b361abf26  fore182.json
+abb96b4f3557e35eb1e8f7c249f0b707  mk182.py
+540473c673efd51eda14e39f4e1dec37  read182.py
+f46dc005e3228f74917f65a892b5d7b7  refill182.py
+32e0f530d16482e3b6d43dd60b244944  run182.sh
+cc485e7c9cf76ae68bb12f12d9dbae2b  tap182.py
+6c615678b1a576687c1dfc143dcc5522  test182.py
+b4880ba1e53159b53b49458e6744cf69  texts182.json
+3be0b0f8e2bfd392bf1a51e89d4ce6d8  f182_00.json
+44b51c77b08271d050d891c7bd3d43b4  f182_01.json
+a07615e7f86e5cbaf462b388b98dd3ae  f182_02.json
+d361fbdd692f6f1a11b89cc2b0432751  f182_03.json
+2c53139c7c61ef021480ccc89e26648a  f182_04.json
+e14683571223a3b062e520a209277a45  s182.json
+rc 0

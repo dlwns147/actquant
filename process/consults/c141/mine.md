@@ -1,0 +1,1 @@
+Mine: DELTA = half of Q's forecast gain over R at the same cap (.75 at .60, 1.2 at .50) rather than one number: A may not give back more than half of what the queue is for. If the interval is wider than that, open, and the user's preference (no hand limit) decides, told as such, not as shown.

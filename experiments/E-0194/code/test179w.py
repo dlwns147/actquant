@@ -116,6 +116,8 @@ def allw():
     end([go('f','d',RF_SAVE=W+'/keep')])
     if fail: print('[test179w] FAIL');sys.exit(1)
     R={k:[json.loads(l) for l in open(f'{W}/{k}.jsonl')] for k in 'abcdef'};J=lambda k,n:json.load(open(f'{W}/{k}.jsonl.{n}.json'));N=lambda k,n:np.load(f'{W}/{k}.jsonl.{n}.npz')
+    for u,v in zip(R['a'],R['c']):      # the output repeats its input table; part 2 says the same moves in the other words: heads of "s" = heads of "m" at their A2 width, all else in meta equal
+        t=lambda T:[[n,{q:z for q,z in e.items() if q not in 'sm'},sorted([K.W2[h],h] for g in e.get('s',[]) for h in g) or sorted([w,h] for w,g in e.get('m',[]) for h in g)] for n,e in T];x,y=u['meta'],v['meta'];assert t(x.get('tab',[]))==t(y.get('tab',[])) and {q:z for q,z in x.items() if q!='tab'}=={q:z for q,z in y.items() if q!='tab'},(u['rid'],'meta differs in more than the words of the table');v['meta']=x
     for k in 'bc':
         bad=[(u['rid'] if 'rid' in u else i,q) for i,(u,v) in enumerate(zip(R['a'],R[k])) for q in u if u[q]!=v[q]];p,q=J('a','hc'),J(k,'hc');bad+=[('head codes',n,sum(x!=y for x,y in zip(p[n],q[n]))) for n in set(p)|set(q) if p.get(n)!=q.get(n)];g,h=J('a','dig'),J(k,'dig');bad+=[('crc',n) for n in set(g)|set(h) if (g.get(n)!=h.get(n) if k=='b' else g[n][1:]!=h[n][1:])]
         A,B_=N('a','j107'),N(k,'j107');bad+=[('j107',n) for n in A.files if n!='state' and not (np.array_equal(A[n],B_[n]) if A[n].dtype.kind not in 'fc' else np.array_equal(A[n],B_[n],equal_nan=True))];A,B_=N('a','u164'),N(k,'u164');bad+=[('u164',n) for n in A.files if A[n].dtype.kind!='O' and not (np.array_equal(A[n],B_[n]) if A[n].dtype.kind not in 'fc' else np.array_equal(A[n],B_[n],equal_nan=True))]

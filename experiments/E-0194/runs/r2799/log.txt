@@ -1,0 +1,29 @@
+QUEUED gs14 1798397302
+START 1798397312
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+NVIDIA L40S
+[bits] synth: 100 rows, 50 writes, widths [2, 3, 4, 6, 8] + [8]: 0 of 15024128000 bytes differ {}; guard: share of writes a head A 0.286 B 0.163, heads never / always [(616, 92), (858, 49)]; codes changed by RSR a write [0.1695, 0.1305]; finite True (63 s)
+[bits] plan layer 0: 100 rows, 50 writes, widths [2, 3, 4, 6, 8] + [8]: 0 of 5133260800 bytes differ {}; guard: share of writes a head A 0.000 B 0.001, heads never / always [(1519, 0), (1525, 0)]; codes changed by RSR a write [0.1614, 0.1409]; finite True (57 s)
+[bits] plan layer 11: 100 rows, 50 writes, widths [2, 3, 4, 6, 8] + [8]: 0 of 4605900800 bytes differ {}; guard: share of writes a head A 0.000 B 0.010, heads never / always [(1519, 0), (1191, 0)]; codes changed by RSR a write [0.1613, 0.1133]; finite True (66 s)
+[bits] plan layer 23: 100 rows, 50 writes, widths [2, 3, 4] + [8]: 0 of 14539008000 bytes differ {}; guard: share of writes a head A 0.000 B 0.020, heads never / always [(1519, 0), (1185, 0)]; codes changed by RSR a write [0.1622, 0.1304]; finite True (45 s)
+[speed] 100 rows, 24 layers, width classes a layer in the mixed store 3.8; heads by width {np.int64(2): np.int64(421), np.int64(3): np.int64(163), np.int64(4): np.int64(98), np.int64(6): np.int64(68), np.int64(8): np.int64(18)}
+/usr/local/lib/python3.12/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+[speed] all 8 bit, old: 76.0 ms a step (graph); kernels, ms and launches a step {'_comp': (29.3, 115), '_sts': (21.2, 115), '_rsr': (13.5, 115), '_m0': (12.0, 115)}
+[speed] all 8 bit, new: 31.2 ms a step (graph); kernels, ms and launches a step {'_k2': (20.5, 113), '_k1': (10.2, 112)}
+[speed] mixed, old: 75.7 ms a step (graph); kernels, ms and launches a step {'_comp': (28.0, 113), '_sts': (23.3, 113), '_rsr': (14.9, 115), '_m0': (8.7, 113)}
+[speed] mixed, new: 37.9 ms a step (graph); kernels, ms and launches a step {'_k2': (25.1, 113), '_k1': (12.2, 112)}
+[speed] half and half, old: 79.6 ms a step (graph); kernels, ms and launches a step {'_comp': (29.6, 113), '_sts': (25.9, 113), '_rsr': (15.2, 115), '_m0': (8.4, 113)}
+[speed] half and half, new: 38.8 ms a step (graph); kernels, ms and launches a step {'_k2': (24.5, 113), '_k1': (13.6, 112)}
+[speed] old -> new, ms a step of 24 layers: all 8 bit 76.0 -> 31.2, mixed 75.7 -> 37.9, half and half 79.6 -> 38.8
+fused writes {'fused': 832, 'old': 0}
+gpu180 PASS
+part unit180 rc 0
+EXIT 0 1798398288

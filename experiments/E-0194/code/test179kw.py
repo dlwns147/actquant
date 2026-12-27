@@ -1,4 +1,4 @@
-"""test179kw.py (container, CPU): joint179w (state path 8 > 6 > 4 > 3 > 2) on the packed KV store = on the BF16 arena, and the light end check of full179k.py held against deepcopy at every call. The harness of test179w.py (part d: every head through random served widths, one row that ends by full memory; part c: straight to the A2 widths), 3 slots, KVSIGN as the environment says
+"""test179kw.py (container, CPU): joint179w (state path 8 > 6 > 4 > 3 > 2) on the packed KV store = on the BF16 arena, and the light end check of full179k.py held against deepcopy at every call. The harness of test179w.py (part d: every head through random served widths, one row that ends by full memory; part c: straight to the A2 widths), 3 slots, KVSIGN as the environment says; T179KW_ROWS=1,3,7,10: only these rows (7 and 10 are the capped ones)
 usage: T179_DIR=.. test179kw.py [d] [c]   |   test179kw.py q ARM..: test179k.py's `run ARM` with refill179kq's end check on in both runs (BF16 and packed), compared with deepcopy
 NOT covered: kernels, captured graph, memory: the smoke on a card"""
 import os,sys,json,glob,subprocess
@@ -16,6 +16,7 @@ if A1==['one']:
     light();exec(compile(_c,_t,'exec'),globals());onew(*sys.argv[2:5]);sys.exit()
 P_=sys.argv[1:] or ['d'];exec(compile(_c,_t,'exec'),globals());os.makedirs(W,exist_ok=True);B=build();Q=[];fail=0
 for k in P_:
+    if os.environ.get('T179KW_ROWS'): B[k]['rows']=[B[k]['rows'][int(i)] for i in os.environ['T179KW_ROWS'].split(',')]      # a call lasts 15 min at most, the packed run makes about one step a second
     json.dump(B[k],open(f'{W}/{k}.json','w'))
     for v in 'bk': o=f'{W}/{k}_{v}.jsonl';[os.remove(z) for z in glob.glob(o+'*')];Q.append((k,v,o,subprocess.Popen([sys.executable,'-u',_f0,'one',k,f'{W}/{k}.json',o],stdout=open(o+'.log','w'),stderr=subprocess.STDOUT,env=dict(os.environ,OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',T179_PK=str(int(v=='k'))))))
     for x in Q[-2:]:      # one part after the other: 2 processes x 2 threads

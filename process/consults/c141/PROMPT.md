@@ -1,0 +1,5 @@
+# Question (one page; do not open mine.md; read-only)
+Step 182 (experiments/E-0194): measured output damage on 25 fresh fixed texts of three lowering paths under the same cap: R (state head in one step), Q (stepwise state + KV in one queue, cells whose write law misses hand-set limits are left out), A (same queue, no cell left out). Files: code/read182.py (frozen questions at its top), code/mk182.py, code/fore182.json, process/consults/c139/answer.md, forecast179_served.txt. No output exists yet.
+The user prefers leaving nothing out (no hand limit). We drop the limit if A is not worse than Q by more than DELTA nats a text (paired, 95 % upper end), at .60 AND .50.
+1. Is DELTA = 1.0 nat a text right (forecasts to the end: .60 R 9.9, Q 8.4, A 8.2; .50 R 15.2, Q 12.8, A 12.0; expected half-width .9 median, larger in the worst case)? Give one number, or a rule, with the reason.
+2. Are questions (1) forecast against measured and (2) Q below R sound as frozen (primary .60, end of the common range, floor subtracted)? What would you change BEFORE reading, only if it changes a decision?

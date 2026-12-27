@@ -1,0 +1,65 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's quotes in process/goal_sources.md alongside CHARTER.md. Compare the planned or implemented method, conditions and scope with the quote, and report a mismatch even if the plan, Queue and code agree. For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
+- New or changed code that a number rests on: follow the path that produces the number, inherited functions included. For ended runs and results, judge
+  apart whether the numbers are right, what the comparison isolates and whether the decision follows. That it agrees with the plan or is the same for every arm
+  does not make it valid. Where selection, omissions or limits could matter, count what is affected in each arm and whether that could change the conclusion.
+  Check a rebuilt published method against its paper or released code before a result is attributed to it.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again only when it still matters and was neither taken nor answered in the notebook.
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-28 03:59)
+
+The plan changed since an answer last read it: experiments/E-0194/partner/p94.plan.diff (whole: p94.plan). For each new or changed step: which earlier result already answers it or changes how it will be read?
+
+New or changed code behind a GPU run: E-0194-r2781 (0.8 GPU-h, code_at 01b8518c5322), E-0194-r2783 (0.3 GPU-h, code_at d2927d77d0e5), E-0194-r2784 (0.3 GPU-h, code_at a0b01e2e808d), E-0194-r2785 (1.5 GPU-h, code_at af335adbe89e), E-0194-r2787 (1.8 GPU-h, code_at 62960f82bca1), E-0194-r2788 (1.5 GPU-h, code_at edb2d0c149a3), E-0194-r2789 (0.3 GPU-h, code_at 2ebf572ff1ff), E-0194-r2791 (0.3 GPU-h, code_at 8e78d0d6cd5c), E-0194-r2793 (0.3 GPU-h, code_at eb6effebc60f), E-0194-r2796 (0.3 GPU-h, code_at 68dbccccf78f), E-0194-r2799 (0.2 GPU-h, code_at ab9d34eb112a), E-0194-r2800 (1.8 GPU-h, code_at f1f51d4df5c3). Read what ran at its code_at: `git show <code_at>:./experiments/E-0194/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/E-0194/code` (the same for another investigation's code/ that the command calls).
+
+Ended runs, read their raw outputs first:
+- E-0194-r2774 done: step 179 MAIN, r = .60, N4, arm P seed 1, 200 items: R ours, P PM-KVQ 4>3>2 on 8-bit state, G GGA+PW static filling the cap, U 2611.38968's cell; one KV code, signs, window 128 | log experiments/E-0194/runs/r2774/log.txt
+- E-0194-r2778 done: step 179 MAIN, r = .60, N4, arm P seed 2, 200 items: R ours, P PM-KVQ 4>3>2 on 8-bit state, G GGA+PW static filling the cap, U 2611.38968's cell; one KV code, signs, window 128 | log experiments/E-0194/runs/r2778/log.txt
+- E-0194-r2775 done: step 179 MAIN, r = .60, N4, arm G seed 1, 200 items: R ours, P PM-KVQ 4>3>2 on 8-bit state, G GGA+PW static filling the cap, U 2611.38968's cell; one KV code, signs, window 128 | log experiments/E-0194/runs/r2775/log.txt
+- E-0194-r2779 done: step 179 MAIN, r = .60, N4, arm G seed 2, 200 items: R ours, P PM-KVQ 4>3>2 on 8-bit state, G GGA+PW static filling the cap, U 2611.38968's cell; one KV code, signs, window 128 | log experiments/E-0194/runs/r2779/log.txt
+- E-0194-r2783 done: packed KV store for the common KV code: unit test on the card (codec bit for bit, attention error, ms a step at 50/100/200 rows against BF16) | log experiments/E-0194/runs/r2783/log.txt
+- E-0194-r2773 done: step 179 MAIN, r = .60, N4, arm R seed 1, 200 items: R ours, P PM-KVQ 4>3>2 on 8-bit state, G GGA+PW static filling the cap, U 2611.38968's cell; one KV code, signs, window 128 | log experiments/E-0194/runs/r2773/log.txt
+- E-0194-r2777 done: step 179 MAIN, r = .60, N4, arm R seed 2, 200 items: R ours, P PM-KVQ 4>3>2 on 8-bit state, G GGA+PW static filling the cap, U 2611.38968's cell; one KV code, signs, window 128 | log experiments/E-0194/runs/r2777/log.txt
+- E-0194-r2784 done: packed KV store: smoke of our arm (joint179) with the model, tokens of the BF16 run given, all checks on | log experiments/E-0194/runs/r2784/log.txt
+- E-0194-r2776 done: step 179 MAIN, r = .60, N4, arm U seed 1, 200 items: R ours, P PM-KVQ 4>3>2 on 8-bit state, G GGA+PW static filling the cap, U 2611.38968's cell; one KV code, signs, window 128 | log experiments/E-0194/runs/r2776/log.txt
+- E-0194-r2789 done: where the 116 ms of a step go on the packed engine at 100 slots (N8, our arm): timed steps and profiler; no accuracy | log experiments/E-0194/runs/r2789/log.txt
+- E-0194-r2780 done: step 179 MAIN, r = .60, N4, arm U seed 2, 200 items: R ours, P PM-KVQ 4>3>2 on 8-bit state, G GGA+PW static filling the cap, U 2611.38968's cell; one KV code, signs, window 128 | log experiments/E-0194/runs/r2780/log.txt
+- E-0194-r2781 done: step 179 MAIN, r = .60, N4, arm V seed 1, 200 items: 2611.38968 with its least-loss cell that reaches the full length (KV 2 + state 4 bit); arm U (state 6 bit) stops up to 128 tokens early (partner p93) | log experiments/E-0194/runs/r2781/log.txt
+- E-0194-r2791 done: packed KV store: smoke of 2611.38968's arm (joint179u) | log experiments/E-0194/runs/r2791/log.txt
+- E-0194-r2782 done: step 179 MAIN, r = .60, N4, arm V seed 2, 200 items: 2611.38968 with its least-loss cell that reaches the full length (KV 2 + state 4 bit); arm U (state 6 bit) stops up to 128 tokens early (partner p93) | log experiments/E-0194/runs/r2782/log.txt
+- E-0194-r2792 done: packed KV store: smoke of GGA+PW's arm (joint179f), BF16 run of the same texts first | log experiments/E-0194/runs/r2792/log.txt
+- E-0194-r2796 done: step 179 N4 .60: end rule for arm V (26 of 400 texts ended inside the thinking) | log experiments/E-0194/runs/r2796/log.txt
+- E-0194-r2793 done: packed engine at 200 slots (N8, our arm): fits? tokens a second; no accuracy (r2790 withdrawn to let the smokes go first) | log experiments/E-0194/runs/r2793/log.txt
+- E-0194-r2787 done: packed KV store: smoke of PM-KVQ (joint179p); only if it passes, step 179 MAIN r = .60, N8, arm P seed 1, 200 items, packed store, 100 slots | log experiments/E-0194/runs/r2787/log.txt
+- E-0194-r2785 done: step 179 MAIN, r = .60, N8, arm R seed 1, 200 items, on the PACKED KV store in 100 slots; all four arms of N8 run on this engine | log experiments/E-0194/runs/r2785/log.txt
+- E-0194-r2788 done: step 179 MAIN, r = .60, N8, arm P seed 2, 200 items, packed KV store, 100 slots | log experiments/E-0194/runs/r2788/log.txt
+- E-0194-r2786 done: step 179 MAIN, r = .60, N8, arm R seed 2, 200 items, on the PACKED KV store in 100 slots; all four arms of N8 run on this engine | log experiments/E-0194/runs/r2786/log.txt
+
+6 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md, experiments/E-0194/partner/p54.md, experiments/E-0194/partner/p55.md, experiments/E-0194/partner/p56.md, experiments/E-0194/partner/p57.md, experiments/E-0194/partner/p58.md, experiments/E-0194/partner/p59.md, experiments/E-0194/partner/p60.md, experiments/E-0194/partner/p61.md, experiments/E-0194/partner/p62.md, experiments/E-0194/partner/p63.md, experiments/E-0194/partner/p64.md, experiments/E-0194/partner/p65.md, experiments/E-0194/partner/p66.md, experiments/E-0194/partner/p67.md, experiments/E-0194/partner/p68.md, experiments/E-0194/partner/p69.md, experiments/E-0194/partner/p70.md, experiments/E-0194/partner/p71.md, experiments/E-0194/partner/p72.md, experiments/E-0194/partner/p73.md, experiments/E-0194/partner/p74.md, experiments/E-0194/partner/p75.md, experiments/E-0194/partner/p76.md, experiments/E-0194/partner/p77.md, experiments/E-0194/partner/p78.md, experiments/E-0194/partner/p79.md, experiments/E-0194/partner/p80.md, experiments/E-0194/partner/p81.md, experiments/E-0194/partner/p82.md, experiments/E-0194/partner/p83.md, experiments/E-0194/partner/p84.md, experiments/E-0194/partner/p85.md, experiments/E-0194/partner/p86.md, experiments/E-0194/partner/p87.md, experiments/E-0194/partner/p88.md, experiments/E-0194/partner/p89.md, experiments/E-0194/partner/p90.md, experiments/E-0194/partner/p91.md, experiments/E-0194/partner/p92.md, experiments/E-0194/partner/p93.md

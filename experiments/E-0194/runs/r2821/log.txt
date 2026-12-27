@@ -1,0 +1,90 @@
+QUEUED gs14 1798398516
+START 1798398960
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 14336 tokens, pages (1423774, 659904) = 6.061 GiB (the most the 100 hungriest rows can hold together) in place of 43.8 GiB BF16
+[prof] 100 slots, step 1540: 124.9 ms a step
+ _comp 0.00% 0.000us 0.00% 0.000us 0.000us 587.388ms 27.39% 587.388ms 266.995us 2200 
+ _sts 0.00% 0.000us 0.00% 0.000us 0.000us 431.185ms 20.11% 431.185ms 160.890us 2680 
+ _rsr 0.00% 0.000us 0.00% 0.000us 0.000us 270.070ms 12.59% 270.070ms 122.759us 2200 
+ _m0 0.00% 0.000us 0.00% 0.000us 0.000us 252.599ms 11.78% 252.599ms 114.818us 2200 
+w180_100_R_old complete
+part w180_100_R_old rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go180.py", line 10, in <module>
+    sys.argv = sys.argv[1:]; __file__ = os.path.join(D, sys.argv[0]); exec(compile(open(__file__).read(), __file__, 'exec'), globals())
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint179.py)", line 428, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 77, in main
+    if on: install()
+           ^^^^^^^^^
+  File "refill162c(joint179.py)", line 427, in <lambda>
+  File "refill162c(joint179.py)", line 265, in install
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/state158.py", line 37, in install
+    K.install();R.ls126.step_ls=step158;b0=BN.EI.build;own0=V2.own
+    ^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go180.py", line 6, in _install
+    def _install(): _i(); import state180 as Z; Z.on(); print('[k180] coded writes: kern180.py, two launches a width class', flush=True)
+                    ^^^^
+TypeError: 'int' object is not callable
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k180] writes launched by python (the graph replays them): none, old kernels
+w180_100_R FAIL
+part w180_100_R rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go180.py", line 10, in <module>
+    sys.argv = sys.argv[1:]; __file__ = os.path.join(D, sys.argv[0]); exec(compile(open(__file__).read(), __file__, 'exec'), globals())
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint179.py)", line 428, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 77, in main
+    if on: install()
+           ^^^^^^^^^
+  File "refill162c(joint179.py)", line 427, in <lambda>
+  File "refill162c(joint179.py)", line 265, in install
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/state158.py", line 37, in install
+    K.install();R.ls126.step_ls=step158;b0=BN.EI.build;own0=V2.own
+    ^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go180.py", line 6, in _install
+    def _install(): _i(); import state180 as Z; Z.on(); print('[k180] coded writes: kern180.py, two launches a width class', flush=True)
+                    ^^^^
+TypeError: 'int' object is not callable
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k180] writes launched by python (the graph replays them): none, old kernels
+x180_200_R FAIL
+part x180_200_R rc 1
+EXIT 1 1798399498
