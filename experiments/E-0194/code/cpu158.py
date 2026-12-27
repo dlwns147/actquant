@@ -92,5 +92,5 @@ def go(Mo):
             q,h=divmod(x,32);_,c,o,nb,na=W.L[q].heads[h];y,f=W.d[q],full[q];assert torch.equal(y['codes'][r,c:c+nb],f['codes'][0,c:c+nb]) and torch.equal(y['aux'][r,o:o+na],f['aux'][0,o:o+na]) and all(torch.equal(y[k][r][:,h],f[k][0][:,h]) for k in QN),('not sw194.to_b',r,q,h);n[1]+=1
         n[0]+=1;return e
     S8.convert=convert;ns=dict(__name__='cpu139u',__file__=os.path.join(Mo.D0,'cpu139u.py'));exec(compile(s,'cpu139u.py','exec'),ns);ns['fits']();Mo.CHK=os.environ.get('J115_CHK')=='1';Mo.EI.attend_arena_i=lambda *a:None;Mo.kcheck=lambda *a:None;ns['run'](Mo,rows,signed=True);o=sys.argv[sys.argv.index('--out')+1];print(f'[cpu] {n[0]} conversions, {n[1]} heads: codes, scales and queue = sw194.to_b of the whole row at that moment, bytes')
-    M8.E=os.path.dirname(o)+'/';[os.replace(o+k,os.path.dirname(o)+'/c158.jsonl'+k) for k in('.j107.npz','.r157.npz','.s158.npz')];M8.check('c158');print('[cpu] glue PASS')
+    M8.E=os.path.dirname(o)+'/';[os.replace(o+k,os.path.dirname(o)+'/c158.jsonl'+k) for k in('.j107.npz','.r157.npz','.s158.npz')];M8.check('c158');import shutil;q=os.environ.get('C158_KEEP');q and [shutil.copy(os.path.dirname(o)+'/c158.jsonl'+k,q) for k in('.j107.npz','.r157.npz','.s158.npz')];print('[cpu] glue PASS')
 if __name__=='__main__': dict(wid=wid,kern=kern,compile=comp,dry=lambda:dry(sys.argv[2]))[sys.argv[1]]()

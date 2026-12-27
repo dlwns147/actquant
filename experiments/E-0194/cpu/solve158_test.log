@@ -1,0 +1,12 @@
+slurmstepd-n7: error: TMPDIR [/login-scratch] is not writeable
+slurmstepd-n7: error: Setting TMPDIR to /tmp
+60 small cases (1 to 3 groups, up to 5 blocks): integer program = brute force PASS; greedy over the optimum, median and largest % [3.3, 37.4]
+ N4 prompt 57: exact 10.17 gap 0e+00 in 5.0 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 57: exact 47.24 gap 1e-03 in 60.2 s; no order is below it; bytes of all orders at every token PASS
+ N4 prompt 829: exact 15.12 gap 6e-07 in 14.8 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 829: exact 57.89 gap 7e-04 in 60.2 s; no order is below it; bytes of all orders at every token PASS
+ N4 prompt 3000: exact 37.23 gap 2e-03 in 60.0 s; no order is below it; bytes of all orders at every token PASS
+ N8 prompt 3000: exact 95.88 gap 8e-04 in 60.3 s; no order is below it; bytes of all orders at every token PASS
+ state costs nothing: exact 37.1, JS 49.7, JL 80.2; first KV cut 6016, groups lowered 4736 to 4736
+ KV costs nothing: exact 0.0959, JS 19.1, JL 0.631; first KV cut 4736, groups lowered 10752 to 12288
+solve158 TEST PASS

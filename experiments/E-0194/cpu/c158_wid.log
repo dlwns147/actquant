@@ -1,0 +1,31 @@
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+[wid] {2: 421, 3: 163, 4: 98, 6: 68, 8: 18}
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [7, 1, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [7, 1, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [7, 1, 0]; copy False
+[sw194] plan B: 0.08 MiB per row beside A; heads narrower / same / wider in B [7, 1, 0]; copy False
+[kern] 256 head-steps (read values, codes, scales, queue) against the unchanged kernels and conversions: 0 differ; stores that must stand still or queues that part: 0; writes by the kernels = the plan True; checks inside {'state head: codes = those of the whole conversion, whatever the other heads hold, bytes': 3, 'state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes': 3, 'kernel decode = torch decode of whichever store': 3} heads of row 1 differ between the runs compared: True
+[kern] PASS
+[compile] _m0 BC 2 2.4 s
+[compile] _m0 BC 3 0.2 s
+[compile] _m0 BC 4 0.2 s
+[compile] _m0 BC 6 0.2 s
+[compile] _m0 BC 8 0.2 s
+[compile] _sts BC 2 4.4 s
+[compile] _sts BC 3 2.0 s
+[compile] _sts BC 4 2.4 s
+[compile] _sts BC 6 2.0 s
+[compile] _sts BC 8 2.4 s
+[compile] _comp BC 2 2.3 s
+[compile] _comp BC 3 1.6 s
+[compile] _comp BC 4 1.4 s
+[compile] _comp BC 6 1.6 s
+[compile] _comp BC 8 1.4 s
+[compile] _rsr BC 2 0.3 s
+[compile] _rsr BC 3 0.3 s
+[compile] _rsr BC 4 0.2 s
+[compile] _rsr BC 6 0.3 s
+[compile] _rsr BC 8 0.2 s
+[compile] PASS 20
+cpu158  wid kern compile  PASS

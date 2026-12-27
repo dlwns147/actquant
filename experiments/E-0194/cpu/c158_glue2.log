@@ -1,0 +1,85 @@
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[br190] table /SSD/actquant_rloop/E-0190/out/basis_all/rsr_table_all.npz: 24 histories, 6.8 MiB shared by all rows, lam 32.0
+[sw194] plan B: 6.67 MiB per row beside A; heads narrower / same / wider in B [750, 18, 0]; copy False
+[j107] second arena: BF16, 2048 tokens a row, 0.5 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br190] row 0: rsr from token 1
+[br190] row 1: rsr from token 1
+[br190] row 2: rsr from token 1
+[br190] row 3: rsr from token 1
+[br190] row 4: rsr from token 1
+[br190] row 5: rsr from token 1
+[br190] row 6: rsr from token 1
+[br190] row 7: rsr from token 1
+[s158] row 7 n011_F0: 96 state heads to store 2 at 57 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 0], ledger 22019168, relative squared error median 0.15604
+[s158] row 3 n011_JS: 768 state heads to store 2 at 384 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 17614688, relative squared error median 0.14728
+[j107] row 3 n011_JS: state converted at 384 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 17614688, relative squared error median 0.14728 max 0.19325
+[s158] row 4 n011_G8: 96 state heads to store 2 at 384 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 24247392, relative squared error median 0.14607
+[j107] row 4 n011_G8: state converted at 384 tokens, KV blocks at 4 / 3 / 2 bit [2, 0, 0], ledger 24247392, relative squared error median 0.14607 max 0.17899
+[s158] row 1 n011_JK: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.14597
+[s158] row 1 n011_JK: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.05885
+[s158] row 1 n011_JK: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.14583
+[s158] row 1 n011_JK: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.10031
+[s158] row 1 n011_JK: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.15003
+[s158] row 1 n011_JK: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.14935
+[s158] row 1 n011_JK: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.14951
+[s158] row 1 n011_JK: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.14881
+[j107] row 1 n011_JK: state converted at 512 tokens, KV blocks at 4 / 3 / 2 bit [0, 3, 0], ledger 17942368, relative squared error median 0.14881 max 0.18035
+[s158] row 4 n011_G8: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [2, 1, 0], ledger 24162400, relative squared error median 0.05885
+[j107] row 4 n011_G8: state converted at 512 tokens, KV blocks at 4 / 3 / 2 bit [2, 1, 0], ledger 24162400, relative squared error median 0.05885 max 0.19073
+[s158] row 6 n011_F1: 96 state heads to store 2 at 512 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 25361504, relative squared error median 0.14597
+[j107] row 6 n011_F1: state converted at 512 tokens, KV blocks at 4 / 3 / 2 bit [3, 0, 0], ledger 25361504, relative squared error median 0.14597 max 0.17921
+[s158] row 2 n011_JL: 768 state heads to store 2 at 640 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 4], ledger 17778528, relative squared error median 0.14728
+[j107] row 2 n011_JL: state converted at 640 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 4], ledger 17778528, relative squared error median 0.14728 max 0.19330
+[s158] row 4 n011_G8: 96 state heads to store 2 at 640 tokens, KV blocks at 4 / 3 / 2 bit [2, 2, 0], ledger 24076640, relative squared error median 0.14665
+[j107] row 4 n011_G8: state converted at 640 tokens, KV blocks at 4 / 3 / 2 bit [2, 2, 0], ledger 24076640, relative squared error median 0.14665 max 0.19040
+[s158] row 4 n011_G8: 96 state heads to store 2 at 768 tokens, KV blocks at 4 / 3 / 2 bit [2, 3, 0], ledger 24031584, relative squared error median 0.10095
+[j107] row 4 n011_G8: state converted at 768 tokens, KV blocks at 4 / 3 / 2 bit [2, 3, 0], ledger 24031584, relative squared error median 0.10095 max 0.18359
+[s158] row 4 n011_G8: 96 state heads to store 2 at 896 tokens, KV blocks at 4 / 3 / 2 bit [2, 4, 0], ledger 23889760, relative squared error median 0.14929
+[j107] row 4 n011_G8: state converted at 896 tokens, KV blocks at 4 / 3 / 2 bit [2, 4, 0], ledger 23889760, relative squared error median 0.14929 max 0.17302
+[s158] row 4 n011_G8: 96 state heads to store 2 at 1152 tokens, KV blocks at 4 / 3 / 2 bit [2, 6, 0], ledger 24636512, relative squared error median 0.14817
+[j107] row 4 n011_G8: state converted at 1152 tokens, KV blocks at 4 / 3 / 2 bit [2, 6, 0], ledger 24636512, relative squared error median 0.14817 max 0.16754
+[s158] row 4 n011_G8: 96 state heads to store 2 at 1280 tokens, KV blocks at 4 / 3 / 2 bit [2, 7, 0], ledger 24534368, relative squared error median 0.15022
+[j107] row 4 n011_G8: state converted at 1280 tokens, KV blocks at 4 / 3 / 2 bit [2, 7, 0], ledger 24534368, relative squared error median 0.15022 max 0.17383
+[s158] row 5 n011_OO: 96 state heads to store 2 at 1280 tokens, KV blocks at 4 / 3 / 2 bit [4, 2, 3], ledger 30014048, relative squared error median 0.05202
+[j107] row 5 n011_OO: state converted at 1280 tokens, KV blocks at 4 / 3 / 2 bit [4, 2, 3], ledger 30014048, relative squared error median 0.05202 max 0.17237
+[s158] row 4 n011_G8: 96 state heads to store 2 at 1408 tokens, KV blocks at 4 / 3 / 2 bit [3, 7, 0], ledger 24692576, relative squared error median 0.14882
+[j107] row 4 n011_G8: state converted at 1408 tokens, KV blocks at 4 / 3 / 2 bit [3, 7, 0], ledger 24692576, relative squared error median 0.14882 max 0.17593
+/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py:84: RuntimeWarning: invalid value encountered in divide
+  if i.any(): print(f'[br190] {n}: {i.sum()} rows, {w[i].sum()} writes, codes changed {(st[i][..., 0].sum((1, 2)) / (w[i] * st.shape[1] * st.shape[2])).mean():.4f}, error energy x {st[i][..., 2].sum() / max(st[i][..., 1].sum(), 1e-30):.3f}', flush=True)
+[br190] rsr: 8 rows, 5113 writes, codes changed nan, error energy x 0.000
+[r157] 1 texts, 8 rows, 1743 steps; mean KL x 1,000 by arm {'R': 0.0, 'JK': 15.912, 'JL': 24.653, 'JS': 10.032, 'G8': 10.971, 'OO': 4.012, 'F1': 0.042, 'F0': 0.057} ; records complete
+[cmp191] U8h: head-writes 6693984; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[s158] 8 rows, 21 conversions of head groups, 3264 heads went down; rows that end with heads in both stores 3; writes by the kernels, store 1 6693984 store 2 4015008 head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 7340032 values
+[s158] 2 bit: 1818 encodes, relative squared error median 0.15593 p99 0.18035 max 0.19330
+[s158] 3 bit: 734 encodes, relative squared error median 0.05337 p99 0.07241 max 0.07876
+[s158] 4 bit: 439 encodes, relative squared error median 0.01063 p99 0.01258 max 0.01302
+[s158] 6 bit: 295 encodes, relative squared error median 0.00057 p99 0.00066 max 0.00066
+[s158] 8 bit: 74 encodes, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[j107] HkR: rows 1, largest ledger 37470304 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 13 [13, 13] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] Tab: rows 7, largest ledger 36502624 B (budget 24781896 to 1099511627776; largest share 1.0000), first 2-bit block 1664 [512, 1664], 2-bit blocks at the end 7 [0, 7] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 4 rows, at 576 [384, 1408] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 384 [384, 1280], 1664 [512, 1664], blocks at 4 / 3 / 2 bit at the end 0 [0, 13] / 6 [0, 6] / 7 [0, 7], relative squared error and slope of each lowering {('K', 3): (0.02178, 0.9949), ('V', 3): (0.06267, 0.9854), ('K', 2): (0.172, 1.0), ('V', 2): (0.2892, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 31 times, largest relative error 3.82e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 31 times, largest relative error 3.63e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 31 times, largest relative error 4.16e-01, bit for bit 31
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 31 times, largest relative error 5.39e-01, bit for bit 31
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 29 times, largest relative error 1.49e-01, bit for bit 29
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 29 times, largest relative error 2.55e-01, bit for bit 29
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 224 times, largest relative error 1.86e-01, bit for bit 224
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 608 times, largest relative error 8.66e-02, bit for bit 608
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 224 times, largest relative error 3.16e-01, bit for bit 224
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 608 times, largest relative error 1.47e-01, bit for bit 608
+[j107] check HK stored K before a lowering = what was written last: 60 times, largest relative error 0.00e+00, bit for bit 60
+[j107] check HK stored V before a lowering = what was written last: 60 times, largest relative error 0.00e+00, bit for bit 60
+[j107] check state head: codes = those of the whole conversion, whatever the other heads hold, bytes: 483 times, largest relative error 0.00e+00, bit for bit 483
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 483 times, largest relative error 0.00e+00, bit for bit 483
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 104 times; ALL CHECKS PASS
+[cpu] prompt codes of both plans = their own encode; conversions 21 from the 8-bit codes alone (exact slab NaN), queue kept; ALL PASS
+[cpu] 21 conversions, 3360 heads: codes, scales and queue = sw194.to_b of the whole row at that moment, bytes
+c158 ledger = formula at all 13944 row-tokens; every head went down at its token; bytes of the state = 96 + sum over heads: PASS
+c158 row = R bit for bit before its first event, and not after it; first events {'n011_JK': 384, 'n011_JL': 384, 'n011_JS': 384, 'n011_G8': 384, 'n011_OO': 384, 'n011_F1': 512, 'n011_F0': 57} : PASS
+c158 stored codes by head (crc): 9024 heads x blocks untouched at the token of another head's conversion = R; 960 converted heads differ from R; 2332 untouched heads in layers that see no change = R to the end; 208 heads of layer 0 lowered at the same token in two rows (alone, by groups or with all) have equal codes at every later block: PASS
+c158 CHECK PASS
+[cpu] glue PASS
+cpu158  glue  PASS

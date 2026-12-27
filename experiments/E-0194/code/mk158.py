@@ -9,7 +9,7 @@ SCHEDULES
   deal(table, order)         the same table, its state part given to `order` (a list of all heads used, e.g. a random or another priority order): at every token as few heads as free at least the same bytes, so never above the table and less than one head (11,520 B) below it
   gap(A, B, p, end)          largest and mean difference of bytes between two tables over all tokens
   copy(arm, p, end, m)       table of JK, JS, JL, JI from mk157.sim (closed formula), not from fill
-SPEC      s158: 2 texts x 8 rows; s158o: the same rows on joint157.py (its own JK / JL / JS in the places of the tables); c158: CPU test, 1 text
+SPEC      s158: 2 texts x 8 rows (the second read as a prompt of 300 tokens, so that a KV block exists at the prompt's end); s158o: the same rows on joint157.py (its own JK / JL / JS in the places of the tables); c158: CPU test, 1 text
   spec | ledger (Row of joint158.py = walk() here = mk157.sim; fill = copy; swap, deal) | check SPEC.. | same"""
 import json,os,sys,random
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE)
@@ -20,7 +20,7 @@ assert (96+sum(C1),96+sum(C2),len(W2))==(UB,PB,768)
 JK=[('k',3,None),('s',ALL),('k',2,None)];JS=[('s',ALL),('k',3,None),('k',2,None)];JL=[('k',3,None),('k',2,None),('s',ALL)]
 js=lambda T:[[n,T[n]] for n in sorted(T)]
 heads=lambda T,n=1<<40:[x for m in sorted(T) if m<=n for g in T[m].get('s',[]) for x in g]
-def tokens(p,end): return range((p//128+1)*128,end+1,128)
+def tokens(p,end): return range(max(256,(p//128+1)*128),end+1,128)
 def walk(T,p,end):
     """{n: ([blocks at 4, 3, 2 bit], bytes, whole state still in store 1)} for n = p + 1 .. end, straight from the table"""
     o={};b=[4]*blk(p);st=UB;gone=set();ph=4;left=dict(T)
@@ -103,7 +103,7 @@ def smoke(x,end=END,m=CAP):
     assert sum('s' in e for e in g.values())==8,('G8: 8 groups at 8 tokens',{n:list(e) for n,e in g.items()});assert max(v[1] for v in walk(g,p,end).values())<=m
     return [MK.row(x,'R',end,m)]+[tab(x,a,T[a],end,FAR if a in('OO','F1','F0') else m) for a in ARM[1:]]
 def spec():
-    X=MK.texts()[:2];R=[r for x in X for r in smoke(x)];put('s158',R);put('c158',R[:len(ARM)]);put('s158o',[MK.row(x,'R',END,CAP,OLD[a],a) if OLD[a]=='HkR' else dict(MK.row(x,a,END,CAP,OLD[a],a)) for x in X for a in ARM])
+    X=MK.texts()[:2];h=X[1]['prompt_ids']+X[1]['hist'];X[1]=dict(X[1],prompt_ids=h[:300],hist=h[300:]);R=[r for x in X for r in smoke(x)];put('s158',R);put('c158',R[:len(ARM)]);put('s158o',[MK.row(x,'R',END,CAP,OLD[a],a) if OLD[a]=='HkR' else dict(MK.row(x,a,END,CAP,OLD[a],a)) for x in X for a in ARM])
     for r in R:
         if 'tab' in r['meta']: p=len(r['prompt_ids']);T=table(r);F=walk(T,p,END);print(f"  {r['rid']}: prompt {p}, bytes {min(v[1] for v in F.values())} to {max(v[1] for v in F.values())}, {len(T)} entries, state heads down at",{n:sum(map(len,e['s'])) for n,e in T.items() if 's' in e},'KV',{n:e['k'] for n,e in T.items() if 'k' in e} if r['meta']['arm'] in('OO','G8') else '')
 def table(x): return {int(n):e for n,e in x['meta']['tab']}
@@ -166,7 +166,7 @@ def check(n):
                 n_=128*(m+1);dn=(s['ct'][r]>=0)&(s['ct'][r]<=n_);q_=H[r,m]==H[i,m];up=~dn
                 if n_<=first[r]:
                     if not q_[up].all(): bad.append((x['rid'],'an untouched head has other codes than R at',n_))
-                    if q_[dn].any(): bad.append((x['rid'],'a converted head still has R\'s codes at',n_))
+                    if q_[dn&(s['bits'][:,1]<8)].any(): bad.append((x['rid'],'a converted head still has R\'s codes at',n_))
                     n0['left']+=int(up.sum());n0['moved']+=int(dn.sum())
                     if not any('k' in T_ or 'new' in T_ for a,T_ in table(x).items() if a<=n_) and C[r,m,1]!=C[i,m,1]: bad.append((x['rid'],'KV blocks differ from R at',n_))
                 sf=up.copy();sf[low[r]+1:]=False

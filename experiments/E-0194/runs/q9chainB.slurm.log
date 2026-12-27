@@ -1,0 +1,106 @@
+START 1798352156 n99
+[cmp191] constants ZERO: heads with a correction 0 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 320.81077241897583, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.986570835113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 16.5; min |O-U|^2/|O|^2 1.85e-05
+[cmp191] ZERO: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0003], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U4.ZERO.law.A2F ok
+[q9fit] U4 without constants: good heads 767 of 768; signed mean a b c [-0.0017, -0.1121, -0.0916]; mean absolute [0.002, 0.1124, 0.0916]
+[q9fit] constants /SSD/actquant_rloop/E-0194/q9/coef/U4p1.A2F_cmp.npz
+[cmp191] constants /SSD/actquant_rloop/E-0194/q9/coef/U4p1.A2F: heads with a correction 767 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 310.8454921245575, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.986570835113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0},
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 5.63; min |O-U|^2/|O|^2 1.18e-05
+[cmp191] /SSD/actquant_rloop/E-0194/q9/coef/U4p1.A2F: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0, 0.001, 0.012], codes changed before RSR [0.007, 0.0211, 0.0721]; share of the correction let through by the grid, percentiles 5 50 95 [0.587, 0.818, 1.032]
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U4.p1.law.A2F ok
+[q9fit] U4 without constants: good heads 767 of 768; signed mean a b c [-0.0017, -0.1121, -0.0916]; mean absolute [0.002, 0.1124, 0.0916]
+[q9fit] U4 pass 1: good heads 764 of 768; signed mean a b c [-0.0018, -0.0, 0.0109]; mean absolute [0.0019, 0.0168, 0.0184]
+[q9fit] constants /SSD/actquant_rloop/E-0194/q9/coef/U4u.A2F_cmp.npz
+[cmp191] constants /SSD/actquant_rloop/E-0194/q9/coef/U4u.A2F: heads with a correction 764 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 309.96941685676575, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.986570835113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 15.3; min |O-U|^2/|O|^2 1.57e-05
+[cmp191] /SSD/actquant_rloop/E-0194/q9/coef/U4u.A2F: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0, 0.001, 0.0421], codes changed before RSR [0.0082, 0.0193, 0.0747]; share of the correction let through by the grid, percentiles 5 50 95 [0.594, 0.817, 1.025]
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U4.u.law.A2F ok
+[cmp191] constants ZERO: heads with a correction 0 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 367.12101221084595, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.904539585113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 10.9; min |O-U|^2/|O|^2 2.17e-05
+[cmp191] ZERO: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0, 0.0019, 0.0161], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U3.ZERO.law.A2F ok
+[q9fit] U3 without constants: good heads 766 of 768; signed mean a b c [-0.0054, -0.2245, -0.1946]; mean absolute [0.0059, 0.2262, 0.1947]
+[q9fit] constants /SSD/actquant_rloop/E-0194/q9/coef/U3p1.A2F_cmp.npz
+[cmp191] constants /SSD/actquant_rloop/E-0194/q9/coef/U3p1.A2F: heads with a correction 766 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 362.57891750335693, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.904539585113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 9.12; min |O-U|^2/|O|^2 1.28e-05
+[cmp191] /SSD/actquant_rloop/E-0194/q9/coef/U3p1.A2F: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0009, 0.0093, 0.134], codes changed before RSR [0.0129, 0.024, 0.0659]; share of the correction let through by the grid, percentiles 5 50 95 [0.532, 0.843, 1.019]
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U3.p1.law.A2F ok
+[q9fit] U3 without constants: good heads 766 of 768; signed mean a b c [-0.0054, -0.2245, -0.1946]; mean absolute [0.0059, 0.2262, 0.1947]
+[q9fit] U3 pass 1: good heads 753 of 768; signed mean a b c [-0.0054, -0.0023, 0.0258]; mean absolute [0.0057, 0.0442, 0.0449]
+[q9fit] constants /SSD/actquant_rloop/E-0194/q9/coef/U3u.A2F_cmp.npz
+[cmp191] constants /SSD/actquant_rloop/E-0194/q9/coef/U3u.A2F: heads with a correction 753 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 362.2661483287811, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.904539585113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0},
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 10.4; min |O-U|^2/|O|^2 1.52e-05
+[cmp191] /SSD/actquant_rloop/E-0194/q9/coef/U3u.A2F: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0009, 0.0112, 0.3185], codes changed before RSR [0.0138, 0.0255, 0.0728]; share of the correction let through by the grid, percentiles 5 50 95 [0.51, 0.827, 1.018]
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U3.u.law.A2F ok
+[cmp191] constants ZERO: heads with a correction 0 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 1564.4412853717804, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.852182865142822, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 4.21; min |O-U|^2/|O|^2 0.00137
+[cmp191] ZERO: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0, 0.0051, 0.4731], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U2.ZERO.law.A2F ok
+[q9fit] U2 without constants: good heads 766 of 768; signed mean a b c [-0.0423, -0.07, -0.0747]; mean absolute [0.0423, 0.0788, 0.0747]
+[q9fit] constants /SSD/actquant_rloop/E-0194/q9/coef/U2p1.A2F_cmp.npz
+[cmp191] constants /SSD/actquant_rloop/E-0194/q9/coef/U2p1.A2F: heads with a correction 766 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 1549.6226334571838, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.852182865142822, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 4.61; min |O-U|^2/|O|^2 0.00132
+[cmp191] /SSD/actquant_rloop/E-0194/q9/coef/U2p1.A2F: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0002, 0.012, 0.4728], codes changed before RSR [0.0088, 0.0319, 0.0849]; share of the correction let through by the grid, percentiles 5 50 95 [0.625, 0.743, 0.825]
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U2.p1.law.A2F ok
+[q9fit] U2 without constants: good heads 766 of 768; signed mean a b c [-0.0423, -0.07, -0.0747]; mean absolute [0.0423, 0.0788, 0.0747]
+[q9fit] U2 pass 1: good heads 766 of 768; signed mean a b c [-0.0443, -0.0138, -0.0199]; mean absolute [0.0443, 0.0198, 0.0202]
+[q9fit] constants /SSD/actquant_rloop/E-0194/q9/coef/U2u.A2F_cmp.npz
+[cmp191] constants /SSD/actquant_rloop/E-0194/q9/coef/U2u.A2F: heads with a correction 766 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 1543.7861864566803, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 30.852182865142822, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 1.73; min |O-U|^2/|O|^2 0.00139
+[cmp191] /SSD/actquant_rloop/E-0194/q9/coef/U2u.A2F: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0003, 0.0156, 0.4711], codes changed before RSR [0.0115, 0.0443, 0.1755]; share of the correction let through by the grid, percentiles 5 50 95 [0.618, 0.739, 0.827]
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U2.u.law.A2F ok
+[cmp191] constants ZERO: heads with a correction 0 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 327.9970850944519, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 31.150633335113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0},
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 4.78; min |O-U|^2/|O|^2 9.35e-06
+[cmp191] ZERO: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0002], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U6.ZERO.law.A2F ok
+[q9fit] U6 without constants: good heads 767 of 768; signed mean a b c [-0.0002, -0.0188, -0.0138]; mean absolute [0.0002, 0.0189, 0.0138]
+[q9fit] constants /SSD/actquant_rloop/E-0194/q9/coef/U6p1.A2F_cmp.npz
+[cmp191] constants /SSD/actquant_rloop/E-0194/q9/coef/U6p1.A2F: heads with a correction 767 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 322.4898147583008, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 31.150633335113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0},
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 6.45; min |O-U|^2/|O|^2 9.01e-06
+[cmp191] /SSD/actquant_rloop/E-0194/q9/coef/U6p1.A2F: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0077], codes changed before RSR [0.0012, 0.0171, 0.0888]; share of the correction let through by the grid, percentiles 5 50 95 [0.55, 0.772, 0.987]
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U6.p1.law.A2F ok
+[q9fit] U6 without constants: good heads 767 of 768; signed mean a b c [-0.0002, -0.0188, -0.0138]; mean absolute [0.0002, 0.0189, 0.0138]
+[q9fit] U6 pass 1: good heads 767 of 768; signed mean a b c [-0.0001, -0.0012, -0.0001]; mean absolute [0.0002, 0.0019, 0.0013]
+[q9fit] constants /SSD/actquant_rloop/E-0194/q9/coef/U6u.A2F_cmp.npz
+[cmp191] constants /SSD/actquant_rloop/E-0194/q9/coef/U6u.A2F: heads with a correction 767 of 768, kap 0.5, tau 0.05
+[q9] model /SSD/actquant_rloop/E-0194/q9/q35_9b_w4awqclipstd_bf16: hidden 4096, 32 layers; packed W4 == loaded weights bit for bit in 200 linears: PASS
+[br185] done {"wall": 321.86180686950684, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 31.150633335113525, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}
+[brn11] samples 248; twin max |log p diff| unsampled 0.0, in sampled steps 7.37; min |O-U|^2/|O|^2 9.03e-06
+[cmp191] /SSD/actquant_rloop/E-0194/q9/coef/U6u.A2F: head-writes 47259648; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0053], codes changed before RSR [0.0014, 0.0159, 0.0597]; share of the correction let through by the grid, percentiles 5 50 95 [0.547, 0.773, 0.987]
+[q9law] extra loss /SSD/actquant_rloop/E-0191/out/coef/RES78.npz:A2F, sum -8.21, on in every write
+U6.u.law.A2F ok
+EXIT 0 1798360010

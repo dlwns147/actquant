@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2b675-f878-7d80-ae75-384b07718f5c
+session id: 01a2b6ac-e570-7321-a518-ca55fb645999
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -77,46 +77,47 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - One search decides, for a hybrid model at a fixed memory cap, when each recurrent-state head and each KV block is lowered to fewer bits during generation: each unit's score is its measured output damage still to come after a lowering at that time, weighted by the chance that the text is still running, with every head's forgetting held equal at all widths; an integer program assigns lowering times so that bytes fit at every token.
 
 # New notebook text
-- 12-27 15:48 r2088 done (step 156, JKA part 00, checks in its log); not graded before all 16 parts are in.
-- 2026-12-27 15:48 run E-0194-r2104 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part JA_06 (moved from Slurm: start there 12-29)
-- 2026-12-27 15:48 run E-0194-r2105 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part Kr_06 (moved from Slurm: start there 12-29)
-- 2026-12-27 15:48 run E-0194-r2106 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part JA_07 (moved from Slurm: start there 12-29)
-- 2026-12-27 15:48 run E-0194-r2107 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part Kr_07 (moved from Slurm: start there 12-29)
-- 12-27 15:48 step 156: the four Slurm parts (r2100 to r2103, start 12-29) cancelled unstarted and queued on gs14; a part takes 22 min there. 7 of 25 rows of JKA part 00 converted the state.
-- 12-27 15:48 r2090 done (step 156, part JA_01), checks PASS as printed; not graded.
-- 2026-12-27 15:52 review 1227-1545 answered: D1 D2 D3 taken, 157a's rule amended before any output (swap of JI and JK would have passed). LESSON: when a result removes the reason a line was stopped, name the stopped lines it reopens (step 142 removed step 114's reason at 06:09; the price came back only at 15:40).
-- 2026-12-27 15:52 r2089 done (step 156, part Kr_00), rc 0; not graded until all 16 parts are in.
-- 2026-12-27 15:56 r2091 done (step 156), rc 0; not graded until all 16 parts are in.
-- 2026-12-27 16:06 r2092 done (step 156), rc 0; not graded until all 16 parts are in.
-- 2026-12-27 16:11 r2093 done (step 156), rc 0; not graded until all 16 parts are in.
-- 2026-12-27 16:12 r2094 done (step 156), rc 0; not graded until all 16 parts are in.
-- 2026-12-27 16:17 run E-0194-r2108 started (1 GPU x 1 h, code taken when it starts): step 157a smoke: seven schedules + reference on fixed texts equal to the five old drivers?
-- 2026-12-27 16:17 run E-0194-r2109 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part bd56cKr_05 (requeued behind step 157's smoke)
-- 2026-12-27 16:17 run E-0194-r2110 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part bd56cJA_06 (requeued behind step 157's smoke)
-- 2026-12-27 16:17 run E-0194-r2111 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part bd56cKr_06 (requeued behind step 157's smoke)
-- 2026-12-27 16:17 run E-0194-r2112 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part bd56cJA_07 (requeued behind step 157's smoke)
-- 2026-12-27 16:17 run E-0194-r2113 started (1 GPU x 0.5 h, code taken when it starts): step 156: joint use on fresh F16, part bd56cKr_07 (requeued behind step 157's smoke)
-- 2026-12-27 16:17 step 157a tool read by me, no fault found; pushed to gs14 (md5 equal), smoke s157 = r2108, first in line: r2099, r2104 to r2107 (step 156, unstarted) withdrawn and requeued behind it. Before any output: bytes in use alone already give Spearman .964 with JC at its real state bytes (.523 at charged bytes), so the frozen Spearman clause cannot credit KL; JS/JK (bytes equal to .1 %) and JI/JK (JI holds 2.9 % fewer bytes) decide. LIMIT: prompts of these texts have 28 to 166 tokens, no prompt KV is tested; state lowered at .571 (JK) / .805 (JL) of the limit against .599 / .869 on N8.
-- 2026-12-27 16:20 r2095 done (step 156, Kr_03), rc 0, not graded. r2099, r2104 to r2107 withdrawn by me, requeued as r2109 to r2113.
-- 2026-12-27 16:25 r2096 done (step 156, JA_04), rc 0, not graded.
-- 2026-12-27 16:26 p83 read whole, all three taken: STATE LAST (.982) is the rival 157b must beat, reversals (state before a further KV cut) are read apart and are the only place accuracy is bought; the 9B single-head bound becomes a share of write energy, frozen before its laws are read; 156 goes on and says nothing about the search.
-- 2026-12-27 16:30 r2098 done (step 156, JA_05), rc 0, not graded.
-- 2026-12-27 16:34 user 16:3x: the state is lowered once for all heads and KV by age: no substance. True. STEP 158 opened (plan.md): driver with per-head and per-block schedule table, built now by an agent beside 157a; it is also the fork driver of 157b.
-- 2026-12-27 16:34 r2097 done (step 156, Kr_04), rc 0, not graded: 11 of 16 parts in. Step 158's driver given to an opus agent.
-- 2026-12-27 16:35 user: the whole has no core. Accepted. Core = one claim (at a held forgetting law a bit cut is pure noise, so KV and state cuts have one unit, damage still to come per freed byte) + score + search + win over STATE LAST. Until 157b / 158 answer that, no more replication arms are started; step 156 and the 9B gate only finish.
-- 2026-12-27 16:37 run E-0194-r2114 started (1 GPU x 0.5 h, code taken when it starts): step 157a main, part 0: KL of seven schedules against the reference on 8 fixed texts (queued before the smoke ends; read only if it passes)
-- 2026-12-27 16:37 run E-0194-r2115 started (1 GPU x 0.5 h, code taken when it starts): step 157a main, part 1: KL of seven schedules against the reference on 8 fixed texts (queued before the smoke ends; read only if it passes)
-- 2026-12-27 16:37 run E-0194-r2116 started (1 GPU x 0.5 h, code taken when it starts): step 157a main, part 2: KL of seven schedules against the reference on 8 fixed texts (queued before the smoke ends; read only if it passes)
-- 2026-12-27 16:37 run E-0194-r2117 started (1 GPU x 0.5 h, code taken when it starts): step 157a main, part 3: KL of seven schedules against the reference on 8 fixed texts (queued before the smoke ends; read only if it passes)
-- 2026-12-27 16:37 run E-0194-r2118 started (1 GPU x 0.5 h, code taken when it starts): step 156: part bd56cJA_07 (requeued behind step 157a)
-- 2026-12-27 16:37 run E-0194-r2119 started (1 GPU x 0.5 h, code taken when it starts): step 156: part bd56cKr_07 (requeued behind step 157a)
-- 2026-12-27 16:41 r2108 (smoke s157) ended; r2112, r2113 withdrawn by me (requeued as r2118, r2119 behind the four parts of 157a, r2114 to r2117).
-- 2026-12-27 16:43 user: too slow. Slurm L40S / RTXPro6000 / H200-PCIe all in use; gs14 cards 0 to 3 full with ours (three parts of 156 end 16:48 to 16:56). Critical path is code, not GPUs: fork design, prices, solver and exchange test now built by a second agent beside the driver of 158; 158's forks start as soon as its smoke passes, whatever 157a says on JS/JK, unless 157a is DEAD.
-- 2026-12-27 16:44 result r2087: step 155, 9B exact gate, amended form (6 other prompts x 300 tokens): PASS as printed: engine differs from Hugging Face at 0 to 2 argmaxes a text, all on logit ties or one step apart (margins 0 to .25), mean |dlogp| .0030 to .0065 against .0035 to .0067 of Hugging Face against itself
-- 2026-12-27 16:44 r2087 done: 9B gate PASS, all four 8-bit law / gate files made. NOT read yet: the bound for single heads (share of write energy, p83) must be frozen first; chain B (r2085) is at 2 bit. No 9B accuracy before the search.
+- 2026-12-27 16:46 RESEARCH.md rewritten to the kit's new form (Compare against + Now, present only); the whole old text is process/notes/now_before_1227-1650.md. From now a new comparison names the row it moves.
+- 2026-12-27 16:47 r2109 done (step 156, Kr_05), rc 0, not graded: 12 of 16 parts in.
+- 2026-12-27 16:49 r2110 done (step 156, JA_06), rc 0, not graded: 13 of 16 parts in.
+- 2026-12-27 16:57 r2114 done (157a part 0), checks PASS; the reading waits for all four parts (frozen).
+- 2026-12-27 16:58 r2111 done (step 156, Kr_06), rc 0, not graded: 14 of 16 parts in.
+- 2026-12-27 17:09 r2115 done (157a part 1), checks PASS. Agent delivered fork design, prices, solver (equals brute force on 60 small cases; JK, JL, JS byte for byte), exchange test; synthetic prices only. Rule frozen in plan.md. Waits for the driver's smoke s158.
+- 2026-12-27 17:10 r2116 done (157a part 2), rc 0.
+- 2026-12-27 17:13 result r2117: step 157a, 32 fixed own texts, KL x 1,000 a token (weight S): S 41.5, K 28.1, JS 6.5, JI 6.6, JK 3.5, JL 2.0, JC .6. Frozen PASS: JS/JK 1.83 [1.65, 2.02] at equal bytes (.999), Spearman .964; amended condition holds: JI/JK 1.87 [1.70, 2.05]. JL/JK .55 [.49, .62]. Sure-token loss orders all seven as accuracy does (1.000). LIMITS: STATE LAST alone gives .982 and bytes .964, so no KV price is shown; no prompt KV in these texts
+- 2026-12-27 17:13 157a READ 17:13 (partner has not read it): PASS, go on to 157b. What it says: by output damage lowering the WHOLE state is far dearer than KV cuts of the same bytes (JL, state last, .55 of JK's damage in 32 of 32 texts), so the score itself recommends STATE LAST for the state as one unit. Room for a search is only INSIDE the state: groups of heads cheaper than a second KV cut. Accuracy does not follow the size: JL's damage is about half of JK's, accuracy +1.0 [-1.8, 3.8].
+- 2026-12-27 17:14 run E-0194-r2120 started (1 GPU x 0.5 h, code taken when it starts): step 158 smoke: per-head lowering by a table; JK, JS, JL as tables equal joint157 bit for bit?
+- 2026-12-27 17:14 run E-0194-r2121 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 00 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2122 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 01 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2123 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 02 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2124 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 03 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2125 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 04 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2126 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 05 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2127 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 06 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2128 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 07 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2129 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 08 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2130 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 09 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2131 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 10 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2132 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 11 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2133 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 12 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2134 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 13 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2135 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 14 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2136 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 15 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 run E-0194-r2137 started (1 GPU x 0.4 h, code taken when it starts): step 157b forks part 16 of 0 to 16: damage after one head group or KV pair is lowered (sent at risk before the smoke r2120 ends; void if it fails)
+- 2026-12-27 17:14 driver of 158 delivered, pushed (md5 equal); smoke = r2120; 17 fork parts of 157b queued at risk so that no card waits; void and withdrawn if the smoke fails.
+- 2026-12-27 17:19 r2118 done (step 156, JA_07), rc 0, not graded: 15 of 16 parts in.
+- 2026-12-27 17:27 r2085 done rc 0 (9B, laws of 4, 3, 2, 6 bit). Not read: single-head bound to be frozen first; the 9B waits for 157b.
+- 2026-12-27 17:28 r2120 (smoke s158) ended rc 0; verdict read from its last lines (see run log).
+- 2026-12-27 17:29 p84 read whole, all taken before any fork output is read: gradual state last (JLg) is the rival that decides; horizon isolated with equal age model; per-text reading of exchanges; test texts are 'withheld forks', not unseen. s158 SMOKE PASS (JK, JL, JS by table bit for bit), forks valid.
+- 2026-12-27 17:31 r2121 done (f158_00), checks as printed; about 16 min a part; not read.
+- 2026-12-27 17:33 run E-0194-r2138 started (1 GPU x 0.5 h, code taken when it starts): step 156: end rule for the 1 JKA and 3 KAr texts that ended inside the thinking
+- 2026-12-27 17:33 r2119 done: all 16 parts of step 156 in, checks PASS. Ended inside the thinking: JKA 1, KAr 3 of 200: end-rule run sent (gs14:0), then grade and read156.py.
+- 2026-12-27 17:36 r2122 done (f158_01), checks PASS; not read: 2 of 17 fork parts in.
+- 2026-12-27 17:41 r2123 done (f158_02), checks PASS; not read: 3 of 17 fork parts in.
+- 2026-12-27 17:44 r2124 done (f158_03), checks as printed; not read: 4 of 17 fork parts in.
 
 codex
 none
 tokens used
-8,766
+8,927
 none
