@@ -1,0 +1,10 @@
+class N16 200 items, seeds 1 ; rival K
+   K ran on {'NVIDIA L40S': 8} (parts)
+   JS ran on {'NVIDIA L40S': 3} (parts)
+   JK ran on {'NVIDIA L40S': 8} (parts)
+K all: right 59.0 ended 77.0 mean tokens 16637 | math: right 40.0 ended 69.0 mean tokens 17586 | zebra: right 78.0 ended 85.0 mean tokens 15688 |
+JK all: right 79.5 ended 95.0 mean tokens 13302 | math: right 67.0 ended 96.0 mean tokens 13820 | zebra: right 92.0 ended 94.0 mean tokens 12784 |
+JK - K: right +20.5 [13.5, 27.5] | ended +18.0 [12.0, 24.5] | math +27.0 [16.2, 37.7] | zebra +14.0 [4.6, 23.0] | both ended 149: right 130 / 114, mean tokens 12040 / 14250
+right and ended by the rival's first lowering (median 13033 written tokens): K 64 JK 106 of 200 | JK - K +21.0 [13.0, 28.5] | still running then K 131 JK 89
+right and ended by the conversion of JK (median 15977 written tokens): K 99 JK 148 of 200 | JK - K +24.5 [17.0, 32.0] | still running then K 93 JK 45
+FROZEN (JK - K): PAYS +20.5 [13.5, 27.5] (seed 1)

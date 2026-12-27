@@ -1,0 +1,1 @@
+env bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh 1 run146n.sh n146JK n146K

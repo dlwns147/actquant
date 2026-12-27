@@ -33,3 +33,21 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 6144 tokens a row, 9.4 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 298.26753306388855, "steps": 5119, "rows": 50, "MF": 50, "Tmax": 6144, "gpu": "NVIDIA L40S", "peak_gib": 25.628592491149902, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 5118}, "hook": false}
+[two139u] rows LzU 50, converted 28, LzO 0; writes in the 8-bit store 83118, in the end plan's 31075, both as counted by the kernels: True; kernel decode != torch decode in the first step after a conversion: 0 of 14680064 values
+[two139u] re-encode into 2 bit, from wider: 421 heads x 28 rows, relative squared error median 0.11878 p99 0.23560 max 70048.25000
+[two139u] re-encode into 3 bit, from wider: 163 heads x 28 rows, relative squared error median 0.05283 p99 0.11372 max 0.13713
+[two139u] re-encode into 4 bit, from wider: 98 heads x 28 rows, relative squared error median 0.01082 p99 0.02444 max 0.03294
+[two139u] re-encode into 6 bit, from wider: 68 heads x 28 rows, relative squared error median 0.00055 p99 0.00142 max 0.00171
+[two139u] re-encode into 8 bit, same width: 18 heads x 28 rows, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[two139u] heads x rows over the re-encode limit of heads kept at 8 bit: 0 of 21504
+[j107] HjS: rows 50, largest ledger 42321760 B (budget 38741856 to 42329952; largest share 1.0000), first 2-bit block 4096 [3712, 4224], 2-bit blocks at the end 0 [0, 45] of 16 [7, 45]; state 8 bit + queue (14598240 B) at the start, converted in 28 rows, at 2304 [2048, 2432] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 3200 [2816, 3328], 4096 [3712, 4224], blocks at 4 / 3 / 2 bit at the end 13 [0, 23] / 0 [0, 30] / 0 [0, 45], relative squared error and slope of each lowering {('K', 3): (0.01446, 0.9968), ('V', 3): (0.03063, 0.9933), ('K', 2): (0.11911, 1.0), ('V', 2): (0.28626, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 96 times, largest relative error 7.64e-02, bit for bit 96
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 96 times, largest relative error 1.03e-01, bit for bit 96
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 31 times; ALL CHECKS PASS
+bd47aJS_05 ok
+bd47aJS_05 bytes, widths and the conversion of the state equal the formula at every token (114193), never over the limit PASS; against K as it ran, 97362 common tokens: same widths, bytes + 7600384 before the conversion, equal after it
+part bd47aJS_05 rc 0
+EXIT 0 1798332396

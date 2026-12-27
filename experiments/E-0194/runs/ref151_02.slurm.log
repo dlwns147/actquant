@@ -1,0 +1,4 @@
+START 1798334300 n98
+[ref151] shard 2 smoke: texts 8 mean 300 at cap 8 366 tok/s 7 s
+[ref151] shard 2 DONE: texts 116 mean 5976 at cap 3 2281 tok/s 304 s
+EXIT 0 1798334772

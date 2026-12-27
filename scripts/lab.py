@@ -18,7 +18,7 @@ checks; it decides nothing. Run from the project root.
                                  --on <host>: any one card of that server: the run waits in line (first come, first served, all projects of this user) and
                                  takes a card within a minute or two of its release, by us or by others; {gpu} in the command (or $KIT_GPU in its script) is its number
                                  --on: the run owns those GPUs from start to end (a lock per host:gpu, shared by every project of this
-                                 user on this machine); queued behind the `--on` run holding one, it starts when that run ends
+                                 user on this machine); queued behind the `--on` run holding one, it starts when that run ends; {gpu} and $KIT_GPU are their numbers (`0,1`)
                                  starts the command detached with provenance (code_at: all investigations' code as it is, in git: `git show <code_at>:./experiments/...`; git HEAD, command, GPUs, hours) in
                                  experiments/E-NNNN/runs/rK/, a jobs.jsonl line the wait follows, a keep.jsonl row until close; refused
                                  when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
@@ -683,6 +683,9 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
                        "or let the script it starts read $KIT_GPU")
     elif any(not re.fullmatch(r"[\w.-]+:\d+", x) for x in held):
         return die("lab.py run --on: <host>:<gpu>[,<host>:<gpu>...], e.g. gs11:0,gs11:1, or <host> alone for any one card of it")
+    named = "" if any_ or len({x.split(":")[0] for x in held}) != 1 else ",".join(sorted((x.split(":")[1] for x in held), key=int))     # the cards' numbers, known now
+    if held and not any_ and not named and "{gpu}" in line:
+        return die("lab.py run: {gpu} stands for card numbers of one server, and --on names several: write the numbers in the command")
     if held and gpus != len(held):
         return die(f"lab.py run: --gpus {gpus} but --on names {len(held)} GPU(s); give the same count")
     import hourly
@@ -723,8 +726,10 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
         g = shlex.join([sys.executable, str(HERE / "gpus.py")])
         wait = (f'while :; do KIT_GPU=$({g} pick {any_} $$) || {off}; exec 9>{shlex.quote(str(cards.LOCKS))}/{any_}_$KIT_GPU.lock; flock -n 9 && break; sleep 1; done; '
                 f'{g} leave {any_} $$; export KIT_GPU; ')
+    if named:
+        wait += f"export KIT_GPU={named}; "
     wait = (f'echo "QUEUED {",".join(held)} $(date +%s)"; ' + wait) if held else ""
-    do = f'L=$(< {shlex.quote(str(to / "cmd.txt"))}); bash -c "${{L//\\{{gpu\\}}/$KIT_GPU}}"' if any_ else f"(\n{line}\n)"
+    do = f'L=$(< {shlex.quote(str(to / "cmd.txt"))}); bash -c "${{L//\\{{gpu\\}}/$KIT_GPU}}"' if any_ or (named and "{gpu}" in line) else f"(\n{line}\n)"
     body = f"if {me} snap {e} {rid}{f' {any_}:$KIT_GPU' if any_ else ''}; then\n{do}; rc=$?; else rc=97; fi" if held else f"(\n{line}\n); rc=$?"     # its own shell: a `cd` or `exit` in it is not the wrapper's
     see = f"( {me} where {e} {rid} --beside $$ > /dev/null 2>&1 & ); " if shutil.which("sbatch") else ""     # not a child: a `wait` in the command never waits for it
     sh = (f'{wait}echo "START $(date +%s)"; {see}{body}; {me} where {e} {rid} $rc 2> /dev/null || echo "EXIT $rc $(date +%s)"; '

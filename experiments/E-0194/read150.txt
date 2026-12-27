@@ -1,0 +1,16 @@
+class N8 200 items, seeds 12
+   K ran on {'NVIDIA L40S': 8} (parts)
+   JK ran on {'NVIDIA L40S': 8} (parts)
+   JC ran on {'NVIDIA L40S': 8} (parts)
+K all: right 78.2 ended 82.0 mean tokens 8390 | math: right 72.5 ended 78.0 mean tokens 7887 | zebra: right 83.0 ended 85.3 mean tokens 8809 | by seed 81.5 75.0
+JK all: right 88.0 ended 91.0 mean tokens 7517 | math: right 83.0 ended 87.9 mean tokens 7361 | zebra: right 92.2 ended 93.6 mean tokens 7647 | by seed 87.0 89.0
+JC all: right 89.8 ended 92.2 mean tokens 7458 | math: right 84.6 ended 89.0 mean tokens 7347 | zebra: right 94.0 ended 95.0 mean tokens 7551 | by seed 89.5 90.0
+JC - JK: right +1.8 [-1.5, 5.0] | ended +1.2 [-1.8, 4.5] | math +1.6 [-4.1, 7.3] | zebra +1.8 [-1.8, 5.5] 
+     both ended 350: right 340 / 338, mean tokens 6877 / 6919 | only JC ended 19: right 19, tokens 10296 | only JK ended 14: right 14, tokens 10189 | neither 17
+JC - K: right +11.5 [7.5, 15.8] | ended +10.2 [6.2, 14.2] | math +12.1 [5.4, 19.0] | zebra +11.0 [6.0, 16.4] 
+     both ended 311: right 302 / 296, mean tokens 6763 / 7517 | only JC ended 58: right 57, tokens 8606 | only K ended 17: right 17, tokens 7848 | neither 14
+FROZEN CEILING (JC - JK), JC over the cap by 7,600,384 B: OPEN +1.8 [-1.5, 5.0] 
+told: JC - K +11.5 [7.5, 15.8] 
+JC - JS +6.2 [3.0, 9.5] math +7.1 [1.4, 13.0] zebra +5.5 [2.1, 9.0] both ended 335 [325.0, 325.0] tokens [6756, 6885]
+JC - JK +1.8 [-1.5, 5.0] math +1.6 [-4.1, 7.3] zebra +1.8 [-1.8, 5.5] both ended 350 [340.0, 338.0] tokens [6877, 6919]
+JC - K +11.5 [7.5, 15.8] math +12.1 [5.4, 19.0] zebra +11.0 [6.0, 16.4] both ended 311 [302.0, 296.0] tokens [6763, 7517]

@@ -206,3 +206,4 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   published work and within the usual number of open investigations, open one for the measurement alone (`lab.py new ... --budget 2`: at most 2 GPU-h each, `--hours` to match) and run the cheapest test of the candidate's
   weakest side that could change the choice, on code that exists. The number goes to the user with the candidate, and that investigation closes. No test fits, or the answer is on record: say so instead. Nothing more is
   built or run on a topic they have not chosen, and what they say against running holds.
+  A one-GPU run that belongs on such a server gets `--on <host>` (any card; `{gpu}` in the command, or $KIT_GPU in its script, is its number, here and with named cards): when all are in use it waits in line there and takes the first card that comes free,

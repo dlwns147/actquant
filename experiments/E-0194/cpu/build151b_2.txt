@@ -1,0 +1,11 @@
+slurmstepd-n5: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n5: error: Setting TMPDIR to /tmp
+prompt builder gives the stored prompt_ids of 1044 items on file {('benchmark 634', 'zebra'): 546, ('benchmark 634', 'math'): 88, ('second pool', 'math'): 200, ('second pool', 'zebra'): 210}
+new puzzles 408 {'5*3': 46, '5*4': 85, '5*5': 72, '5*6': 56, '6*3': 64, '6*4': 85} | dropped, solution grid or clues as an older or earlier one {'prompt over the longest of N16': 8} | overlap of the rest 0 with 4884 old and public puzzles by text, set of clues, solution grid; scorer: gold right, houses moved by one wrong, all | sources [('ZEBRA_MANIFEST.json', 546), ('smoke_zebra.json', 1), ('zebra8.json', 8), ('ZEBRA_MANIFEST169.json', 546), ('ZEBRA_MANIFEST172.json', 546), ('panel_zebra176.json', 183), ('zebra150.json', 150), ('ZEBRA_MANIFEST172.json', 546), ('ZEBRA_FRESH187.json', 546), ('ZEBRA_FRESH194.json', 546), ('zebra140/gen.json', 700), ('zebra147/gen.json', 817)]
+no id, group, prompt or seed shared with the 1044 items on file (634 + 410) and the 2702 of pool140
+pool 408 {'zebra': 408} longest prompt 1322
+shard 00 102 items 204 texts {'zebra': 102}
+shard 01 102 items 204 texts {'zebra': 102}
+shard 02 102 items 204 texts {'zebra': 102}
+shard 03 102 items 204 texts {'zebra': 102}
+BUILD DONE

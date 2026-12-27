@@ -112,3 +112,7 @@ Reading, mean of two seeds an item, items resampled: BETTER if the lower end > 0
 
 ## Step 4 READ (12-27)
 C - H on N16, seed 1, 200 of 200 texts equal up to the first lowering: -0.5 [-5.0, 4.0] (62.0 / 62.5). OPEN by the letter (upper end over +3), so the plan asks for seed 2. NOT RUN, and why: the line goes on only at +5 or more over two seeds; with -0.5 here seed 2 would have to give +10.5 or more. The two exactly paired sets (N8 seed 2, N16 seed 1; 400 texts, post hoc) give +0.5 [-2.8, 3.8]. The KV rule line (which block, when) ends. NOT shown: that lowering costs nothing; a cost under about 4 points is not excluded.
+
+## Step 4 CORRECTED (12-27 10:1x)
+score169.py counted every maths text that ended after 16,384 tokens as wrong (found by the lead; N16 only). Re-scored at 24,576 (pu24_ files, read4c.txt; 19 to 22 maths texts an arm change, all upward): C 73.0, H 72.0, K 70.0. C - H +1.0 [-4.5, 6.5], still OPEN; before -0.5 [-5.0, 4.0]. The two exactly paired sets: +1.2 [-2.2, 4.8]; before +0.5 [-2.8, 3.8]. The decision stands: for +5 over two seeds, seed 2 would have to give +9. But N16 by itself no longer excludes +5.
+Rule for later: every N16 grading uses E-0194/code/score24.py after the grader.

@@ -1,0 +1,4 @@
+  C right 73.0 ended 79.0 H right 72.0 ended 80.0 | FROZEN: OPEN C - H +1.0 [-4.5, 6.5] | math -1.0 [-9.1, 7.2] | zebra +3.0 [-4.0, 10.2] | only C right 16 only H 14
+texts alive at the first lowering to 3 bit 128 right C 79.0 H 77.0
+texts alive at the first lowering to 2 bit 92 right C 47.0 H 44.0
+both ended 146 right 134.0 133.0

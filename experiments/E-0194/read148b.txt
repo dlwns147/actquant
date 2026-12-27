@@ -1,0 +1,21 @@
+class N8 200 items, seeds 12 ; rival K
+   K ran on {'NVIDIA L40S': 8} (parts)
+   JS ran on {'NVIDIA L40S': 8} (parts)
+   JK ran on {'NVIDIA L40S': 8} (parts)
+   JI ran on {'NVIDIA L40S': 8} (parts)
+K all: right 78.2 ended 82.0 mean tokens 8390 | math: right 72.5 ended 78.0 mean tokens 7887 | zebra: right 83.0 ended 85.3 mean tokens 8809 |
+JS all: right 83.5 ended 86.0 mean tokens 7695 | math: right 77.5 ended 81.9 mean tokens 7561 | zebra: right 88.5 ended 89.4 mean tokens 7807 |
+JK all: right 88.0 ended 91.0 mean tokens 7517 | math: right 83.0 ended 87.9 mean tokens 7361 | zebra: right 92.2 ended 93.6 mean tokens 7647 |
+JI all: right 84.0 ended 87.8 mean tokens 7686 | math: right 76.9 ended 82.4 mean tokens 7601 | zebra: right 89.9 ended 92.2 mean tokens 7758 |
+JK - JI: right +4.0 [1.0, 7.0] | ended +3.2 [0.2, 6.2] | math +6.0 [1.5, 10.9] | zebra +2.3 [-1.7, 6.2] | both ended 340: right 328 / 325, mean tokens 6826 / 6920
+JI - JS: right +0.5 [-2.8, 3.8] | ended +1.8 [-1.2, 4.8] | math -0.5 [-5.7, 4.9] | zebra +1.4 [-2.3, 5.1] | both ended 329: right 315 / 319, mean tokens 6830 / 6817
+JK - JS: right +4.5 [1.2, 7.8] | ended +5.0 [1.8, 8.2] | math +5.5 [0.0, 11.0] | zebra +3.7 [-0.4, 7.5] | both ended 332: right 321 / 322, mean tokens 6754 / 6820
+JI - K: right +5.8 [1.8, 9.8] | ended +5.8 [1.8, 9.8] | math +4.4 [-2.2, 11.3] | zebra +6.9 [2.1, 11.9] | both ended 302: right 289 / 288, mean tokens 6797 / 7438
+right and ended by conversion of JS = of JI (median 5445 written tokens): K 63 JS 83 JK 83 JI 83 of 400 | JK - JI +0.0 [0.0, 0.0] | JI - JS +0.0 [0.0, 0.0] | JK - JS +0.0 [0.0, 0.0] | JI - K +5.0 [1.0, 9.2] | still running then K 331 JS 314 JK 314 JI 314
+right and ended by conversion of JK (p75) (median 7365 written tokens): K 147 JS 198 JK 197 JI 193 of 400 | JK - JI +1.0 [-2.2, 4.2] | JI - JS -1.2 [-4.8, 2.2] | JK - JS -0.2 [-3.8, 3.2] | JI - K +11.5 [6.2, 16.8] | still running then K 246 JS 197 JK 197 JI 199
+right and ended by JR's first 4-bit write (p75) (median 7493 written tokens): K 152 JS 206 JK 209 JI 202 of 400 | JK - JI +1.8 [-1.2, 5.0] | JI - JS -1.0 [-4.5, 2.5] | JK - JS +0.8 [-2.5, 4.0] | JI - K +12.5 [6.8, 18.2] | still running then K 241 JS 189 JK 184 JI 189
+right and ended by JR's 4-bit writes cease to fit (p75) (median 8440 written tokens): K 203 JS 252 JK 263 JI 248 of 400 | JK - JI +3.8 [0.2, 7.5] | JI - JS -1.0 [-4.8, 2.8] | JK - JS +2.8 [-0.5, 6.0] | JI - K +11.2 [5.5, 17.0] | still running then K 188 JS 139 JK 128 JI 140
+right and ended by the limit (median 12288 written tokens): K 313 JS 334 JK 352 JI 336 of 400 | JK - JI +4.0 [1.0, 7.0] | JI - JS +0.5 [-2.8, 3.8] | JK - JS +4.5 [1.2, 7.8] | JI - K +5.8 [1.8, 9.8] | still running then K 0 JS 0 JK 0 JI 0
+seed 1 alone: JK - JI +4.0 [-0.5, 8.5] | JI - JS +0.0 [-4.5, 4.5] |
+seed 2 alone: JK - JI +4.0 [-0.5, 8.5] | JI - JS +1.0 [-3.5, 5.5] |
+READ: JK - JI = worth of the longer 8-bit state +4.0 [1.0, 7.0] ; JI - JS = worth of the KV history +0.5 [-2.8, 3.8] 

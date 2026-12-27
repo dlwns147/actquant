@@ -1,0 +1,11 @@
+slurmstepd-n3: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n3: error: Setting TMPDIR to /tmp
+made 416 of 416 101 s
+GENERATED {'5*3': (46, 10.6, 1.7), '5*4': (85, 13.7, 2.7), '5*5': (72, 16.6, 5.1), '5*6': (64, 19.5, 5.6), '6*3': (64, 13.2, 2.6), '6*4': (85, 16.8, 4.3)} sha 981b5f964d32e815
+gold is the one solution of the text: 416 of 416
+prompt builder gives the stored prompt_ids of 1044 items on file {('benchmark 634', 'zebra'): 546, ('benchmark 634', 'math'): 88, ('second pool', 'math'): 200, ('second pool', 'zebra'): 210}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/build151b.py", line 31, in <module>
+    pr=ids(u);assert len(pr)<=1000 and tuple(pr) not in old,(g['id'],len(pr));Z.append(row(f'f16z{1960000+k}','zebra|'+g['id'],1960000+k,'zebra',s,'zebra',g['size'],pr,'new','generator, seed 194151'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('e151-5x4-46', 1017)
