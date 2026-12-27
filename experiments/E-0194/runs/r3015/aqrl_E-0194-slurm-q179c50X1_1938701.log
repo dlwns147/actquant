@@ -1,0 +1,6 @@
+slurmstepd-n93: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n93: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+k187: q179c50X1 is not a spec of arm Y
+kjob: the command ended with 2
+kjob: nothing in $KIT_OUT

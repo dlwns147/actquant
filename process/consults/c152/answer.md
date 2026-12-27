@@ -1,0 +1,9 @@
+**Keep the stop-at-cap result as a full-history reach benchmark.** For bounded-memory generation, let both arms continue to natural EOS or the same output-token limit under a shared eviction policy. At 2 bits each new KV block still costs memory, so continuing requires freeing space.
+
+**Use the same eviction trigger in both arms.** Before an append would exceed the existing per-item byte cap, exhaust that arm’s allowed reductions. Then evict the oldest eligible generated-token KV blocks, across all attention layers, until the append fits. Pin the prompt and preserve the configured exact-token regions. Use the existing 128-token KV group as the eviction unit in both arms, keeping original token positions. Charge pinned KV, codec metadata, and the incoming write to the cap. If the pinned footprint and next write alone cannot fit, record a capacity failure. Step 123 provides a prompt-pinned precedent at 48 MB, though its arms differ from N4’s.
+
+**Run the cheapest check first.** Reuse the eviction path. Smoke-test both arms on one N4 item that crosses both old stops, checking the byte ledger and eviction order. Then run just those two arms on the same N4 items with one shared seed and the original output limit. Report natural accuracy, completion, evicted tokens, and a paired accuracy interval.
+
+This tests whether cheaper state buys useful retained context once PM-KVQ can also finish. If PM-KVQ matches or beats joint lowering within a prespecified practical margin, the deployment advantage disappears. A wide interval leaves it unresolved. The 63.0 vs 25.5 result still measures full-history reach.
+
+Don’t go below 2 bits, exceed the cap, lower PM-KVQ’s state, or evict in only one arm. If token dropping is still deferred, keep stopping and label the claim accordingly.

@@ -8,3 +8,36 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+Terminated
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 14336 tokens, pages (1217408, 608704) = 5.225 GiB (the most the 100 hungriest rows can hold together) in place of 43.8 GiB BF16
+[refill] step 11386: slots [53] to rows [123], waiting 2
+[br190] row 53: rsr from token 1
+[w179] row 30 p4z1940390_79b50D1: memory full, ends with 12159 cached tokens; ledger 65388640 of 65855536, the next block does not fit
+[refill] step 11389: slots [30] to rows [50], waiting 1
+[br190] row 30: rsr from token 1
+[w179] row 28 p4z1940496_79b50D1: memory full, ends with 12415 cached tokens; ledger 66568288 of 67035184, the next block does not fit
+[w179] row 62 p4z1940291_79b50D1: memory full, ends with 12543 cached tokens; ledger 67158112 of 67625008, the next block does not fit
+[refill] step 11390: slots [28] to rows [68], waiting 0
+[br190] row 28: rsr from token 1
+[br185] 1367s steps 11683 live 99 8.84 steps/s, last minute 6.46, waiting 0
+[w179] row 22 s2m306136_79b50D1: memory full, ends with 11391 cached tokens; ledger 61849696 of 62316592, the next block does not fit
+[w179] row 64 p4z1940518_79b50D1: memory full, ends with 12287 cached tokens; ledger 65978464 of 66445360, the next block does not fit
+[br185] 1427s steps 12261 live 94 8.87 steps/s, last minute 9.63, waiting 0
+[w179] row 51 p4m304252_79b50D1: memory full, ends with 11391 cached tokens; ledger 61849696 of 62316592, the next block does not fit
+[w179] row 84 p4m306455_79b50D1: memory full, ends with 11391 cached tokens; ledger 61849696 of 62316592, the next block does not fit
+[w179] row 25 p4z1940293_79b50D1: memory full, ends with 12415 cached tokens; ledger 66568288 of 67035184, the next block does not fit
+[br185] 1487s steps 12857 live 88 8.92 steps/s, last minute 9.92, waiting 0
+[br185] 1547s steps 13460 live 88 8.96 steps/s, last minute 10.04, waiting 0
+[w179] row 5 fm300775_79b50D1: memory full, ends with 11391 cached tokens; ledger 61849696 of 62316592, the next block does not fit
+[br185] 1607s steps 14075 live 86 9.01 steps/s, last minute 10.24, waiting 0
+[w179] row 95 s2m305650_79b50D1: memory full, ends with 11391 cached tokens; ledger 61849696 of 62316592, the next block does not fit
+[w179] row 66 p4z1940009_79b50D1: memory full, ends with 12287 cached tokens; ledger 65978464 of 66445360, the next block does not fit
+[br185] 1667s steps 14690 live 83 9.06 steps/s, last minute 10.25, waiting 0
+[w179] row 26 p4z1940396_79b50D1: memory full, ends with 12159 cached tokens; ledger 65388640 of 65855536, the next block does not fit
+[br185] 1727s steps 15315 live 82 9.11 steps/s, last minute 10.41, waiting 0
+q179b50D0 FAIL
+tar: E-0191/logs/q179b50D0.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179b50D0 rc 143
+EXIT 1 1798413184

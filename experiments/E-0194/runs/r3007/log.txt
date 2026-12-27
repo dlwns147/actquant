@@ -1,1 +1,43 @@
 QUEUED gs14 1798411350
+START 1798411814
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+Terminated
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 14336 tokens, pages (1217408, 608704) = 5.225 GiB (the most the 100 hungriest rows can hold together) in place of 43.8 GiB BF16
+[refill] step 11378: slots [13, 77, 88] to rows [39, 128, 71], waiting 7
+[br190] row 13: rsr from token 1
+[br190] row 77: rsr from token 1
+[br190] row 88: rsr from token 1
+[w179] row 61 p4z1940149_79b50D2: memory full, ends with 12415 cached tokens; ledger 66568288 of 67035184, the next block does not fit
+[refill] step 11383: slots [61] to rows [41], waiting 6
+[br190] row 61: rsr from token 1
+[w179] row 26 p4z1940086_79b50D2: memory full, ends with 12287 cached tokens; ledger 65978464 of 66445360, the next block does not fit
+[refill] step 11384: slots [26] to rows [30], waiting 5
+[br190] row 26: rsr from token 1
+[w179] row 59 p4z1940123_79b50D2: memory full, ends with 12415 cached tokens; ledger 66568288 of 67035184, the next block does not fit
+[w179] row 98 p4z1940687_79b50D2: memory full, ends with 12543 cached tokens; ledger 67158112 of 67625008, the next block does not fit
+[refill] step 11385: slots [59, 98] to rows [45, 158], waiting 3
+[br190] row 59: rsr from token 1
+[br190] row 98: rsr from token 1
+[w179] row 53 p4z1940318_79b50D2: memory full, ends with 12543 cached tokens; ledger 67158112 of 67625008, the next block does not fit
+[refill] step 11386: slots [53] to rows [123], waiting 2
+[br190] row 53: rsr from token 1
+[w179] row 30 p4z1940390_79b50D2: memory full, ends with 12159 cached tokens; ledger 65388640 of 65855536, the next block does not fit
+[refill] step 11389: slots [30] to rows [50], waiting 1
+[br190] row 30: rsr from token 1
+[w179] row 28 p4z1940496_79b50D2: memory full, ends with 12415 cached tokens; ledger 66568288 of 67035184, the next block does not fit
+[w179] row 62 p4z1940291_79b50D2: memory full, ends with 12543 cached tokens; ledger 67158112 of 67625008, the next block does not fit
+[refill] step 11390: slots [28] to rows [68], waiting 0
+[br190] row 28: rsr from token 1
+q179b50D1 FAIL
+tar: E-0191/logs/q179b50D1.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179b50D1 rc 143
+EXIT 1 1798413184

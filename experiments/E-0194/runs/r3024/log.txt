@@ -1,0 +1,42 @@
+QUEUED gs14 1798412776
+START 1798412786
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j166] codec quad + RSR + constants G79a50z, G79a50z while the extra loss is on (heads that differ 0); extra loss A2F: 0 heads, sum 0.00 a row, off at a row's own </think>
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[w179] row 7 s2fz187203_79a50D2e: memory full, ends with 5119 cached tokens; ledger 32948320 of 33480752, the next block does not fit
+[w179] row 26 s2fz187172_79a50D2e: memory full, ends with 5247 cached tokens; ledger 33538144 of 34070576, the next block does not fit
+[w179] row 4 s2fz187216_79a50D2e: memory full, ends with 5119 cached tokens; ledger 32948320 of 33480752, the next block does not fit
+[w179] row 11 s2fz187076_79a50D2e: memory full, ends with 5119 cached tokens; ledger 32948320 of 33480752, the next block does not fit
+[w179] row 19 s2m307046_79a50D2e: memory full, ends with 4607 cached tokens; ledger 30589024 of 31121456, the next block does not fit
+[w179] row 2 s2m304618_79a50D2e: memory full, ends with 4607 cached tokens; ledger 30589024 of 31121456, the next block does not fit
+[w179] row 8 s2m304618_79a50D1e: memory full, ends with 4607 cached tokens; ledger 30589024 of 31121456, the next block does not fit
+[w179] row 9 s2fz187263_79a50D2e: memory full, ends with 5247 cached tokens; ledger 33538144 of 34070576, the next block does not fit
+[w179] row 16 s2m305015_79a50D1e: memory full, ends with 4607 cached tokens; ledger 30589024 of 31121456, the next block does not fit
+[w179] row 1 s2m305902_79a50D1e: memory full, ends with 4607 cached tokens; ledger 30589024 of 31121456, the next block does not fit
+[w179] row 10 s2m306684_79a50D2e: memory full, ends with 4607 cached tokens; ledger 30589024 of 31121456, the next block does not fit
+[w179] row 12 s2fz187098_79a50D2e: memory full, ends with 5247 cached tokens; ledger 33538144 of 34070576, the next block does not fit
+[w179] row 18 s2m306468_79a50D2e: memory full, ends with 4607 cached tokens; ledger 30589024 of 31121456, the next block does not fit
+[w179] row 5 s2fz187115_79a50D1e: memory full, ends with 5247 cached tokens; ledger 33538144 of 34070576, the next block does not fit
+[w179] row 6 s2fz187100_79a50D2e: memory full, ends with 5247 cached tokens; ledger 33538144 of 34070576, the next block does not fit
+[w179] row 0 fz194182_79a50D1e: memory full, ends with 5375 cached tokens; ledger 34127968 of 34660400, the next block does not fit
+[w179] row 25 s2fz187239_79a50D2e: memory full, ends with 5247 cached tokens; ledger 33538144 of 34070576, the next block does not fit
+[w179] row 3 s2fz187092_79a50D2e: memory full, ends with 5247 cached tokens; ledger 33538144 of 34070576, the next block does not fit
+[w179] row 17 fz194387_79a50D2e: memory full, ends with 5375 cached tokens; ledger 34127968 of 34660400, the next block does not fit
+[w179] row 13 s2fz187189_79a50D2e: memory full, ends with 5375 cached tokens; ledger 34127968 of 34660400, the next block does not fit
+[w179] row 22 fz194288_79a50D1e: memory full, ends with 5375 cached tokens; ledger 34127968 of 34660400, the next block does not fit
+[refill] 27 rows in 27 slots: 4605 steps, occupancy 0.828, 102995 tokens, 437 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 102366 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 21 of 27
+[w179] memory: torch peak from the decode slice on 18.00 GiB | ledger: largest row 34127968 B, the 27 largest rows together 0.73 GiB | not packed: KV values lie in BF16 arenas of 5.06 GiB, engine 3-bit arena (unused) 1.03, ring of 256 0.21
+[j166] writes under the extra loss and under G79a50z: 30247, as counted in the graph in all 24 layers: True; rows whose thinking ended 27 of 27
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 44 times; ALL CHECKS PASS
+[mk179] e179a50D.jsonl: bytes and widths = the formula at all 102968 row-tokens, never over the cap; 21 of 27 rows ended by full memory, each at the last token that fits: PASS
+e179a50D complete
+part e179a50D rc 0
+EXIT 0 1798413045

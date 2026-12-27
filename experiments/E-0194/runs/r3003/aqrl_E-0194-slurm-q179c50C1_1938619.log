@@ -1,1 +1,7 @@
-/data-store1/leesangjun/kit_jobs/job/1228-074009-cc157cac/log/aqrl_E-0194-slurm-q179c50C1_1938619.log
+slurmstepd-n97: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n97: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA L40S (UUID: GPU-b6a694a8-f3bc-81a4-7b82-5ce5f38907dd)
+slurmstepd-n97: error: *** JOB 1938619 ON n97 CANCELLED AT 2026-12-28T08:18:50 ***
+kjob: the command ended with 143 (stopped: cancelled or out of time)
+kjob: nothing in $KIT_OUT

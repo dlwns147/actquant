@@ -1,0 +1,11 @@
+QUEUED gs14 1798411887
+START 1798412140
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+k187: q179a50X0 is not a spec of arm Y
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+tar: E-0191/logs/q179a50X0.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179a50X0 rc 2
+EXIT 1 1798412145

@@ -96,3 +96,4 @@
   and record `"host": "$(hostname -s)"` (now 163f1ef530de), `"where": "local:gpu<ids>"`, `"pid"` in jobs.jsonl. sdpa attention (no FA2 on sm_120).
 - Models: /SSD/huggingface/<org>/<name> (D-051: new downloads go there; Qwen/Qwen3.5-2B, Qwen/Qwen3-8B); legacy copies still at /SSD/actquant_rloop/models (Qwen3.5-4B, Llama-3.1-8B-Instruct) until they move.
 - /SSD is 95% full (176 GB free) and /NAS 99%: delete what you create when it is not cited.
+- 12-28 08:4x GPU types for the generation engine (fp8e4nv in Triton needs compute capability 8.9 or higher): L40S, RTX6000ADA (48 GB, same generation; added 12-28, first run of ours there not yet seen), RTXPro6000, H200 run; RTXA6000, RTX3090, RTXA5000, A100 (Ampere) do not; B200-ZT does not; RTX4090 has 24 GB (runs of 100 slots take 26 to 29 GB).
