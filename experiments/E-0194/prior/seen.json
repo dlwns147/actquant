@@ -1,1 +1,1 @@
-{"at": 979289, "last": "p 161 = r2182 to r2198.\n- 2026-12-27 18:41 r2165 done (PM-KVQ N16 part 12), rc 0; not read.\n- 2026-12-27 18:41 r2166: smoke of the middle widths (8 > 6 > 4 > last), see its last lines in the run log.\n"}
+{"at": 1003180, "last": "0.5 h, code 60a520c709351536): step 164: how much room is left at N16: 8-bit state never lowered (ceiling, over the cap), KV as arm K, part 04 [gs14: 0 of 8 GPUs free, 1 needed; 6 of ours wait there]\n"}

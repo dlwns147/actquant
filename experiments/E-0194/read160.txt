@@ -1,0 +1,5 @@
+P right 64.5 ended 69.5 tokens 17237 {'math': '53.5 (200)', 'zebra': '75.5 (200)'}
+K right 72.0 ended 78.0 tokens 16756 {'math': '65.0 (200)', 'zebra': '79.0 (200)'}
+JK right 86.2 ended 91.0 tokens 13719 {'math': '84.5 (200)', 'zebra': '88.0 (200)'}
+P - K right -7.5 [-13.2, -1.8] ended -8.5 [-14.2, -2.8]
+P - JK right -21.8 [-27.5, -16.0] ended -21.5 [-27.2, -15.8]

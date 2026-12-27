@@ -1,0 +1,31 @@
+forecast on the 16 fit prompts, nats a text, slack: SEARCH, SL*, difference, %
+  0.00: 39.191 46.859 7.668 16.4
+  0.05: 29.854 35.988 6.134 17.0 <- cap B
+  0.10: 22.430 26.858 4.428 16.5
+  0.15: 16.637 19.453 2.816 14.5
+  0.20: 12.167 13.729 1.562 11.4
+  0.30: 6.066 6.516 0.450 6.9
+  0.40: 2.677 2.888 0.211 7.3
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+f158L_00 39 rows
+f158L_01 39 rows
+f158L_02 39 rows
+f158L_03 39 rows
+f158L_04 39 rows
+f158L_05 13 rows
+forecast damage x 1,000 a token and mean MB in use, weighted by S:
+  cap A SEARCH    7.237  42.83 MB   SEARCH over it 1.000
+  cap A SL*       8.653  42.65 MB   SEARCH over it 0.836
+  cap A JLg       12.581  42.92 MB   SEARCH over it 0.575
+  cap A JK        12.480  42.49 MB   SEARCH over it 0.580
+  cap A GREEDY    7.723  42.90 MB   SEARCH over it 0.937
+  cap A NOHORIZON 11.914  42.91 MB   SEARCH over it 0.607
+  cap B SEARCH    5.511  43.72 MB   SEARCH over it 1.000
+  cap B SL*       6.643  43.63 MB   SEARCH over it 0.830
+  cap B JLg       9.730  43.76 MB   SEARCH over it 0.566
+  cap B JK        9.347  43.41 MB   SEARCH over it 0.590
+  cap B GREEDY    5.782  43.75 MB   SEARCH over it 0.953
+  cap B NOHORIZON 9.587  43.76 MB   SEARCH over it 0.575
+texts whose SEARCH and SL* tables differ inside the text {'A': 16, 'B': 16} ; groups SEARCH sends down while a stored block still can, a text {'A': [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], 'B': [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]} ; largest gaps of the two programs ['1e-06', '8e-02']
+rows a part [39, 39, 39, 39, 39, 13]
+rc 0

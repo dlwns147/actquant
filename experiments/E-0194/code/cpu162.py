@@ -3,6 +3,7 @@
   all [D..]  for D in joint159 joint144 joint138: a small spec of 9 rows of all kinds of D with other prompts, limits, caps and ends, run (a) by the UNCHANGED driver and the UNCHANGED br185.main with 9 slots, (b) by refill162.py with 3 slots, (c) by refill162.py with 9 slots (d) as (b) with 'len0' in the rows (other order, other slots); then
              per row, a = b = c = d: tokens, step records, end, ledger / widths / 2-bit blocks / dropped at every token, last token, tokens of the conversion (row and single heads), their errors, writes per head counted in the "kernels", crc of the state codes and of all KV blocks after every block; J115_CHK=1 in all of them
   one D SPEC OUT old|new     one run
+  dry SPEC   a spec up to the first call of the engine
 Stubs: model, prompts, layer steps, the attention kernels (their torch twins of the driver); what a stub returns depends on the ROW (its name), never on the slot. Real: br185.main or refill162.serve, sampling, ledgers, install, both KV arenas and all lowerings, both state stores, prompt codes and join of both plans, conversions, modes, retire, checks, finish
 NOT covered: the captured graph, Triton kernels, the engine's own join and prompt pass, prompt scale (J.pl), memory: smoke s162* on a GPU"""
 import os,sys,json,types,zlib,subprocess,random
@@ -18,13 +19,14 @@ def spec(d):
         # dropped blocks need a prompt whose blocks are not dropped
         h=dict(plan='HX1017',cmp='HX1017_u2',mode='gen',pb=PB,kv2='signed',cvt='slope',xb=12109664,smoke=1)
     else:
-        row('HKs',217,400,0,hk(620));row('HjK',217,1100,0,jk(217));row('HjK',300,700,0,jk(300));row('HKs',500,900,333,hk(1400));row('HjS',217,900,0,jk(217));row('HKs',217,1000,0,hk(1220));row('HjK',390,800,0,jk(390));row('HjS',217,420,0,1<<40);row('HjK',217,650,470,jk(217))
+        row('HKs',217,400,0,hk(620));row('HjK',217,1100,0,jk(217));row('HjK',300,213,0,jk(300));row('HKs',500,900,333,hk(1400));row('HjS',217,900,0,jk(217));row('HKs',217,1000,0,hk(1220));row('HjK',390,800,0,jk(390));row('HjS',217,420,0,1<<40);row('HjK',217,650,470,jk(217))
         if d=='joint159':
             a=list(range(768));T1=[[300,dict(s=[a[:5],a[40:60]])],[512,dict(k=[[0,3],[1,2]],new=3)],[640,dict(s=[a[100:500]])],[768,dict(s=[[x for x in a if not(x<5 or 40<=x<60 or 100<=x<500)]],k=[[2,2],[3,2]])]]
             T2=[[256,dict(s=[a[700:768]])],[512,dict(k=[[1,3]])],[896,dict(s=[a[:20]],k=[[0,2]])],[1152,dict(s=[a[20:700]])]];T3=[[384,dict(s=[a[::7]],new=3)],[640,dict(k=[[0,2],[2,2]])]]
             for i,(p,cap,end,T) in {3:(300,700,0,T1),6:(217,1000,0,T2),8:(217,650,470,T3)}.items():
                 x=R[i];x.update(rid=f'r{i}_Tab',prompt_ids=x['prompt_ids'][:p],n_end=cap);x['meta'].update(j='Tab',arm='Tab',M=1<<40,end=end,tab=T)
         h=dict(plan='U8',cmp='U8h',ub=UB,plan2='HX1017',cmp2='HX1017_u2',pb=PB,mode='gen',kv2='signed',cvt='slope')
+        # row 2 ends with the step after which its state goes down (512 cached tokens): the check left open must not be held against the next row of the slot
     for x in R: x['meta']['end']=x['meta']['end'] or 1<<30
     return dict(h,rows=R)
 def one(d,f,o,mode):
@@ -37,6 +39,16 @@ def one(d,f,o,mode):
     else:
         import refill162 as M;M.RF.driver=d;M.plan(S);t,F=M.text(d);g=vars(M);g.update(__name__='refill162_driver',__file__=F);exec(compile(t,d,'exec'),g);M.setup(g)
     stub(g,d,S['rows'],int(os.environ['E93_MF']),o);assert mode=='new' or g['BR'].main is main0;g['main']();json.dump(DIG,open(o+'.dig.json','w'));print('[cpu162] run complete',d,mode,flush=True)
+def dry(f):
+    """a spec up to the first call of the engine: names, plans, sizes, the driver's own checks and install"""
+    S=json.load(open(f));d=S['driver'];os.environ.update(E190_LAM='32',E190_EPS='0.2',E191_CMP=S['cmp'],E168_PLAN=(A+'/E-0194/U8.pt' if S['plan']=='U8' else A+'/E-0183/plans/HX1017.pt'),E194_PLANB=A+'/E-0183/plans/HX1017.pt',E194_CMPB='HX1017_u2',E194_COPY='0');sys.argv=[d+'.py','--spec',f,'--out','/tmp/dry162']
+    import refill162 as M;M.RF.driver=d;M.plan(S);t,F=M.text(d);g=vars(M);g.update(__name__='refill162_driver',__file__=F);exec(compile(t,d,'exec'),g);M.setup(g)
+    class Done(Exception): pass
+    def stop(): raise Done
+    def bm(): g['BN'].install();raise Done
+    g['BN'].main,g['BR'].main=bm,stop
+    try: g['main']();sys.exit('the engine was never called')
+    except Done: assert len(g['J'].rows)==M.RF.MF==S['mf'] and M.RF.lists['rows'] is g['J'].rows;print('[cpu162 dry]',os.path.basename(f),d,len(S['rows']),'rows in',M.RF.MF,'slots PASS',flush=True)
 DIG={}
 def stub(g,d,rows,N,out):
     """engine of N slots whose values depend on the row alone"""
@@ -159,4 +171,5 @@ if __name__=='__main__':
         os.environ.update(E93_MF='3');import refill162 as M
         for d in M.DRV: t,F=M.text(d);compile(t,d,'exec');print('[cpu162] text',d,len(t),'PASS')
     elif m=='one': one(*sys.argv[2:6])
+    elif m=='dry': dry(sys.argv[2])
     else: allrun(sys.argv[2:] or ['joint159','joint144','joint138'])

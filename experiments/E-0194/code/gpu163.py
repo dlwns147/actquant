@@ -10,7 +10,7 @@ dev='cuda';ok=True;t0=time.time();g2=2**30
 def line(n,v):
     global ok
     ok&=bool(v);print(f'== {n} {"PASS" if v else "FAIL"} ({time.time()-t0:.0f} s)',flush=True)
-def fold(o,S): return all(x[2]<2*x[4]+4e-3 and x[3]<8e-3 and (x[6]>.2 or not S[x[1]]) for x in o)
+def fold(o,S): return all(x[2]<2*x[4]+4e-3 and x[3]<8e-3 and (x[6]>.05 or not S[x[1]]) for x in o)
 def tm(f,n=30):
     f();f();torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats();b=torch.cuda.memory_allocated();s,e=(torch.cuda.Event(enable_timing=True) for _ in 'ab');s.record();[f() for _ in range(n)];e.record();torch.cuda.synchronize();return s.elapsed_time(e)/n,(torch.cuda.max_memory_allocated()-b)/2**20
 def clear(*G):
@@ -31,15 +31,15 @@ def fill(g1,N,NB,nb,gn):
     for ro in 'KV':
         st.C[ro].random_(-2**31,2**31-1,generator=gn);st.sg[ro].random_(-2**31,2**31-1,generator=gn);st.S[ro][0]=torch.cat([bf(2.,1024),bf(-2.,1024)]);st.S[ro][0,z]=torch.cat([hf(1.,1024),hf(-1.5,1024)] if ro=='K' else [hf(1.,512),hf(-1.5,512),hf(1.,1024)])
     st.X[:]=hf(1.,512);return st
-def speed(g0,g1):
+def speed(g0,g1,cases=((50,8192),(150,8192),(25,24576))):
     T.ATT[:]=[3];r_=True      # one layer is enough for a call
-    for N,NT in((50,8192),(150,8192),(25,24576)):
+    for N,NT in cases:
         clear(g0,g1);NB=NT//128;nb=NB-1;gn=torch.Generator(device=dev).manual_seed(3);f=lambda *s:torch.randn(*s,generator=gn,device=dev);st=fill(g1,N,NB,nb,gn);p0=torch.cuda.memory_allocated();T.setup(g0,N,NB,dev)
         for y in g0['J'].ov[3]:
             for r in range(N): y[r].view(torch.bfloat16).normal_(generator=gn)
         p1=torch.cuda.memory_allocated();n=4*256*1024*3//8+32768;Lx=types.SimpleNamespace(li=3,nkv=4,D=256,Tcap=1024,wk=f(N,4,256,256).to(torch.bfloat16),wv=f(N,4,256,256).to(torch.bfloat16),ak=torch.zeros(N,n,dtype=torch.uint8,device=dev),av=torch.zeros(N,n,dtype=torch.uint8,device=dev));done=torch.full((N,),nb*128,device=dev);lens=done+190;q=f(N,16,256);meta=torch.tensor([[3,3,1024]]*N,dtype=torch.int32,device=dev);r={}
         for g in(g0,g1): g['J'].a2[:]=done
-        for name,g,rd in(('BF16 path',g0,'1'),('packed',g1,'1'),('packed folded',g1,'0')): os.environ['PKV163_ROUND']=rd;r[name]=tm(lambda:g['attend'](q,Lx,meta,done,lens,.0156,1))
+        for name,g,rd in(('BF16 path',g0,'1'),('packed',g1,'1'),('packed folded',g1,'0')): os.environ['PKV163_ROUND']=rd;r[name]=tm(lambda:g['attend'](q,Lx,meta,done,lens,.0156,NT//1024))
         k=r['packed'][0]/r['BF16 path'][0];r_&=k<1.25;print(f'[speed] {N} rows x {NT} tokens: '+' | '.join(f'{n} {a:.2f} ms a layer, {b:.0f} MiB working' for n,(a,b) in r.items())+f' | packed / BF16 {k:.2f}; stored a layer: packed {st.real()/2**20:.0f}, BF16 {(p1-p0)/2**20:.0f} MiB (8 layers: {st.real()*8/g2:.2f} against {(p1-p0)*8/g2:.2f} GiB)',flush=True);del st,Lx
     os.environ['PKV163_ROUND']='1';T.ATT[:]=list(range(3,32,4));clear(g0,g1);return r_
 def lowering(g0,g1):

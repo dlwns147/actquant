@@ -1,0 +1,79 @@
+FROZEN 2026-12-27 19:13, before any output of f163m
+exch159m.py [--dir B] [--price F] (host, numpy only): step 159 M, THE FROZEN TEST of the middle widths on the 16 withheld texts. Prices come from the 16 fit texts (price159m.npz)
+EXCHANGE   A = ONE group g 8 > last (8 rows of the text in f158) against B = TWO OR THREE groups to 6 or 4 bit in one event (12 rows of the text in f163m), about the same bytes (exch163m.json, drawn before any output of a middle width). 96 a text, 1,536 in all. g may itself be in B: then the question is 'last width, or stop earlier and take another group along'
+  measured x = [sum of S KL(A)] / bytes(A) - [sum of S KL(B)] / bytes(B), nats a text and MB, over the same tokens (both rows cut at the end of the shorter), whole rows, nothing added up in the measurement; x > 0: B, the middle widths, is the cheaper way to free the bytes
+MATCHED    the same rows B against THEIR OWN groups at 8 > last in the same text: y = [sum over the groups of B of (bytes at 6 or 4 / bytes at last) x KL(8 > last)  -  KL(B)] / bytes(B), weighted by S as above. Same groups, same bytes; only the width differs: y > 0 = stopping at a middle width costs less than its share of the whole
+           lowering. (x mixes that with which groups are cheap: a cheap pair at bad middle widths would still win over a dear group.) KL(B) holds two or three groups lowered together, the other side is a sum of single rows: 157b's sub-additivity (.70) helps B, so y is also told against .70 of the sum = V1s
+SCORES     price: C of price159m (delay curves of the fit texts, weights = text still to come on those tokens; steps and groups added) | widths ignored: the old price of 8 > last times the share of bytes | no horizon: the fixed number a unit | ALWAYS SPREAD: B cheaper every time | ALWAYS ONE: A cheaper every time
+UNIT = text; share right of a text over its 96 exchanges; 10,000 draws of the texts inside each event time, 95 % intervals
+RULE, frozen before any output of f163m:
+  V1 MIDDLE WIDTHS HOLD       mean y over the 12 rows of a text, mean over the texts, has its interval above 0 against the plain sum AND against .70 of the sum (V1s). Only the first: 'cheaper by the plain sum, not told apart from sub-additivity'
+  V2 PRICE ORDERS THEM        price right on >= 70 % of the exchanges, lower end above 50 %, AND price minus the better of the two constant rules has its interval above 0. Not passed because a constant rule is as good: said so
+  V3 SIZE                     sum of measured y over sum of predicted y, with interval. The forecast gain of solve159m.py is called CREDIBLE only if the whole interval lies in 1/2 to 2
+  Outside the verdict: price minus widths ignored (do the step prices tell anything the old ones did not) and minus no horizon (157b: not earned); the same without the exchanges in which g is in B; by stage of B
+  WHAT FOLLOWS   V1 not shown: no main run with middle widths. V1 holds: the main run on N8 with the plan of solve159m.py, whatever V2 says; V2 decides the words
+  freeze   writes ../exch159m_rule.txt: this rule, sha of this file, of price159m.py, forks159m.py, exch163m.json and of the 16 specs; again after a change of constants: added below; refuses once an output of f163m is on file          test DIR   known prices
+
+sha256, first 16
+4f4cdfe14b77b5e8  exch159m.py
+13ea05d1ece18f9c  price159m.py
+b438cd5f0a783127  forks159m.py
+f4b887195d041547  exch163m.json
+c0222791a5dd10ca  price159.npz
+47ca6a5557066072  f163m_00.json
+b492ad3c1fb458b4  f163m_01.json
+13e748cf8a84959c  f163m_02.json
+a4c3fc07033acc08  f163m_03.json
+9d54bd835bad0caf  f163m_04.json
+03cc7912ab7c3207  f163m_05.json
+be1c2032be990bae  f163m_06.json
+c6ae232314dc6326  f163m_07.json
+25f7dbcab4b8323a  f163m_08.json
+dd438a173743d5d0  f163m_09.json
+a68627831998d285  f163m_10.json
+7f6d23bd663f7636  f163m_11.json
+83ad1ea2d9308bbf  f163m_12.json
+a583640e427cdf3d  f163m_13.json
+4c46593f8319dfab  f163m_14.json
+d200fbfb91674a7a  f163m_15.json
+
+
+FROZEN AGAIN, still without any output of f163m (constants or specs changed); the block below holds
+FROZEN 2026-12-27 19:27, before any output of f163m
+exch159m.py [--dir B] [--price F] (host, numpy only): step 159 M, THE FROZEN TEST of the middle widths on the 16 withheld texts. Prices come from the 16 fit texts (price159m.npz)
+EXCHANGE   A = ONE group g 8 > last (8 rows of the text in f158) against B = TWO OR THREE groups to 6 or 4 bit in one event (12 rows of the text in f163m), about the same bytes (exch163m.json, drawn before any output of a middle width). 96 a text, 1,536 in all. g may itself be in B: then the question is 'last width, or stop earlier and take another group along'
+  measured x = [sum of S KL(A)] / bytes(A) - [sum of S KL(B)] / bytes(B), nats a text and MB, over the same tokens (both rows cut at the end of the shorter), whole rows, nothing added up in the measurement; x > 0: B, the middle widths, is the cheaper way to free the bytes
+MATCHED    the same rows B against THEIR OWN groups at 8 > last in the same text: y = [sum over the groups of B of (bytes at 6 or 4 / bytes at last) x KL(8 > last)  -  KL(B)] / bytes(B), weighted by S as above. Same groups, same bytes; only the width differs: y > 0 = stopping at a middle width costs less than its share of the whole
+           lowering. (x mixes that with which groups are cheap: a cheap pair at bad middle widths would still win over a dear group.) KL(B) holds two or three groups lowered together, the other side is a sum of single rows: 157b's sub-additivity (.70) helps B, so y is also told against .70 of the sum = V1s
+SCORES     price: C of price159m (delay curves of the fit texts, weights = text still to come on those tokens; steps and groups added) | widths ignored: the old price of 8 > last times the share of bytes | no horizon: the fixed number a unit | ALWAYS SPREAD: B cheaper every time | ALWAYS ONE: A cheaper every time
+UNIT = text; share right of a text over its 96 exchanges; 10,000 draws of the texts inside each event time, 95 % intervals
+RULE, frozen before any output of f163m:
+  V1 MIDDLE WIDTHS HOLD       mean y over the 12 rows of a text, mean over the texts, has its interval above 0 against the plain sum AND against .70 of the sum (V1s). Only the first: 'cheaper by the plain sum, not told apart from sub-additivity'
+  V2 PRICE ORDERS THEM        price right on >= 70 % of the exchanges, lower end above 50 %, AND price minus the better of the two constant rules has its interval above 0. Not passed because a constant rule is as good: said so
+  V3 SIZE                     sum of measured y over sum of predicted y, with interval. The forecast gain of solve159m.py is called CREDIBLE only if the whole interval lies in 1/2 to 2
+  Outside the verdict: price minus widths ignored (do the step prices tell anything the old ones did not) and minus no horizon (157b: not earned); the same without the exchanges in which g is in B; by stage of B
+  WHAT FOLLOWS   V1 not shown: no main run with middle widths. V1 holds: the main run on N8 with the plan of solve159m.py, whatever V2 says; V2 decides the words
+  freeze   writes ../exch159m_rule.txt: this rule, sha of this file, of price159m.py, forks159m.py, exch163m.json and of the 16 specs; again after a change of constants: added below; refuses once an output of f163m is on file          test DIR   known prices
+
+sha256, first 16
+4f4cdfe14b77b5e8  exch159m.py
+13ea05d1ece18f9c  price159m.py
+b438cd5f0a783127  forks159m.py
+f4b887195d041547  exch163m.json
+c0222791a5dd10ca  price159.npz
+2d63d878df60775b  f163m_00.json
+ee8a676bc2f852d8  f163m_01.json
+00ec08fce16a7583  f163m_02.json
+a62244c1e42021d0  f163m_03.json
+bfe7f7c6cce2a054  f163m_04.json
+8630fa1ef3d91935  f163m_05.json
+c9beeb35a528b9fd  f163m_06.json
+3c9a2218a9c30141  f163m_07.json
+a605e08e53742b04  f163m_08.json
+28bd1754a2138761  f163m_09.json
+caa590762c1655ad  f163m_10.json
+356e79e54926f2e6  f163m_11.json
+3dfbb0fcf757a2ae  f163m_12.json
+43440de07c5f9a49  f163m_13.json
+67559d778d39e2c4  f163m_14.json
+0df2b22c8d50f387  f163m_15.json

@@ -1,0 +1,43 @@
+QUEUED gs14 1798365792
+START 1798366009
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+NVIDIA L40S
+[codec cuda] blocks written 51, lowered 29, rows reset 3; 2192 comparisons of a block (one layer, one role) with the BF16 arena of the present driver: 4 and 3 bit differ in 0, signed 2 bit in 800 (values that differ 36762, largest relative error 1.4e-04); error sums of the lowerings differ by 0.0e+00; checks inside the driver 0 / 0 bad []
+    HK block to 2 bit K: stored = coded values, neighbours untouched : 17 times, bit for bit 17
+    HK block to 2 bit V: stored = coded values, neighbours untouched : 17 times, bit for bit 17
+    HK block to 3 bit K: stored = coded values, neighbours untouched : 12 times, bit for bit 12
+    HK block to 3 bit V: stored = coded values, neighbours untouched : 12 times, bit for bit 12
+    HK new block K at 3 bit: stored = drv3.fq of the exact block : 96 times, bit for bit 96
+    HK new block K at 4 bit: stored = drv3.fq of the exact block : 88 times, bit for bit 88
+    HK new block V at 3 bit: stored = drv3.fq of the exact block : 96 times, bit for bit 96
+    HK new block V at 4 bit: stored = drv3.fq of the exact block : 88 times, bit for bit 88
+    window K: stored = kvarn.signed of the exact block : 5 times, bit for bit 0
+    window V: stored = kvarn.signed of the exact block : 5 times, bit for bit 0
+[codec cuda] PASS
+== codec PASS (12 s)
+[round 1] rows without signed 2-bit blocks: packed kernel against fp64 on the same codes 6.8e-04; against the BF16 path 4.1e-07; the last BF16 digit alone, fp64 0.0e+00; BF16 path against fp64 on its values 6.8e-04; mass on the blocks 0.00 to 0.44
+[round 1] rows with signed 2-bit blocks: packed kernel against fp64 on the same codes 6.6e-04; against the BF16 path 3.0e-03; the last BF16 digit alone, fp64 3.0e-03; BF16 path against fp64 on its values 6.6e-04; mass on the blocks 0.16 to 0.85
+[round 1] weight on the blocks, row by row: [0.0, 0.441, 0.38, 0.159, 0.472, 0.808, 0.0, 0.167, 0.285, 0.242, 0.438, 0.849]
+[round 0] rows without signed 2-bit blocks: packed kernel against fp64 on the same codes 1.2e-03; against the BF16 path 1.2e-03; the last BF16 digit alone, fp64 0.0e+00; BF16 path against fp64 on its values 6.8e-04; mass on the blocks 0.00 to 0.44
+[round 0] rows with signed 2-bit blocks: packed kernel against fp64 on the same codes 1.1e-03; against the BF16 path 3.1e-03; the last BF16 digit alone, fp64 3.0e-03; BF16 path against fp64 on its values 6.6e-04; mass on the blocks 0.16 to 0.85
+[round 0] weight on the blocks, row by row: [0.0, 0.441, 0.38, 0.159, 0.472, 0.808, 0.0, 0.167, 0.285, 0.242, 0.438, 0.849]
+== values FAIL (15 s)
+[speed] 50 rows x 8192 tokens: BF16 path 2.41 ms a layer, 61 MiB working | packed 1.12 ms a layer, 43 MiB working | packed folded 0.73 ms a layer, 43 MiB working | packed / BF16 0.47; stored a layer: packed 321, BF16 1600 MiB (8 layers: 2.51 against 12.50 GiB)
+[speed] 150 rows x 8192 tokens: BF16 path 7.01 ms a layer, 184 MiB working | packed 3.44 ms a layer, 129 MiB working | packed folded 2.20 ms a layer, 129 MiB working | packed / BF16 0.49; stored a layer: packed 963, BF16 4000 MiB (8 layers: 7.52 against 31.25 GiB)
+[speed] 25 rows x 24576 tokens: BF16 path 3.72 ms a layer, 62 MiB working | packed 1.63 ms a layer, 34 MiB working | packed folded 1.04 ms a layer, 34 MiB working | packed / BF16 0.44; stored a layer: packed 487, BF16 -0 MiB (8 layers: 3.80 against -0.00 GiB)
+== speed PASS (17 s)
+[lowering] BF16 store: a block 4 > 3 bit 9.2 ms, 3 > signed 2 bit 10.3 ms
+[lowering] packed: a block 4 > 3 bit 10.8 ms, 3 > signed 2 bit 12.0 ms
+gpu163 FAIL 17 s
+gpu163 FAIL
+tar: E-0191/logs/unit.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part unit rc 1
+EXIT 1 1798366033

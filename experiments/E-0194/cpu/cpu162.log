@@ -1,0 +1,138 @@
+== cpu162.py all, dry
+[cpu162] joint159 3 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0], steps 2187, occupancy 0.94; 49 states and caches, 38 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] joint159 9 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8], steps 1099, occupancy 0.63; 49 states and caches, 38 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] joint159 3 slots, longest first: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1]; slots of the rows [2, 0, 1, 2, 1, 1, 2, 0, 0], steps 2110, occupancy 0.98; 49 states and caches, 38 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] joint144 3 slots: tokens [400, 1100, 213, 334, 900, 1000, 800, 420, 471], conversions at [217, 384, 512, 500, 384, 217, 640, -1, 384]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 2], steps 2014, occupancy 0.93; 45 states and caches, 37 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] joint144 9 slots: tokens [400, 1100, 213, 334, 900, 1000, 800, 420, 471], conversions at [217, 384, 512, 500, 384, 217, 640, -1, 384]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8], steps 1099, occupancy 0.57; 45 states and caches, 37 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] joint144 3 slots, longest first: tokens [400, 1100, 213, 334, 900, 1000, 800, 420, 471], conversions at [217, 384, 512, 500, 384, 217, 640, -1, 384]; slots of the rows [0, 0, 2, 2, 2, 1, 1, 2, 0], steps 1968, occupancy 0.95; 45 states and caches, 37 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] joint138 3 slots: tokens [700, 420, 900, 1100, 501, 800, 1100, 1000, 1000], conversions at [768, 217, 300, 217, -1, 217, 217, 300, 512]; slots of the rows [0, 1, 2, 1, 0, 2, 0, 1, 2], steps 2697, occupancy 0.93; 59 states and caches, 32 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] joint138 9 slots: tokens [700, 420, 900, 1100, 501, 800, 1100, 1000, 1000], conversions at [768, 217, 300, 217, -1, 217, 217, 300, 512]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8], steps 1099, occupancy 0.76; 59 states and caches, 32 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] joint138 3 slots, longest first: tokens [700, 420, 900, 1100, 501, 800, 1100, 1000, 1000], conversions at [768, 217, 300, 217, -1, 217, 217, 300, 512]; slots of the rows [0, 2, 0, 0, 1, 1, 1, 2, 2], steps 2697, occupancy 0.93; 59 states and caches, 32 record arrays against br185.main with 9 slots: the same PASS
+[cpu162] ALL PASS
+[cpu162 dry] s162.json joint159 7 rows in 4 slots PASS
+[cpu162 dry] s162j.json joint144 5 rows in 3 slots PASS
+[cpu162 dry] s162.json joint159 7 rows in 4 slots PASS
+[cpu162 dry] s162j.json joint144 5 rows in 3 slots PASS
+[cpu162 dry] s162p.json joint138 5 rows in 3 slots PASS
+== one fault put into refill162.py at a time
+fault 3 for a in J.ov.values(): a[0][r]=0;a[1][r]=0 -> the run stops: AssertionError: ('second arena not empty', 0)
+fault 2 J.ks[r]=0;J.a2[r]=0;J.dr[r]=0 -> 0 differences []
+fault 1 BN.S.st[:,r]=0 -> 0 differences []
+fault 4 for q in C.CS: C.CS[q][1][r]=0 -> the run stops: AssertionError
+fault 7 L['plen'][r]=len(x['prompt_ids']); -> the run stops: AssertionError: ('table', 217, [300, 512, 640, 768])
+fault 5 for h in X.hb: h[r]=False -> the run stops: AssertionError: ('a head goes down once, from a row in store 1', 0, 0, [0, 1, 2, 3, 4])
+fault 6 ;V.U.pend.pop(r,None);W.pend.pop(r,None) -> 0 differences []
+fault 1 ;V.U.pend.pop(r,None);W.pend.pop(r,None) -> the run stops: AssertionError
+fault 1 J.ks[r]=0;J.a2[r]=0;J.dr[r]=0 -> the run stops: AssertionError
+== kernel cache seed (cpu158.py compile)
+empty folder: [compile] PASS 20, 30 s, kernels 22.4 s, entries 20
+[seed] wrote KEY.20.tar.gz, 3 MB
+total 2892
+drwxr-xr-x 2 1002 1002    4096 Dec 27 09:50 .
+drwxrwxrwt 1 root root   12288 Dec 27 09:50 ..
+-rw-r--r-- 1 1002 1002 2944351 Dec 27 09:50 KEY.20.tar.gz
+[seed] KEY.20.tar.gz unpacked, 20 entries
+seed at the same path: [compile] PASS 20, 7 s, kernels 0.4 s, entries 20
+[seed] KEY.20.tar.gz unpacked, 20 entries
+seed at another path: [compile] PASS 20, 29 s, kernels 22.1 s, entries 20
+[seed] KEY.99999.tar.gz not used
+/tmp/triton162/cputest_926426_away
+/tmp/triton162/cputest_926426_other
+cputest_926426_away
+cputest_926426_other
+rc 0
+== mk162.py same on CPU runs
+x
+[0, 0, 0]
+xa
+[0, 0, 0]
+xb
+[0, 0, 0]
+r0_HKs first fill, slot 0; batch xa slot 0: the same 400 tokens of 400 / 400, conversion at 217, differs in nothing PASS
+r2_HjK first fill, slot 1; batch xa slot 1: the same 213 tokens of 213 / 213, conversion at 512, differs in nothing PASS
+r1_HjK first fill, slot 2; batch xa slot 2: the same 1100 tokens of 1100 / 1100, conversion at 384, differs in nothing PASS
+r1_HjK first fill, slot 2; batch xb slot 2: the same 1100 tokens of 1100 / 1100, conversion at 384, differs in nothing PASS
+r3_Tab came at step 212, slot 1; batch xb slot 1: the same 700 tokens of 700 / 700, conversion at 768, differs in nothing PASS
+r8_Tab came at step 399, slot 0; batch xb slot 0: the same 471 tokens of 471 / 471, conversion at -1, differs in nothing PASS
+x: refill = the unchanged driver, 6 rows (2 by refill); occupancy 0.87, 1099 steps, peak 0.0 GiB: PASS
+returns False
+r0_HKs first fill, slot 0; batch xa slot 0: the same 400 tokens of 400 / 400, conversion at 217, differs in nothing PASS
+r2_HjK first fill, slot 1; batch xa slot 1: the same 213 tokens of 213 / 213, conversion at 512, differs in nothing PASS
+r1_HjK first fill, slot 2; batch xa slot 2: the same 1100 tokens of 1100 / 1100, conversion at 384, differs in nothing PASS
+r1_HjK first fill, slot 2; batch xb slot 2: the same 1100 tokens of 1100 / 1100, conversion at 384, differs in nothing PASS
+r3_Tab came at step 212, slot 1; batch xb slot 1: the same 500 tokens of 700 / 700, conversion at 768, differs in ['gen'] FAIL
+r8_Tab came at step 399, slot 0; batch xb slot 0: the same 471 tokens of 471 / 471, conversion at -1, differs in nothing PASS
+x: refill = the unchanged driver, 6 rows (2 by refill); occupancy 0.87, 1099 steps, peak 0.0 GiB: FAIL
+one token changed: returns True
+-rwxr-xr-x 1 1002 1002 8814168 2026-12-21 14:51:43.082388136 +0000 attn126c_ext.so
+-rw-r--r-- 1 1002 1002 7554288 2026-12-21 14:51:42.658399397 +0000 cuda.cuda.o
+rc 1
+== lengths of finished arms
+d44bJK: 8 parts, 400 rows, mean 7514; old 98296 steps, occupancy 0.61; corr with original 0.38
+   1 jobs, order spec  : steps 67431 (1.46x), occupancy 0.89, longest job 78 min, GPU h 1.31 against 2.18: 1.67x; without start-up 1.37x
+   1 jobs, order known : steps 67817 (1.45x), occupancy 0.89, longest job 79 min, GPU h 1.31 against 2.18: 1.66x; without start-up 1.37x
+   1 jobs, order oracle: steps 60788 (1.62x), occupancy 0.99, longest job 71 min, GPU h 1.19 against 2.18: 1.84x; without start-up 1.52x
+   2 jobs, order spec  : steps 74948 (1.31x), occupancy 0.80, longest job 45 min, GPU h 1.50 against 2.18: 1.45x; without start-up 1.24x
+   2 jobs, order known : steps 75426 (1.30x), occupancy 0.80, longest job 47 min, GPU h 1.51 against 2.18: 1.45x; without start-up 1.23x
+   2 jobs, order oracle: steps 61704 (1.59x), occupancy 0.97, longest job 38 min, GPU h 1.26 against 2.18: 1.73x; without start-up 1.50x
+   4 jobs, order spec  : steps 89865 (1.09x), occupancy 0.67, longest job 29 min, GPU h 1.88 against 2.18: 1.16x; without start-up 1.04x
+   4 jobs, order known : steps 89957 (1.09x), occupancy 0.67, longest job 30 min, GPU h 1.89 against 2.18: 1.16x; without start-up 1.04x
+   4 jobs, order oracle: steps 66664 (1.47x), occupancy 0.90, longest job 22 min, GPU h 1.47 against 2.18: 1.49x; without start-up 1.39x
+d44bJS: 8 parts, 400 rows, mean 7691; old 98296 steps, occupancy 0.63; corr with original 0.38
+   1 jobs, order spec  : steps 68977 (1.43x), occupancy 0.89, longest job 82 min, GPU h 1.36 against 2.26: 1.66x; without start-up 1.38x
+   1 jobs, order known : steps 68749 (1.43x), occupancy 0.90, longest job 81 min, GPU h 1.35 against 2.26: 1.67x; without start-up 1.38x
+   1 jobs, order oracle: steps 62192 (1.58x), occupancy 0.99, longest job 74 min, GPU h 1.23 against 2.26: 1.83x; without start-up 1.52x
+   2 jobs, order spec  : steps 76385 (1.29x), occupancy 0.81, longest job 48 min, GPU h 1.55 against 2.26: 1.45x; without start-up 1.25x
+   2 jobs, order known : steps 76094 (1.29x), occupancy 0.81, longest job 47 min, GPU h 1.55 against 2.26: 1.46x; without start-up 1.25x
+   2 jobs, order oracle: steps 63112 (1.56x), occupancy 0.97, longest job 39 min, GPU h 1.31 against 2.26: 1.72x; without start-up 1.50x
+   4 jobs, order spec  : steps 91470 (1.07x), occupancy 0.67, longest job 31 min, GPU h 1.94 against 2.26: 1.16x; without start-up 1.05x
+   4 jobs, order known : steps 95534 (1.03x), occupancy 0.64, longest job 31 min, GPU h 2.02 against 2.26: 1.12x; without start-up 1.00x
+   4 jobs, order oracle: steps 68746 (1.43x), occupancy 0.90, longest job 23 min, GPU h 1.53 against 2.26: 1.48x; without start-up 1.38x
+d51cJK: 8 parts, 200 rows, mean 13265; old 196600 steps, occupancy 0.54; corr with original 0.30
+   1 jobs, order spec  : steps 120271 (1.63x), occupancy 0.88, longest job 103 min, GPU h 1.72 against 3.09: 1.80x; without start-up 1.58x
+   1 jobs, order known : steps 113889 (1.73x), occupancy 0.93, longest job 98 min, GPU h 1.63 against 3.09: 1.89x; without start-up 1.66x
+   1 jobs, order oracle: steps 106676 (1.84x), occupancy 0.99, longest job 92 min, GPU h 1.54 against 3.09: 2.01x; without start-up 1.77x
+   2 jobs, order spec  : steps 131960 (1.49x), occupancy 0.80, longest job 62 min, GPU h 1.93 against 3.09: 1.60x; without start-up 1.45x
+   2 jobs, order known : steps 131154 (1.50x), occupancy 0.81, longest job 59 min, GPU h 1.92 against 3.09: 1.61x; without start-up 1.45x
+   2 jobs, order oracle: steps 109990 (1.79x), occupancy 0.96, longest job 50 min, GPU h 1.64 against 3.09: 1.88x; without start-up 1.72x
+   4 jobs, order spec  : steps 153184 (1.28x), occupancy 0.69, longest job 40 min, GPU h 2.33 against 3.09: 1.33x; without start-up 1.25x
+   4 jobs, order known : steps 153660 (1.28x), occupancy 0.69, longest job 39 min, GPU h 2.33 against 3.09: 1.32x; without start-up 1.25x
+   4 jobs, order oracle: steps 126489 (1.55x), occupancy 0.84, longest job 31 min, GPU h 1.97 against 3.09: 1.56x; without start-up 1.51x
+d56cJA: 8 parts, 200 rows, mean 13191; old 196600 steps, occupancy 0.54; corr with original 0.31
+   1 jobs, order spec  : steps 120853 (1.63x), occupancy 0.87, longest job 103 min, GPU h 1.72 against 3.07: 1.78x; without start-up 1.57x
+   1 jobs, order known : steps 120087 (1.64x), occupancy 0.88, longest job 103 min, GPU h 1.71 against 3.07: 1.79x; without start-up 1.57x
+   1 jobs, order oracle: steps 107518 (1.83x), occupancy 0.98, longest job 93 min, GPU h 1.55 against 3.07: 1.99x; without start-up 1.75x
+   2 jobs, order spec  : steps 136457 (1.44x), occupancy 0.77, longest job 62 min, GPU h 1.99 against 3.07: 1.55x; without start-up 1.39x
+   2 jobs, order known : steps 134114 (1.47x), occupancy 0.79, longest job 60 min, GPU h 1.96 against 3.07: 1.57x; without start-up 1.42x
+   2 jobs, order oracle: steps 109000 (1.80x), occupancy 0.97, longest job 49 min, GPU h 1.63 against 3.07: 1.89x; without start-up 1.73x
+   4 jobs, order spec  : steps 168175 (1.17x), occupancy 0.63, longest job 41 min, GPU h 2.52 against 3.07: 1.22x; without start-up 1.14x
+   4 jobs, order known : steps 163170 (1.20x), occupancy 0.65, longest job 41 min, GPU h 2.46 against 3.07: 1.25x; without start-up 1.17x
+   4 jobs, order oracle: steps 122104 (1.61x), occupancy 0.86, longest job 30 min, GPU h 1.92 against 3.07: 1.60x; without start-up 1.55x
+d56cKr: 8 parts, 200 rows, mean 16204; old 196600 steps, occupancy 0.66; corr with original 0.32
+   1 jobs, order spec  : steps 142660 (1.38x), occupancy 0.91, longest job 143 min, GPU h 2.39 against 3.62: 1.51x; without start-up 1.35x
+   1 jobs, order known : steps 143210 (1.37x), occupancy 0.91, longest job 144 min, GPU h 2.40 against 3.62: 1.51x; without start-up 1.35x
+   1 jobs, order oracle: steps 130565 (1.51x), occupancy 0.99, longest job 132 min, GPU h 2.20 against 3.62: 1.65x; without start-up 1.47x
+   2 jobs, order spec  : steps 157808 (1.25x), occupancy 0.82, longest job 83 min, GPU h 2.69 against 3.62: 1.35x; without start-up 1.23x
+   2 jobs, order known : steps 153691 (1.28x), occupancy 0.84, longest job 84 min, GPU h 2.62 against 3.62: 1.38x; without start-up 1.26x
+   2 jobs, order oracle: steps 132167 (1.49x), occupancy 0.98, longest job 69 min, GPU h 2.28 against 3.62: 1.59x; without start-up 1.46x
+   4 jobs, order spec  : steps 187160 (1.05x), occupancy 0.69, longest job 51 min, GPU h 3.27 against 3.62: 1.11x; without start-up 1.04x
+   4 jobs, order known : steps 177370 (1.11x), occupancy 0.73, longest job 51 min, GPU h 3.12 against 3.62: 1.16x; without start-up 1.09x
+   4 jobs, order oracle: steps 142414 (1.38x), occupancy 0.91, longest job 39 min, GPU h 2.56 against 3.62: 1.41x; without start-up 1.35x
+N8 JK+JS 800 rows 1 jobs known steps 1.52x occupancy 0.62 -> 0.94, longest 140 min
+N8 JK+JS 800 rows 1 jobs spec steps 1.52x occupancy 0.62 -> 0.94, longest 140 min
+N8 JK+JS 800 rows 2 jobs known steps 1.44x occupancy 0.62 -> 0.89, longest 74 min
+N8 JK+JS 800 rows 2 jobs spec steps 1.44x occupancy 0.62 -> 0.89, longest 76 min
+N8 JK+JS 800 rows 4 jobs known steps 1.30x occupancy 0.62 -> 0.80, longest 42 min
+N8 JK+JS 800 rows 4 jobs spec steps 1.30x occupancy 0.62 -> 0.81, longest 44 min
+N16 JK+JA 400 rows 1 jobs known steps 1.74x occupancy 0.54 -> 0.93, longest 180 min
+N16 JK+JA 400 rows 1 jobs spec steps 1.73x occupancy 0.54 -> 0.93, longest 180 min
+N16 JK+JA 400 rows 2 jobs known steps 1.67x occupancy 0.54 -> 0.90, longest 96 min
+N16 JK+JA 400 rows 2 jobs spec steps 1.62x occupancy 0.54 -> 0.87, longest 101 min
+N16 JK+JA 400 rows 4 jobs known steps 1.52x occupancy 0.54 -> 0.82, longest 56 min
+N16 JK+JA 400 rows 4 jobs spec steps 1.44x occupancy 0.54 -> 0.78, longest 58 min
+N16 JK+JA+Kr 600 rows 1 jobs known steps 1.67x occupancy 0.58 -> 0.96, longest 281 min
+N16 JK+JA+Kr 600 rows 1 jobs spec steps 1.67x occupancy 0.58 -> 0.96, longest 281 min
+N16 JK+JA+Kr 600 rows 2 jobs known steps 1.62x occupancy 0.58 -> 0.94, longest 148 min
+N16 JK+JA+Kr 600 rows 2 jobs spec steps 1.59x occupancy 0.58 -> 0.92, longest 154 min
+N16 JK+JA+Kr 600 rows 4 jobs known steps 1.51x occupancy 0.58 -> 0.87, longest 83 min
+N16 JK+JA+Kr 600 rows 4 jobs spec steps 1.50x occupancy 0.58 -> 0.87, longest 82 min

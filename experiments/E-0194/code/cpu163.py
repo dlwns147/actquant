@@ -3,6 +3,8 @@
   alloc    random schedules over many rows with resets: every page in one block or free, bytes = ledger, table on the device = the host's; a full pool raises and changes nothing; a schedule that filled the pools once fits again after resets in any order (no fragmentation)
   ledger   needs(): the real rows of specs s159 and s144 through the driver's Row; most bytes held at any moment <= the cap; capacity really allocated
   kernel   the CUDA source of attn163.py itself, built with g++ and run with one fibre a thread, + torch twins of window and merge, against a dense softmax and the BF16 path
+  family   every driver text of the family takes the store and compiles (refill162.py too)
+  gdry     gpu163.py run through on the CPU
   build    the real CUDA build (nvcc, all architectures of the environment), registers and stack"""
 import os,sys,json,types,ctypes,subprocess,hashlib,time,numpy as np,torch
 HERE=os.path.dirname(os.path.abspath(__file__));SD='/SSD/actquant_rloop/E-0191/specs/';ATT=list(range(3,32,4));BF=torch.bfloat16
@@ -70,7 +72,8 @@ def alloc():
     for _ in range(20): rnd(500);st.audit()
     # fragmentation: fill to the last page, free in random order, fill again in another shape
     for t in range(30):
-        for r in rs.permutation(N): st.reset(int(r))
+        for r in rs.permutation(N):
+            for a in st.values(): a[0][int(r)]=0;a[1][int(r)]=0      # = refill162.renew
         assert [len(f) for f in st.free]==list(st.cap);left=st.cap[0];r=b=0;c=0
         while left>=2 and c<st.cap[1]:
             v=int(min(left,rs.choice([2,3,4])));v=v if left-v!=1 else (v-1 if v>2 else v+1 if left>=3 else v)
@@ -85,7 +88,7 @@ def ledger():
     import pkv163 as K;ok=True
     for sp in('s159','s144'):
         g=ns(True,'s159') if sp=='s159' else gl;S=json.load(open(SD+sp+'.json'));rows=S['rows'];pb,xb=S['pb'],S['ub'];HB=g['HB'];Rw=g['Row'];nd=[];o=[]
-        c1,c2=[(xb-96)/768]*768,[(pb-96)/768]*768;import joint158 as D
+        cost=lambda b:b*2048+256+(1024 if b==2 else 256)+8*264;c1,c2=[cost(8)]*768,[cost(b) for b in json.load(open(os.path.join(HERE,'wid158.json')))['HX1017']];assert (96+sum(c1),96+sum(c2))==(xb,pb);import joint158 as D
         for x in rows:
             j=x['meta']['j'];p=len(x['prompt_ids'])
             mk=lambda:(D.tabrow(Rw,c1,c2,K_WIN,HB)(K.tgt(p),x['meta']['M'],p,x['meta']['tab']) if j=='Tab' else Rw(j,K.tgt(p),x['meta']['M'],p))
@@ -186,7 +189,7 @@ def compare(g0,g1,Ly,done,lens,gn,dev,sc=.0625/4,layers=(3,31),meta=None):
         q=torch.stack([Ly[i].wk[r][:,[(int(lens[r])-k)%256 for k in range(4)]].float().reshape(16,256) for r in range(N)]);q=q.std((1,2),keepdim=True)*torch.randn(q.shape,generator=gn,device=dev)+.1*q
         for r in range(N):      # scores of every query with standard deviation 2 over blocks and window: the weight lies on all of them
             k=torch.cat([g0['oget'](i,r,'K',0,int(done[r])//128).float(),Ly[i].wk[r].float()],1);q[r]*=(2/((q[r].view(4,4,256)@k.transpose(1,2)*sc).std(-1))).view(16,1)
-        a=g1['attend'](q,Ly[i],meta,done,lens,sc,1);b=g0['attend'](q,Ly[i],meta,done,lens,sc,1)
+        ns_=-(-g0['J'].T2//1024);a=g1['attend'](q,Ly[i],meta,done,lens,sc,ns_);b=g0['attend'](q,Ly[i],meta,done,lens,sc,ns_)      # the engine's own count of parts, never below the second arena's
         for r in range(N):
             n=int(done[r])//128;p=torch.arange(n*128,int(lens[r])+1,device=dev)%256;w=lambda ro:(Ly[i].wk if ro=='K' else Ly[i].wv)[r][:,p].double();f=lambda k,v:(torch.softmax(q[r].double().view(4,4,256)@k.transpose(1,2)*sc,-1)@v).reshape(16,256);ex=f(*(torch.cat([exact(g1,i,ro,r,n),w(ro)],1) for ro in 'KV'));bf=f(*(torch.cat([g0['oget'](i,r,ro,0,n).double(),w(ro)],1) for ro in 'KV'));mass=float(torch.softmax(q[r].double().view(4,4,256)@torch.cat([exact(g1,i,'K',r,n),w('K')],1).transpose(1,2)*sc,-1)[...,:n*128].sum(-1).mean()) if n else 0.
             out.append((i,r,rel(a[r],ex),rel(a[r],b[r]),rel(bf,ex),rel(b[r],bf),mass))
@@ -197,7 +200,8 @@ def verdict(o,sched,tag):
     for k in(False,True):
         z=[x for x in o if two(x[1])==k]
         if z: print(f'[{tag}] rows {"with" if k else "without"} signed 2-bit blocks: packed kernel against fp64 on the same codes {max(x[2] for x in z):.1e}; against the BF16 path {max(x[3] for x in z):.1e}; the last BF16 digit alone, fp64 {max(x[4] for x in z):.1e}; BF16 path against fp64 on its values {max(x[5] for x in z):.1e}; mass on the blocks {min(x[6] for x in z):.2f} to {max(x[6] for x in z):.2f}')
-    ok&=all(x[6]>.2 for x in o if sched[x[1]])      # else the test would only see the window
+    ok&=all(x[6]>.05 for x in o if sched[x[1]])      # else the test would only see the window (one block of 128 beside 255 window tokens gets .17)
+    print(f'[{tag}] weight on the blocks, row by row:',[round(x[6],3) for x in o])
     for i,r,e,b,l,f,m in o: ok&=e<2e-5 and b<(2*l+2e-5 if two(r) else 2e-5)
     return ok
 def kernel():
@@ -206,13 +210,25 @@ def kernel():
     rs=np.random.RandomState(2);S=[[],[4],[3,3],[2],[4,3,2],[int(x) for x in rs.choice([4,3,2],21)]];ok=True
     for rnd in '10':
         os.environ['PKV163_ROUND']=rnd;Ly,d,l,gn=filled(g0,g1,6,24,'cpu',S,(120,40,30));t=time.time();o=compare(g0,g1,Ly,d,l,gn,'cpu',layers=(3,));v=verdict(o,S,f'kernel round {rnd}')
-        if rnd=='0': v=all(x[2]<2*x[4]+4e-3 and x[3]<8e-3 and (x[6]>.2 or not S[x[1]]) for x in o)      # folded: 4 / 3 bit values are not rounded either
+        if rnd=='0': v=all(x[2]<2*x[4]+4e-3 and x[3]<8e-3 and (x[6]>.05 or not S[x[1]]) for x in o)      # folded: 4 / 3 bit values are not rounded either
         print(f'[kernel round {rnd}] {time.time()-t:.0f} s','PASS' if v else 'FAIL');ok&=v
     os.environ['PKV163_ROUND']='1';return ok
 def build():
     import attn163 as T;t=time.time();m=T.mod();assert hasattr(m,'pkv_split_launch');print(f'[build] load_inline for {os.environ["TORCH_CUDA_ARCH_LIST"]}: {time.time()-t:.0f} s');from torch.utils.cpp_extension import include_paths;f='/tmp/res163.cu';open(f,'w').write(T.HEAD+T.BODY+T.LAUNCH);import sysconfig
     r=subprocess.run(['nvcc','-c','-O3','-std=c++17','-arch=sm_89','-Xptxas','-v','-o','/tmp/res163.o',f,'-I'+sysconfig.get_paths()['include']]+['-I'+p for p in include_paths()],capture_output=True,text=True);z=[x.strip() for x in(r.stderr+r.stdout).splitlines() if 'registers' in x or 'Function properties' in x or 'Compiling entry' in x or 'error' in x or 'stack' in x];print('\n'.join(z[-12:]));return r.returncode==0
+def family():
+    """the drivers whose text takes the store, refill162.py among them"""
+    import importlib,pkv163 as K
+    for n,a in(('joint145',()),('joint148',()),('joint152',()),('joint158',()),('joint159',()),('joint159b',()),('joint161',()),('refill162',('joint159',)),('refill162',('joint144',))):
+        s=open(os.path.join(HERE,n+'.py')).read();t=K.adapt(importlib.import_module(n).text(*a)[0]);compile(t,n,'exec');assert t.count('    BN.main()\n    finish(out)\n')==1 and sum(s.count(f'_t,__file__={q};') for q in('text()','text(RF.driver)'))==1,n;print('[family]',n,*a,'takes the store')
+    return True
+def gdry():
+    """gpu163.py's own code on the CPU: small sizes, host build of the kernel, torch twins, no clock"""
+    import gpu163 as M;shim();M.dev='cpu';torch.cuda.synchronize=lambda *a:None;g0,g1=ns(False),ns(True)
+    for g in(g0,g1): g['KN'].update(split=g['st_split'],ring=g['st_ring'],merge=g['st_merge'])
+    def tm(f): f();return 1.,0.
+    M.tm=tm;v=M.values(g0,g1);w=M.speed(g0,g1,((3,2048),(2,3072)));M.lowering(g0,g1);return v and w
 if __name__=='__main__':
     ok=True
-    for a in sys.argv[1:]: t=time.time();v=dict(codec=lambda:codec()[0],alloc=alloc,ledger=ledger,kernel=kernel,build=build)[a]();ok&=bool(v);print(f'== {a} {"PASS" if v else "FAIL"} {time.time()-t:.0f} s',flush=True)
+    for a in sys.argv[1:]: t=time.time();v=dict(codec=lambda:codec()[0],alloc=alloc,ledger=ledger,kernel=kernel,build=build,family=family,gdry=gdry)[a]();ok&=bool(v);print(f'== {a} {"PASS" if v else "FAIL"} {time.time()-t:.0f} s',flush=True)
     print('cpu163','PASS' if ok else 'FAIL');sys.exit(not ok)

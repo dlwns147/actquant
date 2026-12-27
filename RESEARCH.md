@@ -10,7 +10,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 | ceiling: 8-bit state never lowered (7.6 MB OVER the cap), KV as KV only | N8 89.8 | step 150a, read150.txt |
 | best static plan that fits (all KV 2 bit, 4.4-bit state) | N8 54.0 (one seed, other card); N4 69.5 | step 140 |
 | published static joint split 2611.38968 at these caps | unmeasured (does not fit these caps; a wider cap is owed) | 2611.38968 |
-| published progressive KV, PM-KVQ | N8 72.0; N4 82.8; N16 running (step 160) | step 140 / E-0198; 2505.18610 |
+| published progressive KV, PM-KVQ (our port, no learned K scaling) | N8 72.0; N4 82.8; N16 64.5 (-7.5 [-13.2, -1.8] against KV only, -21.8 [-27.5, -16.0] against JK) | steps 140, 160 / E-0198; r2199, read160.txt; 2505.18610 |
 | rival assembled from published parts (KD; weak, 19 below KV only) | N8 59.2 | step 150, r2076 |
 | KV only, 4 > 3 > 2 oldest first (K) | N8 78.2; N4 88.2; N16 72.0; fresh F4 90.2, F8 95.0, F16 76.0 | steps 144, 147, 151 |
 | KV only with the automatic plan and corrected writes (KAr), the rival that counts | N8 83.0; fresh F16 74.0 | step 153, r2072; step 156 |
@@ -19,7 +19,8 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 | our best: automatic plan in the hand order (JKA), state lowered once | N8 89.8 (by value 91.5); fresh F16 84.5 | steps 149, 156; r2015, r2138 |
 | JKA against KAr | N8 +6.8 [3.0, 10.8]; fresh F16 (100 puzzles x 2 seeds) +10.5 [3.0, 18.0]: won on both; writes not shown matched | steps 153, 156; r2072, r2082, r2138 |
 | JK against STATE LAST | -1.0 [-3.8, 1.8]: open | step 152 |
-| score + search against STATE LAST and against JK | accuracy running (step 159). Price orders 75 % [73, 80] of withheld equal-byte exchanges, state last 58 %; the remaining-length part not earned (73 % without it). Forecast damage, not measured: state last +79 %, JK +70 % over the searched plan, N8 | steps 157b, 159; exch158.txt, solve158.txt |
+| score + search against STATE LAST and against JK (KV by token blocks, hand state plan) | N8 89.0: +0.2 [-2.8, 3.2] over gradual state last (88.8), +1.0 [-2.2, 4.2] over JK: OPEN, no room under the ceiling 89.8; the forecast percentages are withdrawn (floor counted once per unit) | step 159, read159.txt, r2244 |
+| score + search, KV by layer and state by head (user 12-27 19:29 to 19:33) | not measured; needs N16's ceiling first | step 164 |
 | does output damage (KL at held law, 32 fixed texts) order lowering times? | yes: JS/JK 1.83 [1.65, 2.02] at equal bytes, JI/JK 1.87, Spearman .964; not better than the trivial rivals STATE LAST .982, bytes .964 | step 157a, r2114 to r2117, read157.txt |
 
 ## Now
@@ -27,9 +28,9 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 - THE CONTRIBUTION (user 12-27 evening): HOW KV and state are lowered gradually TOGETHER: which unit, when, to how many bits. Steps 157b (prices, search), 158 (driver, done), 159 (generated answers with both going down step by step, not gated) are the main line.
 - USER 12-27 15:40 and 16:3x: the contribution is HOW it is decided (KV score, state score, one unit, search); the work as a whole has no core yet and the state is not lowered gradually. True. No replication arm is started before steps 157 / 158 answer.
 - Reply owed: the gradual test (told: tonight).
-- Investigations: E-0194 MAIN (this question). E-0193 on hold. E-0190, E-0191 to close (tell the user). E-0179 to E-0188 waiting. Track kv (another session): E-0195 to E-0198, KV-only rule line ended.
-- Running: step 159 main on N8 (GRAD, JLg; r2169 to r2177, r2180, r2181), middle widths smoke and law (r2166, r2167), smoke of our own plan with the searched order (step 161, r2168), PM-KVQ on N16 (step 160). Agents: slot refill (162), packed KV with a width per block (163).
-- Next: grade step 159 when all 8 parts are in; forks of step 161 (plan A2), then GRAD-A against JKA; whole-schedule replay against the best state-last plan; 2611.38968 at a wider cap; BreadthKV.
+- Investigations: E-0194 MAIN (this question). E-0193 on hold. E-0190, E-0191 to close (tell the user). E-0179 to E-0188 waiting. Track kv (another session): E-0195 to E-0198, handed to the lead 12-27 19:33, closed; nothing runs.
+- Running: forks of the state's middle widths (r2228 to r2230, r2245 to r2257). Step 161 main stopped by the user's change of unit. Agents: driver and forks of step 164 (KV by layer), price and search 164, refill + packed store.
+- Next: layer forks f164, one score per head and per KV layer (step 103's price, linear, floor taken out) checked on withheld texts; ceiling on N16; then the main run where there is room; 2611.38968 at a wider cap; BreadthKV.
 - 9B: exact gate PASS (r2087). Laws not read until the single-head bound (share of write energy) is frozen. Used as a frozen forecast of the search.
 - Results that hold (levels and numbers in experiments/E-0194/log.md): bits and forgetting move together, and more state bits pay only when the forgetting is held (step 142, +7.0 [4.6, 9.4], 410 hard items, two seeds); HX1017's lead over the published plan is which heads lose old content (steps 91 to 93, 97); joint beats KV only at three lengths and on fresh puzzles (steps 144, 147, 151); fresh maths not shown; the state's later lowering pays +4.0 [1.0, 7.0] (step 148).
 - STANDING RULES from the user: state at most 8 bit + PW; KV 2, 3, 4 only; caps bind per length class; natural answers only; bits and tokens, not MB alone; gs14 cards 0 to 3 first; no 32K runs now.

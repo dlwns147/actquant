@@ -1,0 +1,5 @@
+60 small cases: bound <= brute force <= schedule PASS, for the free program and for state last; schedule over the optimum, % median and largest [0.0, 82.0] [0.0, 58.8] (tiny cases with units as large as the need; the real gaps are printed case by case)
+N4: bytes at every token by the table alone = program, never over the cap, all plans PASS; gap 0.0018107936759543808 SL 0.00586070642132408
+state free: it goes first; KV free: exact = state last PASS
+solve164 TEST PASS
+rc 0

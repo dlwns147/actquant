@@ -1,0 +1,101 @@
+QUEUED gs14 1798366069
+START 1798366148
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 3072 tokens a row, 0.9 GiB (true bytes are in the ledger)
+[br185] done {"wall": 92.0391252040863, "steps": 2047, "rows": 10, "MF": 10, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 12.078521728515625, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[p163] BF16 store, 10 rows x 3072 tokens: allocated before the slice 10.64, peak from there on 12.08 GiB (model load 14.74)
+[j107] Tab: rows 10, largest ledger 30785632 B (budget 25216072 to 30786632; largest share 1.0000), first 2-bit block 1408 [512, 2560], 2-bit blocks at the end 12 [0, 21] of 15 [6, 21]; state 8 bit + queue (14598240 B) at the start, converted in 4 rows, at 512 [512, 1408] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 832 [512, 1664], 1408 [512, 2560], blocks at 4 / 3 / 2 bit at the end 0 [0, 4] / 3 [0, 11] / 12 [0, 21], relative squared error and slope of each lowering {('K', 3): (0.01486, 0.9968), ('V', 3): (0.03076, 0.9934), ('K', 2): (0.12176, 1.0), ('V', 2): (0.28801, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 12 times, largest relative error 3.44e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 12 times, largest relative error 4.18e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 12 times, largest relative error 3.57e-01, bit for bit 12
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 12 times, largest relative error 5.65e-01, bit for bit 12
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 3 times, largest relative error 1.20e-01, bit for bit 3
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 3 times, largest relative error 1.75e-01, bit for bit 3
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 96 times, largest relative error 1.58e-01, bit for bit 96
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 7.18e-02, bit for bit 24
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 96 times, largest relative error 2.20e-01, bit for bit 96
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 1.03e-01, bit for bit 24
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 1484 times, largest relative error 0.00e+00, bit for bit 1484
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 3 times; ALL CHECKS PASS
+s163r ok
+[pkv163] packed KV store with a width a block: 3072 tokens a row, pages (367, 159, 119), 0.100 GiB in place of 0.9 GiB BF16; round 1; the engine's 3-bit arena is cut to 1024 tokens a row
+[br185] done {"wall": 92.73963499069214, "steps": 2047, "rows": 10, "MF": 10, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 11.11907958984375, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[pkv163] packed store: pools 102.6 MiB for 10 rows (10.26 a row), least free pages (code, side, extra) [12, 2, 2] of [367, 159, 119]; held now 99.2 MiB; beside it table 0.01, signs 0.12 MiB; the BF16 arena would be 960 MiB
+[p163] packed store, 10 rows x 3072 tokens: allocated before the slice 9.80, peak from there on 11.12 GiB (model load 14.74)
+[j107] Tab: rows 10, largest ledger 30785632 B (budget 25216072 to 30786632; largest share 1.0000), first 2-bit block 1408 [512, 2560], 2-bit blocks at the end 12 [0, 21] of 15 [6, 21]; state 8 bit + queue (14598240 B) at the start, converted in 4 rows, at 512 [512, 1408] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 832 [512, 1664], 1408 [512, 2560], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 3 [0, 11] / 12 [0, 21], relative squared error and slope of each lowering {('K', 3): (0.01481, 0.9968), ('V', 3): (0.03071, 0.9934), ('K', 2): (0.12177, 0.9999), ('V', 2): (0.28718, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 12 times, largest relative error 3.46e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 12 times, largest relative error 4.18e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 12 times, largest relative error 3.57e-01, bit for bit 12
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 12 times, largest relative error 5.61e-01, bit for bit 12
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 3 times, largest relative error 1.20e-01, bit for bit 3
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 3 times, largest relative error 1.75e-01, bit for bit 3
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 96 times, largest relative error 1.57e-01, bit for bit 96
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 7.18e-02, bit for bit 24
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 96 times, largest relative error 2.20e-01, bit for bit 96
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 24 times, largest relative error 1.03e-01, bit for bit 24
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 1503 times, largest relative error 0.00e+00, bit for bit 1503
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 3 times; ALL CHECKS PASS
+s163p ok
+[pkv163] packed KV store with a width a block: 3072 tokens a row, pages (367, 159, 119), 0.100 GiB in place of 0.9 GiB BF16; round 1; the engine's 3-bit arena is cut to 1024 tokens a row
+[br185] done {"wall": 115.63258504867554, "steps": 2047, "rows": 10, "MF": 10, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 11.735779762268066, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[pkv163] packed store: pools 102.6 MiB for 10 rows (10.26 a row), least free pages (code, side, extra) [12, 2, 2] of [367, 159, 119]; held now 99.2 MiB; beside it table 0.01, signs 0.12 MiB; the BF16 arena would be 960 MiB
+[p163] packed store, 10 rows x 3072 tokens: allocated before the slice 9.80, peak from there on 11.74 GiB (model load 14.74)
+[j107] Tab: rows 10, largest ledger 30785632 B (budget 25216072 to 30786632; largest share 1.0000), first 2-bit block 1408 [512, 2560], 2-bit blocks at the end 12 [0, 21] of 15 [6, 21]; state 8 bit + queue (14598240 B) at the start, converted in 4 rows, at 512 [512, 1408] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 832 [512, 1664], 1408 [512, 2560], blocks at 4 / 3 / 2 bit at the end 0 [0, 0] / 3 [0, 11] / 12 [0, 21], relative squared error and slope of each lowering {('K', 3): (0.01481, 0.9968), ('V', 3): (0.03071, 0.9934), ('K', 2): (0.12177, 0.9999), ('V', 2): (0.28718, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 117 times, largest relative error 3.58e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 117 times, largest relative error 4.18e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 117 times, largest relative error 3.75e-01, bit for bit 117
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 117 times, largest relative error 5.62e-01, bit for bit 117
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 55 times, largest relative error 1.30e-01, bit for bit 55
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 55 times, largest relative error 1.77e-01, bit for bit 55
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 816 times, largest relative error 1.60e-01, bit for bit 816
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 344 times, largest relative error 7.61e-02, bit for bit 344
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 816 times, largest relative error 2.22e-01, bit for bit 816
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 344 times, largest relative error 1.04e-01, bit for bit 344
+[j107] check HK stored K before a lowering = what was written last: 172 times, largest relative error 0.00e+00, bit for bit 172
+[j107] check HK stored V before a lowering = what was written last: 172 times, largest relative error 0.00e+00, bit for bit 172
+[j107] check attention against dense torch, rows with 2-bit blocks: 2936 times, largest relative error 9.39e-04
+[j107] check attention against dense torch, rows without 2-bit blocks: 144 times, largest relative error 1.13e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check state head: codes = those of the whole conversion, whatever the other heads hold, bytes: 1503 times, largest relative error 0.00e+00, bit for bit 1503
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 1503 times, largest relative error 0.00e+00, bit for bit 1503
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 142 times; ALL CHECKS PASS
+s163c ok
+0_T_p4m301605: the same 552 of 2048 / 2048 tokens; first 3-bit block at 512, first 2-bit block at 1664 cached tokens (prompt 49); |log p| apart before the split: median 0.0000, largest 0.164; ledger and widths the same
+1_T_p4z1940441: the same 18 of 2048 / 2048 tokens; first 3-bit block at 1152, first 2-bit block at 2560 cached tokens (prompt 827); |log p| apart before the split: median 0.0002, largest 0.090; ledger and widths the same
+2_T_p4m305976: the same 611 of 2048 / 2048 tokens; first 3-bit block at 512, first 2-bit block at 1664 cached tokens (prompt 60); |log p| apart before the split: median 0.0000, largest 0.332; ledger and widths the same
+3_G_p4m301605: the same 651 of 2048 / 2048 tokens; first 3-bit block at 1152, first 2-bit block at 1408 cached tokens (prompt 49); |log p| apart before the split: median 0.0000, largest 0.540; ledger and widths the same
+4_G_p4z1940441: the same 18 of 2048 / 2048 tokens; first 3-bit block at 1664, first 2-bit block at 2048 cached tokens (prompt 827); |log p| apart before the split: median 0.0002, largest 0.090; ledger and widths the same
+5_G_p4m305976: the same 604 of 1524 / 2048 tokens; first 3-bit block at 1152, first 2-bit block at 1408 cached tokens (prompt 60); |log p| apart before the split: median 0.0000, largest 0.178; ledger and widths the same
+6_L_p4m301605: the same 717 of 2048 / 1758 tokens; first 3-bit block at 512, first 2-bit block at 512 cached tokens (prompt 49); |log p| apart before the split: median 0.0000, largest 0.193; ledger and widths the same
+7_L_p4z1940441: the same 18 of 2048 / 2048 tokens; first 3-bit block at 1152, first 2-bit block at 1408 cached tokens (prompt 827); |log p| apart before the split: median 0.0002, largest 0.090; ledger and widths the same
+8_L_p4m305976: the same 725 of 1787 / 2048 tokens; first 3-bit block at 512, first 2-bit block at 512 cached tokens (prompt 60); |log p| apart before the split: median 0.0000, largest 0.381; ledger and widths the same
+9_T_p4m303334: the same 201 of 900 / 900 tokens; first 3-bit block at 512, first 2-bit block at -1 cached tokens (prompt 56); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+4105 steps before a split: |log p| apart median 0.0000, 99 % 0.103
+BF16    peak 12.08 GiB (before the slice 10.64), 22.2 steps/s with start-up, wall 92 s
+packed  peak 11.12 GiB (before the slice 9.80), 22.1 steps/s with start-up, wall 93 s
+smoke163 PASS
+-- the packed store against itself, without and with checks
+0_T_p4m301605: the same 2048 of 2048 / 2048 tokens; first 3-bit block at 512, first 2-bit block at 1664 cached tokens (prompt 49); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+1_T_p4z1940441: the same 2048 of 2048 / 2048 tokens; first 3-bit block at 1152, first 2-bit block at 2560 cached tokens (prompt 827); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+2_T_p4m305976: the same 2048 of 2048 / 2048 tokens; first 3-bit block at 512, first 2-bit block at 1664 cached tokens (prompt 60); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+3_G_p4m301605: the same 2048 of 2048 / 2048 tokens; first 3-bit block at 1152, first 2-bit block at 1408 cached tokens (prompt 49); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+4_G_p4z1940441: the same 2048 of 2048 / 2048 tokens; first 3-bit block at 1664, first 2-bit block at 2048 cached tokens (prompt 827); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+5_G_p4m305976: the same 2048 of 2048 / 2048 tokens; first 3-bit block at 1152, first 2-bit block at 1408 cached tokens (prompt 60); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+6_L_p4m301605: the same 1758 of 1758 / 1758 tokens; first 3-bit block at 512, first 2-bit block at 512 cached tokens (prompt 49); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+7_L_p4z1940441: the same 2048 of 2048 / 2048 tokens; first 3-bit block at 1152, first 2-bit block at 1408 cached tokens (prompt 827); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+8_L_p4m305976: the same 2048 of 2048 / 2048 tokens; first 3-bit block at 512, first 2-bit block at 512 cached tokens (prompt 60); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+9_T_p4m303334: the same 900 of 900 / 900 tokens; first 3-bit block at 512, first 2-bit block at -1 cached tokens (prompt 56); |log p| apart before the split: median 0.0000, largest 0.000; ledger and widths the same
+19032 steps before a split: |log p| apart median 0.0000, 99 % 0.000
+packed  peak 11.12 GiB (before the slice 9.80), 22.1 steps/s with start-up, wall 93 s
+packed  peak 11.74 GiB (before the slice 9.80), 17.7 steps/s with start-up, wall 116 s
+smoke163 PASS
+s163 SMOKE PASS
+part smoke rc 0
+EXIT 0 1798366504

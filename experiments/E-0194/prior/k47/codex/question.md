@@ -1,0 +1,2 @@
+Method: In a hybrid language model, measure how rounding errors from each recurrent-state head and each attention layer’s key and value cache affect later token predictions. Use the square root of the measured squared effect, scaled separately for recurrent state and cache, to schedule individual precision cuts during generation under a shared memory cap.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

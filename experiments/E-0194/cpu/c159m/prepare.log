@@ -1,0 +1,5 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+[cmp191] constants U8h: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[cpu dry] f163m_00 44 rows PASS
+rc 0

@@ -1,0 +1,25 @@
+parts {'00': ['00'], '01': ['01'], '02': ['02'], '03': ['03'], '04': ['04a', '04b'], '05': ['05a', '05b'], '06': ['06'], '07': ['07a', '07b']} | items with both seeds in whole parts 50 , in halves 0
+GRAD  all   400 right 89.0 ended 92.0 mean tokens 7386 by value 90.8 by seed [89.5, 88.5]
+GRAD  math  182 right 82.4 ended 87.4 mean tokens 7093 by value 86.3 by seed [83.5, 81.3]
+GRAD  zebra 218 right 94.5 ended 95.9 mean tokens 7631 by value 94.5 by seed [94.5, 94.5]
+JLg   all   400 right 88.8 ended 91.8 mean tokens 7382 by value 90.5 by seed [87.5, 90.0]
+JLg   math  182 right 84.1 ended 89.6 mean tokens 7069 by value 87.9 by seed [81.3, 86.8]
+JLg   zebra 218 right 92.7 ended 93.6 mean tokens 7643 by value 92.7 by seed [92.7, 92.7]
+JK    all   400 right 88.0 ended 91.0 mean tokens 7517 by value 89.8 by seed [87.0, 89.0]
+JK    math  182 right 83.0 ended 87.9 mean tokens 7361 by value 86.8 by seed [82.4, 83.5]
+JK    zebra 218 right 92.2 ended 93.6 mean tokens 7647 by value 92.2 by seed [90.8, 93.6]
+JL    all   400 right 89.0 ended 92.0 mean tokens 7485 by value 90.8 by seed [88.5, 89.5]
+JL    math  182 right 83.5 ended 89.0 mean tokens 7368 by value 87.4 by seed [82.4, 84.6]
+JL    zebra 218 right 93.6 ended 94.5 mean tokens 7583 by value 93.6 by seed [93.6, 93.6]
+GRAD - JK right +1.0 [-2.2, 4.2] FROZEN: OPEN | by value +1.0 [-2.2, 4.2] | ended +1.0 [-2.0, 4.2] | math -0.5 [-5.6, 4.6] | zebra +2.3 [-1.8, 6.3]
+   both ended 347: right 335 / 336, mean tokens 6816 / 6965; only GRAD ended 21, only JK 17; right in one arm only 23 / 19
+   right before the first lowering +3.0 [0.5, 5.5] (0 on one card kind and one batch size); texts that ran past it in both arms 328: right 289 / 284; first lowering, written tokens, median 4728 / 5445
+GRAD - JLg right +0.2 [-2.8, 3.2] FROZEN: OPEN | by value +0.2 [-2.8, 3.2] | ended +0.2 [-2.5, 3.0] | math -1.6 [-6.0, 2.9] | zebra +1.8 [-1.9, 5.7]
+   both ended 352: right 340 / 340, mean tokens 6814 / 6796; only GRAD ended 16, only JLg 15; right in one arm only 18 / 17
+   right before the first lowering +0.0 [0.0, 0.0] (0 on one card kind and one batch size); texts that ran past it in both arms 334: right 294 / 293; first lowering, written tokens, median 4728 / 5445
+JLg - JL right -0.2 [-2.8, 2.2] | by value -0.2 [-2.8, 2.2] | ended -0.2 [-2.8, 2.2] | math +0.5 [-3.6, 4.7] | zebra -0.9 [-4.1, 2.2]
+   both ended 355: right 343 / 343, mean tokens 6866 / 6992; only JLg ended 12, only JL 13; right in one arm only 14 / 15
+   right before the first lowering +3.2 [0.2, 6.2] (0 on one card kind and one batch size); texts that ran past it in both arms 287: right 247 / 246; first lowering, written tokens, median 5445 / 5445
+GRAD - JL right +0.0 [-3.0, 3.2] | by value +0.0 [-3.2, 3.2] | ended +0.0 [-3.0, 3.0] | math -1.1 [-6.2, 4.2] | zebra +0.9 [-2.9, 4.7]
+   both ended 348: right 336 / 337, mean tokens 6821 / 6946; only GRAD ended 20, only JL 20; right in one arm only 22 / 22
+   right before the first lowering +3.0 [0.5, 5.5] (0 on one card kind and one batch size); texts that ran past it in both arms 328: right 289 / 287; first lowering, written tokens, median 4728 / 5445

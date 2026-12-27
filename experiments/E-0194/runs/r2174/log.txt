@@ -33,3 +33,21 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 13312 tokens a row, 10.2 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 466.45909309387207, "steps": 12287, "rows": 25, "MF": 25, "Tmax": 14336, "gpu": "NVIDIA L40S", "peak_gib": 24.67529535293579, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 12286}, "hook": false}
+[s158] 25 rows, 28 conversions of head groups, 1398 heads went down; rows that end with heads in both stores 2; writes by the kernels, store 1 134019304 store 2 1051926 head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 12582912 values
+[s158] 2 bit: 794 encodes, relative squared error median 0.12061 p99 0.21975 max 69182.23438
+[s158] 3 bit: 303 encodes, relative squared error median 0.05288 p99 0.11920 max 0.13083
+[s158] 4 bit: 173 encodes, relative squared error median 0.01110 p99 0.02095 max 0.03037
+[s158] 6 bit: 128 encodes, relative squared error median 0.00056 p99 0.00133 max 0.00155
+[j107] Tab: rows 25, largest ledger 77611104 B (budget 72230752 to 77612896; largest share 1.0000), first 2-bit block 8192 [7552, 8448], 2-bit blocks at the end 0 [0, 104] of 57 [19, 104]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 6272 [5888, 6528], 8192 [7552, 8448], blocks at 4 / 3 / 2 bit at the end 9 [0, 44] / 25 [0, 60] / 0 [0, 104], relative squared error and slope of each lowering {('K', 3): (0.01431, 0.9969), ('V', 3): (0.03059, 0.9933), ('K', 2): (0.11942, 1.0), ('V', 2): (0.28743, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 304 times, largest relative error 7.59e-02, bit for bit 304
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 304 times, largest relative error 1.04e-01, bit for bit 304
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 493 times, largest relative error 0.00e+00, bit for bit 493
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 80 times; ALL CHECKS PASS
+bd59bL_04b ok
+bd59bL_04b bytes and block widths = the table at all 175874 row-tokens, never over the cap; 1398 state heads down at their token and no other; 351 table entries done PASS
+   tokens before the first lowering the same as JK's in 0 of 25 texts, the whole text in 0; cards ['NVIDIA L40S', 'NVIDIA L40S']; a half: another batch size than JK, so other texts are expected
+part bd59bL_04b rc 0
+EXIT 0 1798365031

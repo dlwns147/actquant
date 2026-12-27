@@ -1,0 +1,34 @@
+QUEUED gs14 1798367438
+START 1798367582
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 8192 tokens a row, 11.0 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 621.7877225875854, "steps": 8132, "rows": 44, "MF": 44, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 28.442171573638916, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 8131}, "hook": false}
+[r157] 2 texts, 44 rows, 8132 steps; mean KL x 1,000 by arm {'R': 0.0, 'g00s6': 0.366, 'g01s6': 0.365, 'g02s6': 0.36, 'g03s6': 0.372, 'g04s6': 0.384, 'g05s6': 0.356, 'g06s6': 0.409, 'g07s6': 0.382, 'g08s6': 0.378, 'g09s6': 0.367, 'g10s6': 0.412, 'g11s6': 0.463, 'g12s6': 0.746, 'g13s6': 0.655, 'g14s6': 0.817, 'g00s4': 0.362, 'g01s4': 0.377, 'g02s4': 0.366, 'g03s4': 0.424, 'g04s4': 0.403, 'g05s4': 0.386, 'g06s4': 0.423, 'g07s4': 0.433, 'g08s4': 0.582, 'g09s4': 0.556, 'g10s4': 0.448, 'g11s4': 0.637, 'g12s4': 0.901, 'g13s4': 1.219, 'g14s4': 4.383, 'g05s6_g09s4': 0.744, 'g06s6_g09s4': 0.731, 'g05s4_g09s6': 0.544, 'g03s6_g04s6_g06s6': 0.562, 'g02s4_g09s6': 0.549, 'g02s6_g09s4': 0.754, 'g03s6_g04s6_g07s6': 0.535, 'g04s4_g09s6': 0.544, 'g07s6_g09s4': 0.768, 'g06s4_g09s6': 0.589, 'g07s4_g09s6': 0.629, 'g03s4_g07s6': 0.563} ; records complete
+[s159] 44 rows, 85 conversions of head groups; heads that arrived in the last / middle stores [6, 4]: [295, 1415, 988]; writes by the kernels, stores first / last / middle [263751424, 1170560, 5614720, 3920384] head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 22020096 values
+[s159] store 1, 4 bit: 131 encodes, relative squared error median 0.00983 p99 0.02009 max 0.03156
+[s159] store 1, 6 bit: 164 encodes, relative squared error median 0.00053 p99 0.00139 max 0.00152
+[s159] store 2, 6 bit: 1415 encodes, relative squared error median 0.00037 p99 0.00108 max 0.01104
+[s159] store 3, 4 bit: 988 encodes, relative squared error median 0.00689 p99 0.02030 max 0.02716
+[s159] U6: 5614720 head-writes; share in which the brake put the plain codes back: mean 0.00025, largest head 0.1812
+[s159] U4: 3920384 head-writes; share in which the brake put the plain codes back: mean 0.00093, largest head 0.1132
+[j107] HkR: rows 2, largest ledger 93175904 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 63 [63, 63]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 63 [63, 63] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] Tab: rows 42, largest ledger 93007968 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 63 [63, 63]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 63 [63, 63] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 504 times, largest relative error 7.56e-02, bit for bit 504
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 504 times, largest relative error 1.03e-01, bit for bit 504
+[j107] check state heads left alone at a conversion, and all other rows = before; the other stores not written, bytes: 987 times, largest relative error 0.00e+00, bit for bit 987
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 132 times; ALL CHECKS PASS
+f163m_09 ok
+f163m_09 ledger = formula at all 357366 row-tokens; every head moved at its tokens; state bytes = 96 + sum over heads at their widths: PASS
+f163m_09 row = R bit for bit before its first event, not after it; codes by head (crc): {'left': 0, 'safe': 0, 'same': 0, 'moved': 0} PASS
+f163m_09 arrivals at {'last': 295, 6: 1415, 4: 988} ; error of the encode, median by store [0.000795, 0.000369, 0.006894]
+f163m_09 CHECK PASS
+part f163m_09 rc 0
+EXIT 0 1798368232

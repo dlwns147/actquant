@@ -1,0 +1,41 @@
+QUEUED gs14 1798366663
+START 1798366674
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+[codec cuda] blocks written 51, lowered 29, rows reset 3; 2192 comparisons of a block (one layer, one role) with the BF16 arena of the present driver: 4 and 3 bit differ in 0, signed 2 bit in 800 (values that differ 36762, largest relative error 1.4e-04); error sums of the lowerings differ by 0.0e+00; checks inside the driver 0 / 0 bad []
+    HK block to 2 bit K: stored = coded values, neighbours untouched : 17 times, bit for bit 17
+    HK block to 2 bit V: stored = coded values, neighbours untouched : 17 times, bit for bit 17
+    HK block to 3 bit K: stored = coded values, neighbours untouched : 12 times, bit for bit 12
+    HK block to 3 bit V: stored = coded values, neighbours untouched : 12 times, bit for bit 12
+    HK new block K at 3 bit: stored = drv3.fq of the exact block : 96 times, bit for bit 96
+    HK new block K at 4 bit: stored = drv3.fq of the exact block : 88 times, bit for bit 88
+    HK new block V at 3 bit: stored = drv3.fq of the exact block : 96 times, bit for bit 96
+    HK new block V at 4 bit: stored = drv3.fq of the exact block : 88 times, bit for bit 88
+    window K: stored = kvarn.signed of the exact block : 5 times, bit for bit 0
+    window V: stored = kvarn.signed of the exact block : 5 times, bit for bit 0
+[codec cuda] PASS
+[engine] engine98t ATT tc -> precision of the window kernel: tf32; E98T_ATT in the environment: None
+[signed] BF16 store (present driver): window K 5 times, bit for bit 0, largest relative error 8.4e-04 | window V 5 times, bit for bit 0, largest relative error 1.0e-03
+[signed] packed store: window K 5 times, bit for bit 0, largest relative error 8.4e-04 | window V 5 times, bit for bit 0, largest relative error 1.0e-03
+[signed K] the present driver's coder, 8 units of 131,072 values: eight at once against one by one: values that differ 7737 (1.1e-03); against kvarn.signed 7737 (1.1e-03); one by one against kvarn.signed 0. Code words that differ (eight / one) 1 of 65536, step / offset / scale words 4 of 16384
+[signed K] SAME packed codes decoded for 8 layers at once against one layer at a time: values that differ 315 of 1048576 (3.7e-05); at once against the BF16 values of the coder 0
+[signed V] the present driver's coder, 8 units of 131,072 values: eight at once against one by one: values that differ 1888 (1.6e-03); against kvarn.signed 823 (1.6e-03); one by one against kvarn.signed 1072. Code words that differ (eight / one) 1 of 65536, step / offset / scale words 2 of 16384
+[signed V] SAME packed codes decoded for 8 layers at once against one layer at a time: values that differ 430 of 1048576 (3.7e-05); at once against the BF16 values of the coder 0
+[window kernel as deployed, tf32] packed kernel against fp64: rows without signed blocks 6.8e-04, with 6.6e-04 | BF16 path against fp64 on its values 6.8e-04, 6.6e-04 | packed against BF16 path 7.4e-07, 1.3e-03
+    packed against fp64, layer 3, row by row 2.8e-04 6.0e-04 6.1e-04 5.7e-04 6.6e-04 6.3e-04 5.3e-04 | weight on the window 1.00 0.79 0.65 0.79 0.42 0.15 0.30
+[window kernel at ieee] packed kernel against fp64: rows without signed blocks 8.6e-07, with 5.9e-07 | BF16 path against fp64 on its values 9.3e-07, 1.0e-06 | packed against BF16 path 7.5e-07, 1.3e-03
+    packed against fp64, layer 3, row by row 6.4e-07 4.8e-07 8.6e-07 5.9e-07 5.0e-07 5.7e-07 3.8e-07 | weight on the window 1.00 0.79 0.65 0.79 0.42 0.15 0.30
+[window kernel at ieee, round 0, fp64 on BF16-rounded 4 / 3 bit values] packed kernel against fp64: rows without signed blocks 1.7e-03, with 1.4e-03 | BF16 path against fp64 on its values 9.3e-07, 1.0e-06 | packed against BF16 path 1.7e-03, 1.8e-03
+    packed against fp64, layer 3, row by row 6.4e-07 5.5e-04 1.6e-03 5.9e-07 1.2e-03 7.9e-04 1.1e-03 | weight on the window 1.00 0.79 0.65 0.79 0.42 0.15 0.30
+[window kernel at ieee, round 0, fp64 on unrounded values] packed kernel against fp64: rows without signed blocks 9.8e-07, with 7.2e-07 | BF16 path against fp64 on its values 9.3e-07, 1.0e-06 | packed against BF16 path 1.7e-03, 1.8e-03
+    packed against fp64, layer 3, row by row 6.4e-07 5.8e-07 9.8e-07 5.9e-07 6.0e-07 7.2e-07 6.9e-07 | weight on the window 1.00 0.79 0.65 0.79 0.42 0.15 0.30
+[TF32 twin of the window kernel, nearest] packed kernel against fp64: rows without signed blocks 2.7e-04, with 1.8e-04 | BF16 path against fp64 on its values 2.7e-04, 1.8e-04 | packed against BF16 path 7.6e-07, 1.3e-03
+    packed against fp64, layer 3, row by row 1.1e-04 1.1e-04 2.7e-04 1.6e-04 1.3e-04 1.4e-04 1.0e-04 | weight on the window 1.00 0.79 0.65 0.79 0.42 0.15 0.30
+[TF32 twin of the window kernel, cut] packed kernel against fp64: rows without signed blocks 6.8e-04, with 6.6e-04 | BF16 path against fp64 on its values 6.8e-04, 6.6e-04 | packed against BF16 path 7.4e-07, 1.3e-03
+    packed against fp64, layer 3, row by row 2.8e-04 6.0e-04 6.1e-04 5.7e-04 6.6e-04 6.3e-04 5.3e-04 | weight on the window 1.00 0.79 0.65 0.79 0.42 0.15 0.30
+[fp32 twin of the window kernel] packed kernel against fp64: rows without signed blocks 4.1e-07, with 5.5e-07 | BF16 path against fp64 on its values 7.4e-07, 9.3e-07 | packed against BF16 path 7.6e-07, 1.3e-03
+    packed against fp64, layer 3, row by row 2.2e-07 1.6e-07 3.0e-07 3.4e-07 4.2e-07 5.5e-07 2.4e-07 | weight on the window 1.00 0.79 0.65 0.79 0.42 0.15 0.30
+[ring] deployed kernel, output against its TF32 twin: nearest 7.5e-04, cut 2.6e-05; against its fp32 twin 6.8e-04
+[why163] {'tf32_is_the_cause': True, 'twin_gives_the_kernel': True, 'rows_without_signed_blocks_equal': True, 'round0_is_the_bf16_digit': True}
+why163 PASS 19 s
+part why163 rc 0
+EXIT 0 1798366700

@@ -9,7 +9,7 @@ LAYOUT  three pools of equal pages, the same page numbers for K and V of all 8 l
   Not in the ledger, told by report(): table 32 B a block; sign patterns of the signed code 512 B a block (they could be drawn again from the block's key)
 API     st = Store(layers, rows, blocks, (code, side, extra pages), dev)
    st.put(role, layers, r, b, w, X) new blocks from exact values  |  st.put2(...) signed code  |  st.lower(r, b, w) table + pages, then put codes  |  st.get(role, layers, r, a, b) decoded BF16
-   st.reset(r)  clear a row, all its pages go back (SLOT REFILL: call it when a slot's row has ended, before the next join; J.led[r], J.a2[r] are the driver's to renew)
+   st.reset(r)  clear a row, all its pages go back (SLOT REFILL: before the next join; J.led[r], J.a2[r], J.sh are the driver's to renew). refill162.py's own line 'for a in J.ov.values(): a[0][r]=0;a[1][r]=0' does it as it stands
    needs(L, p, end)  most pages a row ever holds under its ledger;  capacity(list of needs, slots) = pages that serve any `slots` of them at once
    adapt(text)  driver text -> the same driver on this store   bind(g)  puts oget, hput, hdown, write, attend of this store into the driver's names
 ENV     PKV163=1 | 0 (joint163.py: 0 = the driver as it is)   PKV163_ROUND=1 (default) kernel rounds 4 / 3 bit values to BF16 as the BF16 store holds them | 0 folded, as attn126c.py"""
@@ -46,6 +46,10 @@ def packw(x,role,w):
     return G['Q'].qpack((x.transpose(-1,-2) if role=='K' else x).contiguous(),w)
 # ---------------------------------------------------------------- the store
 class Full(RuntimeError): pass
+class Clear:
+    def __init__(s,st): s.st=st
+    def __getitem__(s,z): return s
+    def __setitem__(s,r,v): assert isinstance(r,int) and v==0,'only: clear a row';s.st.reset(r)
 class Store:
     def __init__(s,layers,rows,blocks,cap,dev):
         s.layers=list(layers);s.li={i:a for a,i in enumerate(s.layers)};A=len(s.layers);s.rows,s.NB,s.cap,s.dev=rows,blocks,tuple(map(int,cap)),dev;c,d,x=(max(1,v) for v in s.cap);z=lambda *n,t=I32:torch.zeros(*n,dtype=t,device=dev)
@@ -53,6 +57,7 @@ class Store:
         s.h=np.zeros((rows,blocks,8),np.int32);s.free=[list(range(v))[::-1] for v in s.cap];s.by=np.zeros(rows,np.int64);s.low=[len(f) for f in s.free];s.ver=np.zeros(rows,np.int64);s.seen={};s.pu=(2*4*4096*A,2*4096*A,1024*A)
     def __iter__(s): return iter(s.layers)
     def __len__(s): return len(s.layers)
+    def values(s): return [Clear(s)]      # refill162.renew: for a in J.ov.values(): a[0][r] = 0; a[1][r] = 0
     def ints(s,x): return torch.as_tensor(np.ascontiguousarray(x),dtype=torch.long).to(s.dev)
     def la(s,L): return torch.tensor([s.li[i] for i in L],device=s.dev)
     # -- pages
@@ -141,11 +146,12 @@ def needs(L,p,end):
 def capacity(ns,slots): a=np.sort(np.array(ns),0)[::-1][:slots];return tuple(int(v) for v in a.sum(0))
 # ---------------------------------------------------------------- into the driver
 def names(g): G.update(Q=g['Q'],kvarn=g['kvarn'],signs=g['signs'],EF=g['EF'])
-def make(g,eng,rows,plen,j,M):
+def make(g,eng,rows):
     """called where the BF16 arena was made"""
-    names(g);J,P=g['J'],g['P'];ok=set(g['HK'])|{'SPs'};assert set(j)<=ok,('kinds without a packed path',set(j)-ok)
-    row=lambda r:g['TAB'](tgt(plen[r]),M[r],plen[r],rows[r]['meta']['tab']) if j[r]=='Tab' else g['Row'](j[r],tgt(plen[r]),M[r],plen[r])
-    ns=[needs(row(r),plen[r],plen[r]+rows[r]['n_end']) for r in range(len(rows))];st=Store(eng.att,g['EF'].MF,J.T2//128,capacity(ns,g['EF'].MF),eng.dev);h=st.held();assert st.real()==h['pools'] and st.pu==(CP,SP,XP)
+    names(g);J,P=g['J'],g['P'];ok=set(g['HK'])|{'SPs'};X=g['RF'].rows if 'RF' in g else rows      # with refill: every row that will ever sit in a slot
+    def need(x):
+        k,m,p=x['meta']['j'],x['meta']['M'],len(x['prompt_ids']);assert k in ok,('kind without a packed path',k);return needs(g['TAB'](tgt(p),m,p,x['meta']['tab']) if k=='Tab' else g['Row'](k,tgt(p),m,p),p,p+x['n_end'])
+    ns=[need(x) for x in X];st=Store(eng.att,g['EF'].MF,J.T2//128,capacity(ns,g['EF'].MF),eng.dev);h=st.held();assert st.real()==h['pools'] and st.pu==(CP,SP,XP)
     slim(P);f0=J.f0      # the engine's own 3-bit arena is not used by these rows; its function is only asked about rows without a block
     J.f0=lambda q,Ly,meta,done,*a:f0(q,Ly,meta,torch.where(J.a2[:len(done)]>0,0,done),*a)
     print(f'[pkv163] packed KV store with a width a block: {J.T2} tokens a row, pages {st.cap}, {h["pools"]/2**30:.3f} GiB in place of {g["EF"].MF*32768*J.T2/2**30:.1f} GiB BF16; round {os.environ.get("PKV163_ROUND","1")}; the engine\'s 3-bit arena is cut to 1024 tokens a row',flush=True);return st
@@ -203,7 +209,7 @@ def bind(g):
             if not e<.02: J.bad.append(('signed code',what,r,role,b,float(e)))
     def attend(qr,Ly,meta,done,lens,sc,nsp_in): import attn163;return attn163.attend(g,qr,Ly,done,lens,sc,nsp_in)
     g.update(oget=oget,oput=oput,hput=hput,hdown=hdown,write=write,attend=attend)
-REP=(("J.ov={i:tuple(torch.zeros(EF.MF,H*D*J.T2*2,dtype=torch.uint8,device=dev) for _ in 'KV') for i in eng.att};J.a2=torch.zeros(EF.MF,dtype=torch.long,device=dev)","J.a2=torch.zeros(EF.MF,dtype=torch.long,device=dev);J.ov=PK.make(globals(),eng,rows,plen,j,M)"),
+REP=(("J.ov={i:tuple(torch.zeros(EF.MF,H*D*J.T2*2,dtype=torch.uint8,device=dev) for _ in 'KV') for i in eng.att};J.a2=torch.zeros(EF.MF,dtype=torch.long,device=dev)","J.a2=torch.zeros(EF.MF,dtype=torch.long,device=dev);J.ov=PK.make(globals(),eng,rows)"),
     ("print(f'[j107] second arena: BF16, {J.T2} tokens a row, {EF.MF*16*2*H*D*J.T2/2**30:.1f} GiB (true bytes are in the ledger)',flush=True);",""),
     ("# ---------------------------------------------------------------- driver\n","import pkv163 as PK;PK.bind(globals())\n# ---------------------------------------------------------------- driver\n"),
     ("        P0(s,sl)\n","        PK.nopack(s,sl)\n"),

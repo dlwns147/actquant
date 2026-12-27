@@ -1,0 +1,36 @@
+START 1798364319 n98
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-1b1f85d3-eb5a-c9da-7f80-791207d16abe)
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-1b1f85d3-eb5a-c9da-7f80-791207d16abe)
+[j107] second arena: BF16, 13312 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 1001.6868619918823, "steps": 12287, "rows": 50, "MF": 50, "Tmax": 14336, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 39.15355920791626, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 12286}, "hook": false}
+[s158] 50 rows, 67 conversions of head groups, 3306 heads went down; rows that end with heads in both stores 5; writes by the kernels, store 1 297753056 store 2 2468900 head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 29884416 values
+[s158] 2 bit: 1971 encodes, relative squared error median 0.11958 p99 0.25030 max 69883.61719
+[s158] 3 bit: 691 encodes, relative squared error median 0.05099 p99 0.10899 max 0.15409
+[s158] 4 bit: 374 encodes, relative squared error median 0.01074 p99 0.02348 max 0.03743
+[s158] 6 bit: 270 encodes, relative squared error median 0.00054 p99 0.00136 max 0.00165
+[j107] Tab: rows 50, largest ledger 77611104 B (budget 72230752 to 77612896; largest share 1.0000), first 2-bit block 8192 [7552, 8448], 2-bit blocks at the end 10 [0, 102] of 64 [28, 102]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 6272 [5888, 6528], 8192 [7552, 8448], blocks at 4 / 3 / 2 bit at the end 0 [0, 44] / 26 [0, 62] / 10 [0, 102], relative squared error and slope of each lowering {('K', 3): (0.01433, 0.9969), ('V', 3): (0.03051, 0.9933), ('K', 2): (0.11943, 1.0), ('V', 2): (0.28724, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 224 times, largest relative error 7.57e-02, bit for bit 224
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 224 times, largest relative error 1.03e-01, bit for bit 224
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 1163 times, largest relative error 0.00e+00, bit for bit 1163
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 175 times; ALL CHECKS PASS
+bd59bL_06 ok
+bd59bL_06 bytes and block widths = the table at all 390914 row-tokens, never over the cap; 3306 state heads down at their token and no other; 984 table entries done PASS
+   tokens before the first lowering the same as JK's in 0 of 50 texts, the whole text in 0; cards ['NVIDIA RTX PRO 6000 Blackwell Server Edition', 'NVIDIA L40S']
+[j107] second arena: BF16, 13312 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 1128.850117444992, "steps": 12287, "rows": 50, "MF": 50, "Tmax": 14336, "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "peak_gib": 39.14965295791626, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 12286}, "hook": false}
+[s158] 50 rows, 307 conversions of head groups, 14754 heads went down; rows that end with heads in both stores 33; writes by the kernels, store 1 274747680 store 2 29341916 head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 151519232 values
+[s158] 2 bit: 10087 encodes, relative squared error median 0.11520 p99 7.89800 max 69871.28125
+[s158] 3 bit: 2467 encodes, relative squared error median 0.05068 p99 0.11992 max 0.14559
+[s158] 4 bit: 1268 encodes, relative squared error median 0.01028 p99 0.02105 max 0.02767
+[s158] 6 bit: 932 encodes, relative squared error median 0.00056 p99 0.00147 max 0.00173
+[j107] Tab: rows 50, largest ledger 77609568 B (budget 72230752 to 77612896; largest share 1.0000), first 2-bit block 5504 [5248, 5760], 2-bit blocks at the end 25 [0, 95] of 65 [28, 99]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 5504 [5248, 5760], 5504 [5248, 5760], blocks at 4 / 3 / 2 bit at the end 21 [0, 39] / 11 [0, 40] / 25 [0, 95], relative squared error and slope of each lowering {('K', 3): (0.01421, 0.9969), ('V', 3): (0.03047, 0.9933), ('K', 2): (0.11764, 1.0), ('V', 2): (0.28823, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 224 times, largest relative error 7.57e-02, bit for bit 224
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 224 times, largest relative error 1.03e-01, bit for bit 224
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 5301 times, largest relative error 0.00e+00, bit for bit 5301
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 180 times; ALL CHECKS PASS
+bd59bG_06 ok
+bd59bG_06 bytes and block widths = the table at all 395950 row-tokens, never over the cap; 14754 state heads down at their token and no other; 1247 table entries done PASS
+   tokens before the first lowering the same as JK's in 0 of 50 texts, the whole text in 0; cards ['NVIDIA RTX PRO 6000 Blackwell Server Edition', 'NVIDIA L40S']
+EXIT 0 1798365524

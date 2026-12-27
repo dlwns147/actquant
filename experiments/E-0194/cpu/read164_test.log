@@ -1,0 +1,45 @@
+
+CAP A (primary), 16 withheld texts; damage x 1,000: SEARCH 9.442 [7.708, 11.288]  SL* 11.319 [9.239, 13.531]  JLg 16.482 [13.445, 19.707]  JK 16.298 [13.314, 19.491]  GREEDY 10.078 [8.223, 12.048]  NOHORIZON 15.613 [12.731, 18.675]
+  SEARCH    / SL*       measured 0.834 [0.834, 0.834]  forecast 0.836  lower in 16 of 16 texts  97.5 % [0.834, 0.834]
+  SEARCH    / JLg       measured 0.573 [0.572, 0.574]  forecast 0.575  lower in 16 of 16 texts
+  SEARCH    / JK        measured 0.579 [0.578, 0.581]  forecast 0.580  lower in 16 of 16 texts  97.5 % [0.577, 0.581]
+  SEARCH    / GREEDY    measured 0.937 [0.935, 0.938]  forecast 0.937  lower in 16 of 16 texts
+  SEARCH    / NOHORIZON measured 0.605 [0.602, 0.607]  forecast 0.607  lower in 16 of 16 texts
+  SL*       / JLg       measured 0.687 [0.686, 0.688]  forecast 0.688  lower in 16 of 16 texts
+  SL*       / JK        measured 0.695 [0.692, 0.697]  forecast 0.693  lower in 16 of 16 texts
+  SL*       / GREEDY    measured 1.123 [1.122, 1.124]  forecast 1.120  lower in 0 of 16 texts
+  SL*       / NOHORIZON measured 0.725 [0.722, 0.728]  forecast 0.726  lower in 16 of 16 texts
+  JLg       / JK        measured 1.011 [1.007, 1.016]  forecast 1.008  lower in 0 of 16 texts
+  JLg       / GREEDY    measured 1.635 [1.635, 1.636]  forecast 1.629  lower in 0 of 16 texts
+  JLg       / NOHORIZON measured 1.056 [1.053, 1.058]  forecast 1.056  lower in 0 of 16 texts
+  JK        / GREEDY    measured 1.617 [1.610, 1.624]  forecast 1.616  lower in 0 of 16 texts
+  JK        / NOHORIZON measured 1.044 [1.036, 1.051]  forecast 1.048  lower in 0 of 16 texts
+  GREEDY    / NOHORIZON measured 0.645 [0.644, 0.647]  forecast 0.648  lower in 16 of 16 texts
+  forecast against measured, 15 pairs that the forecast tells apart: on the forecast side of 1 15, clearly on the wrong side 0, interval holds the forecast ratio 9; slope of log measured on log forecast 1.01
+  FROZEN READING, cap A, SEARCH / SL*: 0.834 [0.834, 0.834]: INTERLEAVING PAYS on fixed texts
+  FROZEN READING, cap A, SEARCH / JK: 0.579 [0.578, 0.581]: THE SEARCH BEATS THE HAND ORDER
+  FROZEN READING, cap A, SEARCH / NOHORIZON: 0.605 [0.602, 0.607]: (told) the price beats the ranking without horizon
+
+CAP B (from the prices alone), 16 withheld texts; damage x 1,000: SEARCH 7.180 [5.860, 8.585]  SL* 8.675 [7.081, 10.374]  JLg 12.726 [10.384, 15.220]  JK 12.176 [9.950, 14.557]  GREEDY 7.533 [6.148, 9.007]  NOHORIZON 12.560 [10.240, 15.026]
+  SEARCH    / SL*       measured 0.828 [0.828, 0.828]  forecast 0.830  lower in 16 of 16 texts  97.5 % [0.828, 0.828]
+  SEARCH    / JLg       measured 0.564 [0.563, 0.565]  forecast 0.566  lower in 16 of 16 texts
+  SEARCH    / JK        measured 0.590 [0.588, 0.592]  forecast 0.590  lower in 16 of 16 texts  97.5 % [0.587, 0.592]
+  SEARCH    / GREEDY    measured 0.953 [0.952, 0.954]  forecast 0.953  lower in 16 of 16 texts
+  SEARCH    / NOHORIZON measured 0.572 [0.569, 0.574]  forecast 0.575  lower in 16 of 16 texts
+  SL*       / JLg       measured 0.682 [0.681, 0.683]  forecast 0.683  lower in 16 of 16 texts
+  SL*       / JK        measured 0.712 [0.710, 0.715]  forecast 0.711  lower in 16 of 16 texts
+  SL*       / GREEDY    measured 1.152 [1.150, 1.153]  forecast 1.149  lower in 0 of 16 texts
+  SL*       / NOHORIZON measured 0.691 [0.687, 0.694]  forecast 0.693  lower in 16 of 16 texts
+  JLg       / JK        measured 1.045 [1.040, 1.051]  forecast 1.041  lower in 0 of 16 texts
+  JLg       / GREEDY    measured 1.689 [1.688, 1.690]  forecast 1.683  lower in 0 of 16 texts
+  JLg       / NOHORIZON measured 1.013 [1.010, 1.017]  forecast 1.015  lower in 0 of 16 texts
+  JK        / GREEDY    measured 1.616 [1.608, 1.624]  forecast 1.616  lower in 0 of 16 texts
+  JK        / NOHORIZON measured 0.969 [0.961, 0.977]  forecast 0.975  lower in 16 of 16 texts
+  GREEDY    / NOHORIZON measured 0.600 [0.598, 0.602]  forecast 0.603  lower in 16 of 16 texts
+  forecast against measured, 15 pairs that the forecast tells apart: on the forecast side of 1 15, clearly on the wrong side 0, interval holds the forecast ratio 8; slope of log measured on log forecast 1.01
+  FROZEN READING, cap B, SEARCH / SL*: 0.828 [0.828, 0.828]: INTERLEAVING PAYS on fixed texts
+  FROZEN READING, cap B, SEARCH / JK: 0.590 [0.588, 0.592]: THE SEARCH BEATS THE HAND ORDER
+  FROZEN READING, cap B, SEARCH / NOHORIZON: 0.572 [0.569, 0.574]: (told) the price beats the ranking without horizon
+largest |log measured / forecast| 0.006
+read164 TEST PASS
+rc 0

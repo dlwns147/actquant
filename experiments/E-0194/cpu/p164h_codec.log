@@ -1,0 +1,5 @@
+K codec = the driver's functions bit for bit, 2 layers x 2 rows PASS; squared error of 4, 3 after 4, 2 after 3, fresh 2 bit: 0.0119 0.048 0.2635 0.212
+V codec = the driver's functions bit for bit, 2 layers x 2 rows PASS; squared error of 4, 3 after 4, 2 after 3, fresh 2 bit: 0.0166 0.067 0.3643 0.2917
+sums of one head = by hand (S1 by write, by read, I, IW), changes that change nothing cost 0 PASS
+price164h CODEC PASS
+rc 0

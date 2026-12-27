@@ -1,0 +1,25 @@
+640 measured exchanges on 16 test texts = 240 different ones (120 E1, 120 E2); the state group is really the cheaper side in 114
+  all: share right price 73 % [71, 79] | signed 69 % [69, 77] | no horizon 70 % [69, 77] | STATE LAST 52 % [52, 61] | horizon isolated 75 % [74, 80]
+  E1: state or 4 > 3: share right price 83 % [79, 86] | signed 90 % [87, 92] | no horizon 92 % [87, 92] | STATE LAST 78 % [73, 79] | horizon isolated 82 % [78, 85]
+  E2: state or 3 > 2 given the first: share right price 63 % [57, 70] | signed 48 % [41, 53] | no horizon 48 % [42, 53] | STATE LAST 27 % [20, 32] | horizon isolated 68 % [63, 74]
+  price minus: signed +5 [-3, +7] points | no horizon +3 [-3, +7] points | STATE LAST +21 [+13, +24] points | horizon isolated -2 [-4, +0] points
+  where price and no horizon disagree (the only exchanges that can tell them apart): 62 of 240; the price is right in 35 of them
+  REVERSALS by the price, E2: state or 3 > 2 given the first: 64 exchanges; state really cheaper in 84 %; measured state - KV -8.860 [-12.437, -5.966] nats a text and MB: HOLD
+  REVERSALS by the price, E1: state or 4 > 3: 30 exchanges; state really cheaper in 60 %; measured state - KV -0.584 [-0.677, -0.495] nats a text and MB: HOLD
+  REVERSALS by the price, all: 94 exchanges; state really cheaper in 77 %; measured state - KV -6.219 [-7.128, -3.751] nats a text and MB: HOLD
+  PER TEXT (amended), half E1 and half E2: share right price 72 % [68, 76] (E1 81, E2 63) | signed 67 % [62, 72] (E1 88, E2 46) | no horizon 67 % [62, 72] (E1 88, E2 47) | STATE LAST 50 % [43, 55] (E1 74, E2 25) | horizon isolated 74 % [71, 77] (E1 80, E2 69)
+    price minus, paired by text: signed +5 [+0, +11] points | no horizon +5 [-0, +11] points | STATE LAST +23 [+16, +30] points | horizon isolated -2 [-4, -0] points
+    reversals per text, E2 (16 texts have any): measured state - KV -18.604 [-23.155, -13.713]: HOLD
+    reversals per text, E1 (16 texts have any): measured state - KV -1.220 [-1.683, -0.838]: HOLD
+    reversals per text, half and half: measured state - KV -9.912 [-12.349, -7.342]: HOLD
+  ADDITIVITY, both lowered over the sum of each, plain: 0.677 [0.630, 0.714]
+  ADDITIVITY, both lowered over the sum of each, with the signed cross term of the text itself: 0.513 [0.466, 0.550]
+READING, pooled: NOT PASSED | reversals before the second cut HOLD
+READING, per text: NOT PASSED | reversals before the second cut HOLD 
+HORIZON EARNED over the isolated score: pooled False , per text False 
+LEAD OVER STATE LAST, outside the verdict (decides the claim only), points: pooled +21 [+13, +24] , per text +23 [+16, +30] ; E2 reversals hold in both: True 
+BOTH READINGS: NOT both
+
+real	0m2.934s
+user	0m3.173s
+sys	0m0.288s

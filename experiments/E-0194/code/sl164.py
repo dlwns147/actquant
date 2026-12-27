@@ -6,8 +6,8 @@
   spec [--price F] [--tl S] [--jobs N] [--out DIR]      replay on the 16 withheld texts: f158L_00..05 (names with 158 so that run158.sh takes them), sched164.json. Rows a text: R + 2 caps x SEARCH SL* JLg JK GREEDY NOHORIZON; 3 texts a part (39 rows)
         cap A = mk140.cap(prompt, 8,192), as step 157a / sched158; cap B = the slack of .05 .1 .15 .2 .3 .4 with the largest forecast difference SL* - exact in nats, mean over all 16 FIT prompts. Reader read164.py
   test
-  --a2  with any of them: widths, bytes and prices of A2 (as161.py; default price161.npz). spec is for HX1017 only"""
-import os,sys,json,time
+  --a2  with any of them: widths, bytes and prices of A2 (as161.py; default price161.npz). grid --price none = the synthetic prices (test only). spec is for HX1017 only"""
+import os,sys,json,time,pickle,hashlib
 os.environ.setdefault('OMP_NUM_THREADS','1');os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 import numpy as np,multiprocessing as mp
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE);A2='--a2' in sys.argv
@@ -89,6 +89,14 @@ def slast(c,tl=120):
         if w<v*(1-1e-6): x,v,k=z,w,f'{k} + search over {n} sets of drop tokens'
     return x,dict(i,cost=v,by=k,gap=1-i['bound']/v if v>0 else 0.)
 def both(c,tl=120):
+    """solve2, kept in the folder $S164_KEEP when that is set, under the case's own numbers: a call cut off at the 15 minutes goes on where it was"""
+    D=os.environ.get('S164_KEEP')
+    if not D: return solve2(c,tl)
+    q=os.path.join(D,hashlib.sha256(b''.join(np.ascontiguousarray(v,float).tobytes() for v in(c.cs,c.ck,c.need,c.B,c.born,c.n,[c.K,c.M,tl]))).hexdigest()[:24]+'.pkl')
+    if not os.path.exists(q):
+        os.makedirs(D,exist_ok=True);r=solve2(c,tl);pickle.dump(r,open(f'{q}.{os.getpid()}','wb'));os.replace(f'{q}.{os.getpid()}',q)
+    return pickle.load(open(q,'rb'))
+def solve2(c,tl):
     """exact and SL*; SL* is allowed to the exact program, so it wins where the solver's clock left exact behind"""
     x,i=program(c,False,tl);z,j=slast(c,tl)
     if x is None or i['cost']>j['cost']: x=z;i=dict(i,cost=j['cost'],gap=1-i['bound']/j['cost'] if j['cost']>0 else 0.)
@@ -169,7 +177,7 @@ def test():
         print(f" N4, {nm}: exact {i['cost']:.4g} (gap {i['gap']:.0e}) SL* {j['cost']:.4g} (gap {j['gap']:.0e}, {j['seconds']:.0f} s), exact itself state last: {rule(c,x)}",flush=True)
     print('sl164 TEST PASS','(A2)' if A2 else '')
 if __name__=='__main__':
-    v=sys.argv[1:];g=lambda k,d:v[v.index(k)+1] if k in v else d;f=g('--price',PR.OUT);J=int(g('--jobs',8));tl=float(g('--tl',120))
+    v=sys.argv[1:];g=lambda k,d:v[v.index(k)+1] if k in v else d;f=g('--price',PR.OUT);f=None if f=='none' else f;J=int(g('--jobs',8));tl=float(g('--tl',120))
     if v[0]=='test': test()
     elif v[0]=='grid': grid(f,g('--cases','N8,N4,N16').split(','),tl,J,g('--out',None))
     else:
