@@ -335,3 +335,5 @@
 - 2026-12-28 01:21 user: "아니 비율은 어케했냐고 그래서" / "1개가 끝이야?" -> reading: more than one ratio is expected. [for: D1; question]
 - 2026-12-28 01:22 user: "왜 55퍼지 그리고? 50퍼를 하든 하면되잖아" -> reading: DECIDED: .50 in place of .55. [for: D1; direction]
 - 2026-12-28 01:45 user: "하..그럼 다시 측정해야 되지 않나? 왜그러는 거지 계속? KIVI 기존 코드에도 rotation 까지 적용한게 있잖아"; "두번쨰 scale 이 큰의미가 있나 애초에 그만큼 비트를 더 먹는건데" -> reading: use the KIVI + rotation code on file for all arms, measure again with it. [for: D1; direction]
+- 2026-12-28 01:49 user: "뭐 어쩌라는거지? 넣으면 좋은건데 빼야하는건가?" -> reading: keep what helps, in all arms alike. [for: D1; direction]
+- 2026-12-28 02:39 user: "그냥 커널 새로 만들어서 빠르게 실험 돌리면 안되나" -> reading: build the packed KV kernel for the new code now and run the experiments on it. [for: D1, D3; direction]

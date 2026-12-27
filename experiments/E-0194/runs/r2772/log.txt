@@ -1,0 +1,15 @@
+QUEUED gs14 1798392552
+START 1798392622
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+texts 32 long enough per s {1152: 32, 4224: 32, 6144: 32} taken 6
+0 6 rows 3 105 s peak 34 GB N [[-781.2, -734.0, -676.4]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[2.7311, 0.8755, 2.5648, 0.0, 0.0], [0.6274, 0.1881, 1.0034, 0.0, 0.0]]
+1 6 rows 3 104 s peak 34 GB N [[-1022.3, -1189.5, -1069.8]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[3.5631, 0.9338, 4.1466, 0.0, 0.0], [1.176, 0.2735, 1.1709, 0.0, 0.0]]
+2 6 rows 3 104 s peak 34 GB N [[-523.6, -540.4, -503.0]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[2.3103, 0.3913, 3.5211, 0.0, 0.0], [1.6212, 0.1634, 1.3837, 0.0, 0.0]]
+3 6 rows 3 104 s peak 34 GB N [[-804.1, -1307.8, -1486.0]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[4.4311, 0.6671, 5.2042, 0.0, 0.0], [3.7023, 0.2734, 3.8071, 0.0, 0.0]]
+4 6 rows 3 104 s peak 34 GB N [[-1608.8, -1460.7, -1379.1]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[3.7054, 0.6783, 4.5202, 0.0, 0.0], [2.1207, 0.1131, 2.0583, 0.0, 0.0]]
+5 6 rows 3 104 s peak 34 GB N [[-1003.8, -1200.7, -1290.3]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[3.7513, 0.8073, 2.6853, 0.0, 0.0], [1.6744, 0.2347, 1.5398, 0.0, 0.0]]
+KVSIGN 1 shapes, zero change, KV by write = by read 3.1e-16 state priced False | kv_I a unit, mean over texts and times, K then V: 3>2 / 4>3 / 4>2 [[0.80636, 0.16226, 0.88674], [0.28557, 0.05815, 0.29725]] 
+P179H CHECK PASS
+p179h_k1_26-32 ok, 643 s
+part k1_26-32 rc 0
+EXIT 0 1798393270

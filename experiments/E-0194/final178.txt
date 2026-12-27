@@ -1,0 +1,16 @@
+6 bit, round 2: 702 cells, |d| mean a b c [0.0025, 0.0341, 0.0209], median [0.0002, 0.0108, 0.0006], b or c off by > .05 115, > .1 61
+6 bit, better of both: 702 cells, |d| mean a b c [0.0025, 0.033, 0.0208], median [0.0002, 0.0108, 0.0007], b or c off by > .05 115, > .1 61
+s178v6 V178w6 V178cw6 48 rows
+   served 561 of 768
+4 bit, round 2: 690 cells, |d| mean a b c [0.0027, 0.0155, 0.0125], median [0.0002, 0.0045, 0.0015], b or c off by > .05 60, > .1 15
+4 bit, better of both: 690 cells, |d| mean a b c [0.0024, 0.014, 0.012], median [0.0003, 0.004, 0.0015], b or c off by > .05 51, > .1 12
+s178v4 V178w4 V178cw4 48 rows
+   served 614 of 768
+3 bit, round 2: 469 cells, |d| mean a b c [0.0055, 0.0228, 0.018], median [0.0007, 0.0063, 0.0028], b or c off by > .05 44, > .1 24
+3 bit, better of both: 469 cells, |d| mean a b c [0.0046, 0.0192, 0.0168], median [0.0007, 0.005, 0.0033], b or c off by > .05 39, > .1 20
+s178v3 V178w3 V178cw3 48 rows
+   served 589 of 768
+2 bit, round 2: 453 cells, |d| mean a b c [0.0297, 0.0164, 0.0088], median [0.0442, 0.006, 0.0045], b or c off by > .05 20, > .1 10
+2 bit, better of both: 453 cells, |d| mean a b c [0.0297, 0.015, 0.0092], median [0.0441, 0.0052, 0.0047], b or c off by > .05 19, > .1 10
+s178v2 V178w2 V178cw2 48 rows
+   served 365 of 768

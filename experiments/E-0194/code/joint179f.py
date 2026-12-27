@@ -1,0 +1,3 @@
+"""joint179f.py (step 179, GGA + PW static): joint179s.py for any plan of the published gradient rule, not DB7 alone (sched179.py gga: the same costs and DP at the bytes a cap leaves beside 2-bit KV; mkplan179.py writes the plan file). Codec nearest, no constants of ours. Runs through refill179w.py --driver joint179f; head: plan, pb = the plan's bytes, cmp NONE, codec nearest"""
+def text():
+    import joint166,win179;s,F=joint166.text();a="(S['plan'],S['cmp'],S['codec'],S['pb']) in(('DB7','NONE','nearest',6998368),('A2','A2','comp',6998368))";assert s.count(a)==1;return win179.adapt(s.replace(a,"S['plan'][:3]=='G79' and (S['cmp'],S['codec'])==('NONE','nearest')"),False),F

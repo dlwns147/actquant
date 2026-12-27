@@ -1,0 +1,14 @@
+QUEUED gs14 1798392551
+START 1798392610
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+texts 32 long enough per s {1152: 32, 4224: 32, 6144: 32} taken 5
+0 5 rows 3 104 s peak 34 GB N [[-1025.1, -1324.5, -1298.8]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[3.3979, 1.0487, 6.0213, 0.0, 0.0], [1.2937, 0.5936, 1.2782, 0.0, 0.0]]
+1 5 rows 3 103 s peak 34 GB N [[-669.8, -693.5, -747.9]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[1.9869, 0.6649, 1.9944, 0.0, 0.0], [0.8708, 0.1475, 1.1584, 0.0, 0.0]]
+2 5 rows 3 103 s peak 34 GB N [[-695.8, -478.3, -345.3]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[4.0584, 0.2495, 3.5697, 0.0, 0.0], [1.756, 0.2078, 1.6043, 0.0, 0.0]]
+3 5 rows 3 103 s peak 34 GB N [[-953.0, -984.0, -981.9]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[2.2538, 0.5114, 2.1166, 0.0, 0.0], [1.967, 0.3054, 2.1289, 0.0, 0.0]]
+4 5 rows 3 103 s peak 34 GB N [[-1361.3, -1226.5, -1133.4]] state S1 by write against by read 0.0e+00 | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[1.153, 0.8053, 2.4946, 0.0, 0.0], [1.9958, 0.3445, 1.6818, 0.0, 0.0]]
+KVSIGN 1 shapes, zero change, KV by write = by read 2.1e-16 state priced False | kv_I a unit, mean over texts and times, K then V: 3>2 / 4>3 / 4>2 [[0.70784, 0.14562, 0.77827], [0.25412, 0.05156, 0.25792]] 
+P179H CHECK PASS
+p179h_k1_21-26 ok, 537 s
+part k1_21-26 rc 0
+EXIT 0 1798393150

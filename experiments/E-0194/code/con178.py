@@ -3,7 +3,7 @@ WHY   step 177 missed .03 by a few heads: median |d b| .017, worst 10 of 299 hol
 CONSTANTS  con177.table() (from the law of that width, target A2F); at A2's own width A2F's constants exactly
   const     V178w{6,4,3,2}_cmp.npz (E-0191/out/coef), specs s178f{w} = fit texts
   refit     secant step from s178f{w} (con177.refit's formula) -> V178bw{w}, specs s178g{w} = fit texts again
-  final     a cell takes the constants of the round with the smaller miss (b, c) on the fit texts; served: |d b|, |d c| <= .05 there, a at most .25 of the distance without loss or |d a| <= .001 -> V178cw{w}, specs s178v{w} = the 16 unused texts, cells178.npz
+  final     a cell takes the constants of the round with the smaller miss (b, c) on the fit texts; served: |d b|, |d c| <= .05 there, a at most .25 of the distance without loss -> V178cw{w}, specs s178v{w} = the 16 unused texts, cells178.npz
   verdict   SERVED cells on the unused texts against s177lRv: PASS a width if mean |d| of b and c <= .03 and cells off by more than .1 are at most 5 %. Unserved cells are never used
   pt        E-0194/V178w{w}.pt plan files (container)"""
 import os,sys,json
@@ -25,7 +25,7 @@ def final():
     t=C.target()[0];U=C.table()['law'];o={}
     for w in WS:
         A,B=(np.load(CO+f'V178{r}w{w}_cmp.npz') for r in('','b'));a,b=fit(f's178f{w}')-t,fit(f's178g{w}')-t;m=A['use'].ravel();miss=lambda d:np.abs(d[:,1:]).max(1);k=miss(b)<=miss(a);d=np.where(k[:,None],b,a);show(w,'round 2',b,m);show(w,'better of both',d,m)
-        s=(miss(d)<=.05)&((np.abs(d[:,0])<=.25*np.abs(U[:,J(w),0]-t[:,0]))|(np.abs(d[:,0])<=.001));s|=~m;K=k.reshape(24,32);e={q:(np.where(K,B[q],A[q]) if q in('bh','ch','x') else A[q]) for q in A.files};C.new(CO+f'V178cw{w}_cmp.npz',e);C.put(f's178v{w}',f'V178w{w}',f'V178cw{w}',C.rows('s153lA2ru','X'));o[f's{w}']=s;print('   served',int(s.sum()),'of 768')
+        s=(miss(d)<=.05)&(np.abs(d[:,0])<=.25*np.abs(U[:,J(w),0]-t[:,0]));s|=~m;K=k.reshape(24,32);e={q:(np.where(K,B[q],A[q]) if q in('bh','ch','x') else A[q]) for q in A.files};C.new(CO+f'V178cw{w}_cmp.npz',e);C.put(f's178v{w}',f'V178w{w}',f'V178cw{w}',C.rows('s153lA2ru','X'));o[f's{w}']=s;print('   served',int(s.sum()),'of 768')
     C.new(HERE+'/cells178.npz',o)
 def verdict():
     h=fit('s177lRv');S=np.load(HERE+'/cells178.npz');ok=[]

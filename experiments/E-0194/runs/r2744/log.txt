@@ -1,0 +1,36 @@
+QUEUED gs14 1798390989
+START 1798391000
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+s179j 16 rows in 8 slots; prompts [703, 703, 37, 66, 604, 627, 661, 672, 690, 713, 732, 753, 769, 777, 791, 839] new tokens [1000, 1000, 800, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600] ; can hold [1000, 1000, 602, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600] ; widths at the end [[13, 41, 10], [13, 41, 10], [64, 0, 0], [28, 30, 6], [12, 41, 11], [45, 17, 2]]
+s179p 16 rows in 8 slots; prompts [703, 703, 37, 66, 604, 627, 661, 672, 690, 713, 732, 753, 769, 777, 791, 839] new tokens [1000, 1000, 800, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600] ; can hold [1000, 1000, 602, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600] ; widths at the end [[2, 2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2, 2]]
+s179s 16 rows in 8 slots; prompts [703, 703, 37, 66, 604, 627, 661, 672, 690, 713, 732, 753, 769, 777, 791, 839] new tokens [1000, 1000, 800, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600] ; can hold [1000, 1000, 602, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600] ; widths at the end [None, None, None, None, None, None]
+s179u 16 rows in 8 slots; prompts [703, 703, 37, 66, 604, 627, 661, 672, 690, 713, 732, 753, 769, 777, 791, 839] new tokens [1000, 1000, 800, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600] ; can hold [1000, 1000, 602, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600] ; widths at the end [None, None, None, None, None, None]
+[w179] row 2 s2m307163_79p02: memory full, ends with 639 cached tokens; ledger 21184608 of 21184608, the next block does not fit
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.819, 13103 tokens, 141 tokens/s; prompts of refills 4 s
+[w179] KVSIGN 0; window: K n % 128, V 128 tokens; 12932 V tokens left it one by one; 916 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9953; rows ended by full memory 1 of 16
+[p163] BF16 store, 16 rows x 2048 tokens: allocated before the slice 10.13, peak from there on 11.51 GiB (model load 14.74)
+[w179] memory: torch peak from the decode slice on 11.51 GiB | ledger: largest row 26493024 B, the 8 largest rows together 0.20 GiB | not packed: KV values lie in BF16 arenas of 0.50 GiB, engine 3-bit arena (unused) 0.10, ring of 256 0.06
+[j107] check attention against dense torch, rows with 2-bit blocks: 4376 times, largest relative error 1.56e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 104 times, largest relative error 1.31e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check w179 K to 2 bit: stored = coded values, other heads and exact tokens untouched, levels counted: 128 times, largest relative error 0.00e+00, bit for bit 128
+[j107] check w179 K to 3 bit: stored = coded values, other heads and exact tokens untouched, levels counted: 128 times, largest relative error 0.00e+00, bit for bit 128
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 458 times, largest relative error 0.00e+00, bit for bit 458
+[j107] check w179 V to 2 bit: stored = coded values, other heads and exact tokens untouched, levels counted: 128 times, largest relative error 0.00e+00, bit for bit 128
+[j107] check w179 V to 3 bit: stored = coded values, other heads and exact tokens untouched, levels counted: 128 times, largest relative error 0.00e+00, bit for bit 128
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 458 times, largest relative error 0.00e+00, bit for bit 458
+[j107] check w179 bytes held, counted token by token, <= the ledger: 13087 times, largest relative error 0.00e+00, bit for bit 13087
+[j107] check w179 prompt K: stored = its codes, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check w179 prompt V: stored = its codes, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 102 times; ALL CHECKS PASS
+[mk179] s179p.jsonl: bytes and widths = the formula at all 13087 row-tokens, never over the cap; 1 of 16 rows ended by full memory, each at the last token that fits: PASS
+s179p SMOKE PASS
+part s179p rc 0
+EXIT 0 1798391116

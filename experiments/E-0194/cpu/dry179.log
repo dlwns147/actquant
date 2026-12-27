@@ -1,0 +1,6 @@
+[test179 dry] q179a60P0.json joint179p 200 rows in 50 slots PASS
+[test179 dry] q179a60G0.json joint179f 200 rows in 50 slots PASS
+[test179 dry] q179a60U0.json joint179u 200 rows in 50 slots PASS
+[test179 dry] q179b60G1.json joint179f 200 rows in 50 slots PASS
+[test179 dry] q179c60G0.json joint179f 200 rows in 25 slots PASS
+rc 0

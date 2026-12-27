@@ -1,0 +1,39 @@
+QUEUED gs14 1798391940
+START 1798392113
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+                                                                       ^^^^^^
+  File "price103(179h)", line 392, in main
+  File "price103(179h)", line 285, in batch
+  File "price103(179h)", line 271, in window
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py", line 532, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 317, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "price103(179h)", line 203, in backward
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 20.38 MiB is free. Including non-PyTorch memory, this process has 44.41 GiB memory in use. Of the allocated memory 43.85 GiB is allocated by PyTorch, and 12.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (ht
+p179h_smoke0 FAIL
+part smoke0 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+                                                                       ^^^^^^
+  File "price103(179h)", line 392, in main
+  File "price103(179h)", line 285, in batch
+  File "price103(179h)", line 271, in window
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py", line 532, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/function.py", line 317, in apply
+    return user_fn(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "price103(179h)", line 203, in backward
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 12.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 20.38 MiB is free. Including non-PyTorch memory, this process has 44.41 GiB memory in use. Of the allocated memory 43.85 GiB is allocated by PyTorch, and 12.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (ht
+p179h_smoke1 FAIL
+part smoke1 rc 1
+EXIT 1 1798392267

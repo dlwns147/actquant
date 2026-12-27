@@ -1,0 +1,6 @@
+signs off stopped without </think>: 0
+signs on stopped without </think>: 1
+all 200: right off 66.5 on 71.5 diff +5.0 [-2.5, 12.5]; not ended off 30.0 on 23.5 diff -6.5 [-13.5, 0.5]; tokens off 9326.4 on 8882.1 diff -444.3 [-814.5, -72.3]
+math 91: right off 62.6 on 69.2 diff +6.6 [-4.4, 17.6]; not ended off 33.0 on 23.1 diff -9.9 [-19.8, 0.0]; tokens off 8799.0 on 7860.2 diff -938.8 [-1576.4, -293.6]
+zebra 109: right off 69.7 on 73.4 diff +3.7 [-6.4, 13.8]; not ended off 27.5 on 23.9 diff -3.7 [-13.8, 6.4]; tokens off 9766.6 on 9735.2 diff -31.4 [-451.1, 391.8]
+FROZEN RULE: signs IN for all arms

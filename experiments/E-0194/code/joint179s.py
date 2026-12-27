@@ -1,2 +1,2 @@
-"""joint179s.py (step 179, static arms): joint166.py's driver (GGA + PW as published, plan DB7, codec nearest; or codec comp) with the exact window of win179.py. All KV at one fixed width from the start: kind SPs, meta.kvw = 4, 3 or 2 (2 = the signed code; V: win179.py's rule). Runs through refill179.py --driver joint179s"""
+"""joint179s.py (step 179, static arms): joint166.py's driver (GGA + PW as published, plan DB7, codec nearest; or codec comp) with the exact window of win179.py. All KV at one fixed width from the start: kind SPs, meta.kvw = 4, 3 or 2 (win179.py's code at every width). Runs through refill179.py --driver joint179s"""
 def text(): import joint166,win179;s,F=joint166.text();return win179.adapt(s,False),F

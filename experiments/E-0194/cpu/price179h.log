@@ -1,0 +1,19 @@
+K codes 4 3 2 and 4>3, 3>2, 4>2 = win179 with the engine's packed codec = ref179, bit for bit PASS; squared error of 4, 3 after 4, 2 after both, fresh 3, fresh 2: 0.0119 0.048 0.1941 0.0546 0.2991
+V codes 4 3 2 and 4>3, 3>2, 4>2 = win179 with the engine's packed codec = ref179, bit for bit PASS; squared error of 4, 3 after 4, 2 after both, fresh 3, fresh 2: 0.0166 0.067 0.2707 0.0762 0.4187
+KVSIGN 0: exact pass over prompt and text against single queries over ref179 2.2e-06; window = that pass 3.3e-07; window against plain autograd: output, dq, dK, dV ['2e-06', '3e-06', '2e-06', '1e-06'] stored entries by read part 3e-06
+  errors of all 5 changes = ref179 lowered at the cut minus ref179 left alone, bit for bit; 3>3 and 4>4 exactly 0; S1 by write and read part, G, I of a head, and heads summed = the layer: 1.7e-07
+  one head K (3, 2) S1 +3.1066e+01, central difference +3.1100e+01
+  one head V (4, 3) S1 +2.5032e+01, central difference +2.5030e+01
+  one head V (4, 2) S1 +1.2368e-01, central difference +1.1840e-01
+KVSIGN 1: exact pass over prompt and text against single queries over ref179 2.2e-06; window = that pass 3.1e-07; window against plain autograd: output, dq, dK, dV ['2e-06', '3e-06', '2e-06', '1e-06'] stored entries by read part 3e-06
+  errors of all 5 changes = ref179 lowered at the cut minus ref179 left alone, bit for bit; 3>3 and 4>4 exactly 0; S1 by write and read part, G, I of a head, and heads summed = the layer: 1.5e-07
+  one head K (3, 2) S1 -8.3865e+00, central difference -8.3477e+00
+  one head V (4, 3) S1 -1.0793e+01, central difference -1.0792e+01
+  one head V (4, 2) S1 +5.5105e+01, central difference +5.5102e+01
+STATE 0: gradients of the state scan the same, nothing priced
+price179h CODEC PASS
+
+real	0m47.598s
+user	4m44.853s
+sys	0m44.305s
+rc 0

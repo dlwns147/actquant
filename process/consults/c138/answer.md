@@ -1,0 +1,5 @@
+**Use signs in every step-179 arm if they pass a paired check on plain KIVI min/max + Hadamard. Otherwise, omit them from every arm.** Signs add no stored bytes, and the gains justify testing them. All measured gains, however, include KVarN’s second scale.
+
+Use one deterministic sign pattern per question, layer, and role, shared across arms and held constant at 4, 3, and 2 bits. Keep the same basis when V leaves the exact window and when stored codes are lowered. For K, this lets each query use one matching rotation per layer for the whole cache. Per-block signs would require matching query rotations by block, and the observed accuracy gap between the two granularities is small.
+
+Before the main runs, pair signed and unsigned **plain** KIVI on the same 32K questions and seeds, with exact state and a 128-token window. Use static 2-bit KV to measure paired changes in right and not-ended rates. Also verify that the production 4→3→2 path preserves the basis. Leave signs out if the paired interval for the accuracy gain includes zero, the not-ended rate rises materially, or the basis check fails.
