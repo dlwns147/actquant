@@ -138,7 +138,8 @@ def role():
         out = []
         if pid and lead and h.lives(lead) and not h.is_pid(lead, pid):
             out.append("ANOTHER OPEN SESSION IS THE PROJECT'S LEAD and gets its news: start nothing here on your own. What the user asks here you do; a direction of work they give "
-                       "to this session: `python3 scripts/lab.py track take <name> \"<the user's words>\" [E-NNNN ...]` first (CLAUDE.md, \"Two sessions at once\").")
+                       "to this session: `python3 scripts/lab.py track take <name> \"<the user's words>\" [E-NNNN ...]` first (CLAUDE.md, \"Two sessions at once\"). "
+                       "Only when the user says this window leads the project: `python3 scripts/lab.py track take lead`.")
         if ts:
             out.append("Tracks, each worked on by a session of its own (not by the lead): " + "; ".join(
                 say(n) + ("" if h.lives(h.lease(h.track_file(".", n))) else " NO SESSION NOW: tell the user") for n in ts))

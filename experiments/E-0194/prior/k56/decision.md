@@ -1,0 +1,1 @@
+2026-12-28 07:25 set aside as a method: the length term is real (step 192, up to 1,393 tokens at equal bytes) but cannot be computed before generation (c151; steps 22, 24, 44); published length accounting (ThinKV, ReCo) is not claimed; reopened only for a frozen candidate that changes decisions

@@ -214,4 +214,5 @@ def die(why: str) -> int:
 
 
 if __name__ == "__main__":
+    sb.own("kjob")
     sys.exit(main(sys.argv[1:]))

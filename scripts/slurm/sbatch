@@ -67,6 +67,14 @@ def shell(p: str) -> str:
     return '"' + out + re.sub(r'([\\"$`])', r"\\\1", p[at:]) + '"'
 
 
+def own(name: str) -> None:
+    """The project's copy goes on where it has one: a session's PATH names the template clone's, which changes with a commit, while what makes the job script
+    (kjob, a run's launcher) is the project's and changes with its hourly sync (12-28: the new check refused every job of two projects for half an hour)."""
+    p = Path(os.environ.get("KIT_ROOT") or "/nonexistent") / "scripts" / "slurm" / name
+    if p.is_file() and p.resolve() != HERE / name:
+        os.execv(sys.executable, [sys.executable, str(p), *sys.argv[1:]])
+
+
 def real() -> str:
     for d in os.environ.get("PATH", "").split(os.pathsep):
         p = Path(d or ".") / "sbatch"
@@ -203,4 +211,5 @@ def drop(a: list, i: int) -> list:
 
 
 if __name__ == "__main__":
+    own("sbatch")
     main(sys.argv[1:])

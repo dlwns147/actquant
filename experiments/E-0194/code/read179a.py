@@ -12,7 +12,7 @@ right among ended: two arms end different texts, so the number on the texts BOTH
 import os,sys,json,subprocess,collections,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE);A='/SSD/actquant_rloop/';ALT=os.environ.get('READ179_DIR');SP,E=(ALT+'/specs/',ALT+'/b/') if ALT else (A+'E-0191/specs/',A+'E-0194/b/');RES=E+'results/'
 CL=dict(a=('N4',5120,50),b=('N8',12288,50),c=('N16',24576,25));SIDE=('.info.json','.j107.npz','.w179.npz');STOP=(248046,248044)
-NAME=dict(R='R ours',Q='Q ours, path',F='F ours, path + floor',L='L state last',P='PM-KVQ, state 8 bit',G='GGA+PW + KV 2 bit',U='2611.38968',V='2611.38968, V',N='PM-KVQ, plain 8 bit',M='PM-KVQ, 8 bit, law R',Z='Z ours, nothing added',Y='Y ours, path, nothing added')      # N, M: step 184 (joint184.py), Z: step 185 (joint185.py: R with the original's write law), rows beside; the words' rivals stay P, G, U
+NAME=dict(R='R ours',Q='Q ours, path',F='F ours, path + floor',L='L state last',P='PM-KVQ, state 8 bit',G='GGA+PW + KV 2 bit',U='2611.38968',V='2611.38968, V',N='PM-KVQ, plain 8 bit',M='PM-KVQ, 8 bit, law R',Z='Z ours, nothing added',Y='Y ours, path, nothing added',C='PM-KVQ, 8 bit, write correction',D='GGA+PW + KV 2 bit, write correction')      # N, M: step 184 (joint184.py), Z: step 185 (joint185.py: R with the original's write law), rows beside; the words' rivals stay P, G, U
 def slim(f):
     import mk107;return mk107.slim(f)
 def te():

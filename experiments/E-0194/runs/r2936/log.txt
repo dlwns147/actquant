@@ -43,3 +43,31 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] row 23 p4z1940037_79b50U2e: memory full, ends with 12671 cached tokens; ledger 65536000 of 65855536, the next block does not fit
+[refill] 193 rows in 50 slots: 25662 steps, occupancy 0.682, 875151 tokens, 331 tokens/s; prompts of refills 53 s
+[br185] done {"wall": 2642.2975282669067, "steps": 25662, "rows": 193, "MF": 50, "Tmax": 14336, "gpu": "NVIDIA L40S", "peak_gib": 40.00703001022339, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 25661}, "hook": false}
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 871149 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 42 of 193
+[p163] BF16 store, 193 rows x 14336 tokens: allocated before the slice 31.51, peak from there on 40.01 GiB (model load 34.18)
+[w179] memory: torch peak from the decode slice on 40.01 GiB | ledger: largest row 67305472 B, the 50 largest rows together 2.77 GiB | not packed: KV values lie in BF16 arenas of 21.88 GiB, engine 3-bit arena (unused) 4.44, ring of 256 0.39
+[j166u] {'b': 2, 'kv': 2, 'ef': 0}: state 3538944 B, levels of the stored state counted 102 times
+[cmp191] HX1017_u2: head-writes 0; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[j107] SPs: rows 193, largest ledger 67305472 B (budget 62316592 to 67625008; largest share 0.9953), first 2-bit block 870 [128, 1243], 2-bit blocks at the end 25 [7, 101] of 25 [7, 101]
+[j107] check w179 prompt K: stored = its codes, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check w179 prompt V: stored = its codes, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 386 times; FAIL (output written), 150: [('stored blocks', 17, 32, 32), ('state levels', 23, 128), ('state levels', 23, 128), ('stored blocks', 48, 48, 48), ('stored blocks', 28, 48, 48), ('stored blocks', 17, 48, 48)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179w.py", line 7, in <module>
+    exec(compile(_t,_g,'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179.py", line 10, in <module>
+    exec(compile(_q,_f,'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 245, in <module>
+    _t,__file__=text(RF.driver);__name__='refill162_driver';exec(compile(_t,f'refill162c({RF.driver}.py)','exec'),globals());setup(globals());main()
+                                                                                                                                              ^^^^^^
+  File "refill162c(joint179u.py)", line 303, in main
+  File "refill162c(joint179u.py)", line 292, in finish
+AssertionError
+[d170] DM 1 joins {"rows": 193, "layers_checked": 4632} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+e179b50U FAIL
+part e179b50U rc 1
+EXIT 1 1798409780

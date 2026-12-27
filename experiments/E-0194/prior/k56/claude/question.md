@@ -1,0 +1,2 @@
+Method: Under a fixed memory cap, choose which recurrent-state head or KV head to lower next by the change in the bytes needed to finish the answer: the bytes freed now, plus the KV bytes of the extra or fewer tokens the model will generate because of the added quantization error, among plans that keep the final answer right.
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

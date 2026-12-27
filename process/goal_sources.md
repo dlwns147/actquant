@@ -378,3 +378,9 @@
 - 12-28 06:3x user: "지금 우리 방법이 한번의 탐색으로 임의의 메모리 제한에 다 적용할수 잇는 방법인가?" -> yes for the full criterion arm: prices once, order rebuilt per cap; see log. [for: D1; question]
 
 - 12-28 06:4x user: "다시 우리 방법을 설명하고 기여점도 설명해" -> method and contribution told. [for: D1; question]
+
+- 12-28 06:5x user: "추가 망각이라하면 헷갈리는데 망각 토큰 보정을 말하는 거임?" -> no: name it "강화한 망각 (a < 0)" against "쓰기 보정 (b, c)"; use the two names from now on. [for: D1; question]
+
+- 12-28 06:5x user: "메모리가 다차서 못끝낸 만큼 성능이 떨어졌다는 건가? 답이 나왔는데 계속 토큰을 만든거임?" -> yes and mostly yes at 4K; held189.py. [for: D1; question]
+
+- 12-28 07:0x user: "그니까 이걸 우리 목표 방법이랑 어떻게 연계해야 하는거지? 출력을 못끊내는게 지금 태스크에서만 발생하는 요인이고 그게 큰 문제인가?" -> c148, answered. [for: D1; question]

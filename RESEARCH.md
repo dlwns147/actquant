@@ -12,6 +12,13 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 | NEW CAPS, N8 at .60: R 89.8, PM-KVQ + U8h 89.8, GGA+PW static 37.2, 2611.38968 0.0 | R - PM-KVQ +0.0 [-4.3, 4.3]: NO LEAD; there an 8-bit state with 2-bit KV lasts 12,282 of 12,288 tokens, so the state need not be lowered | r2795, read179a60b.txt |
 | NEW CAPS, N8 at .50: R 86.2, PM-KVQ + U8h 72.5, GGA+PW static 0.0 (R with added forgetting) | R - PM-KVQ +13.8 [8.2, 19.2], of it +5.8 [0.8, 11.0] at its own length limit, +8.0 [5.2, 11.2] longer reach ; Q 85.0, Q - R -1.2 [-4.6, 2.1], Q - PM-KVQ +12.5 [6.7, 18.3] | r2903, r2914, read179b50_RPG.txt, read179b50_Q.txt |
 | SAME CORRECTION AND SAME ADDED FORGETTING ON BOTH SIDES, N4 at .50: Q 94.2, R 93.8, PM-KVQ on an 8-bit state with our law (M) 69.8 | R - M +24.0 [17.9, 30.1]; allocation, since codec, KV code and law are the same; misses of M are texts cut at the full memory, ended texts 100 % right in both | r2956, r2957 |
+| SAME CORRECTION AND ADDED FORGETTING ON BOTH SIDES, N8 at .50: Q 85.0, R 86.2, M 79.0 | Q - M +6.0 [0.7, 11.3]; gap by reach (not ended 11.0 against 17.5) | r2972, r2973, r2988 |
+| OUR METHOD Y (every width by the criterion, nothing added), N4 at .50: 63.0 | PM-KVQ on a plain 8-bit state 28.0: +35.0 [28.4, 41.6]; Z 59.5: +3.5 [-2.8, 9.8] open; Y has the write correction, N not: PM-KVQ with the same correction owed (arm C); N16 running | r2980, r2981 |
+| SAME CODEC, NOTHING ADDED, N4 at .50: Y 63.0, PM-KVQ on an 8-bit state with our write correction (C) 25.5 | +37.5 [31.1, 43.9]: choice alone, codec equal; all of it longer reach (at C's own length limit +2.2 [-2.8, 7.2]); the correction gives PM-KVQ nothing at 8 bit (C - N -2.5 [-7.8, 2.8]); N8, N16 running | r2996, r2997, read179a50_YCN.txt |
+| UNEQUAL TREATMENT, N16 at .50: PM-KVQ WITH added forgetting M 83.8, P (U8h) 82.5; ours without (Z) 60.8 | Z - M -23.0 [-30.4, -15.6], Z - P -21.8 [-28.8, -14.8]; whole gap in maths, by texts that end; forgetting is worth about 30 points to PM-KVQ here (N 52.5), more than any choice of ours; equal row Q against M running | r2921, r2924, r2976, r2977, read179c50_ZPMN.txt |
+| NOTHING ADDED, N16 at .50: Z 60.8, PM-KVQ on a plain 8-bit state (N) 52.5 | +8.2 [3.2, 13.2]; at N's length limit +4.2 [-0.8, 9.2]; Y and C running | r2974, r2975, r2978, r2979, read179c50_ZN.txt |
+| OUR METHOD Y, nothing added, N8 at .50: 56.2 | PM-KVQ on a plain 8-bit state 34.8: +21.5 [15.2, 27.8], of it +6.2 [1.2, 11.2] at its own length limit; Z 54.2: +2.0 [-3.4, 7.4] open; Y has the write correction, N not: arm C (same correction) running | r2987, r2989, read179b50_YZN.txt |
+| NOTHING ADDED, N8 at .50: Z 54.2, PM-KVQ plain 34.8 | +19.5 [13.5, 25.5] | r2948, r2949, r2970, r2982 |
 | NOTHING ADDED ON EITHER SIDE, N4 at .50: Z 59.5, PM-KVQ on a plain nearest 8-bit state (N, as published) 28.0 | Z - N +31.5 [25.5, 37.5]; not credited to allocation alone: Z writes with our correction, N does not (arm M / same-codec row owed); all misses are texts cut at the full memory; ended texts 100 % right in both | r2952, r2953 |
 | NOTHING ADDED, N4: Z (R's order and widths, original's write law at 8 bit, no A2F) .60 73.5, .50 59.5 | R - Z +23.8 [18.4, 29.1], +34.2 [28.5, 40.0]; fair rival = PM-KVQ on a plain 8-bit state (N), running; every PM-KVQ + U8h row carries added forgetting as well | r2904 to r2907, read179a60_Z.txt, read179a50_Z.txt |
 | NEW METHOD Q (state 8 > 6 > 4 > 3 > 2 and KV in one queue), N4 .60: 96.2 | against R 97.2: -1.0 [-3.0, 1.0], open, no room; against PM-KVQ + U8h +8.8 [5.2, 12.2] | r2827, r2828, read179a60a_Q.txt |
@@ -46,6 +53,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 
 ## Queue
 What the user asked for or is owed:
+- 12-28 07:3x (owed, c151): Y against a strong JOINT rival at the same codec, nothing added: arm D (GGA+PW fixed split + write correction), step 192b, smoke r3000, then N4 and N8 .50.
 - 12-28 06:3x (user): "자 다시, state 를 낮출떄 발생하는 문제가 따로잇나? 거기에 대한 해결책을 기여점으로 제안할 수 잇나?" -> answered; owed: the repricing test of the changed-law term (plan.md, c147).
 - 12-28 06:2x (user): "50%나 60%중 하나만 먼저 빨리 측정해" -> .50 first at all lengths and arms; the .60 runs not yet done wait.
 - 12-28 06:2x (user): "그니까 넣을거면 휴리스틱을 빼고 넣으면 되지 않나?" -> step 188: x per head from whole-text KL, same table in every arm; 8-bit row running.

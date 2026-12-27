@@ -166,6 +166,7 @@ def quiet(own: str) -> list:
 
 
 LEASE_H = float(os.environ.get("KIT_OWNER_LEASE_H", "3"))
+AWAY_S = float(os.environ.get("KIT_AWAY_S", "600"))           # a lead gone for less is only opening its window again
 STAND, STAND_H = "=", float(os.environ.get("KIT_STAND_H", "1"))
 
 
@@ -303,11 +304,44 @@ def claim(r: str, pid: int, sid: str) -> set:
         return out
 
 
+def takes(f: str, cur: dict, sid: str) -> bool:
+    """Whether a session whose process does not hold the lead's lease has it now (12-27 23:53: the lead's window was opened again, and in those seconds a
+    window open beside it for a document became the lead for good). A living lead keeps it; the same conversation has it back at once (reopen(): when its window
+    opens); any other once the lead was seen gone AWAY_S seconds ago. What the user wants otherwise: `lab.py track take lead`."""
+    import socket
+    if not cur:
+        return True
+    if lives(cur):
+        return False
+    if cur.get("sid") == sid or cur.get("host") != socket.gethostname().split(".")[0]:
+        return True
+    if not cur.get("gone"):
+        with open(f + ".tmp", "w") as o:
+            json.dump({**cur, "gone": time.time()}, o)
+        os.replace(f + ".tmp", f)
+        return False
+    return time.time() - cur["gone"] >= AWAY_S
+
+
+def reopen(r: str, sid: str, pid: int) -> None:
+    """A window that opens with the lead's conversation is the lead from then on; its news still waits for the user's first message (watch())."""
+    import fcntl
+    f = os.path.join(r, "process", "owner.json")
+    try:
+        with open(os.path.join(r, "process", "owner.lock"), "a") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            cur = lease(f)
+            if pid and sid and cur.get("sid") == sid and not lives(cur):
+                renew(f, sid, pid)
+    except OSError:
+        pass
+
+
 def owned(r: str, sid: str, pid: int, give) -> str:
     """One session owns a project's act lines (12-21: two actquant sessions answered the same review with D1 and D2). The lease
     <root>/process/owner.json {host, sid, pid, renewed} is read, taken and used under one lock. It stays with its Claude Code process
-    while that lives (after /clear too); another session takes it, after its own first turn, only when that process is gone (same host)
-    or its lease was not renewed for LEASE_H hours (another host): a second window opened to ask something takes nothing (user 12-22).
+    while that lives (after /clear too); another session takes it, after its own first turn, only as takes() says (another host: not renewed
+    for LEASE_H hours): a second window opened to ask something takes nothing (user 12-22).
     A session that holds a track never takes it; one of them stands in while there is no lead (stand()). Only the watcher of the owner or of a track gives lines (give(roles))."""
     import fcntl
     f = os.path.join(r, "process", "owner.json")
@@ -317,7 +351,7 @@ def owned(r: str, sid: str, pid: int, give) -> str:
             who, cur = held(r, pid, sid), lease(f)
             for n in who:
                 renew(track_file(r, n), sid, pid)
-            if is_pid(cur, pid) or not (who or lives(cur)):
+            if is_pid(cur, pid) or not who and takes(f, cur, sid):
                 renew(f, sid, pid)
                 who.add("")
             elif stand(r) in who:
@@ -392,6 +426,7 @@ def main() -> int:
         if r:
             if e.get("source") != "compact":            # a compaction is the same session going on: its watcher stays
                 current(cc_pid(), clean(e.get("session_id")))
+                reopen(r, clean(e.get("session_id")), cc_pid())
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                                      "watchPaths": [os.path.join(os.path.abspath(r), "process", "status.txt")]}}))
     elif ev == "FileChanged":

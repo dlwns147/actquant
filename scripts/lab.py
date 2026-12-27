@@ -177,7 +177,10 @@ def track_of(e: str) -> str:
 def not_lead() -> bool:
     """Another open session is the project's lead (two sessions answered one review with D1 and D2, 12-21)."""
     pid, o = hook().session_pid(), hook().lease("process/owner.json")
-    return bool(pid and o) and hook().lives(o) and not hook().is_pid(o, pid)
+    if not pid or not o or hook().is_pid(o, pid):
+        return False
+    return hook().lives(o) or (o.get("sid") != hook().clean(os.environ.get("CLAUDE_CODE_SESSION_ID"))      # gone a moment ago: it is only opening again
+                               and time.time() - float(o.get("gone") or o.get("renewed") or 0) < hook().AWAY_S)
 
 
 def stands() -> bool:
@@ -243,6 +246,14 @@ def track(r: list) -> int:
             print(f"{n}: {', '.join(t['exps']) or 'no investigation yet'}; {'its session is open' if h.lives(h.lease(h.track_file('.', n))) else 'no session now'}")
         return 0
     c, n = r[0], r[1] if len(r) > 1 else ""
+    if (c, n) == ("take", "lead"):                       # the user says which window leads: the one that had it gets its news no more
+        pid, sid = h.session_pid(), h.clean(os.environ.get("CLAUDE_CODE_SESSION_ID"))
+        with tracks_edit():
+            if not pid or h.held(".", pid, sid):
+                return die("lab.py track take lead: in the session that is to lead the project, one without a track")
+            h.renew("process/owner.json", sid, pid)
+        print("this session is the project's lead now; tell the user the other window no longer gets the news")
+        return 0
     if c not in ("take", "drop") or not re.fullmatch(r"[A-Za-z0-9][\w-]*", n) or n == "lead":
         return die('lab.py track [take <name> "<the user\'s words>" [E-NNNN ...] | drop <name>]')
     if not Path("CHARTER.md").exists():
@@ -293,6 +304,12 @@ def asked(d: Path) -> tuple:
     t = (d / "log.md").read_text(errors="replace")
     q, g = re.search(r"^- Question: (.*)", t, re.M), re.search(r"^- Goal line: (.*)", t, re.M)
     return (q.group(1) if q else "?"), (g.group(1) if g else "?")
+
+
+def settings(d: Path) -> str:
+    """The `## Settings` of the plan, whole: what is held fixed under the comparison, with where each comes from."""
+    m = re.search(r"^## Settings[^\n]*\n(.*?)(?=^## |^# |\Z)", (d / "plan.md").read_text(errors="replace") if (d / "plan.md").is_file() else "", re.M | re.S)
+    return f"\n## Settings it is tested under\n{m.group(1).strip()}\n" if m and m.group(1).strip() else ""
 
 
 def start(cmd: list, p: Path, kind: str, e: str, k: str) -> None:
@@ -435,7 +452,7 @@ def prior(e: str, what: str = "") -> int:
     else:
         d = exp(e)
         base, (q, g) = d / "prior", asked(d)
-        head = f"Method: {' '.join(what.split())}" if what else f"Question: {q}"
+        head = f"Settings: what the plan holds fixed under the comparisons of: {q}" if what == "settings" else f"Method: {' '.join(what.split())}" if what else f"Question: {q}"
     if re.fullmatch(r"k\d+", what.strip()):
         if not head_of(base / what.strip()):
             return die(f"{e}: no comparison {what}")
@@ -448,7 +465,7 @@ def prior(e: str, what: str = "") -> int:
             break
         except FileExistsError:
             n += 1
-    (p / "question.md").write_text(head + "\n" + (f"Goal it serves: {g}\n" if g else ""))
+    (p / "question.md").write_text(head + "\n" + (f"Goal it serves: {g}\n" if g else "") + (settings(exp(e)) if e != "new" else ""))
     if e == "new" and mine():
         (p / "track").write_text(sorted(mine())[0] + "\n")       # its end line goes to the session that asked
     near(head, p / "near.md")
@@ -496,6 +513,12 @@ def look(e: str) -> int:
         q = f"Question: {asked(d)[0]}"
         if q not in heads and any(h.startswith("Question: ") for h in heads):     # one never asked about its question is not asked now
             prior(e)
+        if settings(d):                                       # once, when the plan first has them (each later method is asked with them as they are then); again when a reader did not answer
+            ks = [k for k in prior_dirs(d / "prior") if head_of(k).startswith("Settings: ")]
+            if ks and not (ks[-1] / "ended").is_file() and time.time() - (ks[-1] / "question.md").stat().st_mtime > PRIOR_DEAD:
+                prior_end(ks[-1])
+            if not ks or len(ks) < 2 and (ks[-1] / "ended").is_file() and len(verdicts(ks[-1])) < len(SEATS):
+                prior(e, "settings")
         new_ = nb[at:at + LOOK]
         if len(nb) > at + LOOK and "\n" in new_.strip():
             new_ = new_[:new_.rstrip("\n").rfind("\n") + 1]

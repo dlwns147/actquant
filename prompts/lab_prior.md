@@ -18,5 +18,7 @@ Your final message is the answer (write no file), in one fenced block, under 450
 - the closest works (link, month, the quoted passage): what each shares, and the step where it differs;
 - one line for every id you listed from the files: same | part | different, and the step that decides it;
 - whether the need is real by what you opened: who meets it, what they do today;
-- the strongest existing method or practice a plan must compare with.
+- the strongest existing method or practice a plan must compare with;
+- when `question.md` lists settings (a first line `Settings:` asks about them alone, then `VERDICT: STOP` means that published work sets or shows one so that the comparison could come out
+  otherwise, `GO` that none does): one line for each that published work sets otherwise or shows to matter (the value there, the source, the size of the effect), and for each marked inherited; the others in one line.
 Mark what you saw only in a listing and what would not open.

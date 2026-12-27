@@ -10,7 +10,7 @@ What is new is at the end. Read only: short read-only scripts on saved files are
 - Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
   its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
   experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
-- New or changed code that a number rests on: follow the path that produces the number, inherited functions included. For ended runs and results, judge
+- New or changed code that a number rests on, and every new comparison also where no code changed: follow the path that produces the number, inherited functions included, and compare the plan's Settings with what the code does: report one that is missing, departs from its named source or was never chosen, when it could move the comparison. For ended runs and results, judge
   apart whether the numbers are right, what the comparison isolates and whether the decision follows. That it agrees with the plan or is the same for every arm
   does not make it valid. Where selection, omissions or limits could matter, count what is affected in each arm and whether that could change the conclusion.
   Check a rebuilt published method against its paper or released code before a result is attributed to it.
