@@ -1,0 +1,36 @@
+QUEUED gs14:4 1798369090
+START 1798369090
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[j107] second arena: BF16, 8192 tokens a row, 11.2 GiB (true bytes are in the ledger)
+[j144] first stage U8a, kap 127.0, prompt scale True, second A2 + A2; charged 14598240, then 6998368 B
+[br185] done {"wall": 1198.183343887329, "steps": 8164, "rows": 45, "MF": 45, "Tmax": 9216, "gpu": "NVIDIA L40S", "peak_gib": 27.88556432723999, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 8163}, "hook": false}
+[r157] 3 texts, 45 rows, 8164 steps; mean KL x 1,000 by arm {'R': 0.0, 'F8': 0.52, 'Ka.cheap.3': 0.431, 'Ka.cheap.2': 1.204, 'Ka.dear.3': 0.544, 'Ka.dear.2': 2.033, 'Va.cheap.3': 0.371, 'Va.cheap.2': 0.833, 'Va.dear.3': 0.414, 'Va.dear.2': 1.154, 'A': 1.255, 'B': 1.653, 'C': 1.349, 'A_K': 3.057, 'K_V': 3.704, 'Kb.cheap.3': 0.692, 'Kb.cheap.2': 3.025, 'Kb.dear.3': 0.818, 'Kb.dear.2': 2.536, 'Vb.cheap.3': 0.541, 'Vb.cheap.2': 1.404, 'Vb.dear.3': 0.741, 'Vb.dear.2': 1.808} ; records complete
+[j149] head-writes under the extra loss: first store 269697464, second 8740936, as counted in the graph for every head: True; rows whose thinking ended 30 of 45
+[s158] 45 rows, 15 conversions of head groups, 1788 heads went down; rows that end with heads in both stores 15; writes by the kernels, store 1 273083904 store 2 8925696 head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 7864320 values
+[s158] 2 bit: 879 encodes, relative squared error median 0.11442 p99 0.51103 max 69158.74219
+[s158] 3 bit: 609 encodes, relative squared error median 0.03932 p99 0.11374 max 0.14385
+[s158] 4 bit: 138 encodes, relative squared error median 0.01025 p99 0.01779 max 0.02353
+[s158] 6 bit: 132 encodes, relative squared error median 0.00055 p99 0.00150 max 0.00180
+[s158] 8 bit: 30 encodes, relative squared error median 0.00000 p99 0.00000 max 0.00000
+[j107] HkR: rows 3, largest ledger 93175904 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 63 [63, 63]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 63 [63, 63] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] Tab: rows 42, largest ledger 93175904 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block 4224 [1152, 4224], 2-bit blocks at the end 0 [0, 2016] of 63 [63, 63]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 4224 [1152, 4224], 4224 [1152, 4224], blocks at 4 / 3 / 2 bit at the end 63 [63, 63] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {('K', 3): (0.01448, 0.9968), ('K', 2): (0.12039, 0.9999), ('V', 3): (0.03052, 0.9933), ('V', 2): (0.28997, 1.0)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 504 times, largest relative error 7.67e-02, bit for bit 504
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 504 times, largest relative error 1.03e-01, bit for bit 504
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 210 times, largest relative error 0.00e+00, bit for bit 210
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 135 times; ALL CHECKS PASS
+f164_00 ok
+f164_00 ledger = formula at all 367200 row-tokens; every head went down at its token; bytes of the state = 96 + sum over heads: PASS
+f164_00 row = R bit for bit before its first event, and not after it; first events {'n131_F8': 4224, 'n131_Ka.cheap.3': 4224, 'n131_Ka.cheap.2': 4224, 'n131_Ka.dear.3': 4224, 'n131_Ka.dear.2': 4224, 'n131_Va.cheap.3': 4224, 'n131_Va.cheap.2': 4224, 'n131_Va.dear.3': 4224, 'n131_Va.dear.2': 4224, 'n131_A': 4224, 'n131_B': 4224, 'n131_C': 4224, 'n131_A_K': 4224, 'n131_K_V': 4224, 'n087_F8': 4224, 'n087_Kb.cheap.3': 4224, 'n087_Kb.cheap.2': 4224, 'n087_Kb.dear.3': 4224, 'n087_Kb.dear.2': 4224, 'n087_Vb.cheap.3': 4224, 'n087_Vb.cheap.2': 4224, 'n087_Vb.dear.3': 4224, 'n087_Vb.dear.2': 4224, 'n087_A': 4224, 'n087_B': 4224, 'n087_C': 4224, 'n087_A_K': 4224, 'n087_K_V': 4224, 'n045_F8': 1152, 'n045_Kb.cheap.3': 1152, 'n045_Kb.cheap.2': 1152, 'n045_Kb.dear.3': 1152, 'n045_Kb.dear.2': 1152, 'n045_Vb.cheap.3': 1152, 'n045_Vb.cheap.2': 1152, 'n045_Vb.dear.3': 1152, 'n045_Vb.dear.2': 1152, 'n045_A': 1152, 'n045_B': 1152, 'n045_C': 1152, 'n045_A_K': 1152, 'n045_K_V': 1152} : PASS
+f164_00 CHECK PASS
+f164_00 units: every one at its token; 0 untouched = R and 0 lowered ones differ up to the first event; 0 untouched units in layers that see no change = R to the end: PASS
+f164_00 extra loss A2F on in all 362550 writes before a row's own </think>, off after it in 30 of 45 rows; split between the stores head by head as the table says PASS
+part f164_00 rc 0
+EXIT 0 1798370318

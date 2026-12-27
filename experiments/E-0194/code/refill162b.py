@@ -35,14 +35,14 @@ def text(d):
     if d in TABS: R+=[("            if not J.nst: start(eng,sl)\n","            if new: start(eng,sl,new)\n"),("        def start(s,sl):","        def start(s,sl,new):"),("            for r,L in J.led.items():\n                if L.j=='Tab' and plen[r] in L.tab:","            for r in new:\n                L=J.led[r]\n                if L.j=='Tab' and plen[r] in L.tab:")]
     if d=='joint138': R+=[("[r for r in range(N) if J.led[r].x and sl.items[r] is not None]","[r for r in range(N) if sl.items[r] is not None and J.led[r].x]")]
     for a,b in R: assert s.count(a)==1,(d,s.count(a),a);s=s.replace(a,b)
-    assert 'c[0]+=1' not in s and s.count('range(N)')>0;resume(s);return s,F
+    assert 'c[0]+=1' not in s and s.count('range(N)')>0;rf_resume(s);return s,F
 def plan(spec):
     """slots and order of a spec"""
     X=spec['rows'];RF.rows=X;RF.MF=min(len(X),int(os.environ.get('RF_MF') or spec.get('mf') or 50));assert len({x['rid'] for x in X})==len(X),'row names twice'
     L=[x['meta'].get('len0') for x in X];RF.order=sorted(range(len(X)),key=lambda i:-L[i]) if all(l is not None for l in L) else list(range(len(X)));os.environ['E93_MF']=str(RF.MF)      # sorted() keeps the order of equal ones
     for k in('slot','steps','occ'): setattr(RF,k,0)
     RF.at,RF.H,RF.used,RF.log,RF.cnt={},{},set(),{},[]
-def resume(s):
+def rf_resume(s):
     """rows an earlier start of the same run has finished (RF_SAVE): out of the queue"""
     RF.save,RF.saved=os.environ.get('RF_SAVE') or None,{}
     if not RF.save or not RF.rows: return
@@ -53,19 +53,19 @@ def resume(s):
     RF.saved={i:q for i,q in((i,f'{RF.save}/r{i:04d}.gz') for i in range(len(RF.rows))) if os.path.exists(q)}
     if len(RF.saved)==len(RF.rows): i=RF.order[-1];del RF.saved[i]      # finish() wants a run: the last one again
     if RF.saved: RF.order=[i for i in RF.order if i not in RF.saved];RF.MF=min(RF.MF,len(RF.order));os.environ['E93_MF']=str(RF.MF);print(f'[refill] {len(RF.saved)} rows were finished by an earlier start; {len(RF.order)} rows to run in {RF.MF} slots',flush=True)
-def cpu(x):
+def rf_cpu(x):
     if torch.is_tensor(x): return x.detach().cpu().clone()
-    return {k:cpu(v) for k,v in x.items()} if isinstance(x,dict) else type(x)(cpu(v) for v in x) if type(x) in(list,tuple) else x
-def dev(x,d):
+    return {k:rf_cpu(v) for k,v in x.items()} if isinstance(x,dict) else type(x)(rf_cpu(v) for v in x) if type(x) in(list,tuple) else x
+def rf_dev(x,d):
     if torch.is_tensor(x): return x.to(d)
-    return {k:dev(v,d) for k,v in x.items()} if isinstance(x,dict) else type(x)(dev(v,d) for v in x) if type(x) in(list,tuple) else x
-def keep(i,it):
+    return {k:rf_dev(v,d) for k,v in x.items()} if isinstance(x,dict) else type(x)(rf_dev(v,d) for v in x) if type(x) in(list,tuple) else x
+def rf_keep(i,it):
     """row i is done: one file, whole or not there"""
-    h={k:v for k,v in RF.H[i].items() if k!='led'};L=RF.H[i]['led'];b=io.BytesIO();torch.save(dict(h=cpu(h),led=cpu(vars(L)),gen=it['_gen'],st=it['st'],log=RF.log[i],MF=RF.MF),b);f=f'{RF.save}/r{i:04d}.gz';open(f+'.new','wb').write(gzip.compress(b.getvalue(),1));os.replace(f+'.new',f)
-def take(its,d,stops):
+    h={k:v for k,v in RF.H[i].items() if k!='led'};L=RF.H[i]['led'];b=io.BytesIO();torch.save(dict(h=rf_cpu(h),led=rf_cpu(vars(L)),gen=it['_gen'],st=it['st'],log=RF.log[i],MF=RF.MF),b);f=f'{RF.save}/r{i:04d}.gz';open(f+'.new','wb').write(gzip.compress(b.getvalue(),1));os.replace(f+'.new',f)
+def rf_take(its,d,stops):
     g=RF.g
     for i,f in RF.saved.items():
-        q=torch.load(io.BytesIO(gzip.decompress(open(f,'rb').read())),map_location='cpu',weights_only=False);C=g['_c'][0] if RF.rows[i]['meta']['j']=='Tab' else g['Row'];L=object.__new__(C);vars(L).update(q['led']);RF.H[i]=dict(dev(q['h'],d),led=L);RF.log[i]=q['log'];its[i]=dict(x=RF.rows[i],_gen=q['gen'],st=q['st'],stops=stops,end=True)
+        q=torch.load(io.BytesIO(gzip.decompress(open(f,'rb').read())),map_location='cpu',weights_only=False);C=g['_c'][0] if RF.rows[i]['meta']['j']=='Tab' else g['Row'];L=object.__new__(C);vars(L).update(q['led']);RF.H[i]=dict(rf_dev(q['h'],d),led=L);RF.log[i]=q['log'];its[i]=dict(x=RF.rows[i],_gen=q['gen'],st=q['st'],stops=stops,end=True)
 def end(): return max(len(x['prompt_ids'])+x['n_end'] for x in RF.rows)
 def first():
     """the rows of the first fill, for install(); the others get its checks here"""
@@ -179,8 +179,8 @@ def serve(eng,sl,smp,TE,IM,EOS,stat):
         it['_gen'].append(tk);it['next']=tk;its[i]=it;it['sched']=sorted([(int(t),list(ac)) for t,ac in x.get('sched',[])],key=lambda z:z[0]);RF.log[i]=[r,RF.steps,None]
         assert it['cap']>1 and (tk not in it['stops'] or BR.forced_at(it,0)),('ended by its first token',x['rid'])      # the old drivers stop here too (no ledger yet)
     def fin(r):
-        RF.log[RF.at[r]][2]=RF.steps;it=sl.items[r];sl.items[r]=None;sl.lens[r]=0;sl.done.pop(r,None);sl.set_meta(r);it['end']=True;i=RF.at[r];harvest(sl,r);RF.save and keep(i,it)
-    take(its,eng.dev,(IM,EOS));t0=time.time()
+        RF.log[RF.at[r]][2]=RF.steps;it=sl.items[r];sl.items[r]=None;sl.lens[r]=0;sl.done.pop(r,None);sl.set_meta(r);it['end']=True;i=RF.at[r];harvest(sl,r);RF.save and rf_keep(i,it)
+    rf_take(its,eng.dev,(IM,EOS));t0=time.time()
     for r in range(MF): admit(r)
     print(f'[br185] admitted {MF} rows {time.time()-t0:.0f}s; waiting {len(wait)}',flush=True);tl0=last=time.time();s0=0;tp=0.
     while any(it is not None for it in sl.items):

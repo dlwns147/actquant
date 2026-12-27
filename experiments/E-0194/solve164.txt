@@ -1,3 +1,4 @@
+SUPERSEDED 12-27: token-block grid of sl164.py; its prices charge the floor of 1.6 to 1.9 nats once per unit, so its percentages do not hold. Use solve164u.txt
 solve164: exact against SL* (fair state last), prices price159.npz, HX1017, FORECAST (plain sums of prices). Made by code/sl164.py grid, 150 s a program. Certain % = against the lower bound of SL*: the part no better solver can take back; the plain % is too large where the SL* gap is open (N16 at slack 0 and prompt 4096 slack .1). Plans with block tables: D/E-0194/sl164_{N8,N4,N16}.json
 MAP N8, exact below SL*, % (certain %), nats; slack              0.0               0.1               0.2               0.4
   prompt    60      12.4 (7.2) 10      12.2 (8.9) 6     8.2 (8.2) 2.1    4.5 (4.5) 0.28

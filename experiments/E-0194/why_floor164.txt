@@ -1,0 +1,20 @@
+text by text, x 1,000 nats a token over 2,048 tokens: event | lowest row | four cheapest rows | forecast 2 x I8
+  1 0.772 0.819 0.808
+  0 0.660 0.687 0.667
+  0 0.782 0.807 7.414
+  1 1.064 1.120 1.114
+  1 0.764 0.790 0.788
+  0 0.459 0.574 0.666
+  1 0.704 0.717 0.660
+  0 0.988 1.104 1.031
+  1 0.666 0.702 1.587
+  0 0.888 0.947 1.030
+  1 0.505 0.572 0.609
+  0 1.197 1.301 1.260
+  0 0.791 0.873 0.825
+  1 0.660 0.742 0.911
+  0 1.108 1.158 0.942
+  1 0.659 0.677 1.141
+measured over forecast, sums: 0.63 [0.38, 1.00] | lowest row 0.59 [0.35, 0.93]
+Spearman over texts 0.47 [-0.06, 0.89] corr of logs 0.21 [-0.08, 0.89]
+median text, measured over forecast (four cheapest rows): 1.00 [0.86, 1.03] ; within 15 %: 11 of 16; largest head's share of the forecast in the worst text 0.1

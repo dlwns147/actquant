@@ -1,17 +1,147 @@
-1
-11
-Traceback (most recent call last):
-  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/exch164.py", line 86, in <module>
-    if v[:1]==['test']: test(v[1])
-                        ^^^^^^^^^^
-  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/exch164.py", line 82, in test
-    Z=dict(P4.prices());pz=os.path.join(D,'p.npz');kv=np.repeat(T['a_kv'][None],32,0) if nm!='nothing ordered' else Z['kv'];q=P4.fitkv(D,dict(Z,kv=kv),50);np.savez(pz,**dict(P,a_kv=T['a_kv'] if nm in('ordered','roots') else P['a_kv']*(1+.3*(np.arange(64)[None,:,None]%4)/3 if nm!='ordered' else 1),k_kv=q[0],kv_from='f164'));print(f'--- {nm}: k of the KV put in .8 x state, found over state {np.round(q[0]/P["k_st"],2).tolist()}');out[nm]=read(D,pz,nb=2000)
-           ^^^^^^^^^^^
-  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price164.py", line 16, in prices
-    z=[np.load(O+f'{q}_s0_{p}.npz') for p in PARTS];w=np.array(F.units()['width']);ix=np.array([{2:0,3:1,4:2,6:3,8:4}[int(v)] for v in w]);st=g('st_I').reshape(32,3,768,5)[:,:,np.arange(768),ix];st[:,:,w==8]=0;k=g('kv_I');k=k if new else np.repeat(k[:,:,:,:,None]/4,4,4);k=k.transpose(0,1,3,2,4,5).reshape(32,3,64,5)[...,[1,0]];return dict(st=st,kv=k,s=z[0]['s'],rids=np.concatenate([x['rids'] for x in z]),src=q)
-       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.12/dist-packages/numpy/lib/_npyio_impl.py", line 454, in load
-    fid = stack.enter_context(open(os.fspath(file), "rb"))
-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0191/out/f/p103_KIVI_s0_8-16.npz'
+--- ordered: k of the KV put in .8 x state, found over state [1.26, 0.83, 0.81, 0.79, 0.8]
+floor (F8), nats a text: mean 2.34, range 1.07 to 3.74
+LAYERS: share right, 64 contrasts: price 100 % [100, 100] | fixed ranking of step 103 100 % [100, 100] | PM-KVQ sensitivity 100 % [100, 100]; K alone 100 % [100, 100], V alone 100 % [100, 100]
+   K to 3 bit: dear 1.066, cheap 0.589 nats above the floor, difference 0.477 [0.371, 0.575], forecast 0.467
+   K to 2 bit: dear 5.065, cheap 3.205 nats above the floor, difference 1.860 [1.408, 2.320], forecast 1.815
+   V to 3 bit: dear 0.445, cheap 0.212 nats above the floor, difference 0.233 [0.200, 0.268], forecast 0.203
+   V to 2 bit: dear 2.379, cheap 1.255 nats above the floor, difference 1.125 [0.991, 1.248], forecast 1.232
+  FROZEN READING, LAYERS: ORDERED; price against the fixed ranking: +0 [+0, +0] points, cannot be told apart (same row named in every contrast)
+HEADS inside a layer: share right, 64 contrasts: price 100 % [100, 100] | fixed ranking of step 103 0 % [0, 0] | PM-KVQ sensitivity 50 % [50, 50]; K alone 100 % [100, 100], V alone 100 % [100, 100]
+   K to 3 bit: dear 1.241, cheap 0.410 nats above the floor, difference 0.831 [0.781, 0.881], forecast 0.821
+   K to 2 bit: dear 6.251, cheap 2.063 nats above the floor, difference 4.187 [3.963, 4.425], forecast 4.115
+   V to 3 bit: dear 0.474, cheap 0.132 nats above the floor, difference 0.343 [0.293, 0.395], forecast 0.321
+   V to 2 bit: dear 2.822, cheap 0.915 nats above the floor, difference 1.906 [1.798, 2.026], forecast 1.876
+  FROZEN READING, HEADS inside a layer: ORDERED; price against the fixed ranking: +100 [+100, +100] points, price better
+STATE (set C) AGAINST KV, per byte freed
+  FIRST CUT 4 > 3, 64 contrasts: price right 92 % [88, 97] | state last (= V before K before state) 77 % [70, 83]; price minus state last +16 [+6, +27] points; state cheaper in 23 % [17, 30]
+     nats a MB, measured (forecast): C 0.374 (0.364); K cheap 0.325 (0.318), price right 94 %; K dear 0.580 (0.569), price right 75 %; V cheap 0.116 (0.118), price right 100 %; V dear 0.241 (0.228), price right 100 %
+     FROZEN READING, FIRST CUT 4 > 3: PASS: the price decides whether the state goes before this cut
+  SECOND CUT 3 > 2 ALONE (F8 cancels in it), 64 contrasts: price right 91 % [88, 95] | state last (= V before K before state) 9 % [5, 12]; price minus state last +81 [+75, +91] points; state cheaper in 91 % [88, 95]
+     nats a MB, measured (forecast): C 0.374 (0.364); K cheap 1.503 (1.511), price right 100 %; K dear 2.308 (2.285), price right 100 %; V cheap 0.565 (0.562), price right 62 %; V dear 1.045 (1.118), price right 100 %
+     FROZEN READING, SECOND CUT 3 > 2 ALONE (F8 cancels in it): PASS: the price decides whether the state goes before this cut
+  cumulative 4 > 2, told, no verdict, 64 contrasts: price right 98 % [95, 100] | state last (= V before K before state) 20 % [16, 25]; price minus state last +78 [+72, +84] points; state cheaper in 80 % [75, 84]
+     nats a MB, measured (forecast): C 0.374 (0.364); K cheap 0.895 (0.895), price right 100 %; K dear 1.416 (1.400), price right 100 %; V cheap 0.340 (0.340), price right 94 %; V dear 0.643 (0.673), price right 100 %
+  told: V cheaper than K per byte in 100 % [100, 100]; A and B dearer per byte than the KV rows (both rules say 100) in 100 % [100, 100]
+EXPONENT: B over A 0.97 [0.93, 1.01]; plain says 1, roots 3.2
+  FROZEN READING: PLAIN
+ADDITIVITY A+K: 0.99 [0.97, 1.01] of the sum of its parts: ADDS
+ADDITIVITY K+V: 1.02 [0.99, 1.05] of the sum of its parts: ADDS
+UNIT OF THE KV: one head
+--- flat inside layers: k of the KV put in .8 x state, found over state [1.27, 0.84, 0.82, 0.79, 0.81]
+floor (F8), nats a text: mean 2.33, range 1.04 to 3.74
+LAYERS: share right, 64 contrasts: price 97 % [92, 100] | fixed ranking of step 103 97 % [92, 100] | PM-KVQ sensitivity 97 % [92, 100]; K alone 100 % [100, 100], V alone 94 % [84, 100]
+   K to 3 bit: dear 1.046, cheap 0.589 nats above the floor, difference 0.457 [0.352, 0.562], forecast 0.540
+   K to 2 bit: dear 4.897, cheap 3.250 nats above the floor, difference 1.647 [1.145, 2.150], forecast 2.099
+   V to 3 bit: dear 0.423, cheap 0.193 nats above the floor, difference 0.230 [0.159, 0.299], forecast 0.235
+   V to 2 bit: dear 2.539, cheap 1.276 nats above the floor, difference 1.263 [1.133, 1.386], forecast 1.425
+  FROZEN READING, LAYERS: ORDERED; price against the fixed ranking: +0 [+0, +0] points, cannot be told apart (same row named in every contrast)
+HEADS inside a layer: share right, 64 contrasts: price 56 % [44, 69] | fixed ranking of step 103 50 % [50, 50] | PM-KVQ sensitivity 50 % [50, 50]; K alone 56 % [38, 72], V alone 56 % [41, 72]
+   K to 3 bit: dear 0.794, cheap 0.778 nats above the floor, difference 0.016 [-0.051, 0.080], forecast 0.165
+   K to 2 bit: dear 4.107, cheap 3.997 nats above the floor, difference 0.111 [-0.035, 0.248], forecast 0.828
+   V to 3 bit: dear 0.296, cheap 0.282 nats above the floor, difference 0.014 [-0.040, 0.077], forecast 0.065
+   V to 2 bit: dear 1.871, cheap 1.811 nats above the floor, difference 0.061 [0.006, 0.114], forecast 0.377
+  FROZEN READING, HEADS inside a layer: NOT ORDERED; price against the fixed ranking: +6 [-6, +19] points, not better
+STATE (set C) AGAINST KV, per byte freed
+  FIRST CUT 4 > 3, 64 contrasts: price right 94 % [89, 98] | state last (= V before K before state) 75 % [69, 81]; price minus state last +19 [+9, +28] points; state cheaper in 25 % [19, 31]
+     nats a MB, measured (forecast): C 0.360 (0.364); K cheap 0.317 (0.367), price right 94 %; K dear 0.564 (0.659), price right 81 %; V cheap 0.102 (0.137), price right 100 %; V dear 0.228 (0.264), price right 100 %
+     FROZEN READING, FIRST CUT 4 > 3: PASS: the price decides whether the state goes before this cut
+  SECOND CUT 3 > 2 ALONE (F8 cancels in it), 64 contrasts: price right 95 % [91, 100] | state last (= V before K before state) 5 % [0, 9]; price minus state last +91 [+81, +100] points; state cheaper in 95 % [91, 100]
+     nats a MB, measured (forecast): C 0.360 (0.364); K cheap 1.536 (1.748), price right 100 %; K dear 2.222 (2.643), price right 100 %; V cheap 0.589 (0.650), price right 81 %; V dear 1.145 (1.293), price right 100 %
+     FROZEN READING, SECOND CUT 3 > 2 ALONE (F8 cancels in it): PASS: the price decides whether the state goes before this cut
+  cumulative 4 > 2, told, no verdict, 64 contrasts: price right 97 % [92, 100] | state last (= V before K before state) 16 % [12, 20]; price minus state last +81 [+72, +88] points; state cheaper in 84 % [80, 88]
+     nats a MB, measured (forecast): C 0.360 (0.364); K cheap 0.907 (1.035), price right 100 %; K dear 1.366 (1.619), price right 100 %; V cheap 0.346 (0.394), price right 88 %; V dear 0.687 (0.778), price right 100 %
+  told: V cheaper than K per byte in 100 % [100, 100]; A and B dearer per byte than the KV rows (both rules say 100) in 100 % [100, 100]
+EXPONENT: B over A 0.99 [0.97, 1.01]; plain says 1, roots 3.2
+  FROZEN READING: PLAIN
+ADDITIVITY A+K: 1.03 [1.01, 1.06] of the sum of its parts: ADDS
+ADDITIVITY K+V: 1.00 [0.97, 1.04] of the sum of its parts: ADDS
+UNIT OF THE KV: a layer's K or V
+--- nothing ordered: k of the KV put in .8 x state, found over state [1.27, 0.84, 0.82, 0.79, 0.8]
+floor (F8), nats a text: mean 2.36, range 1.05 to 3.87
+LAYERS: share right, 64 contrasts: price 42 % [31, 55] | fixed ranking of step 103 42 % [31, 55] | PM-KVQ sensitivity 42 % [31, 55]; K alone 38 % [19, 56], V alone 47 % [28, 66]
+   K to 3 bit: dear 0.784, cheap 0.807 nats above the floor, difference -0.023 [-0.079, 0.030], forecast 0.538
+   K to 2 bit: dear 4.109, cheap 4.127 nats above the floor, difference -0.018 [-0.182, 0.177], forecast 2.092
+   V to 3 bit: dear 0.263, cheap 0.336 nats above the floor, difference -0.073 [-0.154, 0.013], forecast 0.234
+   V to 2 bit: dear 1.887, cheap 1.795 nats above the floor, difference 0.092 [-0.040, 0.227], forecast 1.421
+  FROZEN READING, LAYERS: NOT ORDERED; price against the fixed ranking: +0 [+0, +0] points, cannot be told apart (same row named in every contrast)
+HEADS inside a layer: share right, 64 contrasts: price 48 % [34, 62] | fixed ranking of step 103 50 % [50, 50] | PM-KVQ sensitivity 50 % [50, 50]; K alone 41 % [22, 59], V alone 56 % [44, 69]
+   K to 3 bit: dear 0.789, cheap 0.825 nats above the floor, difference -0.036 [-0.099, 0.020], forecast 0.165
+   K to 2 bit: dear 4.084, cheap 4.179 nats above the floor, difference -0.095 [-0.202, 0.014], forecast 0.825
+   V to 3 bit: dear 0.335, cheap 0.306 nats above the floor, difference 0.028 [-0.021, 0.077], forecast 0.064
+   V to 2 bit: dear 1.848, cheap 1.823 nats above the floor, difference 0.025 [-0.059, 0.123], forecast 0.376
+  FROZEN READING, HEADS inside a layer: NOT ORDERED; price against the fixed ranking: -2 [-16, +12] points, not better
+STATE (set C) AGAINST KV, per byte freed
+  FIRST CUT 4 > 3, 64 contrasts: price right 80 % [75, 84] | state last (= V before K before state) 73 % [70, 75]; price minus state last +6 [+2, +11] points; state cheaper in 27 % [25, 30]
+     nats a MB, measured (forecast): C 0.354 (0.364); K cheap 0.437 (0.366), price right 69 %; K dear 0.424 (0.656), price right 50 %; V cheap 0.180 (0.137), price right 100 %; V dear 0.140 (0.263), price right 100 %
+     FROZEN READING, FIRST CUT 4 > 3: PASS: the price decides whether the state goes before this cut
+  SECOND CUT 3 > 2 ALONE (F8 cancels in it), 64 contrasts: price right 100 % [100, 100] | state last (= V before K before state) 0 % [0, 0]; price minus state last +100 [+100, +100] points; state cheaper in 100 % [100, 100]
+     nats a MB, measured (forecast): C 0.354 (0.364); K cheap 1.917 (1.743), price right 100 %; K dear 1.914 (2.635), price right 100 %; V cheap 0.786 (0.648), price right 100 %; V dear 0.879 (1.289), price right 100 %
+     FROZEN READING, SECOND CUT 3 > 2 ALONE (F8 cancels in it): PASS: the price decides whether the state goes before this cut
+  cumulative 4 > 2, told, no verdict, 64 contrasts: price right 91 % [88, 94] | state last (= V before K before state) 19 % [12, 25]; price minus state last +72 [+62, +81] points; state cheaper in 81 % [75, 88]
+     nats a MB, measured (forecast): C 0.354 (0.364); K cheap 1.153 (1.032), price right 100 %; K dear 1.145 (1.614), price right 100 %; V cheap 0.483 (0.393), price right 94 %; V dear 0.510 (0.776), price right 69 %
+  told: V cheaper than K per byte in 100 % [100, 100]; A and B dearer per byte than the KV rows (both rules say 100) in 100 % [100, 100]
+EXPONENT: B over A 0.98 [0.94, 1.02]; plain says 1, roots 3.2
+  FROZEN READING: PLAIN
+ADDITIVITY A+K: 1.01 [0.99, 1.03] of the sum of its parts: ADDS
+ADDITIVITY K+V: 0.98 [0.96, 1.00] of the sum of its parts: ADDS
+UNIT OF THE KV: K and V each as one unit
+--- roots: k of the KV put in .8 x state, found over state [1.27, 0.84, 0.82, 0.79, 0.8]
+floor (F8), nats a text: mean 2.31, range 1.02 to 3.70
+LAYERS: share right, 64 contrasts: price 98 % [95, 100] | fixed ranking of step 103 98 % [95, 100] | PM-KVQ sensitivity 98 % [95, 100]; K alone 100 % [100, 100], V alone 97 % [91, 100]
+   K to 3 bit: dear 1.100, cheap 0.581 nats above the floor, difference 0.519 [0.444, 0.600], forecast 0.468
+   K to 2 bit: dear 4.912, cheap 3.302 nats above the floor, difference 1.611 [1.156, 2.075], forecast 1.819
+   V to 3 bit: dear 0.434, cheap 0.273 nats above the floor, difference 0.161 [0.093, 0.219], forecast 0.203
+   V to 2 bit: dear 2.514, cheap 1.250 nats above the floor, difference 1.264 [1.171, 1.352], forecast 1.235
+  FROZEN READING, LAYERS: ORDERED; price against the fixed ranking: +0 [+0, +0] points, cannot be told apart (same row named in every contrast)
+HEADS inside a layer: share right, 64 contrasts: price 100 % [100, 100] | fixed ranking of step 103 100 % [100, 100] | PM-KVQ sensitivity 50 % [50, 50]; K alone 100 % [100, 100], V alone 100 % [100, 100]
+   K to 3 bit: dear 1.225, cheap 0.380 nats above the floor, difference 0.845 [0.781, 0.904], forecast 0.823
+   K to 2 bit: dear 6.154, cheap 2.044 nats above the floor, difference 4.110 [4.027, 4.193], forecast 4.125
+   V to 3 bit: dear 0.458, cheap 0.158 nats above the floor, difference 0.300 [0.242, 0.356], forecast 0.321
+   V to 2 bit: dear 2.799, cheap 0.885 nats above the floor, difference 1.914 [1.801, 2.026], forecast 1.880
+  FROZEN READING, HEADS inside a layer: ORDERED; price against the fixed ranking: +0 [+0, +0] points, cannot be told apart (same row named in every contrast)
+STATE (set C) AGAINST KV, per byte freed
+  FIRST CUT 4 > 3, 64 contrasts: price right 69 % [64, 73] | state last (= V before K before state) 100 % [100, 100]; price minus state last -31 [-36, -27] points; state cheaper in 0 % [0, 0]
+     nats a MB, measured (forecast): C 1.972 (0.364); K cheap 0.312 (0.318), price right 75 %; K dear 0.594 (0.571), price right 0 %; V cheap 0.151 (0.119), price right 100 %; V dear 0.234 (0.229), price right 100 %
+     FROZEN READING, FIRST CUT 4 > 3: NOT PASSED
+  SECOND CUT 3 > 2 ALONE (F8 cancels in it), 64 contrasts: price right 16 % [12, 20] | state last (= V before K before state) 84 % [80, 88]; price minus state last -69 [-75, -59] points; state cheaper in 16 % [12, 20]
+     nats a MB, measured (forecast): C 1.972 (0.364); K cheap 1.573 (1.515), price right 12 %; K dear 2.186 (2.291), price right 50 %; V cheap 0.525 (0.564), price right 0 %; V dear 1.120 (1.121), price right 0 %
+     FROZEN READING, SECOND CUT 3 > 2 ALONE (F8 cancels in it): NOT PASSED
+  cumulative 4 > 2, told, no verdict, 64 contrasts: price right 19 % [14, 23] | state last (= V before K before state) 100 % [100, 100]; price minus state last -81 [-86, -77] points; state cheaper in 0 % [0, 0]
+     nats a MB, measured (forecast): C 1.972 (0.364); K cheap 0.922 (0.897), price right 0 %; K dear 1.365 (1.403), price right 0 %; V cheap 0.338 (0.341), price right 75 %; V dear 0.677 (0.675), price right 0 %
+  told: V cheaper than K per byte in 98 % [95, 100]; A and B dearer per byte than the KV rows (both rules say 100) in 100 % [100, 100]
+EXPONENT: B over A 3.08 [2.97, 3.21]; plain says 1, roots 3.2
+  FROZEN READING: ROOT
+ADDITIVITY A+K: 1.00 [0.98, 1.02] of the sum of its parts: ADDS
+ADDITIVITY K+V: 1.03 [1.00, 1.07] of the sum of its parts: ADDS
+UNIT OF THE KV: one head
+--- second cut nearly free: k of the KV put in .8 x state, found over state [0.44, 0.28, 0.27, 0.26, 0.27]
+floor (F8), nats a text: mean 2.34, range 1.02 to 3.68
+LAYERS: share right, 64 contrasts: price 98 % [95, 100] | fixed ranking of step 103 98 % [95, 100] | PM-KVQ sensitivity 98 % [95, 100]; K alone 100 % [100, 100], V alone 97 % [91, 100]
+   K to 3 bit: dear 1.027, cheap 0.597 nats above the floor, difference 0.430 [0.319, 0.547], forecast 0.157
+   K to 2 bit: dear 1.064, cheap 0.632 nats above the floor, difference 0.433 [0.315, 0.554], forecast 0.610
+   V to 3 bit: dear 0.412, cheap 0.216 nats above the floor, difference 0.196 [0.139, 0.260], forecast 0.068
+   V to 2 bit: dear 0.463, cheap 0.261 nats above the floor, difference 0.202 [0.163, 0.235], forecast 0.414
+  FROZEN READING, LAYERS: ORDERED; price against the fixed ranking: +0 [+0, +0] points, cannot be told apart (same row named in every contrast)
+HEADS inside a layer: share right, 64 contrasts: price 50 % [50, 50] | fixed ranking of step 103 100 % [100, 100] | PM-KVQ sensitivity 50 % [50, 50]; K alone 50 % [50, 50], V alone 50 % [50, 50]
+   K to 3 bit: dear 1.250, cheap 0.466 nats above the floor, difference 0.784 [0.743, 0.826], forecast 0.000
+   K to 2 bit: dear 1.250, cheap 0.434 nats above the floor, difference 0.816 [0.706, 0.940], forecast 0.000
+   V to 3 bit: dear 0.517, cheap 0.173 nats above the floor, difference 0.344 [0.264, 0.438], forecast 0.000
+   V to 2 bit: dear 0.540, cheap 0.169 nats above the floor, difference 0.370 [0.309, 0.426], forecast 0.000
+  FROZEN READING, HEADS inside a layer: NOT ORDERED; price against the fixed ranking: -50 [-50, -50] points, not better
+STATE (set C) AGAINST KV, per byte freed
+  FIRST CUT 4 > 3, 64 contrasts: price right 73 % [67, 80] | state last (= V before K before state) 73 % [67, 80]; price minus state last +0 [+0, +0] points; state cheaper in 27 % [20, 33]
+     nats a MB, measured (forecast): C 0.372 (0.364); K cheap 0.323 (0.107), price right 75 %; K dear 0.553 (0.191), price right 19 %; V cheap 0.116 (0.040), price right 100 %; V dear 0.222 (0.077), price right 100 %
+     FROZEN READING, FIRST CUT 4 > 3: NOT PASSED
+  SECOND CUT 3 > 2 ALONE (F8 cancels in it), 64 contrasts: price right 44 % [39, 48] | state last (= V before K before state) 100 % [100, 100]; price minus state last -56 [-61, -52] points; state cheaper in 0 % [0, 0]
+     nats a MB, measured (forecast): C 0.372 (0.364); K cheap 0.020 (0.508), price right 25 %; K dear 0.024 (0.768), price right 0 %; V cheap 0.027 (0.189), price right 100 %; V dear 0.030 (0.376), price right 50 %
+     FROZEN READING, SECOND CUT 3 > 2 ALONE (F8 cancels in it): NOT PASSED
+  cumulative 4 > 2, told, no verdict, 64 contrasts: price right 83 % [77, 89] | state last (= V before K before state) 98 % [95, 100]; price minus state last -16 [-23, -6] points; state cheaper in 2 % [0, 5]
+     nats a MB, measured (forecast): C 0.372 (0.364); K cheap 0.177 (0.301), price right 75 %; K dear 0.297 (0.471), price right 56 %; V cheap 0.071 (0.114), price right 100 %; V dear 0.126 (0.226), price right 100 %
+  told: V cheaper than K per byte in 100 % [100, 100]; A and B dearer per byte than the KV rows (both rules say 100) in 100 % [100, 100]
+EXPONENT: B over A 1.00 [0.97, 1.02]; plain says 1, roots 3.2
+  FROZEN READING: PLAIN
+ADDITIVITY A+K: 1.02 [0.97, 1.07] of the sum of its parts: ADDS
+ADDITIVITY K+V: 0.95 [0.88, 1.03] of the sum of its parts: ADDS
+UNIT OF THE KV: a layer's K or V
+exch164 TEST PASS
 rc 0

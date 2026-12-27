@@ -1,0 +1,41 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+--- true
+floor (F8) nats a text: mean 3.03
+V1 CHOICE  M over L 0.52 [0.49, 0.54], forecast 0.51; by budget 4.5 MB 0.36 [0.32, 0.40] (M 0.42, L 1.15 nats), 5.5 MB 0.43 [0.40, 0.47] (M 1.28, L 2.97 nats), 6.5 MB 0.57 [0.55, 0.60] (M 4.22, L 7.36 nats)
+  FROZEN READING: HOLDS
+V2 ORDER   price right 100.00 [100.00, 100.00] % of 32 pairs; side by side Blo 100 %, Bhi 100 %; Blo over D6 0.29 [0.25, 0.33] (forecast 0.30), Bhi over D6 2.83 [2.71, 2.95] (forecast 2.87)
+  FROZEN READING: ORDERED
+V3 SIZE    gain of M measured over forecast 0.90 [0.74, 1.07]: usable as a size
+SHAPE      of 8 > last: at 6 bit 0.09 [0.08, 0.10] (forecast 0.09), at 4 bit 0.51 [0.50, 0.52] (forecast 0.50); 8 > last 7.24 nats, forecast 8.21
+FLOOR      measured over 2 x the price at 8 bit, median text 1.03 [0.96, 1.13]: HOLDS
+--- last as good as middle
+floor (F8) nats a text: mean 3.07
+V1 CHOICE  M over L 1.01 [0.98, 1.04], forecast 0.51; by budget 4.5 MB 0.98 [0.92, 1.06] (M 1.24, L 1.27 nats), 5.5 MB 0.98 [0.95, 1.03] (M 3.35, L 3.41 nats), 6.5 MB 1.03 [1.00, 1.07] (M 8.16, L 7.93 nats)
+  FROZEN READING: NOT SHOWN: no middle widths in the main run
+V2 ORDER   price right 100.00 [100.00, 100.00] % of 32 pairs; side by side Blo 100 %, Bhi 100 %; Blo over D6 0.33 [0.29, 0.37] (forecast 0.30), Bhi over D6 2.87 [2.75, 2.95] (forecast 2.87)
+  FROZEN READING: ORDERED
+V3 SIZE    gain of M measured over forecast -0.02 [-0.08, 0.04]: not usable as a size
+SHAPE      of 8 > last: at 6 bit 0.09 [0.08, 0.10] (forecast 0.09), at 4 bit 0.50 [0.48, 0.51] (forecast 0.50); 8 > last 8.25 nats, forecast 8.21
+FLOOR      measured over 2 x the price at 8 bit, median text 1.00 [0.93, 1.03]: HOLDS
+--- order lost
+floor (F8) nats a text: mean 3.18
+V1 CHOICE  M over L 0.49 [0.48, 0.51], forecast 0.51; by budget 4.5 MB 0.25 [0.17, 0.31] (M 0.22, L 0.88 nats), 5.5 MB 0.43 [0.40, 0.47] (M 0.94, L 2.22 nats), 6.5 MB 0.56 [0.54, 0.58] (M 3.18, L 5.71 nats)
+  FROZEN READING: HOLDS
+V2 ORDER   price right 50.00 [50.00, 50.00] % of 32 pairs; side by side Blo 0 %, Bhi 100 %; Blo over D6 1.31 [1.21, 1.45] (forecast 0.30), Bhi over D6 1.33 [1.24, 1.42] (forecast 2.87)
+  FROZEN READING: NOT ORDERED
+V3 SIZE    gain of M measured over forecast 0.73 [0.52, 0.97]: usable as a size
+SHAPE      of 8 > last: at 6 bit 0.08 [0.07, 0.09] (forecast 0.09), at 4 bit 0.48 [0.46, 0.51] (forecast 0.50); 8 > last 5.89 nats, forecast 8.21
+FLOOR      measured over 2 x the price at 8 bit, median text 1.00 [0.95, 1.06]: HOLDS
+--- floor other
+floor (F8) nats a text: mean 9.83
+V1 CHOICE  M over L 0.50 [0.44, 0.55], forecast 0.51; by budget 4.5 MB 0.26 [0.13, 0.42] (M 0.32, L 1.20 nats), 5.5 MB 0.39 [0.30, 0.50] (M 1.07, L 2.75 nats), 6.5 MB 0.59 [0.54, 0.64] (M 3.63, L 6.18 nats)
+  FROZEN READING: HOLDS
+V2 ORDER   price right 100.00 [100.00, 100.00] % of 32 pairs; side by side Blo 100 %, Bhi 100 %; Blo over D6 0.28 [0.17, 0.39] (forecast 0.30), Bhi over D6 2.65 [2.29, 3.01] (forecast 2.87)
+  FROZEN READING: ORDERED
+V3 SIZE    gain of M measured over forecast 0.83 [0.65, 1.01]: usable as a size
+SHAPE      of 8 > last: at 6 bit 0.08 [0.01, 0.13] (forecast 0.09), at 4 bit 0.52 [0.46, 0.58] (forecast 0.50); 8 > last 6.47 nats, forecast 8.21
+FLOOR      measured over 2 x the price at 8 bit, median text 3.10 [2.97, 3.28]: OPEN
+share of simulated runs in which V1 V2 V3 FLOOR are given: {'true': [1.0, 1.0, 1.0, 1.0], 'last as good as middle': [0.0, 1.0, 0.0, 1.0], 'order lost': [1.0, 0.0, 1.0, 1.0], 'floor other': [1.0, 1.0, 0.92, 0.0]}
+exch164m TEST PASS
+rc 0

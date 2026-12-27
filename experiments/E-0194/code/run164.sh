@@ -1,5 +1,5 @@
 #!/bin/bash
-# run164.sh s164 | f164_NN | f164h_NN ..: step 164, joint164.py (run161.sh's driver with a KV width per KV head) on one GPU; settings and output places of run161.sh; then mk164.py check. A complete spec is not run again
+# run164.sh s164 | f164_NN | f164h_NN | bd64{b,c}ARM_NN | e35_d64{b,c}ARM ..: step 164, joint164.py (run161.sh's driver with a KV width per KV head) on one GPU; settings and output places of run161.sh; then mk164.py check. A complete spec is not run again
 #  s164 = smoke, 16 rows, all checks and code records on: s164 (joint164.py), s164o (joint161.py, unit rows as R), check + same -> s164 SMOKE PASS / FAIL
 set -u; A=/SSD/actquant_rloop; X=$A/work/rloop/experiments; C=$X/E-0194/code; cd $A/E-0191 || exit 2; [ "${E170_DM:-}" = 1 ] || exit 2; O=$A/E-0194/b; mkdir -p $O logs; rc=0; nvidia-smi -L
 export E190_LAM=32 E190_EPS=0.2 PYTHONPATH=$X/E-0191/code:$X/E-0190/code:${PYTHONPATH:-} E194_COPY=0 PYTHONDONTWRITEBYTECODE=1; unset J157_CRC
@@ -12,4 +12,5 @@ for j in "$@"; do case $j in
  s164) b=0; export J157_CRC=1; J115_CHK=1 run s164 joint164.py 164 r157 --tap || b=1; run s164o joint161.py 161 r157 --tap || b=1; unset J157_CRC
   python3 $C/mk164.py check s164 s164o || b=1; python3 $C/mk164.py same || b=1; [ $b = 0 ] && echo "s164 SMOKE PASS" || { echo "s164 SMOKE FAIL"; rc=1; };;
  f164_[0-9][0-9]|f164h_[0-9][0-9]) run $j joint164.py 164 r157 --tap && python3 $C/mk164.py check $j || rc=1;;
+ bd64[bc][A-Z]_[0-9][0-9]|e35_d64[bc][A-Z]) run $j joint164.py 164 j107 && python3 $C/main164.py check $j || rc=1;;
  *) echo "$j unknown"; rc=3;; esac; done; exit $rc

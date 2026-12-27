@@ -8,7 +8,7 @@ Run no project code and write nothing. Other reviewers (other models) do the sam
 `last.md`, when present, holds the last review's directions and the researcher's choice (build on it; repeat a direction only when new
 evidence bears on it). Never read other folders under process/review/ (the other reviewers' answers are there).
 
-Establish the user's goal and what the project knows now. As your own reasoning, follow the chain of each consequential line of research,
+Establish the user's goal (CHARTER.md, RESEARCH.md Queue and their own words in process/goal_sources.md; the newest win over any summary, the project's or a past review's) and what the project knows now. As your own reasoning, follow the chain of each consequential line of research,
 including alternatives overlooked or set aside: choice of problem (prompts/gap.md: what the strongest methods still lose, or something
 important and under-studied) -> evidence -> cause -> ideas -> test -> learning. At each choice that mattered, look for the strongest record already on file that bore on it (earlier
 investigations, papers and comparisons, the user's words, memory, partner and review answers): was it used, never opened, or opened and not applied? And what was spent on an answer the project already had, or kept a worthwhile one from coming sooner on the GPUs the project has (nothing ready, ready but not started, waiting for a person or a card, a card held without work, more than the question needed)? An empty card is no fault in itself. Find where the

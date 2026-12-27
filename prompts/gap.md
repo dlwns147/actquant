@@ -36,6 +36,15 @@ it follows from and its assumptions, one concrete case where the two behave diff
 charter defines cost), and the closest published method with the difference. A tuned knob, or known parts put together without a reason, is not one. Theory, empirical work and derived methods all count.
 
 ## Judge the three apart
-1. Is the problem open and worth work? Not when a cited passage or our own record already gives the answer and the decision, or when the effect is measured small.
+1. Is the problem open and worth work? Not when a cited passage or our own record already gives the answer and the decision, or when a result has closed it (below).
 2. Does the hypothesis or solution hold (the rival account, the counterexample, novelty)? A no retires that answer, not the problem.
 3. Is it worth its cost (what others would do differently, the most the final score could gain)?
+
+## What a result ends, and what comes back
+Before measuring, write M: the smallest gain that would change someone's choice. What a fix could return at most, over the strongest practical method with the simplest fix, lies in an interval L to U:
+- U < M: the problem is closed, under the conditions tested. The bound on one method's gain closes that method, never the problem.
+- M <= L: there is room, go on.
+- otherwise not resolved: one stronger test (more items, a larger dose); still so, it is parked as not resolved, never written as "no effect".
+A faulty run says nothing. A refuted cause or a beaten method ends that idea; the problem stays. A published or simple remedy that works under our conditions becomes the baseline, and what it leaves is
+judged the same way. Before a method is built, its cause is tested against a rival one. What is closed, parked or put off is written with the reason it rests on and what would bring it back; it comes back when that
+reason has changed, or for an explanation nobody tested: that code and numbers are at hand is no reason.

@@ -8,3 +8,27 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j107] second arena: BF16, 7168 tokens a row, 9.6 GiB (true bytes are in the ledger)
+[j144] first stage U8h, kap 127.0, prompt scale True, second HX1017 + HX1017_u2; charged 14598240, then 6997856 B
+[br185] done {"wall": 541.8002498149872, "steps": 6861, "rows": 44, "MF": 44, "Tmax": 7168, "gpu": "NVIDIA L40S", "peak_gib": 26.50668954849243, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 6860}, "hook": false}
+[r157] 2 texts, 44 rows, 6861 steps; mean KL x 1,000 by arm {'R': 0.0, 'g00s6': 0.846, 'g01s6': 0.878, 'g02s6': 0.898, 'g03s6': 0.905, 'g04s6': 0.897, 'g05s6': 0.851, 'g06s6': 0.902, 'g07s6': 0.892, 'g08s6': 0.878, 'g09s6': 0.885, 'g10s6': 0.989, 'g11s6': 1.261, 'g12s6': 1.568, 'g13s6': 1.268, 'g14s6': 1.824, 'g00s4': 0.902, 'g01s4': 0.835, 'g02s4': 0.901, 'g03s4': 0.867, 'g04s4': 0.915, 'g05s4': 0.824, 'g06s4': 0.945, 'g07s4': 1.007, 'g08s4': 1.057, 'g09s4': 1.078, 'g10s4': 1.153, 'g11s4': 1.784, 'g12s4': 3.537, 'g13s4': 2.127, 'g14s4': 4.047, 'g03s6_g04s4': 1.132, 'g05s4_g06s6': 1.133, 'g04s6_g09s4': 1.524, 'g04s4_g05s6': 1.155, 'g03s4_g07s6': 1.155, 'g06s4_g08s6': 1.217, 'g03s6_g09s4': 1.438, 'g05s6_g07s4': 1.235, 'g04s6_g07s4': 1.287, 'g03s6_g08s4': 1.433, 'g05s4_g08s6': 1.12, 'g03s4_g09s6': 1.131} ; records complete
+[s159] 44 rows, 88 conversions of head groups; heads that arrived in the last / middle stores [6, 4]: [290, 1234, 1078]; writes by the kernels, stores first / last / middle [216599808, 1670400, 7107840, 6209280] head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 22020096 values
+[s159] store 1, 4 bit: 131 encodes, relative squared error median 0.01015 p99 0.02252 max 0.02827
+[s159] store 1, 6 bit: 159 encodes, relative squared error median 0.00051 p99 0.00121 max 0.00133
+[s159] store 2, 6 bit: 1234 encodes, relative squared error median 0.00039 p99 0.00105 max 0.00194
+[s159] store 3, 4 bit: 1078 encodes, relative squared error median 0.00736 p99 0.01918 max 0.02920
+[s159] U6: 7107840 head-writes; share in which the brake put the plain codes back: mean 0.00032, largest head 0.2257
+[s159] U4: 6209280 head-writes; share in which the brake put the plain codes back: mean 0.00083, largest head 0.0844
+[j107] HkR: rows 2, largest ledger 82034784 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 53 [53, 53]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 53 [53, 53] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] Tab: rows 42, largest ledger 81866848 B (budget 1099511627776 to 1099511627776; largest share 0.0001), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 53 [53, 53]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 53 [53, 53] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 424 times, largest relative error 7.43e-02, bit for bit 424
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 424 times, largest relative error 1.05e-01, bit for bit 424
+[j107] check state heads left alone at a conversion, and all other rows = before; the other stores not written, bytes: 1026 times, largest relative error 0.00e+00, bit for bit 1026
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 132 times; ALL CHECKS PASS
+f163m_12 ok
+f163m_12 ledger = formula at all 301546 row-tokens; every head moved at its tokens; state bytes = 96 + sum over heads at their widths: PASS
+f163m_12 row = R bit for bit before its first event, not after it; codes by head (crc): {'left': 0, 'safe': 0, 'same': 0, 'moved': 0} PASS
+f163m_12 arrivals at {'last': 290, 6: 1234, 4: 1078} ; error of the encode, median by store [0.000794, 0.000389, 0.007358]
+f163m_12 CHECK PASS
+part f163m_12 rc 0
+EXIT 0 1798368681

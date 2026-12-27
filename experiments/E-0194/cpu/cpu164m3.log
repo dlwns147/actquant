@@ -1,0 +1,44 @@
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[cpu dry] s164mo.json 16 rows PASS
+cpu164 dry PASS
+162 texts, blocks 0 -> 95:  N8 prompt 73, cap 72.2 MB (today +0); first lowering at 5888 tokens, the floor of any plan 2.27 nats a text; 2 s
+   L    exact 2.24 greedy 2.26 fixed 2.34 SL 2.97 JKu 6.66 KVO 69.3 STAT 112 | bound 2.24, gap 0.3 % | parts of exact: state 0.189, KV 2.05; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.02 greedy 2.04 fixed 2.1 SL 2.95 JKu 6.48 KVO 66 STAT 109 | bound 2.01, gap 0.3 % | parts of exact: state 0.164, KV 1.86; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.01 greedy 2.04 fixed 2.1 SL 2.94 JKu 134 KVO 39.8 STAT 82.7 | bound 2.01, gap 0.3 % | parts of exact: state 0.156, KV 1.86
+20 texts, blocks 0 -> 96:  N8 prompt 145, cap 72.8 MB (today +0); first lowering at 5888 tokens, the floor of any plan 2.34 nats a text; 2 s
+   L    exact 2.2 greedy 2.22 fixed 2.3 SL 2.91 JKu 6.56 KVO 69.2 STAT 112 | bound 2.19, gap 0.3 % | parts of exact: state 0.16, KV 2.04; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 1.98 greedy 2 fixed 2.07 SL 2.89 JKu 6.37 KVO 66 STAT 109 | bound 1.98, gap 0.2 % | parts of exact: state 0.148, KV 1.83; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 1.98 greedy 2 fixed 2.07 SL 2.89 JKu 138 KVO 39.8 STAT 82.7 | bound 1.97, gap 0.2 % | parts of exact: state 0.145, KV 1.83
+2 texts, blocks 4 -> 100:  N8 prompt 762, cap 75.2 MB (today +0); first lowering at 6144 tokens, the floor of any plan 2.69 nats a text; 2 s
+   L    exact 2.58 greedy 2.61 fixed 2.7 SL 3.35 JKu 7.77 KVO 69.5 STAT 112 | bound 2.57, gap 0.3 % | parts of exact: state 0.213, KV 2.37; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.34 greedy 2.36 fixed 2.43 SL 3.33 JKu 7.55 KVO 66.2 STAT 109 | bound 2.33, gap 0.3 % | parts of exact: state 0.178, KV 2.16; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.33 greedy 2.35 fixed 2.43 SL 3.32 JKu 164 KVO 40 STAT 82.7 | bound 2.32, gap 0.3 % | parts of exact: state 0.169, KV 2.16
+64 texts, blocks 5 -> 101:  N8 prompt 864, cap 75.8 MB (today +0); first lowering at 6272 tokens, the floor of any plan 2.67 nats a text; 2 s
+   L    exact 2.59 greedy 2.61 fixed 2.72 SL 3.35 JKu 7.87 KVO 69.5 STAT 112 | bound 2.58, gap 0.3 % | parts of exact: state 0.207, KV 2.38; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.34 greedy 2.36 fixed 2.45 SL 3.33 JKu 7.69 KVO 66.2 STAT 109 | bound 2.34, gap 0.4 % | parts of exact: state 0.18, KV 2.16; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.34 greedy 2.35 fixed 2.44 SL 3.33 JKu 161 KVO 40 STAT 82.7 | bound 2.33, gap 0.3 % | parts of exact: state 0.172, KV 2.16
+98 texts, blocks 6 -> 102:  N8 prompt 982, cap 76.4 MB (today +0); first lowering at 6272 tokens, the floor of any plan 2.79 nats a text; 2 s
+   L    exact 2.62 greedy 2.65 fixed 2.76 SL 3.4 JKu 7.98 KVO 69.5 STAT 112 | bound 2.61, gap 0.3 % | parts of exact: state 0.214, KV 2.41; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.38 greedy 2.4 fixed 2.49 SL 3.38 JKu 7.77 KVO 66.3 STAT 109 | bound 2.37, gap 0.4 % | parts of exact: state 0.167, KV 2.21; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.37 greedy 2.39 fixed 2.49 SL 3.38 JKu 174 KVO 40 STAT 82.7 | bound 2.36, gap 0.3 % | parts of exact: state 0.16, KV 2.21
+38 texts, blocks 7 -> 103:  N8 prompt 1065, cap 77.0 MB (today +0); first lowering at 6400 tokens, the floor of any plan 2.74 nats a text; 2 s
+   L    exact 2.6 greedy 2.62 fixed 2.72 SL 3.37 JKu 7.93 KVO 69.5 STAT 112 | bound 2.59, gap 0.4 % | parts of exact: state 0.189, KV 2.41; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.35 greedy 2.38 fixed 2.46 SL 3.35 JKu 7.71 KVO 66.2 STAT 109 | bound 2.35, gap 0.4 % | parts of exact: state 0.16, KV 2.19; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.35 greedy 2.37 fixed 2.46 SL 3.35 JKu 169 KVO 40 STAT 82.7 | bound 2.34, gap 0.3 % | parts of exact: state 0.156, KV 2.19
+16 texts, blocks 8 -> 104:  N8 prompt 1165, cap 77.6 MB (today +0); first lowering at 6528 tokens, the floor of any plan 2.71 nats a text; 2 s
+   L    exact 2.6 greedy 2.63 fixed 2.74 SL 3.37 JKu 8.03 KVO 69.5 STAT 112 | bound 2.59, gap 0.4 % | parts of exact: state 0.185, KV 2.42; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.36 greedy 2.39 fixed 2.47 SL 3.35 JKu 7.83 KVO 66.3 STAT 109 | bound 2.35, gap 0.4 % | parts of exact: state 0.161, KV 2.2; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.36 greedy 2.38 fixed 2.47 SL 3.35 JKu 166 KVO 40 STAT 82.7 | bound 2.35, gap 0.4 % | parts of exact: state 0.158, KV 2.2
+/tmp/m164/plan164m_b.json 7 plans
+bd64bX_00..07 = exact_m: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 5445 [5249, 5850]
+bd64bY_00..07 = SL_m: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 5445 [5249, 5850]
+bd64bZ_00..07 = exact_L: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 5445 [5249, 5850]
+X [['U6', 'U6a'], ['U4', 'U4a']] 50
+Y [['U6', 'U6a'], ['U4', 'U4a']] 50
+Z None 50
+[cmp191] constants U8a: heads with a correction 766 of 768, kap 127.0, tau 0.05
+[j149] extra loss ['A2F'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 187 heads, sum -8.21 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[cpu dry] bd64bX_00.json 50 rows PASS
+cpu164m dry PASS
+rc 0

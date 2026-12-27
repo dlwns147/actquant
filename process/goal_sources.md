@@ -293,3 +293,8 @@
 - 2026-12-27 19:33 user: "계속 뭔가를 묶으려고 하는데 굳이 싶긴 하고 묶는건 뭘 기준으로 묶을지도 제안도 안하고" -> reading: no grouping; one score for every head and every KV layer by itself; a grouping would need a criterion of its own [for: D1; direction, criticism]
 - 2026-12-27 19:35 user: "글고 state 는 head 단위면서 kv 는 헤드단위로 안하나?" -> reading: KV by head as well: 8 layers x 4 KV heads x (K, V) = 64 units [for: D1; question, direction]
 - 2026-12-27 19:46 user: "KV 를 레이어가 아닌 헤드 단위로 해도 하드웨어친화적인가?"; "그에대한 커널패킹도지금 준비되어있나?" -> reading: head-wise KV widths must be hardware friendly and have a packed kernel; say what exists and measure the cost [for: D1, D3; question]
+- 2026-12-27 19:47 user: "state 쪽의 헤드단위는 실제 레이어단위보다 쓰는게 낫나? 그러니까 레이어 단위내 에서 헤드들이 실제로 차이가 좀 나냐고" -> reading: justify the head as the state's unit by data: spread inside a layer, and what a layer unit would lose [for: D1; question]
+- 12-27 19:59 user: "KV의 레이어별 헤드별 양자화 민감도를 측정했나?" -> reading: wants the measured sensitivity table per layer and per head. [for: D1; question]
+- 12-27 20:10 user: "KV도 민감도가 레이어별 내의 헤드 단위로도 다르나?" -> reading: is a per-head KV unit justified; answered with the 2-text table, 32 texts owed. [for: D1; question]
+- 12-27 20:38 user: "왜근데 3비트에서 내린걸로 하지 4비트에서 낼린걸로 해도되지 않나? state 는 어디서 내린걸로 잿는ㄷ0" -> reading: base width of the KV and state prices; answered (KV 4>3, 3>2, 4>2 from 4 bit; state from the exact state). [for: D1; question]
+- 12-27 20:38 user: "민감도 언제 다 재지? 그냥 gs14 4~7 메모리 제한도 풀어봐" -> reading: our 36 GB limit on gs14 cards 4 to 7 is lifted; use them for the sensitivity runs. [for: D1; how to work]

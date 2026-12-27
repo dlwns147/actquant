@@ -1,0 +1,14 @@
+exch164 as amended after p87; frozen 2026-12-27 20:40:05, f164 damage not opened, 10 of 11 parts on file; synthetic test PASS (cpu/exch164_test.log)
+f43e1a35e5558991347430a6cbaf46983a76f114fa1d3156ce8f866dc2360e35  exch164.py
+7fbae9d423210730321922c89f6f92af24e3c87293db0e18951e32987342c188  price164.py
+244799e22f2fedd45c78d6185eccef58a302ff05b9c7cd656bcffba6e0c1546c  sets164.json
+c748bd4904c898f1023a556f18d1b511ea043b9ee56e257358f11b4594b13b47  forks164.py
+p164h: 16 of 32 texts. Score = mean over s [1152, 4224, 6144]; rival = s 1,152 alone; head sets from s = 4,224, 4 > 2 (rank164.py --final)
+  K to 3 bit: dear two heads of every layer over the cheap two: score 2.61, 1,152 alone 2.32: same side
+  K to 2 bit: dear two heads of every layer over the cheap two: score 2.62, 1,152 alone 2.43: same side
+  V to 3 bit: dear two heads of every layer over the cheap two: score 2.12, 1,152 alone 2.02: same side
+  V to 2 bit: dear two heads of every layer over the cheap two: score 2.09, 1,152 alone 2.00: same side
+  HEAD CONTRASTS OF f164h ON WHICH THE TWO DIFFER: 0 of 64 (a price is one number a unit, so a cell counts for all 16 texts)
+  4 > 3: the two dear heads differ in 1 of 16 layers x roles [('V1', [1, 2], [0, 1])]; dearest head differs in 0 []; Spearman over the 32 units K 0.980, V 0.984; largest price ratio of the two choices 1.00
+  3 > 2 alone: the two dear heads differ in 2 of 16 layers x roles [('V4', [2, 3], [0, 2]), ('V5', [0, 3], [2, 3])]; dearest head differs in 0 []; Spearman over the 32 units K 0.982, V 0.989; largest price ratio of the two choices 1.07
+  4 > 2: the two dear heads differ in 1 of 16 layers x roles [('V4', [2, 3], [0, 2])]; dearest head differs in 1 ['V4']; Spearman over the 32 units K 0.981, V 0.986; largest price ratio of the two choices 1.07

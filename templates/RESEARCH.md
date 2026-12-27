@@ -1,4 +1,4 @@
-# RESEARCH.md — {project} (the project's state page; rewritten in place, never appended to; the Resume shows the first two sections whole)
+# RESEARCH.md — {project} (the project's state page; rewritten in place, never appended to; the Resume shows the first three sections whole)
 
 Updated: {date}
 
@@ -18,14 +18,13 @@ published one its paper; "unmeasured" where it is so. One the partner has not re
 ## Now
 <!-- One or a few lines each, about the present only. A dated result goes to the notebook and `lab.py result`, not here. -->
 - Goal status: (per goal: the criterion, met or not, our best against the row that counts)
-- Reply owed: (the answer the user is still owed, or none)
-- Investigations: (id, question, where it stands; a track's too)
-- Running: (runs, GPUs, when each is expected, what to do when it ends)
-- Next: (the next comparison: which row above, by how much it is expected to move, what each outcome changes)
+- Investigations: (id, question, where it stands; a track's too; what comes next is in its plan.md, Open decisions)
+- Running: (runs with their investigation, GPUs, when each is expected)
 - Results: (checked findings that hold now, one line each with its level)
 
 ## Queue
-<!-- One line per open user request or deliverable, best first: source, completion condition, last substantive progress and time, next action or blocker. -->
+<!-- What the user asked for or is owed, across investigations, most important first, one line each: their words' date (process/goal_sources.md) | who has it (investigation, track) | what would answer it | last progress and time |
+what stands in the way, or the investigation whose Open decisions has the test. Written when they say it, rewritten when they change direction, removed when answered. -->
 
 ## Candidate problems
 <!-- Best first, one line each, both kinds side by side (prompts/gap.md): who decides differently; what the strongest available today still loses, with our number

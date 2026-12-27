@@ -74,7 +74,7 @@ def act(ln: str) -> bool:
 
 
 def tracks(r: str) -> dict:
-    """{name: {"what", "exps"}} of process/tracks.json: directions of work the user gave to a session of their own (user 12-26; scripts/lab.py track).
+    """{name: {"exps", "since"}} of process/tracks.json: directions of work the user gave to a session of their own (user 12-26; scripts/lab.py track).
     An investigation in none is the lead's (the session of process/owner.json)."""
     try:
         t = json.load(open(os.path.join(r, "process", "tracks.json")))

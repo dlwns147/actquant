@@ -82,7 +82,7 @@ def start(why: str, s: dict) -> str:
     seats = [m for m in WHO if m != "gemini" or not gem]
     pr = "lab_review6.md"
     last = sorted(R.glob("*/findings.md"))
-    tracks = "".join(f"Track {n} is worked on by a session of its own beside the lead's: {t['what']} ({', '.join(t['exps']) or 'no investigation yet'})\n" for n, t in (lab.hook().tracks(".") if Path("process/tracks.json").is_file() else {}).items())
+    tracks = "".join(f"Track {n} is worked on by a session of its own beside the lead's: {', '.join(t['exps']) or 'no investigation yet'}\n" for n, t in (lab.hook().tracks(".") if Path("process/tracks.json").is_file() else {}).items())
     for k, m in enumerate(seats):
         P = d / m
         P.mkdir(parents=True)

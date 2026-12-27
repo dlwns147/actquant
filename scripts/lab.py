@@ -34,7 +34,7 @@ checks; it decides nothing. Run from the project root.
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
   lab.py choose <review id> <D1|D2|both|"D1 D3"|"own: ..."> --why ".." --test ".." [--blocker B1=".."]   the one answer to a 6-hour review
-  lab.py track take <name> "<what it covers>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
+  lab.py track take <name> "<the user's words>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
                                  its investigations (those named, and each `new` here) are this session's; again after a start that lost it.
                                  `track` lists them; `track drop <name>`: its investigations go to the lead
   lab.py tell <track | lead> "<text>"   to the project's other session, as an act line there (process/tracks_told.jsonl)
@@ -124,7 +124,7 @@ def new(q: str, goal: str, budget: float) -> int:
     (d / "log.md").write_text(f"# {e} (lab investigation)\n- Question: {q.strip()}\n- Goal line: {goal.strip()}\n"
                               f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n\n## Notebook\n")
     print(e)
-    print(f"next: experiments/{e}/plan.md (what is on record already and what is left to decide, what is measured first, against what, what each result changes); the first GPU run hands it to the partner. "
+    print(f"next: experiments/{e}/plan.md (Open decisions first; what is on record already and what is left to decide, what is measured first, against what, what each result changes); the first GPU run hands it to the partner. "
           f"`lab.py ideas {e}` when a loss or a cause is in hand, or earlier if you want it", file=sys.stderr)
     had = next((k for k in prior_dirs(PRIOR_NEW)[::-1] if head_of(k) == f"Question: {q}" and (k / "ended").is_file() and verdicts(k)), None)
     if had:                                                   # compared as a candidate: not asked twice
@@ -238,11 +238,11 @@ def track(r: list) -> int:
     h = hook()
     if not r:
         for n, t in h.tracks(".").items():
-            print(f"{n}: {t['what']}; {', '.join(t['exps']) or 'no investigation yet'}; {'its session is open' if h.lives(h.lease(h.track_file('.', n))) else 'no session now'}")
+            print(f"{n}: {', '.join(t['exps']) or 'no investigation yet'}; {'its session is open' if h.lives(h.lease(h.track_file('.', n))) else 'no session now'}")
         return 0
     c, n = r[0], r[1] if len(r) > 1 else ""
     if c not in ("take", "drop") or not re.fullmatch(r"[A-Za-z0-9][\w-]*", n) or n == "lead":
-        return die('lab.py track [take <name> "<what it covers>" [E-NNNN ...] | drop <name>]')
+        return die('lab.py track [take <name> "<the user\'s words>" [E-NNNN ...] | drop <name>]')
     if not Path("CHARTER.md").exists():
         return die("lab.py: run it from the project root")
     pid, sid, f = h.session_pid(), h.clean(os.environ.get("CLAUDE_CODE_SESSION_ID")), h.track_file(".", n)
@@ -266,23 +266,24 @@ def track(r: list) -> int:
             if h.is_pid(h.lease("process/owner.json"), pid):
                 return die("this session is the project's lead: open another window (or tab) at the same folder and take the track there")
             if n not in ts and not what:
-                return die(f'lab.py track take {n} "<what it covers>" [E-NNNN ...]')
+                return die(f'lab.py track take {n} "<the user\'s words>" [E-NNNN ...]')
             for o, t in ts.items():
                 if o != n and set(es) & set(t["exps"]):
                     return die(f"{', '.join(sorted(set(es) & set(t['exps'])))}: of track {o}")
             if other := h.held(".", pid, sid) - {n}:
                 return die(f"this session has track {', '.join(other)}: one each")
-            t = ts.setdefault(n, {"what": what, "exps": [], "since": time.time()})
-            t["what"], t["exps"] = what or t["what"], t["exps"] + [e for e in es if e not in t["exps"]]
+            t = ts.setdefault(n, {"exps": [], "since": time.time()})
+            t.pop("what", None)                          # once a summary of the user's words, shown long after they had changed (12-27)
+            t["exps"] = t["exps"] + [e for e in es if e not in t["exps"]]
             h.renew(f, sid, pid)
     if c == "drop":
         news(drop=f"TOLD [track {n}]")
-        return tell("lead", f"track {n} ({gone['what']}) has ended; yours now: {', '.join(gone['exps']) or 'no investigation'}", by=n)
-    print(f"this session has track {n}: {t['what']}; {', '.join(t['exps']) or 'no investigation yet (`lab.py new` here adds its own)'}. CLAUDE.md, \"Two sessions at once\", says what is yours")
+        return tell("lead", f"track {n} has ended; yours now: {', '.join(gone['exps']) or 'no investigation'}", by=n)
+    print(f"this session has track {n}: {', '.join(t['exps']) or 'no investigation yet (`lab.py new` here adds its own)'}. CLAUDE.md, \"Two sessions at once\", says what is yours")
     for x in jsonl(Path("process/tracks_told.jsonl")):
         if x["to"] == n and said_to(hook().tracks("."), x):
             print(told_text(x))
-    return tell("lead", f"another session works on track {n} from now on: {t['what']}; {', '.join(t['exps']) or 'no investigation yet'}. Leave it to that session", by=n)
+    return tell("lead", f"another session works on track {n} from now on{': ' + what if what else ''}; {', '.join(t['exps']) or 'no investigation yet'}. Leave it to that session", by=n)
 
 
 def asked(d: Path) -> tuple:
@@ -918,7 +919,9 @@ def status(resume: bool = False) -> int:
         print(f"{d.name}{f' [track {tr}]' if tr else ''}: {q.group(1) if q else '?'}\n  GPU-h {round(used(d), 2):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
               f"runs {len(rs)} ({len(live)} open: {' '.join(live) or '-'}); results {len(jsonl(d / 'results.jsonl'))}; "
               f"partner: {'; '.join(cs) or '-'}")
-        if resume:                                     # after a compaction: where the researcher stood, from the notebook itself
+        if resume:                                     # after a compaction: what is undecided, and where the researcher stood, from the plan and the notebook themselves
+            o = re.search(r"^## Open decisions[^\n]*\n(.*?)(?=^## |^# |\Z)", (d / "plan.md").read_text(errors="replace") if (d / "plan.md").is_file() else "", re.M | re.S)
+            print("  Open decisions (plan.md):" + ("\n" + "\n".join(f"  {ln}" for ln in o.group(1).splitlines() if ln.strip()) if o else " no such section yet"))
             for ln in [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")][-4:]:
                 print(f"  {ln}")
             if res := jsonl(d / "results.jsonl")[-5:]:
@@ -1068,11 +1071,15 @@ def news(line: str = "", drop: str = "") -> None:
         pass
 
 
+READ = "read its result, then the open decisions whose reason it changes and the Queue, before you choose more work"
+READ_SINCE = time.mktime(time.strptime("2026-12-27T22:00:00", "%Y-%m-%dT%H:%M:%S"))      # an end told before keeps its words: other words would tell it again
+
+
 def ended_text(x: dict) -> str:
     """The ENDED line of a run's end row (the same text from reconcile at once and from the hourly check: told once)."""
     t = x.get("end") or time.time()
     return (f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(float(t)))} {x.get('run_id')} {x.get('status')} rc={x.get('rc')}: "
-            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'it was withdrawn before it started: nothing ran, 0 GPU-h' if x.get('status') == 'cancelled' else 'read its result and take the next step'}")
+            f"{'an end was not seen (' + ', '.join(j for j, s in x['slurm'].items() if s == 'GONE') + '): check its outputs' if x.get('slurm') and x.get('status') == 'unknown' else 'it was withdrawn before it started: nothing ran, 0 GPU-h' if x.get('status') == 'cancelled' else READ if float(t) >= READ_SINCE else 'read its result and take the next step'}")
 
 
 GROUP_S, GROUP_SINCE = 60, os.environ.get("KIT_GROUP_SINCE", "2026-12-27T18:00:00")      # runs launched before it are told one by one
@@ -1133,7 +1140,7 @@ def group_ends(g: dict, hourly: bool = False) -> list:
     for x in ends:
         by.setdefault("done" if x.get("status") == "done" else f"{x.get('status')} rc={x.get('rc')}", []).append(x["run_id"])
     text = f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(t))} {e} {len(g['runs'])} runs launched together ({short(g['runs'])})"
-    text += (", all ended: " + "; ".join(f"{s} {short(i)}" for s, i in by.items()) + ": read their results together and take the next step") if whole else \
+    text += (", all ended: " + "; ".join(f"{s} {short(i)}" for s, i in by.items()) + ": " + (READ.replace("its result", "their results together") if t >= READ_SINCE else "read their results together and take the next step")) if whole else \
         f", done so far: {short(done)}; the others are still open, one line comes when the last has ended"
     return out + [(t, text)]
 

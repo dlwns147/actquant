@@ -1,5 +1,5 @@
 """forks164.py (host, torch free): step 164, forks on the 32 fixed texts of f161 (same halves, same two event times: forks158.design() with A2) that lower KV units (one KV head's K or V) and state heads by joint164.py. One event a row; then the row runs to 8,192 cached tokens. Sets = sets164.json (agent of the price: single units measure only the floor of 1.6 to 2 nats that every change pays once)
-  spec      f164_NN: a text = R, F8 (A2's ten 8-bit heads coded again: frees nothing, the floor), 8 rows with half the layers (role K | V, cheap | dear, width 3 | 2; split a for even, b for odd text numbers), state sets A, B, and A + dear K at 2, dear K + dear V at 2. 3 texts a part
+  spec      f164_NN: a text = R, F8 (A2's ten 8-bit heads coded again: frees nothing, the floor), 8 rows with half the layers (role K | V, cheap | dear, width 3 | 2; split a for even, b for odd text numbers), state sets A, B, C (cheapest per byte), and A + dear K at 2, dear K + dear V at 2. 3 texts a part
   heads     f164h_NN, once sets164.json has 'head': a text = R, F8, 8 rows with 2 heads of every layer (cheap | dear); 5 texts a part
   meta.fork = {role, h, t, set, u: [[name, width], ..], freed, freed_block}: units164.json"""
 import json,os,sys
@@ -9,7 +9,7 @@ F=as161.load('forks158');MK,L,FAR,UB4,UN=M4.MK,M4.MK.L,M4.FAR,M4.UB4,M4.UN;S=jso
 def rows(x,role,h,k,head):
     p=len(x['prompt_ids']);n=F.event(p,h);kv=lambda a,z,w:[(u,w) for u in S['head' if head else 'layer'][a][z]];s='ab'[k%2];q=[('F8',[],E8)]
     q+=[(f'{a}.{z}.{w}',kv(a,z,w),[]) for a in(('Kh','Vh') if head else ('K'+s,'V'+s)) for z in('cheap','dear') for w in(3,2)]
-    if not head: A,B=S['state']['A'],S['state']['B'];q+=[('A',[],A),('B',[],B),('A+K',kv('K'+s,'dear',2),A),('K+V',kv('K'+s,'dear',2)+kv('V'+s,'dear',2),[])]
+    if not head: A,B=S['state']['A'],S['state']['B'];q+=[('A',[],A),('B',[],B),('C',[],S['state']['C']),('A+K',kv('K'+s,'dear',2),A),('K+V',kv('K'+s,'dear',2)+kv('V'+s,'dear',2),[])]
     r=MK.row(x,'R',L,FAR);r['meta']['fork']=dict(role=role,h=h,t=n,set='R',u=[],freed=0,freed_block=0);o=[r]
     for nm,U,H in q:
         e={};assert len({u for u,_ in U})==len(U) and len(set(H))==len(H) and all(len(U)==16*(1+(nm=='K+V')) for _ in U)

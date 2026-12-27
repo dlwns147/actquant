@@ -1,0 +1,9 @@
+1536 exchanges, 16 withheld texts: share right, per text: price 58 % [46, 69] | widths ignored 71 % [64, 79] | no horizon 56 % [44, 68] | always spread 70 % [63, 76] | always one 30 % [24, 37]
+  MATCHED, same groups and bytes, 192 rows: the middle width saves +3.986 [+2.393, +5.748] nats a text and MB against the plain sum, +0.050 [-0.759, +0.895] against 0.7 of it; to 6 bit only +3.077 [+1.181, +5.052], with a 4-bit group +4.475 [+2.470, +6.792] (plain); predicted -0.757
+  the price sends the bytes to the middle widths in 422 of 1536 exchanges; measured saving there +15.099 [+11.388, +18.661] nats a text and MB; the middle is really cheaper in 100 %
+  where the price keeps the one group: 1114 exchanges, mean measured x -1.352, one group really cheaper in 42 %
+  price minus always spread -12 points [-29, 5] | minus widths ignored -13 points [-20, -7] | minus no horizon 2 points [0, 3]
+  without the exchanges in which g is in B, 1143: price 61 % [49, 73] | widths ignored 71 % [63, 79] | no horizon 60 % [47, 72] | always spread 67 % [60, 74]; mean x +3.526
+  B at 6 bit only, 312: price 57 % [41, 71] | widths ignored 74 % [65, 83] | no horizon 53 % [35, 69] | always spread 65 % [52, 78]; mean x +4.077
+  B with a 4-bit group, 1224: price 58 % [47, 69] | widths ignored 70 % [63, 77] | no horizon 57 % [45, 69] | always spread 73 % [65, 79]; mean x +3.426
+READING  V1 middle widths cheaper by the plain sum, not told apart from sub-additivity | V2 price orders them: NOT PASSED | V3 size, measured over predicted -5.27 [-59.76, 56.03]: NOT CREDIBLE as forecast

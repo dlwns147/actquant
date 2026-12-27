@@ -1,0 +1,60 @@
+QUEUED gs14:0 1798370575
+START 1798370629
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+NVIDIA L40S
+[codec cuda] 36 steps with a new block, 235 units sent down, 4 rows reset; 2688 comparisons of a unit with joint164.py's BF16 arena (at widths {2: 669, 3: 295, 4: 1724}): 4 and 3 bit differ in 0, signed in 0 (largest relative error 0.0e+00); sums of the lowerings 2.2e-08 apart; pieces of 7 against 64: 0 values differ; checks inside the drivers 0 / 0 bad []
+[codec cuda] PASS
+== codec PASS (16 s)
+[window at ieee] rows without signed 2-bit blocks: packed kernel against fp64 on the same codes 6.0e-07; against the BF16 path 1.1e-06; the last BF16 digit alone, fp64 0.0e+00; BF16 path against fp64 on its values 1.1e-06; mass on the blocks 0.00 to 0.79
+[window at ieee] rows with signed 2-bit blocks: packed kernel against fp64 on the same codes 7.7e-07; against the BF16 path 2.0e-03; the last BF16 digit alone, fp64 2.0e-03; BF16 path against fp64 on its values 7.8e-07; mass on the blocks 0.26 to 0.80
+[window at ieee] weight on the blocks, row by row: [0.0, 0.309, 0.375, 0.259, 0.689, 0.796, 0.608, 0.548, 0.522, 0.0, 0.248, 0.357, 0.321, 0.524, 0.756, 0.792, 0.541, 0.487]
+[window at ieee, round 0] rows without signed 2-bit blocks: packed kernel against fp64 on the same codes 2.0e-03; against the BF16 path 2.0e-03; the last BF16 digit alone, fp64 0.0e+00; BF16 path against fp64 on its values 1.1e-06; mass on the blocks 0.00 to 0.79
+[window at ieee, round 0] rows with signed 2-bit blocks: packed kernel against fp64 on the same codes 1.2e-03; against the BF16 path 2.1e-03; the last BF16 digit alone, fp64 2.0e-03; BF16 path against fp64 on its values 7.8e-07; mass on the blocks 0.26 to 0.80
+[window at ieee, round 0] weight on the blocks, row by row: [0.0, 0.309, 0.375, 0.259, 0.689, 0.796, 0.608, 0.548, 0.522, 0.0, 0.248, 0.357, 0.321, 0.524, 0.756, 0.792, 0.541, 0.487]
+[window as deployed, tf32: the first number is its tf32, not a condition] rows without signed 2-bit blocks: packed kernel against fp64 on the same codes 7.9e-04; against the BF16 path 1.1e-06; the last BF16 digit alone, fp64 0.0e+00; BF16 path against fp64 on its values 7.9e-04; mass on the blocks 0.00 to 0.79
+[window as deployed, tf32: the first number is its tf32, not a condition] rows with signed 2-bit blocks: packed kernel against fp64 on the same codes 7.7e-04; against the BF16 path 2.0e-03; the last BF16 digit alone, fp64 2.0e-03; BF16 path against fp64 on its values 7.7e-04; mass on the blocks 0.26 to 0.80
+[window as deployed, tf32: the first number is its tf32, not a condition] weight on the blocks, row by row: [0.0, 0.309, 0.375, 0.259, 0.689, 0.796, 0.608, 0.548, 0.522, 0.0, 0.248, 0.357, 0.321, 0.524, 0.756, 0.792, 0.541, 0.487]
+[values] ieee True, round 0 True, as deployed packed = BF16 path True
+== values PASS (20 s)
+[speed] 50 rows x 8192 tokens, 8 layers, ms a step (kernel of the stored blocks alone in brackets), 4 rounds:
+    all 3 bit                       6.25 (5.84)  against all 3 bit 1.000  spread of the rounds 0.04  stored 2.499 GiB, working 70 MiB
+    a width a layer                 6.31 (5.73)  against all 3 bit 1.009  spread of the rounds 0.03  stored 2.508 GiB, working 70 MiB
+    a width a layer, rows alike     5.86 (5.19)  against all 3 bit 0.938  spread of the rounds 0.01  stored 2.508 GiB, working 70 MiB
+    a width a head                  6.35 (5.78)  against all 3 bit 1.016  spread of the rounds 0.12  stored 2.508 GiB, working 70 MiB
+    all 4 bit                       6.91 (6.04)  against all 3 bit 1.107  spread of the rounds 0.03  stored 3.268 GiB, working 70 MiB
+    all 2 bit                       4.61 (3.89)  against all 3 bit 0.738  spread of the rounds 0.02  stored 1.754 GiB, working 70 MiB
+    expected of the mixture          5.88 (5.18): a width a layer costs +7.2 %, a width a head +7.9 % over it; head against layer +0.7 %; a width a head folded (round 0) 5.55; attn163.py, a width a block, all 3 bit 6.42
+[speed] 25 rows x 24576 tokens, 8 layers, ms a step (kernel of the stored blocks alone in brackets), 4 rounds:
+    all 3 bit                       8.75 (8.73)  against all 3 bit 1.000  spread of the rounds 0.03  stored 3.789 GiB, working 47 MiB
+    a width a layer                 8.54 (8.40)  against all 3 bit 0.976  spread of the rounds 0.02  stored 3.802 GiB, working 47 MiB
+    a width a layer, rows alike     8.19 (7.83)  against all 3 bit 0.935  spread of the rounds 0.01  stored 3.802 GiB, working 47 MiB
+    a width a head                  8.64 (8.50)  against all 3 bit 0.986  spread of the rounds 0.02  stored 3.802 GiB, working 47 MiB
+    all 4 bit                       9.75 (9.14)  against all 3 bit 1.113  spread of the rounds 0.01  stored 4.955 GiB, working 47 MiB
+    all 2 bit                       6.36 (6.00)  against all 3 bit 0.727  spread of the rounds 0.02  stored 2.659 GiB, working 47 MiB
+    expected of the mixture          8.23 (7.86): a width a layer costs +3.8 %, a width a head +4.9 % over it; head against layer +1.1 %; a width a head folded (round 0) 7.83; attn163.py, a width a block, all 3 bit 8.94
+== speed PASS (29 s)
+[lowering] 8192 tokens = 64 blocks a unit (1.06 MiB at 4 bit)
+    pieces of 16: K 4>3 5.7 ms 13 MiB, K 3>2 25.9 ms 18 MiB, V 4>3 5.5 ms 12 MiB, V 3>2 25.6 ms 18 MiB
+    pieces of 64: K 4>3 1.7 ms 53 MiB, K 3>2 8.0 ms 68 MiB, V 4>3 1.7 ms 49 MiB, V 3>2 7.9 ms 68 MiB
+    pieces of 256: K 4>3 1.7 ms 53 MiB, K 3>2 8.0 ms 68 MiB, V 4>3 1.7 ms 49 MiB, V 3>2 8.0 ms 68 MiB
+    BF16 arena, joint164.udown: K 4>3 1.6 ms 211 MiB, K 3>2 41.2 ms 64 MiB, V 4>3 1.3 ms 195 MiB, V 3>2 40.4 ms 64 MiB
+    10 units of K and of V in one step, pieces of 64: 4>3 26.6 ms 54 MiB, 3>2 152.8 ms 73 MiB
+    10 units of K and of V in one step, pieces of 256: 4>3 11.6 ms 214 MiB, 3>2 64.2 ms 292 MiB
+[lowering] 16384 tokens = 128 blocks a unit (2.12 MiB at 4 bit)
+    pieces of 16: K 4>3 11.0 ms 13 MiB, K 3>2 51.4 ms 18 MiB, V 4>3 10.4 ms 12 MiB, V 3>2 50.9 ms 18 MiB
+    pieces of 64: K 4>3 3.1 ms 54 MiB, K 3>2 15.9 ms 73 MiB, V 4>3 3.0 ms 50 MiB, V 3>2 15.5 ms 73 MiB
+    pieces of 256: K 4>3 1.8 ms 105 MiB, K 3>2 10.1 ms 137 MiB, V 4>3 1.7 ms 97 MiB, V 3>2 9.9 ms 137 MiB
+    BF16 arena, joint164.udown: K 4>3 5.3 ms 422 MiB, K 3>2 80.9 ms 128 MiB, V 4>3 4.6 ms 390 MiB, V 3>2 82.9 ms 128 MiB
+    10 units of K and of V in one step, pieces of 64: 4>3 52.9 ms 54 MiB, 3>2 305.3 ms 73 MiB
+    10 units of K and of V in one step, pieces of 256: 4>3 21.3 ms 214 MiB, 3>2 117.1 ms 292 MiB
+[lowering] 24576 tokens = 192 blocks a unit (3.19 MiB at 4 bit)
+    pieces of 16: K 4>3 15.9 ms 13 MiB, K 3>2 77.4 ms 18 MiB, V 4>3 15.2 ms 12 MiB, V 3>2 76.1 ms 18 MiB
+    pieces of 64: K 4>3 4.5 ms 54 MiB, K 3>2 23.7 ms 73 MiB, V 4>3 4.3 ms 50 MiB, V 3>2 23.2 ms 73 MiB
+    pieces of 256: K 4>3 1.8 ms 158 MiB, K 3>2 12.0 ms 206 MiB, V 4>3 1.8 ms 146 MiB, V 3>2 11.9 ms 205 MiB
+    BF16 arena, joint164.udown: K 4>3 11.1 ms 632 MiB, K 3>2 123.5 ms 192 MiB, V 4>3 10.0 ms 584 MiB, V 3>2 121.4 ms 192 MiB
+    10 units of K and of V in one step, pieces of 64: 4>3 77.2 ms 54 MiB, 3>2 457.3 ms 73 MiB
+    10 units of K and of V in one step, pieces of 256: 4>3 32.3 ms 214 MiB, 3>2 206.3 ms 292 MiB
+== lowering PASS (33 s)
+gpu164p PASS 33 s
+part unit164p rc 0
+EXIT 0 1798370671

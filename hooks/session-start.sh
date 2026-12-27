@@ -74,11 +74,14 @@ def build():
         table = section(r, "compare against")
         out.append(("RESEARCH.md — Compare against", "RESEARCH.md", table or "(no such section in RESEARCH.md yet: whoever keeps that file writes it, CLAUDE.md, Records)"))
         now = section(r, "now")
-        need = ["Goal status", "Investigations", "Running", "Next", "Results"]
+        need = ["Goal status", "Investigations", "Running", "Results"]
         miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]
         if miss:
             now = f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (CLAUDE.md, Records): write them first\n\n" + now
         out.append(("RESEARCH.md — Now", "RESEARCH.md", now))
+        q = section(r, "queue")            # what the user asked for or is owed
+        if q:
+            out.append(("RESEARCH.md — Queue", "RESEARCH.md", q))
         out.append(("Investigations (scripts/lab.py status)", "python3 scripts/lab.py status --resume", tool("lab.py", "status", "--resume")))
     d = read("process/directives.md")
     if d is not None:
@@ -124,7 +127,7 @@ def role():
         except (ValueError, AttributeError):
             sid = ""
         me, lead = h.claim(".", pid, sid), h.lease("process/owner.json")
-        say = lambda n: f"{n} ({ts[n]['what']}; {', '.join(ts[n]['exps']) or 'no investigation yet'})"
+        say = lambda n: f"{n} ({', '.join(ts[n]['exps']) or 'no investigation yet'})"
         if me:
             HEAD[1] = "You are a researcher of this project (CLAUDE.md). RESEARCH.md Now (an incomplete one too), the charter and the 6-hour reviews are the lead's, not yours."
             if h.stand(".") in me:
@@ -135,7 +138,7 @@ def role():
         out = []
         if pid and lead and h.lives(lead) and not h.is_pid(lead, pid):
             out.append("ANOTHER OPEN SESSION IS THE PROJECT'S LEAD and gets its news: start nothing here on your own. What the user asks here you do; a direction of work they give "
-                       "to this session: `python3 scripts/lab.py track take <name> \"<what it covers>\" [E-NNNN ...]` first (CLAUDE.md, \"Two sessions at once\").")
+                       "to this session: `python3 scripts/lab.py track take <name> \"<the user's words>\" [E-NNNN ...]` first (CLAUDE.md, \"Two sessions at once\").")
         if ts:
             out.append("Tracks, each worked on by a session of its own (not by the lead): " + "; ".join(
                 say(n) + ("" if h.lives(h.lease(h.track_file(".", n))) else " NO SESSION NOW: tell the user") for n in ts))

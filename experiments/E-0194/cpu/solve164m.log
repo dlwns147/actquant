@@ -1,0 +1,88 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+FORECAST, nats a text over the answers of the class (floor apart). State prices: p103_KIVI, every width; KV: p103_KIVI, constant borrowed. L = 8 > last only, m = 8 > 6 > 4 > last, deep = below A2 too (not buildable now)
+ N16 prompt 60, cap 128.4 MB (today -1.2); first lowering at 12288 tokens, the floor of any plan 3.75 nats a text; 0 s
+   deep no schedule fits
+ N16 prompt 60, cap 129.0 MB (today -0.6); first lowering at 12416 tokens, the floor of any plan 3.63 nats a text; 2 s
+   deep exact 2.62 greedy 2.63 fixed 2.85 SL 3.16 JKu 233 KVO 171 STAT 255 | bound 2.6, gap 0.8 % | parts of exact: state 0.0797, KV 2.54
+ N16 prompt 60, cap 129.6 MB (today +0); first lowering at 12416 tokens, the floor of any plan 3.63 nats a text; 4 s
+   L    exact 2.67 greedy 2.69 fixed 2.93 SL 3.06 JKu 9.44 KVO 134 STAT 218 | bound 2.65, gap 0.8 % | parts of exact: state 0.067, KV 2.6; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.53 greedy 2.54 fixed 2.74 SL 3.06 JKu 9.29 KVO 128 STAT 212 | bound 2.51, gap 0.8 % | parts of exact: state 0.0679, KV 2.46; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.53 greedy 2.54 fixed 2.75 SL 3.06 JKu 221 KVO 76.8 STAT 161 | bound 2.51, gap 0.8 % | parts of exact: state 0.0676, KV 2.46
+ N16 prompt 60, cap 130.6 MB (today +1); first lowering at 12544 tokens, the floor of any plan 3.52 nats a text; 4 s
+   L    exact 2.52 greedy 2.53 fixed 2.76 SL 2.88 JKu 8.89 KVO 50.6 STAT 135 | bound 2.49, gap 0.9 % | parts of exact: state 0.0595, KV 2.46; at the end heads at 8 / 6 / 4 / last [108, 0, 0, 660], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.38 greedy 2.4 fixed 2.59 SL 2.88 JKu 8.74 KVO 30.3 STAT 114 | bound 2.36, gap 0.8 % | parts of exact: state 0.0641, KV 2.32; at the end heads at 8 / 6 / 4 / last [30, 92, 118, 528], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.38 greedy 2.4 fixed 2.59 SL 2.88 JKu 210 KVO 26.9 STAT 111 | bound 2.36, gap 0.8 % | parts of exact: state 0.0639, KV 2.32
+ N16 prompt 60, cap 131.6 MB (today +2); first lowering at 12672 tokens, the floor of any plan 3.41 nats a text; 4 s
+   L    exact 2.37 greedy 2.39 fixed 2.6 SL 2.72 JKu 8.37 KVO 22.1 STAT 106 | bound 2.35, gap 0.9 % | parts of exact: state 0.0571, KV 2.31; at the end heads at 8 / 6 / 4 / last [215, 0, 0, 553], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2.24 greedy 2.26 fixed 2.44 SL 2.72 JKu 8.23 KVO 10.7 STAT 94.7 | bound 2.23, gap 0.9 % | parts of exact: state 0.0573, KV 2.19; at the end heads at 8 / 6 / 4 / last [108, 138, 144, 378], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 2.24 greedy 2.26 fixed 2.45 SL 2.72 JKu 198 KVO 10.5 STAT 94.5 | bound 2.23, gap 0.9 % | parts of exact: state 0.0572, KV 2.19
+ N16 prompt 60, cap 133.6 MB (today +4); first lowering at 12928 tokens, the floor of any plan 3.19 nats a text; 4 s
+   L    exact 2.1 greedy 2.12 fixed 2.31 SL 2.41 JKu 7.42 KVO 4.31 STAT 88.3 | bound 2.09, gap 0.9 % | parts of exact: state 0.0714, KV 2.03; at the end heads at 8 / 6 / 4 / last [378, 0, 0, 390], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 1.99 greedy 2.01 fixed 2.17 SL 2.41 JKu 7.3 KVO 2.41 STAT 85.4 | bound 1.98, gap 0.8 % | parts of exact: state 0.0596, KV 1.93; at the end heads at 8 / 6 / 4 / last [146, 150, 144, 328], KV units at 4 / 3 / 2 [0, 2, 62]
+   deep exact 1.99 greedy 2.01 fixed 2.17 SL 2.41 JKu 168 KVO 2.41 STAT 85.4 | bound 1.98, gap 0.8 % | parts of exact: state 0.0603, KV 1.93
+ N16 prompt 60, cap 137.6 MB (today +8); first lowering at 13312 tokens, the floor of any plan 2.88 nats a text; 4 s
+   L    exact 1.66 greedy 1.67 fixed 1.82 SL 1.9 JKu 5.74 KVO 1.9 STAT 76.1 | bound 1.64, gap 0.9 % | parts of exact: state 0.0551, KV 1.6; at the end heads at 8 / 6 / 4 / last [375, 0, 0, 393], KV units at 4 / 3 / 2 [0, 6, 58]
+   m    exact 1.57 greedy 1.58 fixed 1.71 SL 1.9 JKu 5.63 KVO 1.9 STAT 73.4 | bound 1.56, gap 0.9 % | parts of exact: state 0.0482, KV 1.52; at the end heads at 8 / 6 / 4 / last [174, 147, 148, 299], KV units at 4 / 3 / 2 [0, 7, 57]
+   deep exact 1.57 greedy 1.58 fixed 1.71 SL 1.9 JKu 132 KVO 1.9 STAT 73.4 | bound 1.56, gap 0.8 % | parts of exact: state 0.0474, KV 1.52
+ N16 prompt 60, cap 145.6 MB (today +16); first lowering at 14336 tokens, the floor of any plan 2.15 nats a text; 4 s
+   L    exact 1.02 greedy 1.03 fixed 1.12 SL 1.16 JKu 3.39 KVO 1.16 STAT 56.3 | bound 1.01, gap 0.9 % | parts of exact: state 0.0271, KV 0.989; at the end heads at 8 / 6 / 4 / last [435, 0, 0, 333], KV units at 4 / 3 / 2 [0, 16, 48]
+   m    exact 0.962 greedy 0.966 fixed 1.05 SL 1.16 JKu 3.34 KVO 1.16 STAT 54.5 | bound 0.952, gap 1.0 % | parts of exact: state 0.0228, KV 0.939; at the end heads at 8 / 6 / 4 / last [235, 156, 140, 237], KV units at 4 / 3 / 2 [0, 17, 47]
+   deep exact 0.962 greedy 0.966 fixed 1.05 SL 1.16 JKu 71.7 KVO 1.16 STAT 54.5 | bound 0.952, gap 1.0 % | parts of exact: state 0.0234, KV 0.938
+ N8 prompt 60, cap 71.0 MB (today -1.2); first lowering at 5760 tokens, the floor of any plan 2.38 nats a text; 0 s
+   deep no schedule fits
+ N8 prompt 60, cap 71.6 MB (today -0.6); first lowering at 5760 tokens, the floor of any plan 2.38 nats a text; 1 s
+   deep exact 2.14 greedy 2.16 fixed 2.24 SL 3.12 JKu 143 KVO 88.2 STAT 131 | bound 2.14, gap 0.3 % | parts of exact: state 0.197, KV 1.95
+ N8 prompt 60, cap 72.2 MB (today +0); first lowering at 5888 tokens, the floor of any plan 2.26 nats a text; 2 s
+   L    exact 2.22 greedy 2.24 fixed 2.32 SL 2.94 JKu 6.6 KVO 69.3 STAT 112 | bound 2.22, gap 0.3 % | parts of exact: state 0.185, KV 2.04; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 2 greedy 2.02 fixed 2.08 SL 2.92 JKu 6.42 KVO 66 STAT 109 | bound 1.99, gap 0.3 % | parts of exact: state 0.161, KV 1.84; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 1.99 greedy 2.02 fixed 2.08 SL 2.92 JKu 133 KVO 39.8 STAT 82.7 | bound 1.99, gap 0.3 % | parts of exact: state 0.154, KV 1.84
+ N8 prompt 60, cap 73.2 MB (today +1); first lowering at 6016 tokens, the floor of any plan 2.14 nats a text; 2 s
+   L    exact 1.98 greedy 2.01 fixed 2.07 SL 2.63 JKu 5.97 KVO 26.3 STAT 69.2 | bound 1.97, gap 0.3 % | parts of exact: state 0.14, KV 1.84; at the end heads at 8 / 6 / 4 / last [108, 0, 0, 660], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 1.78 greedy 1.8 fixed 1.86 SL 2.62 JKu 5.82 KVO 15.8 STAT 58.7 | bound 1.78, gap 0.3 % | parts of exact: state 0.121, KV 1.66; at the end heads at 8 / 6 / 4 / last [30, 92, 118, 528], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 1.78 greedy 1.8 fixed 1.86 SL 2.62 JKu 119 KVO 14.1 STAT 57 | bound 1.78, gap 0.3 % | parts of exact: state 0.12, KV 1.66
+ N8 prompt 60, cap 74.2 MB (today +2); first lowering at 6016 tokens, the floor of any plan 2.14 nats a text; 2 s
+   L    exact 1.77 greedy 1.79 fixed 1.86 SL 2.36 JKu 5.38 KVO 11.6 STAT 54.5 | bound 1.77, gap 0.3 % | parts of exact: state 0.113, KV 1.66; at the end heads at 8 / 6 / 4 / last [215, 0, 0, 553], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 1.6 greedy 1.62 fixed 1.67 SL 2.36 JKu 5.23 KVO 5.79 STAT 48.7 | bound 1.59, gap 0.3 % | parts of exact: state 0.111, KV 1.49; at the end heads at 8 / 6 / 4 / last [108, 138, 144, 378], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 1.6 greedy 1.62 fixed 1.67 SL 2.36 JKu 108 KVO 5.7 STAT 48.6 | bound 1.59, gap 0.3 % | parts of exact: state 0.112, KV 1.49
+ N8 prompt 60, cap 76.2 MB (today +4); first lowering at 6272 tokens, the floor of any plan 1.91 nats a text; 2 s
+   L    exact 1.42 greedy 1.44 fixed 1.49 SL 1.91 JKu 4.35 KVO 2.5 STAT 44.8 | bound 1.42, gap 0.3 % | parts of exact: state 0.0864, KV 1.34; at the end heads at 8 / 6 / 4 / last [313, 0, 0, 455], KV units at 4 / 3 / 2 [0, 3, 61]
+   m    exact 1.28 greedy 1.3 fixed 1.34 SL 1.91 JKu 4.22 KVO 1.52 STAT 41.8 | bound 1.28, gap 0.3 % | parts of exact: state 0.0902, KV 1.19; at the end heads at 8 / 6 / 4 / last [121, 146, 150, 351], KV units at 4 / 3 / 2 [0, 5, 59]
+   deep exact 1.28 greedy 1.3 fixed 1.34 SL 1.91 JKu 89.4 KVO 1.52 STAT 41.8 | bound 1.28, gap 0.3 % | parts of exact: state 0.0899, KV 1.19
+ N8 prompt 60, cap 80.2 MB (today +8); first lowering at 6784 tokens, the floor of any plan 1.50 nats a text; 2 s
+   L    exact 0.913 greedy 0.921 fixed 0.959 SL 1.22 JKu 2.83 KVO 1.22 STAT 33.6 | bound 0.909, gap 0.4 % | parts of exact: state 0.056, KV 0.857; at the end heads at 8 / 6 / 4 / last [349, 0, 0, 419], KV units at 4 / 3 / 2 [0, 13, 51]
+   m    exact 0.821 greedy 0.833 fixed 0.86 SL 1.22 JKu 2.75 KVO 1.22 STAT 31.3 | bound 0.818, gap 0.3 % | parts of exact: state 0.0528, KV 0.768; at the end heads at 8 / 6 / 4 / last [162, 144, 144, 318], KV units at 4 / 3 / 2 [0, 15, 49]
+   deep exact 0.821 greedy 0.832 fixed 0.861 SL 1.22 JKu 53.5 KVO 1.22 STAT 31.3 | bound 0.818, gap 0.3 % | parts of exact: state 0.0526, KV 0.768
+ N8 prompt 60, cap 88.2 MB (today +16); first lowering at 7680 tokens, the floor of any plan 0.91 nats a text; 2 s
+   L    exact 0.361 greedy 0.365 fixed 0.382 SL 0.479 JKu 0.982 KVO 0.479 STAT 19.2 | bound 0.359, gap 0.5 % | parts of exact: state 0.0206, KV 0.34; at the end heads at 8 / 6 / 4 / last [446, 0, 0, 322], KV units at 4 / 3 / 2 [0, 32, 32]
+   m    exact 0.323 greedy 0.327 fixed 0.339 SL 0.479 JKu 0.939 KVO 0.479 STAT 17.9 | bound 0.321, gap 0.5 % | parts of exact: state 0.0183, KV 0.304; at the end heads at 8 / 6 / 4 / last [208, 159, 142, 259], KV units at 4 / 3 / 2 [0, 35, 29]
+   deep exact 0.323 greedy 0.327 fixed 0.34 SL 0.479 JKu 14.3 KVO 0.479 STAT 17.9 | bound 0.321, gap 0.5 % | parts of exact: state 0.0178, KV 0.305
+ N4 prompt 60, cap 37.5 MB (today -1.2); first lowering at 1920 tokens, the floor of any plan 1.12 nats a text; 0 s
+   deep no schedule fits
+ N4 prompt 60, cap 38.1 MB (today -0.6); first lowering at 1920 tokens, the floor of any plan 1.12 nats a text; 0 s
+   deep exact 1.33 greedy 1.35 fixed 1.35 SL 2.98 JKu 55.3 KVO 33.3 STAT 49.4 | bound 1.33, gap 0.1 % | parts of exact: state 0.291, KV 1.04
+ N4 prompt 60, cap 38.7 MB (today +0); first lowering at 2048 tokens, the floor of any plan 1.01 nats a text; 1 s
+   L    exact 1.42 greedy 1.43 fixed 1.44 SL 2.7 JKu 3.21 KVO 26.1 STAT 42.2 | bound 1.42, gap 0.1 % | parts of exact: state 0.324, KV 1.1; at the end heads at 8 / 6 / 4 / last [3, 0, 0, 765], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 1.16 greedy 1.17 fixed 1.18 SL 2.65 JKu 3.04 KVO 24.9 STAT 41 | bound 1.16, gap 0.1 % | parts of exact: state 0.224, KV 0.937; at the end heads at 8 / 6 / 4 / last [0, 2, 9, 757], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 1.15 greedy 1.16 fixed 1.17 SL 2.65 JKu 52.7 KVO 15 STAT 31.1 | bound 1.15, gap 0.1 % | parts of exact: state 0.223, KV 0.926
+ N4 prompt 60, cap 39.7 MB (today +1); first lowering at 2176 tokens, the floor of any plan 0.91 nats a text; 1 s
+   L    exact 1.12 greedy 1.13 fixed 1.14 SL 2.22 JKu 2.66 KVO 9.93 STAT 26 | bound 1.12, gap 0.1 % | parts of exact: state 0.225, KV 0.899; at the end heads at 8 / 6 / 4 / last [108, 0, 0, 660], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 0.914 greedy 0.92 fixed 0.928 SL 2.2 JKu 2.53 KVO 6.01 STAT 22.1 | bound 0.914, gap 0.0 % | parts of exact: state 0.165, KV 0.749; at the end heads at 8 / 6 / 4 / last [30, 92, 118, 528], KV units at 4 / 3 / 2 [0, 0, 64]
+   deep exact 0.912 greedy 0.919 fixed 0.928 SL 2.2 JKu 43.6 KVO 5.36 STAT 21.5 | bound 0.911, gap 0.1 % | parts of exact: state 0.167, KV 0.745
+ N4 prompt 60, cap 40.7 MB (today +2); first lowering at 2176 tokens, the floor of any plan 0.91 nats a text; 1 s
+   L    exact 0.897 greedy 0.907 fixed 0.909 SL 1.82 JKu 2.2 KVO 4.43 STAT 20.5 | bound 0.896, gap 0.1 % | parts of exact: state 0.172, KV 0.725; at the end heads at 8 / 6 / 4 / last [215, 0, 0, 553], KV units at 4 / 3 / 2 [0, 0, 64]
+   m    exact 0.727 greedy 0.734 fixed 0.737 SL 1.82 JKu 2.09 KVO 2.22 STAT 18.1 | bound 0.727, gap 0.1 % | parts of exact: state 0.126, KV 0.601; at the end heads at 8 / 6 / 4 / last [78, 133, 142, 415], KV units at 4 / 3 / 2 [0, 2, 62]
+   deep exact 0.726 greedy 0.733 fixed 0.736 SL 1.82 JKu 29.8 KVO 2.19 STAT 18 | bound 0.725, gap 0.1 % | parts of exact: state 0.128, KV 0.597
+ N4 prompt 60, cap 42.7 MB (today +4); first lowering at 2432 tokens, the floor of any plan 0.73 nats a text; 1 s
+   L    exact 0.57 greedy 0.576 fixed 0.577 SL 1.22 JKu 1.45 KVO 0.984 STAT 15 | bound 0.569, gap 0.1 % | parts of exact: state 0.0997, KV 0.47; at the end heads at 8 / 6 / 4 / last [270, 0, 0, 498], KV units at 4 / 3 / 2 [0, 10, 54]
+   m    exact 0.458 greedy 0.463 fixed 0.465 SL 1.22 JKu 1.37 KVO 0.615 STAT 13.1 | bound 0.458, gap 0.1 % | parts of exact: state 0.0754, KV 0.383; at the end heads at 8 / 6 / 4 / last [98, 137, 144, 389], KV units at 4 / 3 / 2 [0, 14, 50]
+   deep exact 0.457 greedy 0.462 fixed 0.463 SL 1.22 JKu 17.3 KVO 0.615 STAT 13.1 | bound 0.457, gap 0.1 % | parts of exact: state 0.0786, KV 0.379
+ N4 prompt 60, cap 46.7 MB (today +8); first lowering at 2944 tokens, the floor of any plan 0.44 nats a text; 1 s
+   L    exact 0.221 greedy 0.224 fixed 0.223 SL 0.471 JKu 0.509 KVO 0.471 STAT 8.16 | bound 0.22, gap 0.1 % | parts of exact: state 0.0372, KV 0.184; at the end heads at 8 / 6 / 4 / last [335, 0, 0, 433], KV units at 4 / 3 / 2 [0, 32, 32]
+   m    exact 0.174 greedy 0.176 fixed 0.176 SL 0.471 JKu 0.466 KVO 0.471 STAT 6.99 | bound 0.174, gap 0.1 % | parts of exact: state 0.0283, KV 0.146; at the end heads at 8 / 6 / 4 / last [163, 143, 144, 318], KV units at 4 / 3 / 2 [0, 36, 28]
+   deep exact 0.174 greedy 0.176 fixed 0.176 SL 0.471 JKu 1 KVO 0.471 STAT 6.98 | bound 0.174, gap 0.1 % | parts of exact: state 0.0286, KV 0.145
+ N4 prompt 60, cap 54.7 MB (today +16); first lowering at 3840 tokens, the floor of any plan 0.14 nats a text; 1 s
+   L    exact 0.0223 greedy 0.0227 fixed 0.0227 SL 0.0496 JKu 0.052 KVO 0.0496 STAT 2.12 | bound 0.0223, gap 0.2 % | parts of exact: state 0.00364, KV 0.0187; at the end heads at 8 / 6 / 4 / last [467, 0, 0, 301], KV units at 4 / 3 / 2 [16, 43, 5]
+   m    exact 0.0159 greedy 0.0162 fixed 0.0161 SL 0.0496 JKu 0.052 KVO 0.0496 STAT 1.75 | bound 0.0159, gap 0.2 % | parts of exact: state 0.00295, KV 0.013; at the end heads at 8 / 6 / 4 / last [271, 145, 133, 219], KV units at 4 / 3 / 2 [20, 40, 4]
+   deep exact 0.0159 greedy 0.0162 fixed 0.0161 SL 0.0496 JKu 0.052 KVO 0.0496 STAT 1.75 | bound 0.0159, gap 0.2 % | parts of exact: state 0.00329, KV 0.0126
+rc 0

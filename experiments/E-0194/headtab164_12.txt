@@ -1,0 +1,41 @@
+12 texts
+K 3>2 share % of heads | layer total | dearest / cheapest | dearest head same as the mean in x of 12 texts
+   3    4    0    4   92 | 2.13 | 218.5 | 12
+   7   20   59   16    5 | 2.76 | 13.0 | 12
+  11   14   15   52   19 | 4.12 | 3.8 | 11
+  15   44   15   27   14 | 4.61 | 3.1 | 8
+  19   23   16   42   19 | 3.68 | 2.7 | 12
+  23   31   17   13   39 | 1.91 | 3.0 | 11
+  27   13   28   40   19 | 2.09 | 3.0 | 9
+  31   40   28   19   13 | 1.10 | 3.1 | 11
+   halves of the texts agree (r of log share inside layers) 0.97 | share of log variance inside layers 0.58
+V 3>2 share % of heads | layer total | dearest / cheapest | dearest head same as the mean in x of 12 texts
+   3    3    1    4   92 | 1.42 | 124.9 | 12
+   7   22   52   21    4 | 1.56 | 12.5 | 12
+  11   18   15   44   23 | 1.95 | 3.0 | 11
+  15   30   11   35   24 | 2.93 | 3.2 | 7
+  19   26   16   29   29 | 1.69 | 1.8 | 4
+  23   18   11   19   52 | 0.56 | 4.8 | 12
+  27   26   30   22   21 | 0.83 | 1.5 | 6
+  31   26   35   19   20 | 1.44 | 1.8 | 10
+   halves of the texts agree (r of log share inside layers) 0.99 | share of log variance inside layers 0.56
+K 4>3 share % of heads | layer total | dearest / cheapest | dearest head same as the mean in x of 12 texts
+   3    4    0    4   92 | 0.33 | 231.6 | 12
+   7   21   59   16    4 | 0.47 | 14.4 | 12
+  11   15   15   45   25 | 0.58 | 3.0 | 8
+  15   42   17   24   17 | 0.74 | 2.5 | 8
+  19   21   12   52   16 | 0.72 | 4.5 | 12
+  23   31   18   13   39 | 0.28 | 3.1 | 9
+  27   16   25   40   19 | 0.29 | 2.6 | 9
+  31   43   27   18   13 | 0.17 | 3.3 | 11
+   halves of the texts agree (r of log share inside layers) 0.97 | share of log variance inside layers 0.58
+V 4>3 share % of heads | layer total | dearest / cheapest | dearest head same as the mean in x of 12 texts
+   3    3    1    4   92 | 0.19 | 137.6 | 12
+   7   22   52   22    4 | 0.18 | 11.8 | 12
+  11   17   14   44   25 | 0.25 | 3.1 | 12
+  15   31   10   35   24 | 0.35 | 3.6 | 7
+  19   27   16   26   31 | 0.20 | 2.0 | 6
+  23   18   11   18   54 | 0.07 | 5.1 | 12
+  27   27   28   24   21 | 0.09 | 1.4 | 6
+  31   25   33   22   20 | 0.17 | 1.6 | 9
+   halves of the texts agree (r of log share inside layers) 0.99 | share of log variance inside layers 0.58

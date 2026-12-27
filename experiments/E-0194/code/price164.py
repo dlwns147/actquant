@@ -10,10 +10,18 @@ import os,sys,glob,json,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE);import as161
 F=as161.load('forks158');PR=as161.load('price159');OUT=os.path.join(HERE,'price164.npz');HB={4:17408,3:13312};H2=(9472,9216);PARTS=('0-8','8-16','16-24','24-32');WINS=((1,65),(65,257),(257,1025),(1025,2049),(2049,4097));REF=2048
 name=lambda i:f"{'KV'[i//32]}{i%32//4}.{i%4}"
+def whole():
+    """p164h counts only with all 32 texts (its files grow text by text)"""
+    f=[F.D+f'E-0191/out/f/p164h_s0_{p}.npz' for p in PARTS];return all(os.path.exists(x) and len(np.load(x)['rids'])==8 for x in f)
 def prices():
     """a_st [s, 768], a_kv [s, 64, 2 cuts] = 1/2 I / 2,048, mean over texts and draws; per text too. Own codec by head if p164h is there, else step 103 by layer / 4"""
-    O=F.D+'E-0191/out/f/';new=all(os.path.exists(O+f'p164h_s0_{p}.npz') for p in PARTS);q='p164h' if new else 'p103_KIVI';g=lambda k:np.mean([np.concatenate([np.load(O+f'{q}_s{s}_{p}.npz')[k] for p in PARTS]) for s in(0,1) if os.path.exists(O+f'{q}_s{s}_24-32.npz')],0).sum(-1)/2/2048
+    O=F.D+'E-0191/out/f/';new=whole();q='p164h' if new else 'p103_KIVI';g=lambda k:np.mean([np.concatenate([np.load(O+f'{q}_s{s}_{p}.npz')[k] for p in PARTS]) for s in(0,1) if os.path.exists(O+f'{q}_s{s}_24-32.npz')],0).sum(-1)/2/2048
     z=[np.load(O+f'{q}_s0_{p}.npz') for p in PARTS];w=np.array(F.units()['width']);ix=np.array([{2:0,3:1,4:2,6:3,8:4}[int(v)] for v in w]);st=g('st_I').reshape(32,3,768,5)[:,:,np.arange(768),ix];st[:,:,w==8]=0;k=g('kv_I');k=k if new else np.repeat(k[:,:,:,:,None]/4,4,4);k=k.transpose(0,1,3,2,4,5).reshape(32,3,64,5)[...,[1,0]];return dict(st=st,kv=k,s=z[0]['s'],rids=np.concatenate([x['rids'] for x in z]),src=q)
+def widths(role=None):
+    """a_w [768, widths 2 3 4 6 8] = 1/2 I_w / 2,048 of every state head at EVERY width (mean of texts, s, draws); role 'fit' | 'test' = only the texts of that half (step 164 M: sets are chosen on one half). Same source rule as prices()"""
+    O=F.D+'E-0191/out/f/';q='p164h' if whole() else 'p103_KIVI';I=np.mean([np.concatenate([np.load(O+f'{q}_s{s}_{p}.npz')['st_I'] for p in PARTS]) for s in(0,1) if os.path.exists(O+f'{q}_s{s}_24-32.npz')],0).sum(-1)/2/2048;r=[x[:-2] for x in np.concatenate([np.load(O+f'{q}_s0_{p}.npz')['rids'] for p in PARTS])]
+    if role: k={z[0]['group']:z[1] for z in F.design()};i=[j for j,x in enumerate(r) if k[x]==role];assert len(i)==16;I=I[i]
+    return I.reshape(len(I),I.shape[1],768,5).mean((0,1)),q
 def level(T,I,rids,nb=2000):
     """floor and k by window of delay: measured KL of a row = floor + k x a x tokens, over the 15 groups of f161, relative errors; texts resampled"""
     U=F.units()['groups'];R={r[:-2]:i for i,r in enumerate(rids)};a=np.array([[I[R[t[0]],t[1],[32*l+h for l,h in g['heads']]].sum() for g in U] for t in T])

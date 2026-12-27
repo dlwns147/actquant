@@ -1,0 +1,84 @@
+== cpu162b.py all (gs14, 12-27): joint161, joint138 with the final refill162b.py; joint159m, joint159, joint144 before five helper functions were renamed (rf_*), nothing else changed
+[cpu162] joint161 3 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 44 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint161 11 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], steps 1099, occupancy 0.61; 58 states and caches, 44 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint161 3 slots, longest first: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 0, 2, 2, 1, 1, 2, 1, 0, 2, 0], steps 2607, occupancy 0.94; 58 states and caches, 44 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint161 stopped and started again: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 0, 1, 2, 2, 2, 0], steps 1638, occupancy 0.82; 58 states and caches, 44 record arrays against br185.main with 11 slots; rows taken over 5: the same PASS
+[cpu162] joint161 packed store: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 44 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] ALL PASS
+[cpu162] joint159m 3 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, -1, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 41 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint159m 11 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, -1, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], steps 1099, occupancy 0.61; 58 states and caches, 41 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint159m 3 slots, longest first: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, -1, -1, -1, 384, 227]; slots of the rows [0, 0, 2, 2, 1, 1, 2, 1, 0, 2, 0], steps 2607, occupancy 0.94; 58 states and caches, 41 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint159m stopped and started again: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, -1, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 0, 1, 2, 2, 2, 0], steps 1638, occupancy 0.82; 58 states and caches, 41 record arrays against br185.main with 11 slots; rows taken over 5: the same PASS
+[cpu162] joint159m packed store: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, -1, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 41 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] ALL PASS
+[cpu162] joint159 3 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 38 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint159 11 slots: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], steps 1099, occupancy 0.61; 58 states and caches, 38 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint159 3 slots, longest first: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 0, 2, 2, 1, 1, 2, 1, 0, 2, 0], steps 2607, occupancy 0.94; 58 states and caches, 38 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint159 stopped and started again: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 0, 1, 2, 2, 2, 0], steps 1638, occupancy 0.82; 58 states and caches, 38 record arrays against br185.main with 11 slots; rows taken over 5: the same PASS
+[cpu162] joint159 packed store: tokens [400, 1100, 213, 700, 900, 1000, 1000, 420, 471, 520, 640], conversions at [217, 384, 512, 768, 384, 217, 1152, -1, -1, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 0, 2, 1], steps 2737, occupancy 0.90; 58 states and caches, 38 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] ALL PASS
+[cpu162] joint144 3 slots: tokens [400, 1100, 213, 334, 900, 1000, 800, 420, 471, 520, 640], conversions at [217, 384, 512, 500, 384, 217, 640, -1, 384, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 2, 0, 1], steps 2537, occupancy 0.89; 54 states and caches, 37 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint144 11 slots: tokens [400, 1100, 213, 334, 900, 1000, 800, 420, 471, 520, 640], conversions at [217, 384, 512, 500, 384, 217, 640, -1, 384, 384, 227]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], steps 1099, occupancy 0.56; 54 states and caches, 37 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint144 3 slots, longest first: tokens [400, 1100, 213, 334, 900, 1000, 800, 420, 471, 520, 640], conversions at [217, 384, 512, 500, 384, 217, 640, -1, 384, 384, 227]; slots of the rows [2, 0, 0, 2, 2, 1, 1, 1, 0, 0, 2], steps 2300, occupancy 0.98; 54 states and caches, 37 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint144 stopped and started again: tokens [400, 1100, 213, 334, 900, 1000, 800, 420, 471, 520, 640], conversions at [217, 384, 512, 500, 384, 217, 640, -1, 384, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 0, 1, 2, 2, 1, 2], steps 1528, occupancy 0.84; 54 states and caches, 37 record arrays against br185.main with 11 slots; rows taken over 5: the same PASS
+[cpu162] joint144 packed store: tokens [400, 1100, 213, 334, 900, 1000, 800, 420, 471, 520, 640], conversions at [217, 384, 512, 500, 384, 217, 640, -1, 384, 384, 227]; slots of the rows [0, 1, 2, 2, 0, 2, 1, 0, 2, 0, 1], steps 2537, occupancy 0.89; 54 states and caches, 37 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] ALL PASS
+[cpu162] joint138 3 slots: tokens [700, 420, 900, 1100, 501, 800, 1100, 1000, 1000, 520, 640], conversions at [768, 217, 300, 217, -1, 217, 217, 300, 512, 226, 512]; slots of the rows [0, 1, 2, 1, 0, 2, 0, 1, 2, 0, 1], steps 3156, occupancy 0.92; 68 states and caches, 32 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint138 11 slots: tokens [700, 420, 900, 1100, 501, 800, 1100, 1000, 1000, 520, 640], conversions at [768, 217, 300, 217, -1, 217, 217, 300, 512, 226, 512]; slots of the rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], steps 1099, occupancy 0.72; 68 states and caches, 32 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint138 3 slots, longest first: tokens [700, 420, 900, 1100, 501, 800, 1100, 1000, 1000, 520, 640], conversions at [768, 217, 300, 217, -1, 217, 217, 300, 512, 226, 512]; slots of the rows [0, 2, 0, 0, 1, 1, 1, 2, 2, 1, 2], steps 3056, occupancy 0.95; 68 states and caches, 32 record arrays against br185.main with 11 slots; rows taken over 0: the same PASS
+[cpu162] joint138 stopped and started again: tokens [700, 420, 900, 1100, 501, 800, 1100, 1000, 1000, 520, 640], conversions at [768, 217, 300, 217, -1, 217, 217, 300, 512, 226, 512]; slots of the rows [0, 1, 2, 0, 0, 1, 2, 1, 0, 2, 2], steps 2257, occupancy 0.91; 68 states and caches, 32 record arrays against br185.main with 11 slots; rows taken over 4: the same PASS
+[cpu162] ALL PASS
+== smoke specs up to the engine
+[cpu162 dry] s162x.json joint161 7 rows in 4 slots PASS
+[cpu162 dry] s162m.json joint159m 7 rows in 4 slots PASS
+== one fault at a time put into refill162b.py (BN.S.st, m.st: only the GPU kernels read them; mode: retire has set it already)
+fault joint161 4 Y.m[r]=1.; -> the run stops SEEN: AssertionError
+fault joint161 3 Y.want[:,r]=0; -> the run stops SEEN: AssertionError
+fault joint161 2 Y.off[r]=-1; -> 2 differences [('.loss.npz', 'off'), ('.loss.npz', 'smp')] SEEN
+fault joint161 1 Y.on[r]=True; -> the run stops SEEN: AssertionError
+fault joint161 5 Y.acc[:,:,r]=0 -> the run stops SEEN: AssertionError
+fault joint161 7 BN.S.st[:,r]=0 -> 0 differences [] NOT SEEN
+fault joint161 6 ,smp=[(i,*v[1:]) for v in Y.smp if v[0]==r] -> 1 differences [('.loss.npz', 'smp')] SEEN
+fault joint159m 1 for h in X.at: h[r]=0 -> the run stops SEEN: AssertionError: ('a head goes down only, to a width it may have', 2, 0, [0, 2, 6, 12, 24, 30], [1, 1, 1, 1, 1, 1], 2)
+fault joint159m 2 X.arr[:,r]=-1;X.arr[0,r]=0; -> the run stops SEEN: AssertionError
+fault joint159m 4 for w in m.st: w[r]=0 -> 0 differences [] NOT SEEN
+fault joint159m 3 middle stores' mode not set back -> 0 differences NOT SEEN
+== sim162b.py
+--- ms a step = 12.5 + 0.7 a slot + 0.25 a live row + 0.0472 a live row and 1K cached tokens (BF16)
+N8, 400 rows (JK): 400 rows, mean 7515 tokens; old form 8 jobs of 50: 2.20 GPU h, 98296 steps, mean 16.1 steps/s
+   BF16   1 jobs | mf 25: 1.56 h 1.41x, last job 94 min, occ 0.94 | mf 50: 1.39 h 1.58x, last job 84 min, occ 0.89
+   BF16   2 jobs | mf 25: 1.67 h 1.32x, last job 51 min, occ 0.90 | mf 50: 1.55 h 1.42x, last job 48 min, occ 0.80
+   BF16   4 jobs | mf 25: 1.91 h 1.16x, last job 29 min, occ 0.81 | mf 50: 1.86 h 1.18x, last job 29 min, occ 0.67
+   BF16   8 jobs | mf 25: 2.34 h 0.94x, last job 19 min, occ 0.70 | mf 50: 2.20 h 1.00x, last job 17 min, occ 0.61
+   packed 1 jobs | mf 25: 1.48 h 1.49x, last job 89 min, occ 0.94 | mf 50: 1.31 h 1.68x, last job 79 min, occ 0.89 | mf 75: 1.28 h 1.72x, last job 77 min, occ 0.83 | mf 100: 1.31 h 1.69x, last job 78 min, occ 0.77 | mf 150: 1.35 h 1.64x, last job 81 min, occ 0.70 | mf 200: 1.43 h 1.55x, last job 86 min, occ 0.63
+   packed 2 jobs | mf 25: 1.58 h 1.39x, last job 49 min, occ 0.90 | mf 50: 1.47 h 1.50x, last job 45 min, occ 0.80 | mf 75: 1.48 h 1.49x, last job 45 min, occ 0.72 | mf 100: 1.55 h 1.42x, last job 47 min, occ 0.64 | mf 150: 1.68 h 1.31x, last job 51 min, occ 0.54 | mf 200: 1.52 h 1.45x, last job 46 min, occ 0.61
+   packed 4 jobs | mf 25: 1.83 h 1.21x, last job 28 min, occ 0.81 | mf 50: 1.78 h 1.24x, last job 28 min, occ 0.67 | mf 75: 1.90 h 1.16x, last job 29 min, occ 0.55 | mf 100: 1.72 h 1.28x, last job 26 min, occ 0.61
+   packed 8 jobs | mf 25: 2.26 h 0.98x, last job 18 min, occ 0.70 | mf 50: 2.12 h 1.04x, last job 16 min, occ 0.61
+N16, 400 rows (JK + JA): 400 rows, mean 13229 tokens; old form 16 jobs of 25: 5.23 GPU h, 393200 steps, mean 25.7 steps/s
+   BF16   1 jobs | mf 25: 2.97 h 1.76x, last job 178 min, occ 0.93
+   BF16   2 jobs | mf 25: 3.10 h 1.69x, last job 95 min, occ 0.90
+   BF16   4 jobs | mf 25: 3.41 h 1.53x, last job 55 min, occ 0.82
+   BF16   8 jobs | mf 25: 4.12 h 1.27x, last job 34 min, occ 0.67
+   packed 1 jobs | mf 25: 2.67 h 1.96x, last job 160 min, occ 0.93 | mf 50: 2.38 h 2.20x, last job 143 min, occ 0.87 | mf 75: 2.36 h 2.22x, last job 142 min, occ 0.81 | mf 100: 2.37 h 2.21x, last job 142 min, occ 0.77 | mf 150: 2.48 h 2.11x, last job 149 min, occ 0.68 | mf 200: 2.68 h 1.95x, last job 161 min, occ 0.59
+   packed 2 jobs | mf 25: 2.80 h 1.87x, last job 86 min, occ 0.90 | mf 50: 2.63 h 1.99x, last job 81 min, occ 0.78 | mf 75: 2.68 h 1.95x, last job 82 min, occ 0.69 | mf 100: 2.81 h 1.86x, last job 87 min, occ 0.62 | mf 150: 3.10 h 1.69x, last job 95 min, occ 0.51 | mf 200: 2.93 h 1.79x, last job 88 min, occ 0.54
+   packed 4 jobs | mf 25: 3.12 h 1.68x, last job 50 min, occ 0.82 | mf 50: 3.16 h 1.66x, last job 51 min, occ 0.63 | mf 75: 3.40 h 1.54x, last job 54 min, occ 0.52 | mf 100: 3.21 h 1.63x, last job 49 min, occ 0.54
+   packed 8 jobs | mf 25: 3.83 h 1.37x, last job 32 min, occ 0.67 | mf 50: 3.79 h 1.38x, last job 29 min, occ 0.54
+--- ms a step = 12.5 + 0.6 a slot + 0.1 a live row + 0.12 a live row and 1K cached tokens (BF16)
+N8, 400 rows (JK): 400 rows, mean 7515 tokens; old form 8 jobs of 50: 2.23 GPU h, 98296 steps, mean 15.9 steps/s
+   BF16   1 jobs | mf 25: 1.64 h 1.36x, last job 98 min, occ 0.94 | mf 50: 1.47 h 1.52x, last job 88 min, occ 0.89
+   BF16   2 jobs | mf 25: 1.74 h 1.28x, last job 54 min, occ 0.90 | mf 50: 1.61 h 1.38x, last job 50 min, occ 0.80
+   BF16   4 jobs | mf 25: 1.97 h 1.13x, last job 30 min, occ 0.81 | mf 50: 1.90 h 1.17x, last job 30 min, occ 0.67
+   BF16   8 jobs | mf 25: 2.39 h 0.94x, last job 19 min, occ 0.70 | mf 50: 2.23 h 1.00x, last job 17 min, occ 0.61
+   packed 1 jobs | mf 25: 1.56 h 1.44x, last job 93 min, occ 0.94 | mf 50: 1.38 h 1.62x, last job 83 min, occ 0.89 | mf 75: 1.35 h 1.66x, last job 81 min, occ 0.83 | mf 100: 1.36 h 1.64x, last job 82 min, occ 0.77 | mf 150: 1.39 h 1.60x, last job 84 min, occ 0.70 | mf 200: 1.46 h 1.53x, last job 88 min, occ 0.63
+   packed 2 jobs | mf 25: 1.66 h 1.35x, last job 51 min, occ 0.90 | mf 50: 1.53 h 1.46x, last job 47 min, occ 0.80 | mf 75: 1.53 h 1.46x, last job 47 min, occ 0.72 | mf 100: 1.58 h 1.41x, last job 48 min, occ 0.64 | mf 150: 1.69 h 1.32x, last job 52 min, occ 0.54 | mf 200: 1.54 h 1.45x, last job 47 min, occ 0.61
+   packed 4 jobs | mf 25: 1.89 h 1.18x, last job 29 min, occ 0.81 | mf 50: 1.82 h 1.23x, last job 28 min, occ 0.67 | mf 75: 1.91 h 1.17x, last job 29 min, occ 0.55 | mf 100: 1.75 h 1.28x, last job 26 min, occ 0.61
+   packed 8 jobs | mf 25: 2.30 h 0.97x, last job 18 min, occ 0.70 | mf 50: 2.15 h 1.04x, last job 16 min, occ 0.61
+N16, 400 rows (JK + JA): 400 rows, mean 13229 tokens; old form 16 jobs of 25: 5.68 GPU h, 393200 steps, mean 23.3 steps/s
+   BF16   1 jobs | mf 25: 3.53 h 1.61x, last job 212 min, occ 0.93
+   BF16   2 jobs | mf 25: 3.65 h 1.55x, last job 112 min, occ 0.90
+   BF16   4 jobs | mf 25: 3.95 h 1.44x, last job 64 min, occ 0.82
+   BF16   8 jobs | mf 25: 4.62 h 1.23x, last job 38 min, occ 0.67
+   packed 1 jobs | mf 25: 3.23 h 1.75x, last job 194 min, occ 0.93 | mf 50: 2.93 h 1.94x, last job 176 min, occ 0.87 | mf 75: 2.90 h 1.96x, last job 174 min, occ 0.81 | mf 100: 2.89 h 1.96x, last job 174 min, occ 0.77 | mf 150: 2.98 h 1.90x, last job 179 min, occ 0.68 | mf 200: 3.15 h 1.80x, last job 189 min, occ 0.59
+   packed 2 jobs | mf 25: 3.36 h 1.69x, last job 103 min, occ 0.90 | mf 50: 3.16 h 1.80x, last job 97 min, occ 0.78 | mf 75: 3.19 h 1.78x, last job 98 min, occ 0.69 | mf 100: 3.29 h 1.72x, last job 101 min, occ 0.62 | mf 150: 3.53 h 1.61x, last job 108 min, occ 0.51 | mf 200: 3.37 h 1.68x, last job 101 min, occ 0.54
+   packed 4 jobs | mf 25: 3.66 h 1.55x, last job 59 min, occ 0.82 | mf 50: 3.65 h 1.56x, last job 59 min, occ 0.63 | mf 75: 3.84 h 1.48x, last job 61 min, occ 0.52 | mf 100: 3.66 h 1.55x, last job 56 min, occ 0.54
+   packed 8 jobs | mf 25: 4.33 h 1.31x, last job 36 min, occ 0.67 | mf 50: 4.23 h 1.34x, last job 33 min, occ 0.54

@@ -1,0 +1,9 @@
+bd64bX_00..07 = exact: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 0 [0, 0] (not written)
+bd64bH_00..07 = HAND: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 5445 [5249, 5850] (not written)
+bd64cX_00..15 = exact: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 0 [0, 0] (not written)
+bd64cH_00..15 = HAND: 400 rows; every table to the limit, never over the cap; first lowering, written tokens, median 12137 [11778, 12416] (not written)
+
+real	1m56.746s
+user	1m57.406s
+sys	0m1.132s
+rc 0

@@ -68,7 +68,9 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   Where the two are not both `GO` you weigh both and decide: `lab.py prior E-NNNN kN --decide "<take the published one / change the claim / set it aside / go on for the loss that
   remains, and why>"`; a difference from the published work is not a reason, the loss that remains is. Ask the user only what is theirs: a change of the goal, the scope or a
   direction they gave. What you recommend to the user names the loss with its source ("size unknown" when unmeasured), the closest work, and both verdicts; when nothing holds, say so.
-- Write experiments/E-NNNN/plan.md: question, what is on record already that bears on it (run or paper) and what is left for a test to decide, what is measured first and against what, what each result changes, budget. Each new comparison names the row of RESEARCH.md `Compare against` it is to move and the number expected (nothing measured yet: the range, and where the choice would change). Before a step changes the question, the comparison or its reading, update what changes there, with the run or paper it rests on: the partner's next answer reads what changed. The first `lab.py run` with a GPU hands it to
+- experiments/E-NNNN/plan.md opens with `## Open decisions`, one line each, what was put off or stopped included as long as its answer still matters: question | what is chosen now and the reason it rests on (run or paper) |
+  what would settle or reverse it (with M, the smallest gain that matters, where there is one) | the cheapest test that decides, the next one first. It is the only list of what comes next: a line is rewritten when its reason changes; settled, its verdict and evidence go to the notebook, and the line stays, marked settled, only while a change of its reason could still alter current work
+  (at a close: moved to the investigation it bears on). Then `## Plan`: question, what is on record already that bears on it (run or paper) and what is left for a test to decide, what is measured first and against what, what each result changes, budget. Each new comparison names the row of RESEARCH.md `Compare against` it is to move and the number expected (nothing measured yet: the range, and where the choice would change). Before a step changes the question, the comparison or its reading, update what changes there, with the run or paper it rests on: the partner's next answer reads what changed. The first `lab.py run` with a GPU hands it to
   the partner and asks you to run again after its answer (about 2 minutes; go on with independent work). No idea is needed to start measuring.
 - Ideas come from `lab.py ideas E-NNNN` (user 12-21), when a loss, a failure or a cause is in hand, or earlier when you want them: blind authors on the angles of
   prompts/idea_angles.md. Write experiments/E-NNNN/facts.md first (the strongest methods with our numbers, the measured loss, raw failures): they start from it. The first round
@@ -92,10 +94,11 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   runs on Sonnet unless the call names a model: name opus (fable for a hard derivation) when a plausible mistake could change a research
   conclusion and escape the checks already planned, often new measurement, scoring or generation logic, a method's core, a derivation,
   the cause of an unexpected result. When Sonnet gets stuck or makes a reasoning error (not a slip), hand the task and what was
-  learned to opus. Each agent returns its deliverable with the decisions and open issues needed to continue, then
-  exits. An agent never owns an investigation, never starts a GPU run and never waits on one (sleep, Monitor, polling): a run's end
-  reaches you (`ENDED`), not an agent, and an agent's waiting rereads its growing context at every poll. Between runs the investigation
-  lives in the notebook and the run records; advance other work meanwhile.
+  learned to opus. One agent, one deliverable: a new one goes to a new agent, given the files and what it must know; only a repair of its own code goes back to the agent that wrote it (each
+  message after a few minutes' pause makes it write its whole context again). It returns the files, why the code is as it is (beside the code), the open issues, and the exact test command
+  with the result expected. It runs its checks itself (a CPU job where the Machine rule asks for one) when they take a few minutes, the wait in line included; a longer test it hands back unstarted and you start it with `lab.py run` (`--gpus 0` for a CPU job), so its end
+  reaches you (`ENDED`). An agent never owns an investigation, never starts a GPU run and never waits longer than that (sleep, Monitor, polling). Between runs the investigation
+  lives in its plan, the notebook and the run records; advance other work meanwhile.
 - Every analysis (research, a failure, a slow step, the process) goes to the root cause (user 12-21): ask why until the mechanism; never
   change one small thing and measure it in place of finding the cause.
 - Research quality is yours: compare on the goal's own measure against the strongest result on record; never judge by the average
@@ -106,14 +109,15 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
 ## The user steers
 - The user sets goals, budgets and stops, and reads results. Record their words at once: research words verbatim in
   process/goal_sources.md (`user: "<words>" -> reading: <yours>`, mark `[for: <goal ids | all>; direction | question | answer | how to work]`),
-  folded into CHARTER.md section 1; how to work -> process/directives.md. A reading that narrows the goal is asked back first.
+  folded into CHARTER.md section 1; how to work -> process/directives.md. A reading that narrows the goal is asked back first. What they ask for or are owed an answer to is a line in RESEARCH.md Queue at once,
+  until it is answered or they change it (a track tells the lead: the request, its change, its answer); their newest words win over every older summary of what they want.
 - Ask the user only what you cannot decide from the goal: one question, plain Korean, what each answer changes; the rest goes on.
 - Replies: plain Korean, answer first, terms in words, numbers with what they compare to; a result in at most 5 lines; the state
   (`lab.py status` + RESEARCH.md Now) only when asked. Files in English. Write little.
 
 ## Two sessions at once
 Only when the user gives a direction of work to a second window or tab opened at the same folder; otherwise one session has the whole project. That session
-takes it as a track before anything else: `python3 scripts/lab.py track take <name> "<what it covers>" [E-NNNN ...]`; every other session is or follows the lead.
+takes it as a track before anything else: `python3 scripts/lab.py track take <name> "<the user's words>" [E-NNNN ...]` (the words are told to the lead once, not kept: process/goal_sources.md has them); every other session is or follows the lead.
 - The track's session owns its investigations like any researcher (those named, and each `lab.py new` it runs) and gets their news. It writes in their folders and in
   process/goal_sources.md (the user's words to it), and nothing else of the project: not RESEARCH.md (a number that changes its table is told to the lead), CHARTER.md, the review answers, shared code (a copy in its investigation's
   code/ instead) or git (the hourly check commits). What changes the project's picture (a checked result, a close, a change of course, a finding the other side could use) it says
@@ -128,17 +132,16 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
 
 ## Records and the wait
 - Your memory is the files, not the conversation: a compaction or a new session keeps only what is written. Before long work, a wait or
-  the end of a turn, the notebook's last line of each open investigation says where it stands and the next step; RESEARCH.md Now says
-  the same in one line each. After a start or a compaction with no "# Resume" above: `bash hooks/session-start.sh . --all` (every record whole: Now, each
-  investigation's last notebook lines, directives with the user's rejections, open jobs, the goal and process/memory.md); act from
+  the end of a turn, the notebook's last line of each open investigation says where it stands, its plan's Open decisions what comes next, and RESEARCH.md Now where it stands in one line. After a start or a compaction with no "# Resume" above: `bash hooks/session-start.sh . --all` (every record whole: Now, Queue, each
+  investigation's open decisions and last notebook lines, directives with the user's rejections, open jobs, the goal and process/memory.md); act from
   those, read an investigation's whole log.md before changing its course, and never rebuild state from code or logs.
 - RESEARCH.md opens with `Compare against`, one table per goal: the ideal version, the strongest published method, the simplest remedy, our best, and our choice against each simpler one, each number with its
   setting and run. A row is rewritten when a better or corrected number arrives, before the next comparison is designed. Then Now, the present only: Goal status (the charter criterion, met / not, our best against the row that counts),
-  Reply owed, Investigations (id, question, where it stands), Running, Next, Results (checked findings that hold, with their level). A dated result goes to the notebook and `lab.py result`, never to Now. Keep both current at every turn end; commit
+  Investigations (id, question, where it stands), Running, Results (checked findings that hold, with their level). Then Queue: what the user asked for or is owed, across investigations; what comes next in one is in its plan's Open decisions. A dated result goes to the notebook and `lab.py result`, never to Now. Keep both current at every turn end; commit
   and push the records (`git add -A && git commit -m ... && git push`).
 - While runs, calls or agents work, advance another independent step; when nothing useful can advance, end the turn: there is no
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's lead, process/owner.json, until it is closed; a track's to its own; hooks/status-hook.py):
-  `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it and take the next step; runs launched within a minute of each other speak once, when the last has ended, a failure at once, and at the latest the hourly check says what is done), `REVIEW`, `CHECK`, `IDLE` (open investigations and
+  `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it; before you choose more work, go back to every open decision, here or in another investigation, whose reason it changes (prompts/gap.md, what a result ends and what comes back), and to the Queue; then take the test that now decides most, or write what makes another choice better; runs launched within a minute of each other speak once, when the last has ended, a failure at once, and at the latest the hourly check says what is done), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for; `IDLE GPUs <host>`: cards of ours empty for an hour beside the work that runs: start what is ready, or write what keeps them free), `GPU WAIT` (a run 6 h in line for a card), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
   for an hour: look inside; end it, or let it go on if it is at work without them), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
@@ -157,5 +160,5 @@ takes it as a track before anything else: `python3 scripts/lab.py track take <na
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: cd1143c
+- Kit: 07371fe
 <!-- /project:kit -->

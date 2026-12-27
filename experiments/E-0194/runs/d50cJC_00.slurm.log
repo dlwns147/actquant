@@ -1,0 +1,14 @@
+START 1798367790 n93
+GPU 0: NVIDIA L40S (UUID: GPU-fb561e03-69ce-ef3a-d949-5dd6c652aa6a)
+[j107] second arena: BF16, 26624 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 906.4902582168579, "steps": 24575, "rows": 25, "MF": 25, "Tmax": 26624, "gpu": "NVIDIA L40S", "peak_gib": 36.66669225692749, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 24574}, "hook": false}
+[j107] HKs: rows 25, largest ledger 135620448 B (budget 129640288 to 135620448; largest share 1.0000), first 2-bit block 17536 [17408, 18304], 2-bit blocks at the end 0 [0, 201] of 108 [59, 201]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 13440 [13312, 13952], 17536 [17408, 18304], blocks at 4 / 3 / 2 bit at the end 68 [0, 103] / 0 [0, 122] / 0 [0, 201], relative squared error and slope of each lowering {('K', 3): (0.01402, 0.997), ('V', 3): (0.03023, 0.9933), ('K', 2): (0.11375, 1.0), ('V', 2): (0.28865, 1.0)}
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 117 times, largest relative error 1.28e-01, bit for bit 117
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 117 times, largest relative error 1.74e-01, bit for bit 117
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 1040 times, largest relative error 7.62e-02, bit for bit 1040
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 1040 times, largest relative error 1.03e-01, bit for bit 1040
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 168 times; ALL CHECKS PASS
+bd50cJC_00 ok
+   against K as it ran: 25 of 25 rows, KV widths and charged bytes equal at all 337125 common tokens (53166 of them with lowered blocks); real bytes = charged + 7600384 at every token, at most 7600384 B over the limit
+bd50cJC_00 KV widths and charged bytes equal the formula at every token (356521), charged bytes never over the limit PASS
+EXIT 0 1798368792

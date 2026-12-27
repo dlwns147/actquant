@@ -1,0 +1,14 @@
+START 1798368213 n93
+GPU 0: NVIDIA L40S (UUID: GPU-dee7f5b8-50b3-0ff8-36f5-a787398e4645)
+[j107] second arena: BF16, 26624 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 750.7609450817108, "steps": 20659, "rows": 25, "MF": 25, "Tmax": 26624, "gpu": "NVIDIA L40S", "peak_gib": 36.61981725692749, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 20658}, "hook": false}
+[j107] HKs: rows 25, largest ledger 134399840 B (budget 129640288 to 135620448; largest share 1.0000), first 2-bit block 17408 [17408, 17536], 2-bit blocks at the end 0 [0, 91] of 94 [54, 161]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 13440 [13312, 13824], 17408 [17408, 17536], blocks at 4 / 3 / 2 bit at the end 84 [0, 102] / 0 [0, 120] / 0 [0, 91], relative squared error and slope of each lowering {('K', 3): (0.01432, 0.9969), ('V', 3): (0.03023, 0.9933), ('K', 2): (0.12343, 1.0), ('V', 2): (0.28839, 1.0)}
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 79 times, largest relative error 1.26e-01, bit for bit 79
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 79 times, largest relative error 1.76e-01, bit for bit 79
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 968 times, largest relative error 7.59e-02, bit for bit 968
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 968 times, largest relative error 1.03e-01, bit for bit 968
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 145 times; ALL CHECKS PASS
+bd50cJC_03 ok
+   against K as it ran: 25 of 25 rows, KV widths and charged bytes equal at all 285255 common tokens (12854 of them with lowered blocks); real bytes = charged + 7600384 at every token, at most 7600384 B over the limit
+bd50cJC_03 KV widths and charged bytes equal the formula at every token (310084), charged bytes never over the limit PASS
+EXIT 0 1798369049

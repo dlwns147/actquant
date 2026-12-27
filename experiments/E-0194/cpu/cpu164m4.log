@@ -1,0 +1,10 @@
+syntax
+-rw-r--r-- 1 1002 1002 129144 Dec 27 11:00 /SSD/actquant_rloop/E-0191/out/coef/U6a_cmp.npz
+-rw-r--r-- 1 1002 1002 409477 Dec 24 11:18 /SSD/actquant_rloop/E-0194/A2.pt
+-rw-r--r-- 1 1002 1002 409477 Dec 24 04:54 /SSD/actquant_rloop/E-0194/U4.pt
+-rw-r--r-- 1 1002 1002 409477 Dec 24 04:54 /SSD/actquant_rloop/E-0194/U6.pt
+-rw-rw-r-- 1 1002 1002  56042 Dec 27 11:03 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/ref164m.npz
+-rw-rw-r-- 1 1002 1002   4622 Dec 27 11:03 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/use164m.json
+-rw-rw-r-- 1 1002 1002   2312 Dec 27 09:19 /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/wid161.json
+con ok
+rc 0

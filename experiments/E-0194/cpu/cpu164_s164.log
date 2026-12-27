@@ -1,0 +1,19 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+-rw-r--r--  1 1002 1002    200339 Dec 27 10:56 s164.jsonl
+-rw-r--r--  1 1002 1002     41644 Dec 27 10:56 s164.jsonl.cmp.npz
+-rw-r--r--  1 1002 1002       371 Dec 27 10:56 s164.jsonl.info.json
+-rw-r--r--  1 1002 1002      6058 Dec 27 10:56 s164.jsonl.j107.npz
+-rw-r--r--  1 1002 1002     82128 Dec 27 10:56 s164.jsonl.loss.npz
+-rw-r--r--  1 1002 1002    197232 Dec 27 10:56 s164.jsonl.ph.npz
+-rw-r--r--  1 1002 1002    338257 Dec 27 10:56 s164.jsonl.r157.npz
+-rw-r--r--  1 1002 1002    149926 Dec 27 10:56 s164.jsonl.rsr.npz
+-rw-r--r--  1 1002 1002    629154 Dec 27 10:56 s164.jsonl.s158.npz
+-rw-r--r--  1 1002 1002     31902 Dec 27 10:56 s164.jsonl.u164.npz
+s164 ledger = formula at all 25944 row-tokens; every head went down at its token; bytes of the state = 96 + sum over heads: PASS
+s164 row = R bit for bit before its first event, and not after it; first events {'n011_A': 640, 'n011_B': 640, 'n011_M': 384, 'n011_U1': 768, 'n011_LC': 768, 'n011_P0': 256, 'n011_N2': 256, 'n026_A': 768, 'n026_B': 768, 'n026_M': 384, 'n026_U1': 896, 'n026_LC': 896, 'n026_P0': 300, 'n026_N2': 300} : PASS
+s164 stored codes by head (crc): 31360 heads x blocks untouched at the token of another head's conversion = R; 128 converted heads differ from R; 32006 untouched heads in layers that see no change = R to the end; 952 heads of layer 0 lowered at the same token in two rows (alone, by groups or with all) have equal codes at every later block: PASS
+s164 CHECK PASS
+s164 units: every one at its token; 1894 untouched = R and 218 lowered ones differ up to the first event; 2290 untouched units in layers that see no change = R to the end: PASS
+s164 extra loss A2F on in all 25944 writes before a row's own </think>, off after it in 0 of 16 rows; split between the stores head by head as the table says PASS
+rc 0

@@ -1,0 +1,73 @@
+QUEUED gs14:0 1798370575
+START 1798370671
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+[j107] second arena: BF16, 2048 tokens a row, 0.9 GiB (true bytes are in the ledger)
+[br185] done {"wall": 98.65135908126831, "steps": 1743, "rows": 14, "MF": 14, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 12.360708713531494, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1742}, "hook": false}
+[p163] BF16 store, 14 rows x 2048 tokens: allocated before the slice 10.60, peak from there on 12.36 GiB (model load 14.74)
+[r157] 2 texts, 14 rows, 1743 steps; mean KL x 1,000 by arm {'R': 0.0, 'A': 16.637, 'M': 10.614, 'U1': 0.384, 'LC': 0.417, 'P0': 0.77, 'N2': 19.238} ; records complete
+[j107] HkR: rows 2, largest ledger 37470304 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 13 [13, 13] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] Tab: rows 12, largest ledger 37363808 B (budget 24781896 to 1099511627776; largest share 0.9995), first 2-bit block 832 [57, 1152], 2-bit blocks at the end 260 [0, 832] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 2 rows, at 832 [768, 896] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 512 [57, 896], 832 [57, 1152], blocks at 4 / 3 / 2 bit at the end 6 [0, 13] / 0 [0, 13] / 0 [0, 13], relative squared error and slope of each lowering {('K', 3): (0.01479, 0.9967), ('V', 3): (0.03061, 0.9932), ('V', 2): (0.28467, 1.0), ('K', 2): (0.12617, 0.9998)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 104 times, largest relative error 7.70e-02, bit for bit 104
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 104 times, largest relative error 1.04e-01, bit for bit 104
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 1152 times, largest relative error 0.00e+00, bit for bit 1152
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 0 times; ALL CHECKS PASS
+s164pr ok
+[pkv164] packed KV store with a width a KV unit: 2048 tokens a row, pages (37024, 11648, 2158), 0.153 GiB in place of 0.9 GiB BF16; round 1, pieces of 64; the engine's 3-bit arena is cut to 1024 tokens a row
+[br185] done {"wall": 136.5952763557434, "steps": 1743, "rows": 14, "MF": 14, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 12.35866403579712, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 1, "failed": null, "replays": 1742}, "hook": false}
+[pkv164] packed store, a width a KV unit: pools 156.5 MiB for 14 rows (11.18 a row), least free pages (code, side, extra) [0, 0, 0] of [37024, 11648, 2158]; held now 156.5 MiB; beside it table 0.33, signs 0.11 MiB; the BF16 arena would be 896 MiB
+[p163] packed store, 14 rows x 2048 tokens: allocated before the slice 9.88, peak from there on 12.36 GiB (model load 14.74)
+[r157] 2 texts, 14 rows, 1743 steps; mean KL x 1,000 by arm {'R': 0.0, 'A': 18.137, 'M': 10.321, 'U1': 0.379, 'LC': 0.412, 'P0': 0.762, 'N2': 18.674} ; records complete
+[j107] HkR: rows 2, largest ledger 37470304 B (budget 1099511627776 to 1099511627776; largest share 0.0000), first 2-bit block never, 2-bit blocks at the end 0 [0, 0] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 0 rows, at never cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: never, never, blocks at 4 / 3 / 2 bit at the end 13 [13, 13] / 0 [0, 0] / 0 [0, 0], relative squared error and slope of each lowering {}
+[j107] Tab: rows 12, largest ledger 37363808 B (budget 24781896 to 1099511627776; largest share 0.9995), first 2-bit block 832 [57, 1152], 2-bit blocks at the end 260 [0, 832] of 13 [13, 13]; state 8 bit + queue (14598240 B) at the start, converted in 2 rows, at 832 [768, 896] cached tokens; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 512 [57, 896], 832 [57, 1152], blocks at 4 / 3 / 2 bit at the end 6 [0, 13] / 0 [0, 13] / 0 [0, 13], relative squared error and slope of each lowering {('K', 3): (0.01478, 0.9967), ('V', 3): (0.03061, 0.9932), ('V', 2): (0.28482, 1.0), ('K', 2): (0.12613, 0.9999)}
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 256 times, largest relative error 7.71e-02, bit for bit 256
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 256 times, largest relative error 1.04e-01, bit for bit 256
+[j107] check KV unit to 2 bit K: every other head, layer, role and block of the row as before, bits: 15 times, largest relative error 0.00e+00
+[j107] check KV unit to 2 bit K: stored = coded values: 15 times, largest relative error 0.00e+00, bit for bit 15
+[j107] check KV unit to 2 bit V: every other head, layer, role and block of the row as before, bits: 16 times, largest relative error 0.00e+00
+[j107] check KV unit to 2 bit V: stored = coded values: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check KV unit to 3 bit K: every other head, layer, role and block of the row as before, bits: 20 times, largest relative error 0.00e+00
+[j107] check KV unit to 3 bit K: stored = coded values: 20 times, largest relative error 0.00e+00, bit for bit 20
+[j107] check KV unit to 3 bit V: every other head, layer, role and block of the row as before, bits: 18 times, largest relative error 0.00e+00
+[j107] check KV unit to 3 bit V: stored = coded values: 18 times, largest relative error 0.00e+00, bit for bit 18
+[j107] check KV unit, stored K before a lowering = what was written last: 35 times, largest relative error 0.00e+00, bit for bit 35
+[j107] check KV unit, stored V before a lowering = what was written last: 34 times, largest relative error 0.00e+00, bit for bit 34
+[j107] check KV units, new block K: stored = its codes at each head's width: 1200 times, largest relative error 4.23e-01, bit for bit 1200
+[j107] check KV units, new block V: stored = its codes at each head's width: 1200 times, largest relative error 6.14e-01, bit for bit 1200
+[j107] check attention against dense torch, rows with 2-bit blocks: 2632 times, largest relative error 1.44e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 56 times, largest relative error 2.61e-05
+[j107] check attention of rows without a 2-bit block = the engine, bits: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check state head: codes = those of the whole conversion, whatever the other heads hold, bytes: 1152 times, largest relative error 0.00e+00, bit for bit 1152
+[j107] check state heads left alone at a conversion, and all other rows = before; store 1 not written, bytes: 1152 times, largest relative error 0.00e+00, bit for bit 1152
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 175 times; ALL CHECKS PASS
+s164p ok
+s164p ledger = formula at all 22701 row-tokens; every head went down at its token; bytes of the state = 96 + sum over heads: PASS
+s164p row = R bit for bit before its first event, and not after it; first events {'n011_A': 640, 'n011_M': 384, 'n011_U1': 768, 'n011_LC': 768, 'n011_P0': 57, 'n011_N2': 57, 'n026_A': 768, 'n026_M': 384, 'n026_U1': 896, 'n026_LC': 896, 'n026_P0': 300, 'n026_N2': 300} : FAIL
+s164p stored codes by head (crc): 23680 heads x blocks untouched at the token of another head's conversion = R; 128 converted heads differ from R; 31750 untouched heads in layers that see no change = R to the end; 76 heads of layer 0 lowered at the same token in two rows (alone, by groups or with all) have equal codes at every later block: PASS
+s164p CHECK FAIL [('n011_P0', 'is still R after its first event', 57), ('n011_N2', 'is still R after its first event', 57)]
+s164p CHECK FAIL 
+s164pr ledger = formula at all 22701 row-tokens; every head went down at its token; bytes of the state = 96 + sum over heads: PASS
+s164pr row = R bit for bit before its first event, and not after it; first events {'n011_A': 640, 'n011_M': 384, 'n011_U1': 768, 'n011_LC': 768, 'n011_P0': 57, 'n011_N2': 57, 'n026_A': 768, 'n026_M': 384, 'n026_U1': 896, 'n026_LC': 896, 'n026_P0': 300, 'n026_N2': 300} : FAIL
+s164pr stored codes by head (crc): 23680 heads x blocks untouched at the token of another head's conversion = R; 128 converted heads differ from R; 31750 untouched heads in layers that see no change = R to the end; 76 heads of layer 0 lowered at the same token in two rows (alone, by groups or with all) have equal codes at every later block: PASS
+s164pr CHECK FAIL [('n011_P0', 'is still R after its first event', 57), ('n011_N2', 'is still R after its first event', 57)]
+s164pr CHECK FAIL 
+n011_R: 1743 tokens, |log p| apart median 0.0001, 99 % 0.176, largest 0.402; first choice differs at 14; KL to row R, sum: BF16 0.00, packed 0.00 nats
+n011_A: 1743 tokens, |log p| apart median 0.0004, 99 % 0.886, largest 3.305; first choice differs at 52; KL to row R, sum: BF16 27.12, packed 30.26 nats
+n011_M: 1743 tokens, |log p| apart median 0.0004, 99 % 0.490, largest 1.207; first choice differs at 41; KL to row R, sum: BF16 16.31, packed 15.67 nats
+n011_U1: 1743 tokens, |log p| apart median 0.0001, 99 % 0.190, largest 0.501; first choice differs at 14; KL to row R, sum: BF16 0.64, packed 0.59 nats
+n011_LC: 1743 tokens, |log p| apart median 0.0001, 99 % 0.199, largest 0.590; first choice differs at 12; KL to row R, sum: BF16 0.62, packed 0.60 nats
+n011_P0: 1743 tokens, |log p| apart median 0.0001, 99 % 0.206, largest 0.804; first choice differs at 9; KL to row R, sum: BF16 1.20, packed 1.30 nats
+n011_N2: 1743 tokens, |log p| apart median 0.0003, 99 % 0.340, largest 2.328; first choice differs at 28; KL to row R, sum: BF16 35.42, packed 34.51 nats
+n026_R: 1500 tokens, |log p| apart median 0.0004, 99 % 0.189, largest 0.424; first choice differs at 10; KL to row R, sum: BF16 0.00, packed 0.00 nats
+n026_A: 1500 tokens, |log p| apart median 0.0019, 99 % 0.726, largest 2.864; first choice differs at 41; KL to row R, sum: BF16 26.87, packed 28.60 nats
+n026_M: 1500 tokens, |log p| apart median 0.0021, 99 % 0.598, largest 1.578; first choice differs at 41; KL to row R, sum: BF16 18.13, packed 17.82 nats
+n026_U1: 1500 tokens, |log p| apart median 0.0005, 99 % 0.189, largest 0.307; first choice differs at 16; KL to row R, sum: BF16 0.61, packed 0.64 nats
+n026_LC: 1500 tokens, |log p| apart median 0.0005, 99 % 0.188, largest 0.416; first choice differs at 11; KL to row R, sum: BF16 0.73, packed 0.73 nats
+n026_P0: 1500 tokens, |log p| apart median 0.0004, 99 % 0.186, largest 0.749; first choice differs at 10; KL to row R, sum: BF16 1.30, packed 1.17 nats
+n026_N2: 1500 tokens, |log p| apart median 0.0014, 99 % 0.266, largest 0.713; first choice differs at 26; KL to row R, sum: BF16 27.01, packed 26.09 nats
+22701 steps: median 0.0004, 99 % 0.379; ledger, widths, tokens of every unit and head the same
+BF16    peak 12.36 GiB (before the slice 10.60), 17.7 steps/s with start-up (the packed run has all checks on)
+packed  peak 12.36 GiB (before the slice 9.88), 12.8 steps/s with start-up (the packed run has all checks on)
+smoke164p PASS
+s164p SMOKE FAIL
+part smoke164p rc 1
+EXIT 1 1798370947

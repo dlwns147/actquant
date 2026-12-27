@@ -25,7 +25,8 @@ def uwalk(T,p,end):
     if p in left: go(p)
     for n in range(p+1,end+1):
         if blk(n)>k: k+=1;assert k==blk(n) and n%128==0;go(n)
-        b=k*sum(UB4[w][i] for i,w in enumerate(u)) if n==p+1 or n%128==0 else b;o[n]=([u.count(v) for v in(4,3,2)],st+WIN+b,not gone,b,tuple(u))
+        if n==p+1 or n%128==0: b=k*sum(UB4[w][i] for i,w in enumerate(u));e=([u.count(v) for v in(4,3,2)],st+WIN+b,not gone,b,tuple(u))
+        o[n]=e
     assert not [n for n in left if n<=end],('entries at tokens that are no event',sorted(left));return o
 _w=M8.walk;M8.walk=lambda T,p,end:uwalk(T,p,end) if unit(T) else _w(T,p,end);walk=M8.walk
 END,CAP=1800,M8.CAP;ARM=('R','A','B','M','U1','LC','P0','N2')
