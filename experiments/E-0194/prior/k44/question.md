@@ -1,0 +1,2 @@
+Method: Lower KV cache and recurrent state of a hybrid model during generation under one fixed memory limit, with the state's forgetting rate per head chosen beforehand from how each head's forgetting changes the chance of ending the thinking (no benchmark answers), held at that same rate by constants at every state bit width, final state widths chosen by an integer program for least loss of old content under it, KV lowered first and the state once when full
+Goal it serves: find novel, theory-grounded methods that allocate the runtime memory

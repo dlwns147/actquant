@@ -1,0 +1,1 @@
+env PARTS=RTX6000ADA,RTXPro6000,L40S RUNSH=E-0194/code/run140.sh bash experiments/E-0198/code/jobq.sh e35bP 00:40:00 e35_d40bP

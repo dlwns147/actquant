@@ -1,0 +1,21 @@
+slurmstepd-n97: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n97: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA L40S (UUID: GPU-0937190b-b369-f690-db33-28f15985ea85)
+[j107] second arena: BF16, 26624 tokens a row, 20.3 GiB (true bytes are in the ledger)
+[br185] done {"wall": 1405.175981760025, "steps": 24575, "rows": 25, "MF": 25, "Tmax": 26624, "gpu": "NVIDIA L40S", "peak_gib": 36.43193292617798, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 1, "failed": null, "replays": 24574}, "hook": false}
+[j107] HKs: rows 25, largest ledger 135579488 B (budget 129640288 to 135620448; largest share 1.0000), first 2-bit block 17408 [17408, 18048], 2-bit blocks at the end 0 [0, 199] of 130 [64, 199]; codec 6456ad4932b9a834, cached tokens at the first lowering to 3, 2 bit: 13824 [13312, 13952], 17408 [17408, 18048], blocks at 4 / 3 / 2 bit at the end 36 [0, 102] / 0 [0, 139] / 0 [0, 199], relative squared error and slope of each lowering {('K', 3): (0.0141, 0.9969), ('V', 3): (0.03035, 0.9933), ('K', 2): (0.11658, 1.0), ('V', 2): (0.28883, 1.0)}
+[j107] check HK 3 -> 2 bit K: distance from kvarn.signed of the same values (slope one): 114 times, largest relative error 3.50e-02
+[j107] check HK 3 -> 2 bit V: distance from kvarn.signed of the same values (slope one): 114 times, largest relative error 5.02e-02
+[j107] check HK block to 2 bit K: stored = coded values, neighbours untouched: 114 times, largest relative error 3.62e-01, bit for bit 114
+[j107] check HK block to 2 bit V: stored = coded values, neighbours untouched: 114 times, largest relative error 5.80e-01, bit for bit 114
+[j107] check HK block to 3 bit K: stored = coded values, neighbours untouched: 134 times, largest relative error 1.25e-01, bit for bit 134
+[j107] check HK block to 3 bit V: stored = coded values, neighbours untouched: 134 times, largest relative error 1.76e-01, bit for bit 134
+[j107] check HK new block K at 3 bit: stored = drv3.fq of the exact block: 272 times, largest relative error 1.58e-01, bit for bit 272
+[j107] check HK new block K at 4 bit: stored = drv3.fq of the exact block: 1072 times, largest relative error 7.60e-02, bit for bit 1072
+[j107] check HK new block V at 3 bit: stored = drv3.fq of the exact block: 272 times, largest relative error 2.24e-01, bit for bit 272
+[j107] check HK new block V at 4 bit: stored = drv3.fq of the exact block: 1072 times, largest relative error 1.04e-01, bit for bit 1072
+[j107] signed 2-bit code ff3d8756cefc06fd; stored blocks read back 196 times; ALL CHECKS PASS
+bd40cK_03 ok
+bd40cK_03 ledger and widths equal the formula at every token, never over the limit PASS
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

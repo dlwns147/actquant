@@ -1,0 +1,31 @@
+--- p75.plan
++++ p76.plan
+@@ -1282,3 +1282,28 @@
+ JS 83.0, JK 87.0, K 81.5: JS - K +1.5 [-5.0, 8.0]; JK - K +5.5 [-0.5, 11.5]; JK - JS +4.0 [-0.5, 8.5]. JS leads by 11.5 [4.0, 19.0] at 7,365 tokens and by 1.5 at the limit: the state's gain is earlier answers, and K catches up part of it. read144_b1.txt.
+ FROZEN NOW, before seed 2 of any arm is graded, for the two-seed reading of N8: JS - K keeps the rule (PAYS above 0, DEAD if the upper end < +1.5, else OPEN), 95 %. JK - K is a second candidate, so it is read at 97.5 %, same words. If JK pays and JS does not, the arm carried on is JK (KV 4 > 3 first), the order 2611.38968 recommends for a static split: then the order is not claimed as new, only the held law and the late change of the state. N4 and N8 are not pooled for a verdict.
+ JR on N8 seed 1 now (smoke s145 first): JR - JK told with its interval; no verdict from one seed, forecast +0.5.
++
++### Partner p75, 12-27 08:03 (before seed 2 of N8), TAKEN
++(1) JK and JS stand alike until late (131 / 129 when JR's 4-bit writes would stop fitting, 174 / 166 at the limit), so their gap may be the KV history or the longer 8-bit state. Arm JI separates them: the state goes down at JS's deadline, KV widths are JK's at every token, freed bytes idle. JK - JI = worth of the longer precise state; JI - JS = worth of the KV history. Built and run if JK PAYS on two seeds or JK - JS is above 0. (2) JR changes the coding history too (merged 4 > 3 against direct 3 bit); only 92 of 200 texts reach its first other write: told with JR's number. (3) read144j.py reads JK - K at 97.5 % and seed 2 alone (candidate rule was written after seed 1).
++
++### Step 147, FRESH ITEMS for the N4 win, frozen 12-27 08:15 before any item is drawn
++Why: N4 holds items on file only, among them those HX1017 and its constants were picked on, and only 25 maths. F4 = 200 items no arm or plan of this project has ever run: 100 maths (MATH test, levels 3 to 5, not in any earlier list) and 100 new puzzles (gen_zebra194's make / render, grids mixed as N4's), whose uncompressed original ends at 2,048 to 4,096 tokens in both of two runs (same protocol as ref140, run to 6,144 tokens). Drawn by Random(147), never by right or wrong.
++Arms K, JS, JK, two seeds, L40S, limit and cap as N4. Reading: JS - K by 5,120, items resampled: CONFIRMED if the interval is above 0; NOT CONFIRMED if the upper end < +3; else OPEN. JK - K the same at 97.5 %. Maths and puzzles told apart, each with its interval: maths is OPEN on N4 (-2.0 [-9.1, 4.8]).
++Forecast: JS - K +4 (CONFIRMED 60 %), maths +1.
++
++### Step 146, MEASURED PEAK, frozen 12-27 08:24 before any run
++True packed tensors (peak146.py): every width reaches the ledger's bytes exactly on the CPU (the signs of the 2-bit code are redrawn from the key). Two texts, the ones with the least room at the conversion (N4 s2m304553, N8 p4z1940318), arms JS, JB (JS with both states held), JK, K, S, P, each forced to the limit length. The cap covers STORED bytes as requested; allocator rounding, working memory, the prompt pass and the convolution state (about 1.18 MB, equal in every arm, in no ledger) are told beside.
++HOLDS if in JS, JK and K the measured stored peak is at most the cap at every event, the conversion included, and equals the ledger. Else D1's 'equal memory' is not shown and the excess is told.
++
++### Step 147, AMENDED 12-27 08:3x, before any new length or arm is on file
++(1) Band by N4's own rule: both runs of the original end and their MEAN length is 2,048 to 4,096 (the frozen text asked each run to be in the band; that is a stricter class than N4 and would leave about 45 maths). (2) Maths: every MATH test problem of levels 3 to 5 was once run by E-0111's uncompressed-state length screen (4-bit weights), never by a compressed state or KV arm: accepted as fresh. (3) If fewer than 100 maths qualify, all there are are taken, with 100 puzzles, not filled up; maths and puzzles are told apart and the primary is all items. Checks of no overlap: panel147/ (ids, text, solutions, 277,743 stored prompts); the 746 items were not checked as a named list.
++
++### Step 144 N8, TWO SEEDS READ 12-27 08:36, frozen: BOTH JOINT ARMS PAY
++K 78.2 (81.5 / 75.0), JS 83.5 (83.0 / 84.0), JK 88.0 (87.0 / 89.0). JS - K +5.2 [0.8, 9.8]; JK - K +9.8 [5.2, 14.8] (97.5 %); JK - JS +4.5 [1.2, 7.8]. read144j.txt, read144_b.txt. K's second seed is a low draw (H on other cards 75.5 / 82.5, mean 79.0: the same level as K's mean). On N8 maths pays too (JK - K +10.4 [3.3, 17.8]). 2 to 3 points of the gain are not ending alone: texts both ended are right alike (297 / 294 of 308).
++Carried on: JK (KV 4 > 3 first, state held at 8 bit until no 4-bit KV is left, then 3 > 2). Its ORDER is what 2611.38968 recommends for a static split (state last): no claim on the order. Ours: the held forgetting law, which makes the 8-bit stage worth anything (without it -9.5 on N4, arm U), and the change of the running state inside one text.
++Still not the goal: measured peak (146, smoke running), fresh items (147), N16, second model, 2611.38968's static cell with error feedback.
++Next: JI (p75) is due: JK - JS is above 0. N16 seed 1 of JK, JS, K (L40S): the class where most of the text lives after the conversion; frozen: JK - K PAYS / DEAD (< +1.5) / OPEN at 95 %; forecast +4, PAYS 35 %. kv's H on N16 62.5, KV 4 bit throughout 62.0.
++
++### Steps 144 N16 and 148 (arm JI), rules frozen 12-27 08:56 before any output
++N16, seed 1 (JK, JS, K, all L40S, limit 24,576): JK - K, 95 %: PAYS above 0, DEAD if the upper end < +1.5, else OPEN; JS - K told. Median written tokens: JS converts at 12,137, JK at 15,977, first 2-bit block 17,129. Forecast as written at 08:36.
++JI (state down at JS's token, KV widths of JK), N8, two seeds, 95 %: LONGER STATE EARNS IT if JK - JI is above 0; KV HISTORY EARNS IT if JI - JS is above 0; both may hold; else OPEN. JI and JK differ in state bits for about 1,900 tokens only, so a small number does not say that a long 8-bit state is worthless. Forecast: JK - JI +2.5, JI - JS +2.

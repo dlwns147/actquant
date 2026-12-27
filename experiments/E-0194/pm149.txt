@@ -1,0 +1,4 @@
+200 items 400 texts
+K - P right +6.2 [1.5, 11.2] math +8.2 [1.2, 14.7] zebra +4.6 [-2.4, 11.8] both ended 268 [257.0, 255.0] tokens [7332, 7558]
+JS - P right +11.5 [7.0, 16.2] math +13.2 [5.6, 20.3] zebra +10.1 [4.6, 16.2] both ended 280 [271.0, 266.0] tokens [6707, 7672]
+JK - P right +16.0 [11.5, 20.8] math +18.7 [11.4, 25.9] zebra +13.8 [8.2, 19.5] both ended 288 [279.0, 275.0] tokens [6720, 7681]

@@ -3035,3 +3035,54 @@
 - 2026-12-27 08:36 result r1845: step 144 N8 TWO SEEDS (200 items the original ends at 6K-10K, natural, right by 12,288, equal cap by ledger, all L40S), frozen: JS 83.5 vs KV only K 78.2 +5.2 [0.8, 9.8] PAYS; JK 88.0 vs K +9.8 [5.2, 14.8] at 97.5 % PAYS (seed 2 alone +14.0 [8.0, 20.5]); JK - JS +4.5 [1.2, 7.8]. JK - K maths +10.4 [3.3, 17.8], puzzles +9.2 [4.9, 13.9]. Beside: KV 4 bit throughout with the 4.4-bit state, over the cap, 83.2 (kv)
 - 2026-12-27 08:37 run E-0194-r1865 started (1 GPU x 0.5 h, code taken when it starts): step 146 smoke again, all layers coded together
 - 2026-12-27 08:37 Smoke s146 (r1854) stopped by me after two arms: sizes right (stored peak requested = ledger, 23,054,176 B; every width exact), 2-bit signed values differ from the accuracy run's in the last digits when one layer is coded at a time (largest .34 in one block): sent again with all 8 layers coded together (run146u.sh). 3 and 4 bit bit for bit, conversion within limits.
+- 2026-12-27 08:50 run E-0194-r1866 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm K parts 00 01
+- 2026-12-27 08:50 run E-0194-r1867 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm K parts 02 03
+- 2026-12-27 08:50 run E-0194-r1868 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm JK parts 00 01
+- 2026-12-27 08:50 run E-0194-r1869 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm JK parts 02 03
+- 2026-12-27 08:50 run E-0194-r1870 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm JS parts 00 01
+- 2026-12-27 08:50 run E-0194-r1871 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm JS parts 02 03
+- 2026-12-27 08:50 run E-0194-r1872 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm K parts 04 05
+- 2026-12-27 08:50 run E-0194-r1873 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm K parts 06 07
+- 2026-12-27 08:50 run E-0194-r1874 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm JK parts 04 05
+- 2026-12-27 08:50 run E-0194-r1875 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm JK parts 06 07
+- 2026-12-27 08:50 run E-0194-r1876 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm JS parts 04 05
+- 2026-12-27 08:50 run E-0194-r1877 started (1 GPU x 0.5 h, code taken when it starts): step 147 fresh items, arm JS parts 06 07
+- 2026-12-27 08:50 Step 147: 116 maths and 326 puzzles qualify; F4.json = 100 + 100 by Random(147); K, JS, JK two seeds r1866 to r1877 on gs14 cards 0 to 3. Graded once, all complete.
+- 2026-12-27 08:52 run E-0194-r1878 started (1 GPU x 0.2 h, code taken when it starts): step 145 N8 arm JR, end rule
+- 2026-12-27 09:00 run E-0194-r1879 started (1 GPU x 0.4 h, code taken when it starts): step 148 smoke, arm JI
+- 2026-12-27 09:00 run E-0194-r1880 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JK part 00 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1881 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JK part 01 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1882 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JK part 02 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1883 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JK part 03 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1884 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JK part 04 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1885 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JK part 05 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1886 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JK part 06 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1887 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JK part 07 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1888 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JS part 00 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1889 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JS part 01 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1890 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JS part 02 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1891 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JS part 03 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1892 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JS part 04 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1893 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JS part 05 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1894 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JS part 06 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 run E-0194-r1895 started (1 GPU x 0.5 h, code 9bf33b6205e66f76): step 144 N16 seed 1 arm JS part 07 [gs14: 0 of 4 GPUs free, 1 needed; 10 of ours wait there]
+- 2026-12-27 09:00 N16 seed 1 of JK and JS sent to Slurm L40S (r1880 to r1895), rule frozen; arm JI built, smoke r1879 in line on gs14; JI's rule frozen. K on N16 (kv) runs on L40S.
+- 2026-12-27 09:04 Partner p76 read whole, four points taken (plan.md): 146 needs a replay without the decoded-KV cache before 'measured peak' is said; held-law evidence corrected to S8L against FH (112 : 47 right by 5,760 cached tokens).
+- 12-27 09:10 Consult c127 read after my own answer (process/consults/c127/claude.md). Same core; taken: step 149 (JKA, the recipe without HX1017), frozen in plan.md. Its objection (peak not measured; 36 of 39 extra N8 answers are texts one side ended) is on record already, step 146.
+- 12-27 09:10 TOLD by kv: N8 K - PM-KVQ +6.2 [1.5, 11.2], two seeds. Joint arms against PM-KVQ on the same texts (code/pm149.py, pm149.txt): JS +11.5 [7.0, 16.2], JK +16.0 [11.5, 20.8]; both ended 279 / 275 right of 288. r1867, r1868 (step 147 parts) rc 0: graded only when all 12 are in.
+- 2026-12-27 09:13 decision on prior k44 (Codex GO, Claude STOP): Go on for the loss that remains: nobody has measured whether lowering the running state inside a text, under one law held at both widths, buys answers over the same final plan with KV lowering alone. Claude's STOP is taken as limits: no claim on the parts (integer widths, KV first, decay held by a constant, forgetting ends thinking sooner). Added control KA (same law and last widths, KV only) so that forgetting gets no credit for memory use, and a stack of published parts as the owed rival (step 150).
+- 12-27 09:13 Prior k44 read whole, decided GO with control KA added to step 149 (plan.md).
+- 12-27 09:15 STEP 145 READ (read145.txt; r1878 rc 0): JR - JK -1.5 [-4.2, 1.2], JR - JS +3.0 [0.0, 6.0], JR - K +8.2 [4.2, 12.5]; forecast was +0.5. JR DROPPED: the KV widths after the conversion do not matter here. Post hoc: at JK's conversion 197 / 147 right of 400, at the limit 352 / 313, so the lead (50 texts) is made in the 8-bit phase and shrinks to 39 after it. Step 148 (JI) asks whether the longer 8-bit phase or KV history makes JK - JS.
+- 2026-12-27 09:15 result r1878: step 145 N8 two seeds: JR (4-bit KV writes again after the state is lowered) 86.5 vs JK 88.0: -1.5 [-4.2, 1.2]; vs KV only +8.2 [4.2, 12.5]; dropped
+- 2026-12-27 09:38 run E-0194-r1896 started (1 GPU x 0.5 h, code taken when it starts): step 144 N16 seed 1 arm JS part 06 (moved from the Slurm queue to a free gs14 card)
+- 2026-12-27 09:38 run E-0194-r1897 started (1 GPU x 0.5 h, code taken when it starts): step 144 N16 seed 1 arm JS part 07 (moved from the Slurm queue to a free gs14 card)
+- 12-27 09:39 TOLD by kv: K on N16 seed 1 (L40S) 59.0, ended 77.0 (maths 40.0, puzzles 78.0); the rival of step 144 N16. r1894, r1895 = my scancel of two pending parts, resent on gs14 as r1896, r1897.
+- 2026-12-27 09:45 run E-0194-r1898 started (1 GPU x 0.5 h, code taken when it starts): step 148 N8 arm JI part 00
+- 2026-12-27 09:45 run E-0194-r1899 started (1 GPU x 0.5 h, code taken when it starts): step 148 N8 arm JI part 01
+- 2026-12-27 09:45 run E-0194-r1900 started (1 GPU x 0.5 h, code taken when it starts): step 148 N8 arm JI part 02
+- 2026-12-27 09:45 run E-0194-r1901 started (1 GPU x 0.5 h, code taken when it starts): step 148 N8 arm JI part 03
+- 2026-12-27 09:45 run E-0194-r1902 started (1 GPU x 0.5 h, code cb3055e03ebbb0b2): step 148 N8 arm JI part 04 [gs14: 1 of 4 GPUs free (3), 1 needed; 5 of ours wait there]
+- 2026-12-27 09:45 run E-0194-r1903 started (1 GPU x 0.5 h, code cb3055e03ebbb0b2): step 148 N8 arm JI part 05 [gs14: 1 of 4 GPUs free (3), 1 needed; 5 of ours wait there]
+- 2026-12-27 09:45 run E-0194-r1904 started (1 GPU x 0.5 h, code cb3055e03ebbb0b2): step 148 N8 arm JI part 06 [gs14: 1 of 4 GPUs free (3), 1 needed; 5 of ours wait there]
+- 2026-12-27 09:45 run E-0194-r1905 started (1 GPU x 0.5 h, code cb3055e03ebbb0b2): step 148 N8 arm JI part 07 [gs14: 1 of 4 GPUs free (3), 1 needed; 5 of ours wait there]
+- 12-27 09:45 r1879 (step 148 smoke) all checks PASS; JI parts 00-03 sent to gs14, 04-07 to Slurm L40S; rule frozen in plan.md.

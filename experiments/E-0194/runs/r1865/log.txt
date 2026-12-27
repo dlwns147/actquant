@@ -8,3 +8,125 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[p146] state converted at 256 tokens, layer by layer; relative squared error median 0.07786 max 69679.87500
+[br185] done {"wall": 442.28066778182983, "steps": 1199, "rows": 1, "MF": 1, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 9.84982442855835, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 0, "failed": null, "replays": 0}, "hook": false}
+[p146] conversion: heads within sw194's limits of the re-encode error: 768 of 768
+[p146] first step after the conversion: the kernel reads the converted codes as torch does (last layer), values: 524288 of 524288
+[p146] lowered to 2 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 32 of 32
+[p146] lowered to 2 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 32 of 32
+[p146] lowered to 3 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] lowered to 3 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] new block at 3 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] new block at 3 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] new block at 4 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] new block at 4 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] read a block at a time = dense softmax within 1e-3: 112 of 112
+[p146] HjS: limit 23086848; most stored 23056896 B allocated, 23054176 requested, ledger 23054176 at 1280 tokens; fixed beside it 189970432 {'step scratches (logical state, its copy, matrix before the write)': 2097152, 'GDN convolution state': 1572864, 'statistics': 46080, 'rest': 186254336}; most working memory 93790720 B in 'state layer to the end plan' at 256; prompt {'before': 23009280, 'forward': 357398528, 'dense_kv': 7110656, 'tokens': 217, 'with_join': 383836160}
+[p146] 16 bit: {'ledger': 4194304, 'tensors': 4194304, 'allocated': 4194304}
+[p146] 8 bit min / max: {'ledger': 2162688, 'tensors': 2162688, 'allocated': 2162688}
+[p146] 4 bit min / max: {'ledger': 1114112, 'tensors': 1114112, 'allocated': 1114112}
+[p146] 3 bit min / max: {'ledger': 851968, 'tensors': 851968, 'allocated': 851968}
+[p146] 2 bit min / max: {'ledger': 589824, 'tensors': 589824, 'allocated': 589824}
+[p146] 2 bit signed: {'ledger': 598016, 'tensors': 598016, 'allocated': 598016}
+[p146] ALL CHECKS PASS
+s146JS ledger, widths and conversion = the formula at all 11 measured points PASS
+[p146] state converted at 256 tokens, both stores held; relative squared error median 0.07786 max 69679.87500
+[br185] done {"wall": 102.94014596939087, "steps": 1199, "rows": 1, "MF": 1, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 9.84982442855835, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 0, "failed": null, "replays": 0}, "hook": false}
+[p146] conversion: heads within sw194's limits of the re-encode error: 768 of 768
+[p146] first step after the conversion: the kernel reads the converted codes as torch does (last layer), values: 524288 of 524288
+[p146] lowered to 2 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 32 of 32
+[p146] lowered to 2 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 32 of 32
+[p146] lowered to 3 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] lowered to 3 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] new block at 3 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] new block at 3 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] new block at 4 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] new block at 4 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] read a block at a time = dense softmax within 1e-3: 112 of 112
+[p146] HjS both: limit 23086848; most stored 23056896 B allocated, 23054176 requested, ledger 23054176 at 1280 tokens; fixed beside it 189970432 {'step scratches (logical state, its copy, matrix before the write)': 2097152, 'GDN convolution state': 1572864, 'statistics': 46080, 'rest': 186254336}; most working memory 86192640 B in 'state layer to the end plan' at 256; prompt {'before': 23009280, 'forward': 357398528, 'dense_kv': 7110656, 'tokens': 217, 'with_join': 383836160}
+[p146] 16 bit: {'ledger': 4194304, 'tensors': 4194304, 'allocated': 4194304}
+[p146] 8 bit min / max: {'ledger': 2162688, 'tensors': 2162688, 'allocated': 2162688}
+[p146] 4 bit min / max: {'ledger': 1114112, 'tensors': 1114112, 'allocated': 1114112}
+[p146] 3 bit min / max: {'ledger': 851968, 'tensors': 851968, 'allocated': 851968}
+[p146] 2 bit min / max: {'ledger': 589824, 'tensors': 589824, 'allocated': 589824}
+[p146] 2 bit signed: {'ledger': 598016, 'tensors': 598016, 'allocated': 598016}
+[p146] ALL CHECKS PASS
+s146JB ledger, widths and conversion = the formula at all 11 measured points PASS
+[p146] state converted at 640 tokens, layer by layer; relative squared error median 0.08943 max 68673.96094
+[br185] done {"wall": 92.46213269233704, "steps": 1199, "rows": 1, "MF": 1, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 9.850770473480225, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U8.pt", "graph": {"captured": 0, "failed": null, "replays": 0}, "hook": false}
+[p146] conversion: heads within sw194's limits of the re-encode error: 768 of 768
+[p146] first step after the conversion: the kernel reads the converted codes as torch does (last layer), values: 524288 of 524288
+[p146] lowered to 3 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] lowered to 3 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] new block at 3 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] new block at 3 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] new block at 4 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] new block at 4 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] read a block at a time = dense softmax within 1e-3: 112 of 112
+[p146] HjK: limit 25543752; most stored 25543168 B allocated, 25542752 requested, ledger 25542752 at 512 tokens; fixed beside it 189970432 {'step scratches (logical state, its copy, matrix before the write)': 2097152, 'GDN convolution state': 1572864, 'statistics': 46080, 'rest': 186254336}; most working memory 93790720 B in 'state layer to the end plan' at 640; prompt {'before': 23009280, 'forward': 357398528, 'dense_kv': 7110656, 'tokens': 217, 'with_join': 383836160}
+[p146] 16 bit: {'ledger': 4194304, 'tensors': 4194304, 'allocated': 4194304}
+[p146] 8 bit min / max: {'ledger': 2162688, 'tensors': 2162688, 'allocated': 2162688}
+[p146] 4 bit min / max: {'ledger': 1114112, 'tensors': 1114112, 'allocated': 1114112}
+[p146] 3 bit min / max: {'ledger': 851968, 'tensors': 851968, 'allocated': 851968}
+[p146] 2 bit min / max: {'ledger': 589824, 'tensors': 589824, 'allocated': 589824}
+[p146] 2 bit signed: {'ledger': 598016, 'tensors': 598016, 'allocated': 598016}
+[p146] ALL CHECKS PASS
+s146JK ledger, widths and conversion = the formula at all 11 measured points PASS
+[br185] done {"wall": 364.23603415489197, "steps": 499, "rows": 1, "MF": 1, "Tmax": 1024, "gpu": "NVIDIA L40S", "peak_gib": 9.736208438873291, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 0, "failed": null, "replays": 0}, "hook": false}
+[p146] lowered to 2 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 24 of 24
+[p146] lowered to 2 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 24 of 24
+[p146] lowered to 3 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] lowered to 3 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] new block at 2 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 8 of 8
+[p146] new block at 2 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 8 of 8
+[p146] new block at 3 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 8 of 8
+[p146] new block at 3 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 8 of 8
+[p146] new block at 4 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] new block at 4 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] read a block at a time = dense softmax within 1e-3: 56 of 56
+[p146] HKs: limit 17779528; most stored 17781248 B allocated, 17778528 requested, ledger 17778528 at 640 tokens; fixed beside it 82224640 {'step scratches (logical state, its copy, matrix before the write)': 2097152, 'GDN convolution state': 1572864, 'statistics': 46080, 'rest': 78508544}; most working memory 38650880 B in 'new block' at 640; prompt {'before': 15411200, 'forward': 349800448, 'dense_kv': 7110656, 'tokens': 217, 'with_join': 349800448}
+[p146] 16 bit: {'ledger': 4194304, 'tensors': 4194304, 'allocated': 4194304}
+[p146] 8 bit min / max: {'ledger': 2162688, 'tensors': 2162688, 'allocated': 2162688}
+[p146] 4 bit min / max: {'ledger': 1114112, 'tensors': 1114112, 'allocated': 1114112}
+[p146] 3 bit min / max: {'ledger': 851968, 'tensors': 851968, 'allocated': 851968}
+[p146] 2 bit min / max: {'ledger': 589824, 'tensors': 589824, 'allocated': 589824}
+[p146] 2 bit signed: {'ledger': 598016, 'tensors': 598016, 'allocated': 598016}
+[p146] ALL CHECKS PASS
+s146K ledger, widths and conversion = the formula at all 5 measured points PASS
+[br185] done {"wall": 41.24409770965576, "steps": 499, "rows": 1, "MF": 1, "Tmax": 1024, "gpu": "NVIDIA L40S", "peak_gib": 9.736208438873291, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 0, "failed": null, "replays": 0}, "hook": false}
+[p146] new block at 2 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 32 of 32
+[p146] new block at 2 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 32 of 32
+[p146] read a block at a time = dense softmax within 1e-3: 56 of 56
+[p146] SPs: limit 1099511627776; most stored 17781248 B allocated, 17778528 requested, ledger 17778528 at 640 tokens; fixed beside it 82224640 {'step scratches (logical state, its copy, matrix before the write)': 2097152, 'GDN convolution state': 1572864, 'statistics': 46080, 'rest': 78508544}; most working memory 19302912 B in 'new block' at 256; prompt {'before': 15411200, 'forward': 349800448, 'dense_kv': 7110656, 'tokens': 217, 'with_join': 349800448}
+[p146] 16 bit: {'ledger': 4194304, 'tensors': 4194304, 'allocated': 4194304}
+[p146] 8 bit min / max: {'ledger': 2162688, 'tensors': 2162688, 'allocated': 2162688}
+[p146] 4 bit min / max: {'ledger': 1114112, 'tensors': 1114112, 'allocated': 1114112}
+[p146] 3 bit min / max: {'ledger': 851968, 'tensors': 851968, 'allocated': 851968}
+[p146] 2 bit min / max: {'ledger': 589824, 'tensors': 589824, 'allocated': 589824}
+[p146] 2 bit signed: {'ledger': 598016, 'tensors': 598016, 'allocated': 598016}
+[p146] ALL CHECKS PASS
+s146S ledger, widths and conversion = the formula at all 5 measured points PASS
+[br185] done {"wall": 124.31441760063171, "steps": 1499, "rows": 1, "MF": 1, "Tmax": 2048, "gpu": "NVIDIA L40S", "peak_gib": 9.751955032348633, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0183/plans/HX1017.pt", "graph": {"captured": 0, "failed": null, "replays": 0}, "hook": false}
+[p146] PM-KVQ halved to 2 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] PM-KVQ halved to 2 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 64 of 64
+[p146] PM-KVQ halved to 4 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 32 of 32
+[p146] PM-KVQ halved to 4 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 32 of 32
+[p146] PM-KVQ halved to 8 bit, K: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] PM-KVQ halved to 8 bit, V: packed tensor decodes to the accuracy run's value, bit for bit: 16 of 16
+[p146] PM-KVQ new block, K: packed tensor decodes to the accuracy run's value, bit for bit: 96 of 96
+[p146] PM-KVQ new block, V: packed tensor decodes to the accuracy run's value, bit for bit: 96 of 96
+[p146] read a block at a time = dense softmax within 1e-3: 120 of 120
+[p146] PMK: limit 24856416; most stored 24334848 B allocated, 24332128 requested, ledger 24332128 at 1152 tokens; fixed beside it 82224640 {'step scratches (logical state, its copy, matrix before the write)': 2097152, 'GDN convolution state': 1572864, 'statistics': 46080, 'rest': 78508544}; most working memory 21928960 B in 'step' at 1716; prompt {'before': 15411200, 'forward': 349800448, 'dense_kv': 7110656, 'tokens': 217, 'with_join': 349800448}
+[p146] 16 bit: {'ledger': 4194304, 'tensors': 4194304, 'allocated': 4194304}
+[p146] 8 bit min / max: {'ledger': 2162688, 'tensors': 2162688, 'allocated': 2162688}
+[p146] 4 bit min / max: {'ledger': 1114112, 'tensors': 1114112, 'allocated': 1114112}
+[p146] 3 bit min / max: {'ledger': 851968, 'tensors': 851968, 'allocated': 851968}
+[p146] 2 bit min / max: {'ledger': 589824, 'tensors': 589824, 'allocated': 589824}
+[p146] 2 bit signed: {'ledger': 598016, 'tensors': 598016, 'allocated': 598016}
+[p146] ALL CHECKS PASS
+s146P ledger, widths and conversion = the formula at all 13 measured points PASS
+s146 SMOKE PASS
+tar: E-0191/logs/s146.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s146 rc 0
+EXIT 0 1798330005

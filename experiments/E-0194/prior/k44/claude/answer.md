@@ -1,0 +1,21 @@
+```
+VERDICT: STOP
+Every memory-allocation step is already published: decay-weighted per-head state widths, holding decay steady at low state widths with a per-head scale, joint KV/state budgets with KV lowered first, and decay edits that end thinking sooner. What is left is the per-head decay choice. That changes the model's behaviour; it does not allocate memory, and it has to beat a gap of 1.3 points: GGA@44+PW-S8 scores 78.63% against FP32 79.95% on Qwen3.5-9B (arXiv:2610.39931 §5.2).
+
+Closest works (full HTML opened unless marked):
+- arXiv:2611.40077 (2026-11), Forget Faster, Think Shorter. §3: "For every recurrent head in every recurrent layer we set" one κ. With κ=2, thinking is 12–19% shorter on MATH-500, and 2B MATH-Dev rises 66.5→76.0 (in-sample). The paper quantizes nothing ("we keep the state in float32"). Shared: decay rate → thinking length. Differs at the per-head choice from end-of-thinking probability, which §5 lists only as future work ("edits restricted to some layers").
+- arXiv:2612.29580 (2026-12), Cannot Forget, Cannot Stop. §4.3: "On Gated DeltaNet, lost decay drives the damage." Keeping the slowest 10% of heads in fp32 removes most of the extra budget hits. In §3.3 an fp32 scale absorbs decay at each step. §5 cites Li et al. 2026 keeping "per-head decay in a single fp32 scalar between merges of a 4-bit state". Shared: decay held by per-head constants, including at 4 bits. Differs at the decay target, which stays the native one.
+- arXiv:2610.39931 (2026-10), GGA+PW. Per-head widths {2,4,6,8} are chosen "by global dynamic programming" under an integer-sum budget, with forgetting carried in the adjoint (§4.2). Shared: integer allocation of state widths. Differs in its objective (gradient-weighted loss, not loss of old content) and has no KV.
+- arXiv:2611.38968 (2026-11), Joint KV/state quantization. §8: "bits should be removed from the KV cache first and the state should keep its bits"; §1: "The two memories can be allocated almost independently." Shared: KV first under one cap. Differs in using uniform widths and no schedule during decoding.
+- arXiv:2609.30950 (2026-09), Gramian. §2–3: per-head widths from decay-based observability Gramian weights. Shared: retention-weighted integer widths. Differs: no generation endpoint, no KV.
+- Seen only in a listing: QBitDelta (Research Square rs-12098009: "scalar decay alone reproduces >96% of bit choices"). Abstract only: DAMP (arXiv:2608.27513).
+
+Ids from the files:
+2611.40077 part (head choice) | 2612.29580 part (decay target) | 2611.12127 part (16-bit only) | 2608.27513 part (FP16/INT8, no KV) | 2609.30950 part (objective) | 2611.38968 part (uniform widths) | 2610.15139 / NeurIPS2026-LCFM-173810 different (scale feedback) | 2609.39185 different | 2610.15709 part (lost updates, no allocation) | 2611.01864 different | 2608.30386 part (static decay horizon) | 2609.04098 different | github:Jeevash23 part (imposed decay, no quantization) | 2611.37751 part (</think>-aware knapsack, weights) | 2612.12635 different | 2611.35589 / 2607.00908 part (knapsack/ILP over weights) | 2611.07552 / 2612.28739 part (state rank, not width) | 2609.02029 / 2610.19605 / 2505.18610 different (KV only) | 2612.07603 different | 2606.15007 / 2604.12374 different (SR at 16 bits)
+
+Is the need real: yes. vLLM stores state in bf16 by default, and that already costs up to 9.2 points (2612.29580). SGLang fixes or elastically splits its Mamba and KV pools by heuristic. Today people keep the state in fp32 or use GGA+PW, and quantize KV.
+
+Strongest baseline a plan must beat: GGA+PW-S8 state widths with the decay-absorbing scale, KV lowered first per 2611.38968, plus uniform κ=2. Unmeasured: per-head vs uniform κ on top of that stack at 4B.
+```
+
+Sources: [2611.40077](https://arxiv.org/html/2611.40077v1), [2612.29580](https://arxiv.org/html/2612.29580v1), [2610.39931](https://arxiv.org/html/2610.39931v1), [2611.38968](https://arxiv.org/html/2611.38968v1), [2609.30950](https://arxiv.org/html/2609.30950v1), [2608.27513](https://arxiv.org/abs/2608.27513), [QBitDelta](https://www.researchsquare.com/article/rs-12098009/v1), [PyTorch/SGLang blog](https://pytorch.org/blog/hybrid-models-meet-sglang-more-than-full-attention/)

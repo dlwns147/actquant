@@ -1,0 +1,9 @@
+K seeds 81.5 75.0 mean 78.2 ended 82.0 tokens 8390
+P seeds 74.0 70.0 mean 72.0 ended 75.8 tokens 8846
+FROZEN K - P: BETTER +6.2 [1.5, 11.2] | ended +6.2 [1.5, 11.0] | seed 2 alone +5.0 [-1.5, 11.5] | math +8.2 [1.6, 14.8] | zebra +4.6 [-2.4, 11.8]
+right by 4096 K 6.8 P 4.2
+right by 6144 K 22.2 P 19.0
+right by 8192 K 47.8 P 41.5
+right by 10240 K 66.5 P 58.5
+right by 12288 K 78.2 P 72.0
+both ended 268 right 257.0 255.0
