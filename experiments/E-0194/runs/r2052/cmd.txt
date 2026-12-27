@@ -1,0 +1,1 @@
+env PART=L40S,RTX6000ADA,RTXPro6000 EXCL=n95 bash experiments/E-0194/code/sjobcmd194.sh q9ref_2 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/q9_ref.sh 2'

@@ -1,0 +1,1 @@
+env PART=L40S,RTX6000ADA,RTXPro6000 EXCL=n95 bash experiments/E-0194/code/q9_sjob.sh q9calib 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/q9_calib.sh'

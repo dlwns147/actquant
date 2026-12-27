@@ -1,0 +1,9 @@
+JK all 400 right 88.0 ended 91.0 mean tokens 7517 by seed [87.0, 89.0]
+JK math 182 right 83.0 ended 87.9 mean tokens 7361 by seed [82.4, 83.5]
+JK zebra 218 right 92.2 ended 93.6 mean tokens 7647 by seed [90.8, 93.6]
+JL all 400 right 89.0 ended 92.0 mean tokens 7485 by seed [88.5, 89.5]
+JL math 182 right 83.5 ended 89.0 mean tokens 7368 by seed [82.4, 84.6]
+JL zebra 218 right 93.6 ended 94.5 mean tokens 7583 by seed [93.6, 93.6]
+JL - JK right +1.0 [-1.8, 3.8] | ended +1.0 [-1.8, 3.8] | math +0.5 [-3.9, 5.1] | zebra +1.4 [-1.7, 4.4]
+both ended 352 right JL / JK [342.0, 341.0] tokens [6891, 6924] | only JL ended 16 only JK 12
+FROZEN: OPEN, JK stays

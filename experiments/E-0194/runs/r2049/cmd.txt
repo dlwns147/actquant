@@ -1,0 +1,1 @@
+env PART=RTXPro6000 bash experiments/E-0194/code/q9_sjob.sh q9export 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/q9_export.sh'

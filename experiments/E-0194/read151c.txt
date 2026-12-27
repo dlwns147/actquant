@@ -1,0 +1,7 @@
+K all 200 right 76.0 ended 80.0 mean tokens 16011 by seed [75.0, 77.0]
+K zebra 200 right 76.0 ended 80.0 mean tokens 16011 by seed [75.0, 77.0]
+JK all 200 right 86.5 ended 92.0 mean tokens 13270 by seed [85.0, 88.0]
+JK zebra 200 right 86.5 ended 92.0 mean tokens 13270 by seed [85.0, 88.0]
+JK - K right +10.5 [3.5, 18.0] | ended +12.0 [5.0, 19.0] | zebra +10.5 [3.5, 18.0]
+both ended 146 right JK / K [139.0, 138.0] tokens [11791, 13794] | only JK ended 38 only K 14
+FROZEN: CONFIRMED

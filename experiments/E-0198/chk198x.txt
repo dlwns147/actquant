@@ -1,0 +1,6 @@
+X_a_0 rows 36 forced part differs 0 tokens 559546 wrong widths 0
+X_a_1 rows 36 forced part differs 0 tokens 572449 wrong widths 0
+X_a_2 rows 34 forced part differs 0 tokens 539218 wrong widths 0
+X_a_3 rows 34 forced part differs 0 tokens 518945 wrong widths 0
+X_b_0 rows 26 forced part differs 0 tokens 403158 wrong widths 0
+X_b_1 rows 24 forced part differs 0 tokens 377593 wrong widths 0
