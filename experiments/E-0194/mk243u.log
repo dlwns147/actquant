@@ -1,0 +1,27 @@
+own solver = sched179 for X: True 2693 2693 True
+N4 0.5 X reach 4607 first cut 1024 median state step 2048 end {2: 433, 3: 301, 4: 27, 6: 6, 8: 1} KV 2.00
+N4 0.5 H reach 4607 first cut 1024 median state step 2048 end {2: 402, 3: 339, 4: 25, 6: 2, 8: 0} KV 2.00
+N4 0.55 X reach 5120 first cut 1408 median state step 2560 end {2: 396, 3: 307, 4: 46, 6: 17, 8: 2} KV 2.00
+N4 0.55 H reach 5120 first cut 1408 median state step 2560 end {2: 358, 3: 337, 4: 68, 6: 5, 8: 0} KV 2.00
+N4 0.6 X reach 5120 first cut 1664 median state step 2176 end {2: 243, 3: 154, 4: 129, 6: 152, 8: 90} KV 2.08
+N4 0.6 H reach 5120 first cut 1664 median state step 2560 end {2: 263, 3: 250, 4: 191, 6: 60, 8: 4} KV 2.19
+N4 0.65 X reach 5120 first cut 2048 median state step 2560 end {2: 213, 3: 145, 4: 110, 6: 149, 8: 151} KV 2.27
+N4 0.65 H reach 5120 first cut 2048 median state step 2688 end {2: 227, 3: 231, 4: 198, 6: 107, 8: 5} KV 2.41
+N8 0.45 X reach 10111 first cut 3840 median state step 8064 end {2: 664, 3: 104, 4: 0, 6: 0, 8: 0} KV 2.00
+N8 0.45 H reach 10111 first cut 3840 median state step 8192 end {2: 664, 3: 104, 4: 0, 6: 0, 8: 0} KV 2.00
+N8 0.5 X reach 11391 first cut 4608 median state step 8320 end {2: 455, 3: 291, 4: 17, 6: 5, 8: 0} KV 2.00
+N8 0.5 H reach 11391 first cut 4608 median state step 8320 end {2: 431, 3: 322, 4: 14, 6: 1, 8: 0} KV 2.00
+N8 0.55 X reach 12288 first cut 5248 median state step 6912 end {2: 275, 3: 220, 4: 120, 6: 114, 8: 39} KV 2.00
+N8 0.55 H reach 12288 first cut 5248 median state step 7296 end {2: 254, 3: 249, 4: 183, 6: 78, 8: 4} KV 2.02
+N8 0.6 X reach 12288 first cut 6016 median state step 6528 end {2: 191, 3: 124, 4: 98, 6: 153, 8: 202} KV 2.16
+N8 0.6 H reach 12288 first cut 6016 median state step 7424 end {2: 211, 3: 197, 4: 177, 6: 172, 8: 11} KV 2.22
+N8 0.65 X reach 12288 first cut 6784 median state step 7168 end {2: 179, 3: 108, 4: 93, 6: 147, 8: 241} KV 2.36
+N8 0.65 H reach 12288 first cut 6784 median state step 7424 end {2: 181, 3: 166, 4: 148, 6: 222, 8: 51} KV 2.42
+u1 95 [11976, 11347, 9392, 8114, 6811]
+u2 95 [11913, 10493, 9076, 8054, 6656]
+u3 95 [11649, 10431, 8884, 7888, 6593]
+u4 95 [11512, 10371, 8814, 7825, 6410]
+u5 95 [11484, 10096, 8747, 7823, 6000]
+u6 95 [11446, 9797, 8702, 7506, 5840]
+u7 95 [11428, 9560, 8318, 7487, 5745]
+u8 95 [11374, 9480, 8317, 7260, 5634]

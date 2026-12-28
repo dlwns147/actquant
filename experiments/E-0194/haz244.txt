@@ -1,0 +1,32 @@
+## math 88 replayed; 100 forked
+R H 0.065 [0.020, 0.121] trim top 3: 0.029 P(close) 1-e^-H 4.2 % | forks: closed all 22.5 replayed items 12.5 ended by ~4,700 new 2.3 right 22.0 (n 200 )
+A H 0.066 [0.020, 0.121] trim top 3: 0.029 P(close) 1-e^-H 4.3 % | forks: closed all 24.5 replayed items 15.3 ended by ~4,700 new 6.2 right 21.5 (n 200 )
+W H 0.337 [0.089, 0.653] trim top 3: 0.111 P(close) 1-e^-H 7.3 % | forks: closed all 83.5 replayed items 81.2 ended by ~4,700 new 38.6 right 74.0 (n 200 )
+G H 0.114 [0.033, 0.231] trim top 3: 0.041 P(close) 1-e^-H 5.4 % | forks: closed all 30.0 replayed items 20.5 ended by ~4,700 new 6.8 right 27.5 (n 200 )
+Q H 0.068 [0.020, 0.128] trim top 3: 0.026 P(close) 1-e^-H 4.2 % | forks: closed all 22.5 replayed items 12.5 ended by ~4,700 new 5.1 right 21.0 (n 200 )
+P H 0.070 [0.022, 0.131] trim top 3: 0.029 P(close) 1-e^-H 4.4 % | forks: closed all 20.0 replayed items 10.2 ended by ~4,700 new 5.7 right 19.0 (n 200 )
+V H 0.087 [0.027, 0.159] trim top 3: 0.037 P(close) 1-e^-H 5.0 % | forks: closed all 26.0 replayed items 16.5 ended by ~4,700 new 6.2 right 22.0 (n 200 )
+D H 0.390 [0.112, 0.764] trim top 3: 0.134 P(close) 1-e^-H 8.8 % | forks: closed all 79.0 replayed items 76.1 ended by ~4,700 new 56.8 right 69.0 (n 200 )
+F H 0.157 [0.052, 0.287] trim top 3: 0.065 P(close) 1-e^-H 6.9 % | forks: closed all 22.0 replayed items 12.5 ended by ~4,700 new 5.7 right 19.0 (n 200 )
+C H 0.247 [0.067, 0.470] trim top 3: 0.084 P(close) 1-e^-H 7.1 % | forks: closed all 19.5 replayed items 10.8 ended by ~4,700 new 7.4 right 18.0 (n 200 )
+Spearman P(close) against closed: 0.472; trimmed H 0.472
+  within arm R text by text Spearman 0.49
+  within arm W text by text Spearman 0.16
+  within arm D text by text Spearman 0.23
+  within arm C text by text Spearman 0.45
+## zebra 91 replayed; 100 forked
+R H 0.071 [0.021, 0.138] trim top 3: 0.021 P(close) 1-e^-H 4.3 % | forks: closed all 57.0 replayed items 52.7 ended by ~4,700 new 3.8 right 47.0 (n 200 )
+A H 0.065 [0.017, 0.127] trim top 3: 0.019 P(close) 1-e^-H 4.1 % | forks: closed all 63.5 replayed items 61.0 ended by ~4,700 new 7.1 right 53.5 (n 200 )
+W H 0.184 [0.069, 0.325] trim top 3: 0.076 P(close) 1-e^-H 8.3 % | forks: closed all 69.0 replayed items 67.6 ended by ~4,700 new 22.5 right 50.5 (n 200 )
+G H 0.100 [0.033, 0.188] trim top 3: 0.035 P(close) 1-e^-H 5.6 % | forks: closed all 62.0 replayed items 58.8 ended by ~4,700 new 9.9 right 52.5 (n 200 )
+Q H 0.085 [0.030, 0.154] trim top 3: 0.033 P(close) 1-e^-H 5.3 % | forks: closed all 49.0 replayed items 45.6 ended by ~4,700 new 3.3 right 22.5 (n 200 )
+P H 0.084 [0.031, 0.150] trim top 3: 0.035 P(close) 1-e^-H 5.3 % | forks: closed all 41.5 replayed items 38.5 ended by ~4,700 new 2.2 right 10.5 (n 200 )
+V H 0.099 [0.042, 0.170] trim top 3: 0.047 P(close) 1-e^-H 6.3 % | forks: closed all 38.5 replayed items 35.2 ended by ~4,700 new 1.6 right 5.5 (n 200 )
+D H 0.240 [0.116, 0.396] trim top 3: 0.131 P(close) 1-e^-H 11.8 % | forks: closed all 38.5 replayed items 35.7 ended by ~4,700 new 7.7 right 15.0 (n 200 )
+F H 0.138 [0.060, 0.242] trim top 3: 0.063 P(close) 1-e^-H 7.8 % | forks: closed all 38.0 replayed items 35.2 ended by ~4,700 new 3.3 right 8.0 (n 200 )
+C H 0.177 [0.080, 0.299] trim top 3: 0.088 P(close) 1-e^-H 9.2 % | forks: closed all 20.0 replayed items 16.5 ended by ~4,700 new 1.1 right 1.5 (n 200 )
+Spearman P(close) against closed: -0.486; trimmed H -0.486
+  within arm R text by text Spearman 0.45
+  within arm W text by text Spearman 0.39
+  within arm D text by text Spearman 0.50
+  within arm C text by text Spearman 0.28

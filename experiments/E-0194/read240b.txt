@@ -1,0 +1,39 @@
+40 texts; mean summed KL (uncut || cut, the frozen one | cut || uncut)
+X2        9.9       9.9
+N2        9.9       9.9
+X4       10.8      10.8
+N4       11.6      11.6
+X6       31.7      32.0
+N6       37.5      38.3
+G6       45.0      45.2
+X8      239.8     385.9
+N8      229.1     256.8
+G8      449.9     657.3
+XH5      37.3      37.8
+XE5     656.0    1165.9
+NH5      38.6      39.0
+NE5     551.7     683.5
+XH6      25.3      25.4
+XE6      91.2      95.1
+NH6      27.5      27.8
+NE6      96.2      99.4
+N2 against X2, KL uncut||cut: -0.3 % [-1.4, 0.9], lower in 52 % of texts
+N2 against X2, KL cut||uncut: -0.4 % [-1.6, 0.8], lower in 57 % of texts
+N4 against X4, KL uncut||cut: +7.4 % [5.8, 9.0], lower in 5 % of texts
+N4 against X4, KL cut||uncut: +7.7 % [6.1, 9.3], lower in 2 % of texts
+N6 against X6, KL uncut||cut: +18.2 % [16.1, 20.4], lower in 0 % of texts
+N6 against X6, KL cut||uncut: +19.8 % [17.6, 22.2], lower in 0 % of texts
+N6 against G6, KL uncut||cut: -16.7 % [-17.9, -15.5], lower in 100 % of texts
+N6 against G6, KL cut||uncut: -15.2 % [-16.6, -13.8], lower in 100 % of texts
+N8 against X8, KL uncut||cut: -4.5 % [-11.5, 2.4], lower in 45 % of texts
+N8 against X8, KL cut||uncut: -33.5 % [-44.1, -21.9], lower in 72 % of texts
+N8 against G8, KL uncut||cut: -49.1 % [-51.0, -46.9], lower in 100 % of texts
+N8 against G8, KL cut||uncut: -60.9 % [-63.8, -57.6], lower in 100 % of texts
+NH5 against XH5, KL uncut||cut: +3.6 % [2.8, 4.5], lower in 10 % of texts
+NH5 against XH5, KL cut||uncut: +3.3 % [2.4, 4.3], lower in 12 % of texts
+NH6 against XH6, KL uncut||cut: +8.7 % [7.2, 10.1], lower in 5 % of texts
+NH6 against XH6, KL cut||uncut: +9.3 % [7.7, 10.9], lower in 2 % of texts
+NE5 against XE5, KL uncut||cut: -15.9 % [-19.5, -12.2], lower in 88 % of texts
+NE5 against XE5, KL cut||uncut: -41.4 % [-46.4, -36.0], lower in 100 % of texts
+NE6 against XE6, KL uncut||cut: +5.4 % [4.2, 6.7], lower in 12 % of texts
+NE6 against XE6, KL cut||uncut: +4.6 % [3.2, 5.9], lower in 20 % of texts

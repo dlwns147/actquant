@@ -1,0 +1,24 @@
+## math 88
+R drop at unsure +0.0000 [+0.0000, +0.0000] | rise at .9 to .99 +0.0000 | closed 12.5
+A drop at unsure +0.0013 [+0.0007, +0.0018] | rise at .9 to .99 +0.0020 | closed 15.3
+W drop at unsure +0.0471 [+0.0433, +0.0511] | rise at .9 to .99 +0.0627 | closed 81.2
+G drop at unsure +0.0083 [+0.0059, +0.0106] | rise at .9 to .99 +0.0227 | closed 20.5
+Q drop at unsure -0.0055 [-0.0071, -0.0040] | rise at .9 to .99 +0.0172 | closed 12.5
+P drop at unsure -0.0132 [-0.0153, -0.0112] | rise at .9 to .99 +0.0330 | closed 10.2
+V drop at unsure -0.0094 [-0.0116, -0.0069] | rise at .9 to .99 +0.0435 | closed 16.5
+D drop at unsure +0.0593 [+0.0533, +0.0653] | rise at .9 to .99 +0.1205 | closed 76.1
+F drop at unsure -0.0638 [-0.0699, -0.0582] | rise at .9 to .99 +0.1256 | closed 12.5
+C drop at unsure -0.0452 [-0.0500, -0.0403] | rise at .9 to .99 +0.1408 | closed 10.8
+Spearman with closed 0.816; without R 0.837
+## zebra 91
+R drop at unsure +0.0000 [+0.0000, +0.0000] | rise at .9 to .99 +0.0000 | closed 52.7
+A drop at unsure +0.0019 [+0.0010, +0.0029] | rise at .9 to .99 +0.0027 | closed 61.0
+W drop at unsure +0.0728 [+0.0690, +0.0765] | rise at .9 to .99 +0.0807 | closed 67.6
+G drop at unsure +0.0078 [+0.0055, +0.0102] | rise at .9 to .99 +0.0368 | closed 58.8
+Q drop at unsure -0.0222 [-0.0251, -0.0195] | rise at .9 to .99 +0.0491 | closed 45.6
+P drop at unsure -0.0445 [-0.0483, -0.0409] | rise at .9 to .99 +0.0898 | closed 38.5
+V drop at unsure -0.0440 [-0.0480, -0.0402] | rise at .9 to .99 +0.1119 | closed 35.2
+D drop at unsure +0.0037 [-0.0027, +0.0097] | rise at .9 to .99 +0.2283 | closed 35.7
+F drop at unsure -0.0925 [-0.0987, -0.0869] | rise at .9 to .99 +0.1657 | closed 35.2
+C drop at unsure -0.0948 [-0.1002, -0.0897] | rise at .9 to .99 +0.2760 | closed 16.5
+Spearman with closed 0.821; without R 0.820
