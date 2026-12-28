@@ -1,0 +1,5 @@
+# c175, lead's own view (written before any answer)
+1. The rise is settled as needed (247). The weak half is the early cut. 3 bit gives 1/3 of the maths gain, 2 bit all: a jump, so either the 2-bit code's own loss of old content (4.7 % a write) or its dither. This is a fact about the codec, not about bytes.
+2. Rule without labels: price each head per phase on closed-loop replays. In the thinking: every head whose damage a token at 2 bit is below the KV's cheapest pending damage a byte goes down; in the answer the same price raises it. Which heads: all heads X's own price ends at 2 bit (no half-life choice, no fork values). That set needs no label. WHEN: at once. Honest reason for 'at once' = a prediction about length, not about KL; so it is an empirical law, to be shown on a second length / model, not derived.
+3. Test: XR with the set = ALL heads X's queue ends at 2 bit at that cap (fast ones too), and the rise set = heads whose answer-phase price pays. If it is within 3 points of XR, no labelled selection is left in the method.
+4. Rival: X with the same answer-phase rise; PM-KVQ on a state 2 bit in the thinking and 8 bit in the answer (no price at all).

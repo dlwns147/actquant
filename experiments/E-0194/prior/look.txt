@@ -1,1 +1,1 @@
-none
+move: In a hybrid language model, use predicted quantization damage to find the recurrent-state heads that end up at the lowest precision under the tightest planned memory cap, then start those same heads at that precision under every cap. Compress the attention cache only when memory fills, and when reasoning ends, reallocate recurrent-state precision using the current cache footprint and an upper estimate of answer length from unlabeled generations.

@@ -1,0 +1,11 @@
+== b60: 373 of 400 answers written again
+X    right  66.5 math  40.1 zebra  88.5 | ended  68.0
+XW   right  80.0 math  89.6 zebra  72.0 | ended  95.0
+XF3  right  77.2 math  57.7 zebra  93.6 | ended  79.0
+XF4  right  76.2 math  59.3 zebra  90.4 | ended  78.2
+XR   right  90.0 math  90.7 zebra  89.4 | ended  96.2
+XR - X    all +23.5 [17.8, 29.5] | math +50.5 [42.6, 58.5] | zebra +0.9 [-5.0, 6.6]
+XR - XW   all +10.0 [6.5, 13.8] | math +1.1 [-1.0, 3.4] | zebra +17.4 [11.3, 23.7]
+XR - XF3  all +12.8 [7.5, 18.0] | math +33.0 [25.0, 41.0] | zebra -4.1 [-9.6, 1.3]
+XR - XF4  all +13.8 [8.2, 19.0] | math +31.3 [22.5, 40.2] | zebra -0.9 [-6.2, 4.4]
+on the texts written again (task, right before, right now): {('math', True, True): 160, ('math', True, False): 1, ('math', False, False): 13, ('math', False, True): 3, ('zebra', False, True): 44, ('zebra', True, True): 139, ('zebra', False, False): 7, ('zebra', True, False): 6}

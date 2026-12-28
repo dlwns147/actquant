@@ -1,0 +1,14 @@
+== b60: 373 of 400 answers written again
+X    right  66.5 math  40.1 zebra  88.5 | ended  68.0
+XW   right  80.0 math  89.6 zebra  72.0 | ended  95.0
+XR   right  90.0 math  90.7 zebra  89.4 | ended  96.2
+XR - X    all +23.5 [17.8, 29.5] | math +50.5 [42.6, 58.5] | zebra +0.9 [-5.0, 6.6]
+XR - XW   all +10.0 [6.5, 13.8] | math +1.1 [-1.0, 3.4] | zebra +17.4 [11.3, 23.7]
+on the texts written again (task, right before, right now): {('math', True, True): 160, ('math', True, False): 1, ('math', False, False): 13, ('math', False, True): 3, ('zebra', False, True): 44, ('zebra', True, True): 139, ('zebra', False, False): 7, ('zebra', True, False): 6}
+== b50: 378 of 400 answers written again
+X    right  58.2 math  39.6 zebra  73.9 | ended  60.2
+XW   right  79.5 math  90.7 zebra  70.2 | ended  94.2
+XR   right  87.5 math  89.6 zebra  85.8 | ended  93.8
+XR - X    all +29.2 [23.2, 35.2] | math +50.0 [41.3, 58.8] | zebra +11.9 [5.5, 18.4]
+XR - XW   all +8.0 [4.5, 11.5] | math -1.1 [-3.3, 1.1] | zebra +15.6 [9.9, 21.4]
+on the texts written again (task, right before, right now): {('math', True, True): 159, ('math', False, False): 11, ('math', False, True): 2, ('math', True, False): 4, ('zebra', True, True): 140, ('zebra', False, True): 43, ('zebra', False, False): 10, ('zebra', True, False): 9}
