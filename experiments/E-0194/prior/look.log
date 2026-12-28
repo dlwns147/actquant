@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2bd53-c0d2-78b0-97d2-a049acbd8829
+session id: 01a2bd8a-d3e8-7510-99b0-05af6b2125d6
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -100,27 +100,18 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - In a hybrid language model, replay its own complete texts with and without each candidate precision cut, comparing the full next-token distributions and summing damage across the text. Compare scores that emphasize lost confidence or count probability shifted onto tokens the uncut sampler would never emit, then rank recurrent-state and attention-cache cuts by damage per byte freed and apply them only when memory fills.
 
 # New notebook text
-- 2026-12-28 23:48 PRIOR k68 (GO / GO). PUBLISHED, never claimed as new: replaying a model's own long generations with one cut at a time, summing the full-distribution KL, and choosing by damage a byte (LoopKV 2611.04137, forward KL, KV only, knapsack, fixed plan, sums predict the plan's KL at .98); greedy added KL a byte (Kotlar 2026-10, KV); reverse KL ordering better than forward for weights by perplexity (KL Lens 2604.13440); cutting at full memory (PM-KVQ). WARNING: near the baseline KL does not order close options, 14 variants (2606.19558). LEFT OPEN: whether such a score orders STATE cuts beside KV cuts by right answers, and which form. So 'replay + KL + bytes' is NOT our contribution; only a form that orders state cuts where forward KL fails, with the reason (sure tokens), could be. RIVAL OWED: LoopKV-style forward KL (FK, already among the six) in our queue at the same trigger and codecs. If FK passes as well as the winner in steps 234 and 235, the new form is dropped.
-- 2026-12-29 00:01 Partner p113 read whole, all three points TAKEN. (1) Three unseen sets are too few: five more drawn by rule (mk235c.py), and the verdict rests on the EIGHT unseen sets alone, against forward KL and entropy as plain rivals; no per-head pricing before that. (2) The same text differs between batches (4,100 of 6,692 tokens): the smoke text is compared with its full-batch replay on the candidate SUMS and the hinge. (3) Ranking on all 160 puzzles decides, the replayed ones (141) beside it.
-- 2026-12-29 00:01 run E-0194-r3357 started (1 GPU x 0.5 h, code taken when it starts): step 235a: fresh puzzles in new formats, unseen head set S, free answers
-- 2026-12-29 00:01 run E-0194-r3358 started (1 GPU x 0.5 h, code taken when it starts): step 235a: fresh puzzles in new formats, unseen head set T, free answers
-- 2026-12-29 00:01 run E-0194-r3359 started (1 GPU x 0.5 h, code taken when it starts): step 235a: fresh puzzles in new formats, unseen head set U, free answers
-- 2026-12-29 00:01 run E-0194-r3360 started (1 GPU x 0.5 h, code taken when it starts): step 235a: fresh puzzles in new formats, unseen head set Y, free answers
-- 2026-12-29 00:01 run E-0194-r3361 started (1 GPU x 0.5 h, code taken when it starts): step 235a: fresh puzzles in new formats, unseen head set Z, free answers
-- 2026-12-29 00:01 run E-0194-r3362 started (1 GPU x 0.8 h, code taken when it starts): step 235b: paired replay of seventeen cuts on R's fresh texts, part 1
-- 2026-12-29 00:01 run E-0194-r3363 started (1 GPU x 0.8 h, code taken when it starts): step 235b: paired replay of seventeen cuts on R's fresh texts, part 2
-- 2026-12-29 00:01 run E-0194-r3364 started (1 GPU x 0.8 h, code taken when it starts): step 235b: paired replay of seventeen cuts on R's fresh texts, part 3
-- 2026-12-29 00:01 run E-0194-r3365 started (1 GPU x 0.8 h, code taken when it starts): step 235b: paired replay of seventeen cuts on R's fresh texts, part 4
-- 2026-12-29 00:01 run E-0194-r3366 started (1 GPU x 0.8 h, code taken when it starts): step 235b: paired replay of seventeen cuts on R's fresh texts, part 5
-- 2026-12-29 00:01 run E-0194-r3367 started (1 GPU x 0.8 h, code taken when it starts): step 235b: paired replay of seventeen cuts on R's fresh texts, part 6
-- 2026-12-29 00:01 run E-0194-r3368 started (1 GPU x 0.8 h, code taken when it starts): step 235b: paired replay of seventeen cuts on R's fresh texts, part 7
-- 2026-12-29 00:01 run E-0194-r3369 started (1 GPU x 0.8 h, code taken when it starts): step 235b: paired replay of seventeen cuts on R's fresh texts, part 8
-- 2026-12-29 00:27 r3336 to r3348 done, 13 x 160 rows on file; NOT graded: forecast235.txt comes first
-- 2026-12-29 00:42 STEP 234 READ (r3349 to r3356; read234.txt puzzles, 61 texts; read234m.txt maths, 9). FROZEN VERDICT: NONE OF THE SIX PASSES; my forecast (DS, RK, SO, CX pass) WRONG. Gap harmful / harmless (needs 2), W between, hinge W/G (needs 2): DS 2.26 no .94 | RK 2.85 no .81 | FK 1.34 no 1.96 | CX 6.95 YES 1.35 | OP 1.56 no 1.59 | SO 1.64 no 1.80. Not a candidate, for comparison: plain entropy sum DH 4.01 YES 1.71. So Codex's form meets two of three, and so does the plain entropy.
-- FORWARD KL (LoopKV's score) misorders STATE cuts here: W (162 heads, real loss about -1) 396 above P 256 (real -36.5) and V 337 (real -41.5). TV, OP, SO the same way: W changes much of the law at tokens where the uncut model was choosing anyway. That part of the account holds; 'expected impossible tokens' (SO, my own) does not separate and is dropped.
-- INSTABILITY (p113 point 2): same text, smoke against full batch: CX of Q 176 | 26, of P 347 | 42, V 357 | 67; DH 53 | 65, 139 | 123, 171 | 176; FK 53 | 52, 132 | 93. CX squares a log ratio and rests on a few tokens a text, so it cannot price single heads on few texts as it stands; DH is steady.
-- The hinge test: my region runs from the closing quote to the END of the text (the whole solution), hinge232 only to "solution"; G loses something in the solution block of some texts. The frozen rule counts as written: failed. Nothing is re-cut after the fact; the eight unseen sets of step 235 decide, against FK and DH.
-- 2026-12-29 00:42 result r3349: STEP 234 (61 whole puzzle texts, nine known cuts, frozen rule): none of six label-free sums passes. Codex's form p^2 log(p/q)+^2 separates harmful from harmless 6.95x with W between, but fails at the answer block (1.35, needs 2) and is unstable between batches (176 against 26 for one text); plain entropy rise 4.01x, steady; forward KL (LoopKV's) puts harmless W 396 above harmful P 256 and V 337
+- 2026-12-29 00:52 r3362 (235b part 1) died at step 9,894: k207's default of 100 slots overrode the spec's 95, so a text's 19 rows were split over two fills. My fault in the launcher; parts 2, 3 ended by me, 4 to 8 withdrawn; k235.sh (95 slots) and refill235.py (checks whole groups at the first step), all eight parts sent again. Nothing of the data is used.
+- 2026-12-29 00:56 run E-0194-r3370 started (1 GPU x 1 h, code taken when it starts): step 235b again (slots = whole groups): paired replay of seventeen cuts, part 1
+- 2026-12-29 00:56 run E-0194-r3371 started (1 GPU x 1 h, code taken when it starts): step 235b again (slots = whole groups): paired replay of seventeen cuts, part 2
+- 2026-12-29 00:56 run E-0194-r3372 started (1 GPU x 1 h, code taken when it starts): step 235b again (slots = whole groups): paired replay of seventeen cuts, part 3
+- 2026-12-29 00:56 run E-0194-r3373 started (1 GPU x 1 h, code taken when it starts): step 235b again (slots = whole groups): paired replay of seventeen cuts, part 4
+- 2026-12-29 00:56 run E-0194-r3374 started (1 GPU x 1 h, code taken when it starts): step 235b again (slots = whole groups): paired replay of seventeen cuts, part 5
+- 2026-12-29 00:56 run E-0194-r3375 started (1 GPU x 1 h, code taken when it starts): step 235b again (slots = whole groups): paired replay of seventeen cuts, part 6
+- 2026-12-29 00:56 run E-0194-r3376 started (1 GPU x 1 h, code taken when it starts): step 235b again (slots = whole groups): paired replay of seventeen cuts, part 7
+- 2026-12-29 00:56 run E-0194-r3377 started (1 GPU x 1 h, code taken when it starts): step 235b again (slots = whole groups): paired replay of seventeen cuts, part 8
+- 2026-12-29 01:02 STORAGE: old E-0191/out and E-0194/b files parked to actquant_rloop_parked on /login2-data (copied, compared, linked in place; nothing deleted), because /data-store1 fell under the 50 GB a run needs.
+- 2026-12-29 01:03 Partner p114 read whole. TAKEN, frozen before any forecast or grading: J, U, Y are 192 heads at 3 bit each (equal bytes, only the heads differ); every form's pick among them is written into forecast235.txt, and its accuracy difference on all 160 puzzles is read beside the eight-set verdict. A new form goes on to additivity and per-head prices only if (a) it wins the frozen eight-set rule with Spearman >= .7 AND (b) its pick is not worse than FK's and DH's picks and differs from at least one of them, or, all picks equal, the simpler rival is kept. Step 169's lesson accepted: a real mechanism may leave the allocation unchanged. NOTED on step 234: at the closing quote alone Codex's form is 2.95 for W against .046 for G (60 of 61 texts); in the rest of the solution .026 against 2.16: two places of failure, mixed by my region. The failed verdict stands.
+- 2026-12-29 01:06 r3357 to r3361 done: the five added sets, 160 rows each, on file, NOT graded (forecast235.txt first). r3362 to r3369 are the failed / withdrawn first try, replaced by r3370 to r3377.
 
 # Candidates compared before
 - At a fixed runtime memory on a hybrid recurrent and attention model, does keeping the recurrent-state heads precise while the model is solving and making the heads whose old content delays the end of thinking forget later, by narrowing them as the KV cache grows, give more correct long answers than the best static bit plan and than shortening the slowest heads from the start?
@@ -134,5 +125,5 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 codex
 none
 tokens used
-10,599
+9,298
 none

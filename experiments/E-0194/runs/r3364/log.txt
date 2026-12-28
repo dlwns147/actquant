@@ -8,3 +8,36 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+Terminated
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 13312 tokens, pages (2393940, 600832) = 9.705 GiB (the most the 100 hungriest rows can hold together) in place of 40.6 GiB BF16
+[j107] row 88 y1960302_234K#1: state converted at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 45539424, relative squared error median 0.13530 max 68971.47656
+[s159] row 89 y1960302_234L#1: 768 state heads to 4 bit, K [8] at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 40353888, relative squared error median 0.00858
+[j107] row 89 y1960302_234L#1: state converted at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 40353888, relative squared error median 0.00858 max 0.02757
+[s159] row 90 y1960302_234S#1: 48 state heads to 2 bit, K [8] at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 46092384, relative squared error median 0.14286
+[j107] row 90 y1960302_234S#1: state converted at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 46092384, relative squared error median 0.14286 max 0.25093
+[s159] row 91 y1960302_234T#1: 384 state heads to 4 bit, K [8] at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 43499616, relative squared error median 0.00862
+[j107] row 91 y1960302_234T#1: state converted at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 43499616, relative squared error median 0.00862 max 0.02757
+[s159] row 92 y1960302_234U#1: 192 state heads to 3 bit, K [8] at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 44679264, relative squared error median 0.03567
+[j107] row 92 y1960302_234U#1: state converted at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 44679264, relative squared error median 0.03567 max 0.10400
+[s159] row 93 y1960302_234Y#1: 192 state heads to 3 bit, K [8] at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 44679264, relative squared error median 0.04595
+[j107] row 93 y1960302_234Y#1: state converted at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 44679264, relative squared error median 0.04595 max 0.10206
+[s159] row 94 y1960302_234Z#1: 192 state heads to 2 bit, K [8] at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 44433504, relative squared error median 0.13755
+[j107] row 94 y1960302_234Z#1: state converted at 3200 tokens, KV blocks at 4 / 3 / 2 bit [25, 0, 0], ledger 44433504, relative squared error median 0.13755 max 68971.47656
+[s159] row 97 y1960024_234A#1: 192 state heads to 2 bit, K [8] at 2816 tokens, KV blocks at 4 / 3 / 2 bit [22, 0, 0], ledger 41091168, relative squared error median 0.10930
+[j107] row 97 y1960024_234A#1: state converted at 2816 tokens, KV blocks at 4 / 3 / 2 bit [22, 0, 0], ledger 41091168, relative squared error median 0.10930 max 69392.96094
+[s159] row 98 y1960024_234W#1: 162 state heads to 2 bit, K [8] at 2816 tokens, KV blocks at 4 / 3 / 2 bit [22, 0, 0], ledger 41436768, relative squared error median 0.15974
+[j107] row 98 y1960024_234W#1: state converted at 2816 tokens, KV blocks at 4 / 3 / 2 bit [22, 0, 0], ledger 41436768, relative squared error median 0.15974 max 0.25886
+[s159] row 99 y1960024_234G#1: 192 state heads to 3 bit, K [8] at 2816 tokens, KV blocks at 4 / 3 / 2 bit [22, 0, 0], ledger 41336928, relative squared error median 0.05857
+[j107] row 99 y1960024_234G#1: state converted at 2816 tokens, KV blocks at 4 / 3 / 2 bit [22, 0, 0], ledger 41336928, relative squared error median 0.05857 max 0.11175
+[br185] 294s steps 2611 live 100 10.85 steps/s, last minute 9.36, waiting 242
+[br185] 354s steps 3227 live 100 10.73 steps/s, last minute 10.26, waiting 242
+[br185] 414s steps 3856 live 100 10.69 steps/s, last minute 10.48, waiting 242
+[br185] 474s steps 4482 live 100 10.65 steps/s, last minute 10.43, waiting 242
+[br185] 535s steps 5103 live 100 10.61 steps/s, last minute 10.30, waiting 242
+[br185] 595s steps 5695 live 100 10.52 steps/s, last minute 9.85, waiting 242
+q179c50V_k3 FAIL
+tar: E-0191/logs/q179c50V_k3.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179c50V_k3 rc 1
+EXIT 1 1798473180

@@ -13,3 +13,5 @@ for k in range(1,9):
 N=[n for n,a in M if a=='N'];o={n:{a:float(np.mean(M[n,a])) for a in A} for n in N};json.dump(o,open(H+'/../forecast235.json','w'))
 with open(H+'/../forecast235.txt','w') as f:
     for n in N: r=f"{n:3s} {len(M[n,'A'])} texts | order "+' '.join(f'{a}:{o[n][a]:.4g}' for a in sorted(A,key=lambda a:o[n][a])[0:]);print(r);f.write(r+'\n')
+    f.write('EQUAL BYTES (192 heads, 3 bit; unseen): least harmful first\n')      # p114: same head count, width and K, only the identities differ
+    for n in N: r=f"{n:3s} "+' < '.join(f'{a}:{o[n][a]:.4g}' for a in sorted('JUY',key=lambda a:o[n][a]));print(r);f.write(r+'\n')
