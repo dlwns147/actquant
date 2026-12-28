@@ -432,3 +432,7 @@
 - 2026-12-28 16:40 user: "그니까 근본 원인 해결책을 프로세스 밟으면서 다 같이 제안하게 해 너만 제안하지 말고" -> reading: root cause and solution are proposed by all the models through the process (blind authors, then they read each other), not by the lead alone. [for: all; how to work, direction]
 
 - 2026-12-28 19:42 user: "gs14 gpu 4 5 6 7 만 쓰고 slurm 도 최대한 사용해" -> reading: no run of ours on gs14 cards 0-3 from now on; every other run on Slurm, all pools that run the engine, no nice. [for: all; how to work]
+
+- 2026-12-28 21:18 user: "GS14 GPU 다 써 그냥" -> reading: all eight gs14 cards again (replaces "4 5 6 7 only" of 19:42); Slurm to the full stays. [for: all; how to work]
+
+- 2026-12-28 21:44 user: "정답률을 직접 사용하는방법이잖아" (on the candidate score: covariance of right / wrong with the first-order effect) -> reading: an objection: the score uses the right rate directly; a score of ours must not (agrees with G-89: accuracy is the verdict only). [for: D1; direction]

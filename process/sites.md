@@ -3,9 +3,9 @@
 facts here; research state stays in the other files. -->
 
 ## gsai-login-2
-- First GPUs: gs14 :: 4-7 :: ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14
+- First GPUs: gs14 :: 0-7 :: ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14
 - First GPUs: gs15 :: 0-7 :: ssh gs15 :: paused user 12-21: not used for now
-- gs14 runs: ONLY cards 4-7 (user 12-28 19:42: "gs14 gpu 4 5 6 7 만 쓰고 slurm 도 최대한 사용해"; 0-3 are not ours any more), L40S 46 GB, shared with another user's container balatro (user 12-27 18:03: "4~7번 같이 써 그냥"; it held 5 to 8 GB a card; the 36 GB limit on ours was LIFTED by the user 12-27 20:4x: "4~7 메모리 제한도 풀어봐"; never touch balatro; name the card, --on gs14:4: a card with its job never counts as free); worker pattern experiments/E-0187/code/gs14w187.sh, containers aqrl_e185..e188; never touch other users' containers, no model copies to /SSD.
+- gs14 runs: ALL cards 0-7 (user 12-28 21:18: "GS14 GPU 다 써 그냥"; replaces 4-7 only of 19:42), Slurm to the full beside it; cards 4-7 are shared with another user's container balatro (user 12-27 18:03: "4~7번 같이 써 그냥"; it held 5 to 8 GB a card; the 36 GB limit on ours was LIFTED by the user 12-27 20:4x: "4~7 메모리 제한도 풀어봐"; never touch balatro; name the card, --on gs14:4: a card with its job never counts as free); worker pattern experiments/E-0187/code/gs14w187.sh, containers aqrl_e185..e188; never touch other users' containers, no model copies to /SSD.
 - Download: never on this login node (14 GB user cap); fetch on gs15 inside aqrl_main to /SSD/huggingface and rsync / tar-over-ssh to /data-store1/leesangjun/SSD/huggingface, or a CPU Slurm job writing to /data-store1 (GPU jobs that need it: --dependency=afterok)
 - Session opened at: /login2-data/leesangjun/SJ/actquant/rloop from 2026-12-18 (before: search/ with .kit-root; a wake there could not read rloop/)
 - Project root: /login2-data/leesangjun/SJ/actquant/rloop (Python: .venv/bin/python); code + data: /login2-data/leesangjun/SJ/actquant/search, search_tf5

@@ -1,0 +1,10 @@
+slurmstepd-n99: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n99: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-9f27dd9b-cd37-ff37-de1b-33432c0f6490)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'specs/q179a60XW1.json'
+q179a60XW1 FAIL
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT
