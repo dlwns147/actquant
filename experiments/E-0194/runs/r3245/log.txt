@@ -20,3 +20,8 @@ GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
 [j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
 [j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
 [j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 1206 times; ALL CHECKS PASS
+[verify207] q179c50V_fP2: bytes (264 B a queue entry charged) and KV widths = the table at all 2537264 row-tokens, never over the cap; 142600 steps of heads over (bits, K) as in the table; 0 of 200 rows ended by full memory: PASS
+q179c50V_fP2 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179c50V_fP2 rc 0
+EXIT 0 1798451188

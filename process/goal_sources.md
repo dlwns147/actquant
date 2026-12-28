@@ -430,3 +430,5 @@
 - 2026-12-28 15:50 user: "우리만의 기여점을 계속 찾아서 테스트 해야함 지금 성능 개선 폭 자체는 기존 방법들이 utilization 을 잘못하는 거임" -> reading: the present lead comes from rivals using the memory badly, not from a method of ours; keep searching and testing for our own [for: D1; direction]
 - 2026-12-28 15:53 user: "우리만의 기여가 될수 있는 근본적인 원인이나 해결책을 찾도록 프로세스 계속 밟아" -> continue the search: root cause or solution that is our own [for: D1; direction]
 - 2026-12-28 16:40 user: "그니까 근본 원인 해결책을 프로세스 밟으면서 다 같이 제안하게 해 너만 제안하지 말고" -> reading: root cause and solution are proposed by all the models through the process (blind authors, then they read each other), not by the lead alone. [for: all; how to work, direction]
+
+- 2026-12-28 19:42 user: "gs14 gpu 4 5 6 7 만 쓰고 slurm 도 최대한 사용해" -> reading: no run of ours on gs14 cards 0-3 from now on; every other run on Slurm, all pools that run the engine, no nice. [for: all; how to work]

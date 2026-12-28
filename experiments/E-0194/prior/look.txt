@@ -1,1 +1,1 @@
-move: In a hybrid language model, use paired calibration continuations across recurrent heads with different retention times to estimate how forgetting content of different ages changes the log-odds of a correct answer. Score each state precision cut by the age of the content it would erase and the rounding noise it would add, apply beneficial cuts immediately, and rank the rest alongside attention-cache cuts by value per byte freed when memory fills.
+none

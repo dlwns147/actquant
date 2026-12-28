@@ -1,1 +1,7 @@
-/data-store1/leesangjun/kit_jobs/job/1228-162820-76a6e7b5/log/aqrl_E-0194-slurm-q179a50A0_1942146.log
+slurmstepd-n100: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n100: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-d18342bf-e599-2184-5203-c6dc1e325184)
+slurmstepd-n100: error: *** JOB 1942146 ON n100 CANCELLED AT 2026-12-28T19:44:17 ***
+kjob: the command ended with 143 (stopped: cancelled or out of time)
+kjob: nothing in $KIT_OUT
