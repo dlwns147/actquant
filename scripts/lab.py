@@ -1223,12 +1223,13 @@ def ended(kind: str, e: str, k: str) -> None:
         prior_end(p)
         k += f" [track {prior_track(k)}]" if e == "new" and prior_track(k) else ""
         go = len(v) == len(SEATS) and set(v.values()) == {"GO"}
+        waits = "no run waits for it" if head_of(p).startswith("Settings: ") else "GPU runs wait for it"      # as prior_gate
         if not v:
             news(f"ENDED {at} prior {e} {k} FAILED ({way}/call.log): `lab.py prior {e} {p.name}` asks again")
         else:
             news(f"ENDED {at} prior {e} {k} ({said(p)}): {head_of(p)}: read {way}/answer.md whole; "
                  + ("one notebook line names what is already published (never claimed as new) and the rival still owed" if go else f'weigh both and decide before it is recommended or opened: `lab.py prior new {p.name} --decide "<what you do and why>"`' if e == "new" else
-                    f'weigh both and decide: `lab.py prior {e} {p.name} --decide "<what you do and why>"` (GPU runs wait for it)'))
+                    f'weigh both and decide: `lab.py prior {e} {p.name} --decide "<what you do and why>"` ({waits})'))
     else:                                                # a read or check that was still out when those commands were retired (12-23)
         news(f"ENDED {at} {kind} {e} {k}: read its answer ({kind}s/{k}/)")
 

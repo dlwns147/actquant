@@ -1,0 +1,7 @@
+QUEUED gs14 1798427552
+START 1798427585
+bash: /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run208.sh: No such file or directory
+tar: E-0191/logs/s208B.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s208B rc 127
+EXIT 1 1798427589

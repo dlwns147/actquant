@@ -1,0 +1,16 @@
+QUEUED gs14 1798428253
+START 1798428264
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0187/code/br185.py", line 43, in apply185
+    if std: B.apply_actions(eng, sl, std, rid2row)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0187/code/br184b.py", line 105, in apply_actions
+    d['f32'][r].copy_(eff_state(ss, d, j, [r])[0])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/E-0187/code/br184q.py", line 42, in eff_state_q
+    tl_ = [int(d170.TT[r]) - 1 for r in rows]; sd_ = [int(d170.SB[r]) for r in rows]
+           ^^^^^^^^^^^^^^^
+ValueError: only one element tensors can be converted to Python scalars
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+part s209e0 rc 1
+EXIT 1 1798428295

@@ -1,0 +1,22 @@
+QUEUED gs14 1798428908
+START 1798428927
+NVIDIA L40S
+[path] 60 rows, 50 writes, 2089 moves; heads by store at the end [444, 773, 149, 169, 188, 197]; writes and guard hits a store [(32500, 8973), (24390, 4037), (7355, 2094), (8060, 1596), (9420, 1369), (9475, 241)]; writes under the loss 46400: 0 of 18261106400 bytes differ {} (121 s)
+[k8] PASS
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[mix] matrix after a write, relative distance kernel - reference: median 0, 99 % 0.74, largest 0.86 (30720 heads)
+[mix] share of its values another level: median 0, 99 % 0.95, largest 0.99 (30720 heads)
+[mix] queue after a write: median 4.1e-08, 99 % 1.5, largest 1.6 (16076 heads)
+[mix] output of the write: median 0.0021, 99 % 1, largest 1 (30720 heads)
+[mix] matrix after a step of (bits, K), convert - reference: median 0, 99 % 0, largest 0 (2264 heads)
+[mix] control, heads with K < 8 against a reference that believes K = 8: median 0.431 (against the right one 0)
+[mix] 24 rows, 40 writes, 2264 heads stepped, 3704 queue entries written out at steps, options seen 20 of 20; failures [] (137 s)
+[mix] FAIL
+test207 unit FAIL
+t207unit: FAIL
+part t207unit rc 1
+t207unit has not passed: s207x not started
+s207x: FAIL
+tar: E-0191/logs/s207x.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s207x rc 1

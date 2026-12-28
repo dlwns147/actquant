@@ -423,3 +423,5 @@
 - 2026-12-28 10:27 user: "최대한 빨리 보정 유무실험 끝내고 프로세스 계속 진행해봐" [for: D1; direction]
 - 2026-12-28 10:46 user, on texts sharing one memory pool: "아니 나중에 확장할 일이지 지금할일이아닌데" -> reading: a later extension, not now; the present setting is one text under its own cap. [for: D1; direction]
 - 2026-12-28 11:27 user: "다 재고 나면 우리의 기여점을 어디서 찾아야할지 계속 프로세스 밟아서 테스트해 스코어든 방법이든 state 쪽이든" -> reading: after the on / off runs, keep searching and testing for our contribution: score, method or state side. [for: D1; direction]
+- 2026-12-28 12:18 user: "slide 7 에서 2비트가 낮아진 이유가 디더가 추가해서라매? 디더 없는 결과를 측정하든가 해라 슬라이드는 수정하지 말고" -> reading: the lost share at 2 bit without dither; answered by step 209 [for: D1; question]
+- 2026-12-28 12:5x user: "그리고 디더 쓸거면 3비트도 쓰는게 낫지 않나 그럼?" -> reading: test dither at 3 bit in our method [for: D1; direction]

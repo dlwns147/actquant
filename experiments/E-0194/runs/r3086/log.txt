@@ -1,0 +1,16 @@
+QUEUED gs14 1798428904
+START 1798428915
+[conv126] first call (48, 8192, 1) (48, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[br185] 68s steps 384 live 48 6.27 steps/s
+[br185] 129s steps 816 live 48 6.71 steps/s
+[br185] 189s steps 1248 live 48 6.86 steps/s
+[br185] 249s steps 1680 live 48 6.94 steps/s
+[br185] done {"wall": 299.418998003006, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.543663024902344, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U2.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[br190] rsr: 32 rows, 65504 writes, codes changed 0.0214, error energy x 1.000
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 6.34; min |O-U|^2/|O|^2 8.01e-06
+[cmp191] ZERO: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0006, 0.0203, 0.9979], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+part s209f0 rc 0
+EXIT 0 1798429245

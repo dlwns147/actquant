@@ -1,0 +1,16 @@
+QUEUED gs14 1798428131
+START 1798428142
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 4:17:
+def _m0(CODES, C32, AUX, Y, META, HL, MODE, TT, NB, NA, LY, H: tl.constexpr, K: tl.constexpr, V: tl.constexpr, NC: tl.constexpr, BC: tl.constexpr, DM: tl.constexpr):
+    i = tl.program_id(0); r = i // NC; h = tl.load(HL + i % NC); pid = r * H + h; kk = tl.arange(0, K)
+    abase = r.to(tl.int64) * NA + tl.load(META + h * 4 + 2); cbase = r.to(tl.int64) * NB + tl.load(META + h * 4 + 1); yb = pid.to(tl.int64) * K * V
+    tp = tl.load(TT + r).to(tl.uint32) - 1; kbase = ((LY * 64 + h) * 128).to(tl.uint32)
+                 ^
+AttributeError("'NoneType' object has no attribute 'type'")
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+part s209d0 rc 1
+EXIT 1 1798428181

@@ -1,1 +1,1 @@
-move: In a hybrid language model, estimate the read error for each combination of recurrent-state head bit width and recent-write buffer length. When generation reaches the shared memory cap, use predicted damage per byte freed to choose among cutting state precision, shortening a write buffer, and cutting attention-cache precision, allowing a head’s buffer to grow as its precision falls.
+none
