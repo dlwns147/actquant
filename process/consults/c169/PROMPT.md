@@ -1,0 +1,6 @@
+Round 8 of a joint proposal (Codex, Gemini, Claude Opus, Claude Fable, the lead). Read facts.md whole. Do not open mine.md. The aim: ONE label-free price of a bit cut that is right for all nine cuts AND sees the comma, then a price a head for state and KV in one queue. At most 550 words:
+1. What is the harm, in one sentence, that explains the thinking table, the cancellation and the comma together? Say what would refute it.
+2. THE PRICE: exact formula in p_t (uncut) and q_t (cut), without a hand-set threshold; how tokens are summed over a text (a mean hides one fatal place); why that sum and no other. Predict the order of the nine cuts and where W falls.
+3. HOW TO GET IT A HEAD (768 state heads x 4 widths, 64 KV units x 2 widths) for at most 12 GPU-hours: single-head replays, random subsets with a fit, second-order adjoint, or other; the noise you expect; how you check that head prices add up to the group's.
+4. When should a cut be made: at once, or when memory is full? Derive it from the price and from time (a state cut's harm grows with the tokens after it; the text's end is unknown), not from accuracy.
+5. The decisive test before any accuracy run, on material NOT used so far, with a kill number and your forecast. Nearest papers with links.

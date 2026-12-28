@@ -1,0 +1,10 @@
+('hP', 'math') 200 right 19.0 ended 38 right among ended 100.0 ended without closing the thinking 0 closed but not ended 2
+('hP', 'zebra') 200 right 10.5 ended 30 right among ended 70.0 ended without closing the thinking 0 closed but not ended 53
+('hQ', 'math') 200 right 21.0 ended 42 right among ended 100.0 ended without closing the thinking 0 closed but not ended 3
+('hQ', 'zebra') 200 right 22.5 ended 60 right among ended 75.0 ended without closing the thinking 0 closed but not ended 38
+rc 0
+('hP', 'math') 200 right 19.0 ended 38 right among ended 100.0 ended without closing the thinking 0 closed but not ended 2
+('hP', 'zebra') 200 right 10.5 ended 30 right among ended 70.0 ended without closing the thinking 0 closed but not ended 53
+('hQ', 'math') 200 right 21.0 ended 42 right among ended 100.0 ended without closing the thinking 0 closed but not ended 3
+('hQ', 'zebra') 200 right 22.5 ended 60 right among ended 75.0 ended without closing the thinking 0 closed but not ended 38
+rc 0

@@ -1,1 +1,1 @@
-none
+move: In a hybrid language model, replay its own complete texts with and without each candidate precision cut, comparing the full next-token distributions and summing damage across the text. Compare scores that emphasize lost confidence or count probability shifted onto tokens the uncut sampler would never emit, then rank recurrent-state and attention-cache cuts by damage per byte freed and apply them only when memory fills.

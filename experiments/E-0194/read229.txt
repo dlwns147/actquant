@@ -1,0 +1,40 @@
+arms ['R', 'A', 'G', 'W', 'V', 'F'] texts 61
+## thinking after the cut tokens a text 5410
+   loss A 0.00010 [-0.00007, 0.00027] largest text 0.002
+   loss G 0.01618 [0.01522, 0.01712] largest text 0.026
+   loss W 0.06347 [0.06080, 0.06615] largest text 0.090
+   loss V 0.04989 [0.04531, 0.05468] largest text 0.108
+   loss F 0.08326 [0.07635, 0.09056] largest text 0.180
+   W / max(A, G) 3.9
+   entropy A 0.00014 [-0.00010, 0.00039] largest text 0.003
+   entropy G 0.00734 [0.00631, 0.00842] largest text 0.018
+   entropy W 0.00734 [0.00598, 0.00873] largest text 0.021
+   entropy V 0.04993 [0.04511, 0.05490] largest text 0.106
+   entropy F 0.09774 [0.09056, 0.10535] largest text 0.185
+   W / max(A, G) 1.0
+## answer tokens a text 736
+   loss A -0.00012 [-0.00057, 0.00031] largest text 0.004
+   loss G 0.01505 [0.01306, 0.01719] largest text 0.036
+   loss W 0.03776 [0.03458, 0.04114] largest text 0.069
+   loss V 0.05129 [0.04241, 0.06123] largest text 0.203
+   loss F 0.05463 [0.04436, 0.06632] largest text 0.255
+   W / max(A, G) 2.5
+   entropy A 0.00036 [-0.00011, 0.00085] largest text 0.007
+   entropy G 0.00413 [0.00236, 0.00592] largest text 0.022
+   entropy W 0.01215 [0.00993, 0.01448] largest text 0.037
+   entropy V 0.04291 [0.03743, 0.04955] largest text 0.138
+   entropy F 0.06343 [0.05553, 0.07253] largest text 0.174
+   W / max(A, G) 2.9
+## KEY tokens tokens a text 43
+   loss A -0.00000 [-0.00000, 0.00000] largest text 0.000
+   loss G 0.00008 [0.00000, 0.00021] largest text 0.003
+   loss W 0.00001 [0.00001, 0.00001] largest text 0.000
+   loss V 0.22086 [0.11944, 0.33632] largest text 1.930
+   loss F 0.22997 [0.12773, 0.34893] largest text 2.025
+   W / max(A, G) 0.1
+   entropy A -0.00000 [-0.00001, 0.00000] largest text 0.000
+   entropy G 0.00051 [0.00005, 0.00121] largest text 0.015
+   entropy W 0.00013 [0.00011, 0.00016] largest text 0.001
+   entropy V 0.08102 [0.04765, 0.11967] largest text 0.626
+   entropy F 0.11536 [0.07895, 0.15745] largest text 0.707
+   W / max(A, G) 0.3
