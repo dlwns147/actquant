@@ -10,8 +10,9 @@ for a in A:
     for s in '12':
         f=D+f'q179c50V_{a}{s}.jsonl'
         if not os.path.exists(f): sys.exit(f'NOT COMPLETE: {f}')
-        q=[json.loads(l) for l in open(f)];assert len(q)==200,(f,len(q))
-        for x in q: R[a,x['rid'].split('_')[0],s]=(bool(x['stopped']),len(x['gen'])-L0,x)
+        q=0
+        for l in open(f): x=json.loads(l);R[a,x['rid'].split('_')[0],s]=(bool(x['stopped']),len(x['gen'])-L0,None);q+=1;del x      # rows kept small: the login node killed the first form
+        assert q==200,(f,q)
 K=sorted({k for _,k,_ in R});T={x['rid'].split('_')[0]:{'math':'maths','zebra':'puzzles'}['math' if x['meta']['task'].startswith('math') else 'zebra'] for x in json.load(open(D[:-9]+'E-0191/specs/q179c50V_fR1.json'))['rows']};assert set(T)==set(K)
 print({t:sum(v==t for v in T.values()) for t in('maths','puzzles')},'items; first names',K[:2],K[-2:])
 def m(a,k,j): return np.mean([R[a,k,s][0]*100 if j==0 else min(R[a,k,s][1],MORE) if R[a,k,s][0] else MORE for s in '12'])

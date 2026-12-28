@@ -6,7 +6,7 @@ TOLD beside: by task; windows 0-4K, 4K-first cut (10.5K), after it; log p of </t
 import json,numpy as np
 D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/';N=dict(R='q179c50V_oR',X='q179c50X_o',O='q179c50O_o',V='q179c50V_o',Q0='q179c50V_oq',T='q179a50T_o');TE=248069
 R={a:{x['rid'].split('_')[0]:x for x in map(json.loads,open(D+n+'.jsonl'))} for a,n in N.items()};K=sorted(R['R']);assert len(K)==64 and all(sorted(R[a])==K for a in N)
-S={a:{k:np.array(R[a][k]['st'],float) for k in K} for a in N};E={k:R['R'][k]['gen'].index(TE) for k in K};TK={x['rid'].split('_')[0]:x['meta']['task'] for x in json.load(open(D[:-9]+'E-0191/specs/q179c50V_oR.json'))['rows']}
+S={a:{k:np.array(R[a][k]['st'],float) for k in K} for a in N};E={k:R['R'][k]['gen'].index(TE)-1 for k in K};TK={x['rid'].split('_')[0]:x['meta']['task'] for x in json.load(open(D[:-9]+'E-0191/specs/q179c50V_oR.json'))['rows']}  # step i holds token i + 1 (17:1x, found on reading: the first print had the place one late)
 g=np.random.default_rng(0)
 def f(v): v=np.asarray(v);b=v[g.integers(0,len(v),(20000,len(v)))].mean(1);return f'{v.mean():+.5f} [{np.quantile(b,.025):+.5f}, {np.quantile(b,.975):+.5f}]'
 P=(('V','X'),('Q0','R'),('X','R'),('V','R'),('O','X'),('T','X'))

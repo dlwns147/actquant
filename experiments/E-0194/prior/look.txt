@@ -1,1 +1,1 @@
-none
+move: In a hybrid language model, use paired calibration continuations to estimate how cutting recurrent-state or attention-cache precision changes the tokens needed to finish. When memory fills, use a forced-answer probe to gauge whether the current sequence has formed an answer, then choose the cut that frees the most token capacity after accounting for its predicted effect on remaining length.

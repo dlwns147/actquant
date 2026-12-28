@@ -1,0 +1,8 @@
+Round 3 of a joint proposal by several researchers (Codex, Gemini, Claude Opus, Claude Fable). Read facts.md whole, above all its last part: the fork you all made your proposals depend on is SIGNED, far larger than anyone forecast. The user wants all of you, together, to propose the root cause and a solution that is a contribution of its own in the METHOD: not a heuristic, not two published methods put together, no added forgetting (lowering bits, whenever, is allowed), no score made only from 'the text does not end' (a term derived from the goal, the right answer before memory is gone, is allowed), widths and units as they are, no fitting on benchmark items. Search the web for the nearest work.
+
+Write at most 650 words:
+1. ROOT CAUSE as you now see it, one sentence and the equation. What in the state makes one task gain and the other lose? Name what would refute it.
+2. How should a method decide which state heads go down, how far and WHEN, given that a cut can HELP (then waiting for full memory is wrong) or destroy? Give the objective, the data it needs (made or calibration texts only), how the estimate gets enough signal (no gradient score has worked), and the runtime rule. Say whether the choice is by head, by text or both, and how each outcome of the running head-split fork changes it.
+3. Why it is ours: nearest one to three papers with links, what they cannot do.
+4. Cheapest next test, at most 3 GPU-hours, with its kill number and your prediction. Then the accuracy test against X.
+5. Expected gain over X at memory .50, for 4K / 8K / 16K, where the number comes from; confidence 0 to 100 %, the weakest point.
