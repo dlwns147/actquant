@@ -1,0 +1,23 @@
+shape (768, 5) [ 7488.  8768. 10816. 14912. 19008.]
+A 2 bit 192 heads | X 0.0001, top 5 heads carry 40 %, median head 1.2e-08 | FK 10 RK 10, FK/X 93099 | right +1
+W 2 bit 162 heads | X 0.0121, top 5 heads carry 8 %, median head 6.7e-05 | FK 414 RK 478, FK/X 34296 | right -12
+G 3 bit 192 heads | X 0.0083, top 5 heads carry 18 %, median head 2.2e-05 | FK 127 RK 136, FK/X 15429 | right -11
+Q 4 bit 98 heads | X 0.0042, top 5 heads carry 25 %, median head 2.9e-05 | FK 214 RK 520, FK/X 50548 | right -31
+P 3 bit 98 heads | X 0.0085, top 5 heads carry 21 %, median head 6.6e-05 | FK 250 RK 546, FK/X 29352 | right -48
+V 3 bit 175 heads | X 0.0146, top 5 heads carry 13 %, median head 6.0e-05 | FK 344 RK 672, FK/X 23514 | right -64
+D 2 bit 192 heads | X 0.2619, top 5 heads carry 74 %, median head 1.3e-04 | FK 1040 RK 1602, FK/X 3972 | right -78
+F 3 bit 192 heads | X 0.0159, top 5 heads carry 35 %, median head 3.6e-05 | FK 488 RK 1269, FK/X 30758 | right -62
+C 2 bit 192 heads | X 0.1883, top 5 heads carry 44 %, median head 2.3e-04 | FK 844 RK 1507, FK/X 4481 | right -69
+J 3 bit 192 heads | X 0.0082, top 5 heads carry 39 %, median head 9.6e-06 | FK 166 RK 320, FK/X 20245 | right -32
+K 2 bit 96 heads | X 0.0747, top 5 heads carry 71 %, median head 2.8e-05 | FK 181 RK 244, FK/X 2417 | right -21
+L 4 bit 768 heads | X 0.0141, top 5 heads carry 29 %, median head 1.9e-06 | FK 800 RK 2051, FK/X 56640 | right -62
+S 2 bit 48 heads | X 0.0207, top 5 heads carry 61 %, median head 1.0e-04 | FK 89 RK 137, FK/X 4286 | right -23
+T 4 bit 384 heads | X 0.0079, top 5 heads carry 38 %, median head 2.0e-06 | FK 337 RK 828, FK/X 42482 | right -47
+U 3 bit 192 heads | X 0.0115, top 5 heads carry 48 %, median head 2.3e-06 | FK 447 RK 1217, FK/X 38833 | right -67
+Y 3 bit 192 heads | X 0.0016, top 5 heads carry 26 %, median head 3.0e-07 | FK 15 RK 15, FK/X 9726 | right +1
+Z 2 bit 192 heads | X 0.1293, top 5 heads carry 68 %, median head 5.2e-05 | FK 321 RK 380, FK/X 2481 | right -37
+g 1 against FK 17 0.608, unseen 8 0.190; RK 0.478 0.095; loss of right 17 0.582, unseen 0.048 | log-log slope on FK 0.54
+g 0.75 against FK 17 0.691, unseen 8 0.405; RK 0.549 0.286; loss of right 17 0.580, unseen 0.190 | log-log slope on FK 0.79
+g 0.5 against FK 17 0.750, unseen 8 0.619; RK 0.627 0.571; loss of right 17 0.617, unseen 0.381 | log-log slope on FK 1.23
+g 0.35 against FK 17 0.821, unseen 8 0.738; RK 0.718 0.714; loss of right 17 0.661, unseen 0.524 | log-log slope on FK 1.61
+g 0.25 against FK 17 0.826, unseen 8 0.762; RK 0.770 0.810; loss of right 17 0.682, unseen 0.667 | log-log slope on FK 1.81
