@@ -12918,3 +12918,25 @@
 {"run_id": "E-0194-r3074", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798421844, "from": "log", "start": 1798421763, "gpu_h": 0.0225}
 {"run_id": "E-0194-r3071", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1939078": "COMPLETED"}, "from": "slurm.json", "end": 1798422120, "start": 1798420968, "gpu_h": 0.32}
 {"run_id": "E-0194-r3072", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"1939079": "COMPLETED"}, "from": "slurm.json", "end": 1798422298, "start": 1798421143, "gpu_h": 0.3208}
+{"run_id": "E-0194-r3061", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3061", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798422826, "from": "log", "start": 1798417925, "gpu_h": 1.3614}
+{"run_id": "E-0194-r3062", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3062", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798422926, "from": "log", "start": 1798417935, "gpu_h": 1.3864}
+{"run_id": "E-0194-r3069", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3069", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798423333, "from": "log", "start": 1798420562, "gpu_h": 0.7697}
+{"run_id": "E-0194-r3070", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3070", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798423675, "from": "log", "start": 1798420935, "gpu_h": 0.7611}
+{"run_id": "E-0194-r3075", "exp": "E-0194", "event": "launch", "launched": "2026-12-28T11:28:22", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "on": ["gs14"], "log": "experiments/E-0194/runs/r3075/log.txt", "cmd": "env bash -c 'bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh {gpu} run204.sh s204A'", "code_rev": "", "git": "00ef8da76", "status": "running", "note": "step 204: read error by width and write-queue length, text A", "eta": "2026-12-28T11:46"}
+{"run_id": "E-0194-r3075", "event": "started", "pid": 416953}
+{"run_id": "E-0194-r3076", "exp": "E-0194", "event": "launch", "launched": "2026-12-28T11:28:23", "host": "gsai-login-2", "gpus": 1, "hours": 0.3, "on": ["gs14"], "log": "experiments/E-0194/runs/r3076/log.txt", "cmd": "env bash -c 'bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh {gpu} run204.sh s204B'", "code_rev": "", "git": "00ef8da76", "status": "running", "note": "step 204: read error by width and write-queue length, text B", "eta": "2026-12-28T11:46"}
+{"run_id": "E-0194-r3076", "event": "started", "pid": 416984}
+{"run_id": "E-0194-r3075", "event": "snapshot", "on": ["gs14:2"], "code_rev": "ef953ec788393505", "code_at": "0cb88ea0cd1592d554f97b7e41a08e290ee2e937"}
+{"run_id": "E-0194-r3076", "event": "snapshot", "on": ["gs14:3"], "code_rev": "ef953ec788393505", "code_at": "0cb88ea0cd1592d554f97b7e41a08e290ee2e937"}
+{"run_id": "E-0194-r3075", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3075", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798425111, "from": "log", "start": 1798424913, "gpu_h": 0.055}
+{"run_id": "E-0194-r3076", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3076", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798425119, "from": "log", "start": 1798424926, "gpu_h": 0.0536}
+{"run_id": "E-0194-r3067", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3067", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798425280, "from": "log", "start": 1798420540, "gpu_h": 1.3167}
+{"run_id": "E-0194-r3068", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3068", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798425321, "from": "log", "start": 1798420552, "gpu_h": 1.3247}

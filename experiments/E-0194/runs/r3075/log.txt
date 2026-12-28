@@ -1,0 +1,31 @@
+QUEUED gs14 1798424902
+START 1798424913
+[replay187] codec fit = fitref168(ref163.fit_parts)
+8 bit K  0 | read err med 0.00059 mean 0.00157 | pooled 0.00022 | norm > 1.5: 0 | 8s
+8 bit K  2 | read err med 0.00069 mean 0.00196 | pooled 0.00025 | norm > 1.5: 0 | 7s
+8 bit K  4 | read err med 0.00083 mean 0.00218 | pooled 0.00042 | norm > 1.5: 0 | 7s
+8 bit K  8 | read err med 0.00094 mean 0.00242 | pooled 0.00048 | norm > 1.5: 0 | 7s
+8 bit K 16 | read err med 0.00118 mean 0.00285 | pooled 0.00060 | norm > 1.5: 0 | 7s
+6 bit K  0 | read err med 0.00307 mean 0.00851 | pooled 0.00141 | norm > 1.5: 0 | 7s
+6 bit K  2 | read err med 0.00294 mean 0.00735 | pooled 0.00171 | norm > 1.5: 0 | 7s
+6 bit K  4 | read err med 0.00276 mean 0.00680 | pooled 0.00176 | norm > 1.5: 0 | 7s
+6 bit K  8 | read err med 0.00255 mean 0.00620 | pooled 0.00165 | norm > 1.5: 0 | 7s
+6 bit K 16 | read err med 0.00244 mean 0.00588 | pooled 0.00205 | norm > 1.5: 0 | 7s
+4 bit K  0 | read err med 0.02638 mean 0.08528 | pooled 0.00795 | norm > 1.5: 1 | 7s
+4 bit K  2 | read err med 0.01813 mean 0.04910 | pooled 0.02027 | norm > 1.5: 2 | 7s
+4 bit K  4 | read err med 0.01459 mean 0.04045 | pooled 0.01689 | norm > 1.5: 0 | 7s
+4 bit K  8 | read err med 0.01147 mean 0.03420 | pooled 0.01480 | norm > 1.5: 0 | 7s
+4 bit K 16 | read err med 0.00822 mean 0.02397 | pooled 0.01621 | norm > 1.5: 1 | 7s
+3 bit K  0 | read err med 0.07749 mean 0.25967 | pooled 0.01647 | norm > 1.5: 13 | 7s
+3 bit K  2 | read err med 0.04556 mean 0.12364 | pooled 0.02200 | norm > 1.5: 21 | 7s
+3 bit K  4 | read err med 0.03379 mean 0.09584 | pooled 0.02511 | norm > 1.5: 14 | 7s
+3 bit K  8 | read err med 0.02462 mean 0.07616 | pooled 0.02355 | norm > 1.5: 5 | 7s
+3 bit K 16 | read err med 0.01575 mean 0.05159 | pooled 0.02525 | norm > 1.5: 7 | 7s
+2 bit K  0 | read err med 0.53470 mean 0.90163 | pooled 0.53954 | norm > 1.5: 21 | 9s
+2 bit K  2 | read err med 0.31996 mean 0.55105 | pooled 0.48018 | norm > 1.5: 0 | 9s
+2 bit K  4 | read err med 0.23816 mean 0.42446 | pooled 0.44688 | norm > 1.5: 0 | 9s
+2 bit K  8 | read err med 0.14465 mean 0.33097 | pooled 0.40877 | norm > 1.5: 0 | 9s
+2 bit K 16 | read err med 0.07605 mean 0.23371 | pooled 0.36014 | norm > 1.5: 0 | 9s
+queue204 done
+part s204A rc 0
+EXIT 0 1798425111

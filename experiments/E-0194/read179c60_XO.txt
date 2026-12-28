@@ -1,0 +1,5 @@
+STEP 179, cap .60 of the memory with nothing lowered, N16, 200 items x 2 seeds
+X ours, all widths open, nothing added right 68.5 | not ended 28.2 (full memory 0.0, at the target length 28.2) | right among ended 95.5 of 287 | mean tokens 18260 | maths 44.0 (not ended 51.0) | puzzles 93.0 (not ended 5.5) | seeds 69.5 / 67.5 | end rule 0
+O ours, X without the write correction right 67.0 | not ended 30.8 (full memory 0.0, at the target length 30.8) | right among ended 96.8 of 277 | mean tokens 18193 | maths 45.0 (not ended 50.5) | puzzles 89.0 (not ended 11.0) | seeds 70.5 / 63.5 | end rule 0
+X - O ours, X without the write correction right +1.5 [-2.8, 5.8] simultaneous | not ended -2.5 [-7.0, 1.8] | full +0.0 [0.0, 0.0] | tokens +67.2 [-366.2, 499.9] | maths -1.0 [-8.0, 6.1] | puzzles +4.0 [-1.1, 9.2] | texts both ended 238: right 95.8 against 97.5 | right in one arm only 46 / 40
+one length or a pair of arms: told beside, no word

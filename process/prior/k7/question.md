@@ -1,0 +1,1 @@
+Question: Recurrent (linear attention / Gated DeltaNet) state heads are stored as low-bit codes plus a short FP8 queue of the last K writes; under a fixed memory limit choose for every head BOTH its bit width and its queue length K, and lower either one during generation, by later damage per freed byte
