@@ -1,0 +1,8 @@
+Round 4 of a joint proposal by several researchers (Codex, Gemini, Claude Opus, Claude Fable). Read facts.md whole, above all its last part: the head-split fork you all made your proposals depend on is SEPARABLE, and one half of the state gains in BOTH tasks when lowered. The user wants all of you, together, to propose the root cause and a solution that is a contribution of its own in the METHOD: not a heuristic (no hand-set threshold), not two published methods put together, no added forgetting (lowering bits, whenever, is allowed), no score made only from 'the text does not end', widths and units as they are (single heads, no groups), no fitting on benchmark items. Search the web for the nearest work.
+
+Write at most 600 words:
+1. ROOT CAUSE, one sentence and the equation: why does lowering FAST heads help both tasks, and lowering SLOW heads help maths and destroy puzzles? Name the measurement that would refute it.
+2. METHOD: from which quantity, measured how (calibration items only), does a head get its value for a cut to 6, 4, 3, 2 bit; when is it cut; how do KV and state share one queue. Exact formula. If half life enters, say why it is more than published decay-weighted bit allocation.
+3. Is it ours? Nearest one to three papers with links and what they cannot do. Say honestly if the claim is thin.
+4. Your forecast for the running 55-head fork. Then the NEXT test you would run first (at most 3 GPU-hours, calibration items), kill number, prediction. Then the accuracy test against X at .50.
+5. Expected gain over X at .50 for 4K / 8K / 16K and where it comes from (X already lowers the fast heads first, only later than at once); confidence, weakest point.
