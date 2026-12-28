@@ -1,1 +1,24 @@
-/data-store1/leesangjun/kit_jobs/job/1228-075907-48239c28/log/aqrl_E-0194-slurm-q179c50X1_1938721.log
+slurmstepd-n97: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n97: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA L40S (UUID: GPU-b6a694a8-f3bc-81a4-7b82-5ce5f38907dd)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 26624 tokens, pages (2396352, 1198144) = 10.284 GiB (the most the 100 hungriest rows can hold together) in place of 81.2 GiB BF16
+[refill] 200 rows in 100 slots: 46023 steps, occupancy 0.774, 3560703 tokens, 777 tokens/s; prompts of refills 33 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 3557359 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 69 of 200
+[pkv179k] pools 10530.8 MiB for 100 rows (105.31 a row), least free pages (code, side) [106070, 357056] of [2396352, 1198144]; held now 9760.7 MiB; beside it table 30.49, exact first tokens 0.03 MiB; BF16 arenas would be 83200 MiB
+[p163] packed store, 200 rows x 26624 tokens: allocated before the slice 23.64, peak from there on 33.85 GiB (model load 29.68)
+[pkv179k] memory: torch peak from the decode slice on 33.85 GiB (weights in it) | ledger: largest row 121692000 B, the 100 largest rows together 11.19 GiB | allocated: KV pages 10.28 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.030, engine arena left 0.079
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 43 times, largest relative error 0.00e+00, bit for bit 43
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 58 times, largest relative error 0.00e+00, bit for bit 58
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 51 times, largest relative error 0.00e+00, bit for bit 51
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 47 times, largest relative error 0.00e+00, bit for bit 47
+[j107] check pkv179k new K block: pages = its codes: 322 times, largest relative error 0.00e+00, bit for bit 322
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 1711 times; ALL CHECKS PASS
+[verify179] q179c50X1: bytes and widths = the table at all 3560503 row-tokens, never over the cap; 69 of 200 rows ended by full memory: PASS
+q179c50X1 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

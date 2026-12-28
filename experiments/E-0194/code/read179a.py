@@ -12,7 +12,7 @@ right among ended: two arms end different texts, so the number on the texts BOTH
 import os,sys,json,subprocess,collections,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.append(HERE);A='/SSD/actquant_rloop/';ALT=os.environ.get('READ179_DIR');SP,E=(ALT+'/specs/',ALT+'/b/') if ALT else (A+'E-0191/specs/',A+'E-0194/b/');RES=E+'results/'
 CL=dict(a=('N4',5120,50),b=('N8',12288,50),c=('N16',24576,25));SIDE=('.info.json','.j107.npz','.w179.npz');STOP=(248046,248044)
-NAME=dict(R='R ours',Q='Q ours, path',F='F ours, path + floor',L='L state last',P='PM-KVQ, state 8 bit',G='GGA+PW + KV 2 bit',U='2611.38968',V='2611.38968, V',N='PM-KVQ, plain 8 bit',M='PM-KVQ, 8 bit, law R',Z='Z ours, nothing added',Y='Y ours, path, nothing added',C='PM-KVQ, 8 bit, write correction',D='GGA+PW + KV 2 bit, write correction',S='2611.38968 + PW',X='X ours, all widths open, nothing added',K='K ours, X + forgetting priced from low-bit error')      # N, M: step 184 (joint184.py), Z: step 185 (joint185.py: R with the original's write law), rows beside; the words' rivals stay P, G, U
+NAME=dict(R='R ours',Q='Q ours, path',F='F ours, path + floor',L='L state last',P='PM-KVQ, state 8 bit',G='GGA+PW + KV 2 bit',U='2611.38968',V='2611.38968, V',N='PM-KVQ, plain 8 bit',M='PM-KVQ, 8 bit, law R',Z='Z ours, nothing added',Y='Y ours, path, nothing added',C='PM-KVQ, 8 bit, write correction',D='GGA+PW + KV 2 bit, write correction',S='2611.38968 + PW',X='X ours, all widths open, nothing added',K='K ours, X + forgetting priced from low-bit error',O='O ours, X without the write correction')      # N, M: step 184 (joint184.py), Z: step 185 (joint185.py: R with the original's write law), rows beside; the words' rivals stay P, G, U
 def slim(f):
     import mk107;return mk107.slim(f)
 def te():
@@ -43,7 +43,7 @@ def end(r,c,a):
     if not o: return
     o.sort(key=lambda x:(-x['meta']['len0'],x['rid']));d=spec(parts(r,c,a)[0]);t=json.dumps(dict({k:v for k,v in d.items() if k!='rows'},mf=min(d['mf'],len(o)),rows=o));assert not os.path.exists(f) or open(f).read()==t,(f,'is on file with other content');open(f,'w').write(t)
 def ledger(n):
-    p=[sys.executable,HERE+'/verify179.py',n,E+n+'.jsonl'] if spec(n)['driver'] in ('joint179w','joint187','joint195') else [sys.executable,HERE+'/mk179.py','check',n,E+n+'.jsonl'];q=subprocess.run(p,capture_output=True,text=True,env=dict(os.environ,MK179_SPECS=SP.rstrip('/')))
+    p=[sys.executable,HERE+'/verify179.py',n,E+n+'.jsonl'] if spec(n)['driver'] in ('joint179w','joint187','joint195','joint199') else [sys.executable,HERE+'/mk179.py','check',n,E+n+'.jsonl'];q=subprocess.run(p,capture_output=True,text=True,env=dict(os.environ,MK179_SPECS=SP.rstrip('/')))
     if q.returncode: sys.exit(f'{n}: LEDGER FAIL, not graded: {(q.stdout+q.stderr)[-600:]}')
 def score(rows,name,task,lim):
     f=RES+f'rows_{name}_{task}.jsonl';o=RES+('pu24_' if lim>16384 else 'pu_')+f'{name}_{task}.jsonl';open(f,'w').writelines(json.dumps(y)+'\n' for y in rows);s=open(A+'E-0169/p3/score169.py').read();k='F.score(r, 16384, tok)';assert s.count(k)==1;s=s.replace(k,f'F.score(r, {max(lim,16384)}, tok)')
