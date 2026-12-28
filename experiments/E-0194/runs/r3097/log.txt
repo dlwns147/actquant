@@ -1,0 +1,77 @@
+QUEUED gs14 1798430936
+START 1798430948
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j149] extra loss ['NONE'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 0 heads, sum 0.00 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.831, 13300 tokens, 70 tokens/s; prompts of refills 4 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 13131 V tokens left it one by one; 892 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 16
+[w179] memory: torch peak from the decode slice on 12.01 GiB | ledger: largest row 26220576 B, the 8 largest rows together 0.19 GiB | not packed: KV values lie in BF16 arenas of 0.50 GiB, engine 3-bit arena (unused) 0.10, ring of 256 0.06
+[j149] head-writes under the extra loss: first store 7793811, second 0, middle [553754, 430530, 481314, 942703], as counted in the graph for every head: True; rows whose thinking ended 0 of 16; matrix read by the kernel = stored x (1 + x) in 3402 samples with the loss (largest difference of slope 0.0e+00, smallest slope 1.0000), = stored in 0 without
+[s159] 16 rows, 350 conversions of head groups; heads that arrived in the last / middle stores [6, 4, 3, 2]: [0, 3451, 2736, 2582, 2507]; writes by the kernels, stores first / last / middle [7793811, 0, 553754, 430530, 481314, 942703] head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 36700160 values
+[s207] 15783 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [3889, 3446, 3198, 5250]; queue entries written out at steps 15694; heads that start at 8 bit with K 0 / 2 / 4 / 8: [631, 67, 48, 22]
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 104 times; ALL CHECKS PASS
+[k183] launched by python: {'fused': 48, 'fused_row': 0, 'old': 0, 'f32': 48, 'launches': 872, 'direct': 240, 'loss_in_kernel': 1}
+[verify207] s207v: bytes (264 B a queue entry charged) and KV widths = the table at all 13284 row-tokens, never over the cap; 15783 steps of heads over (bits, K) as in the table; 0 of 16 rows ended by full memory: PASS
+s207v SMOKE PASS
+s207v: PASS
+part s207v rc 0
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/verify207.py", line 26, in <module>
+    if __name__=='__main__': main(*sys.argv[1:3])
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/verify207.py", line 19, in main
+    import numpy as np;out=out or f'{K9.OUT}/{spec}.jsonl';D=json.load(open(f'{K9.SP}/{spec}.json'));X=D['rows'];q=np.load(out+'.j107.npz');z=np.load(out+'.w179.npz');L=q['ledger'];P=q['pw'];la_=q['last'];G=[json.loads(l) for l in open(out)];t=f=0;assert [x['rid'] for x in X]==q['rids'].tolist()==[g['rid'] for g in G];S=np.load(out+'.s207.npz');assert S['k0'].tolist()==D['k0'];w=[]
+                                                                                                                   ^^^^^^^^s207kv: the new kernels did not run
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[mk179k] s207kv: 16 rows, given tokens [1000, 1000, 800, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600]
+s207kv SMOKE FAIL
+^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0194/b/s207kv.jsonl.j107.npz'
+s207kv: FAIL
+part s207kv rc 1
+[norm] 8 bit K 0: 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 8 bit K 2: 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 8 bit K 4: 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 8 bit K 8: 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 8 bit K 8 (arm X constants): 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 6 bit K 0: 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 6 bit K 2: 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 6 bit K 4: 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 6 bit K 8: 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 6 bit K 8 (arm X constants): 0 of 768 heads over 1.5 x (without a correction 0) []
+[norm] 4 bit K 0: 3 of 768 heads over 1.5 x (without a correction 1) [(0, 16, 2.54), (0, 17, 2.26), (19, 22, 1.64)]
+[norm] 4 bit K 2: 13 of 768 heads over 1.5 x (without a correction 11) [(0, 16, 2.34), (0, 17, 2.24), (0, 2, 1.95), (0, 3, 1.74), (0, 14, 1.64), (18, 18, 1.63), (18, 5, 1.61), (18, 4, 1.6), (0, 8, 1.52), (16, 3, 1.52), (18, 19, 1.52), (19, 15, 1.51), (0, 9, 1.5)]
+[norm] 4 bit K 4: 8 of 768 heads over 1.5 x (without a correction 7) [(0, 16, 2.19), (0, 17, 1.63), (0, 2, 1.62), (16, 3, 1.59), (18, 4, 1.55), (0, 3, 1.55), (18, 18, 1.54), (22, 12, 1.53)]
+[norm] 4 bit K 8: 3 of 768 heads over 1.5 x (without a correction 3) [(0, 2, 1.8), (0, 16, 1.78), (0, 17, 1.72)]
+[norm] 4 bit K 8 (arm X constants): 3 of 768 heads over 1.5 x (without a correction 3) [(0, 16, 2.29), (0, 17, 2.07), (0, 2, 1.66)]
+[norm] 3 bit K 0: 16 of 768 heads over 1.5 x (without a correction 17) [(0, 17, 4.02), (0, 16, 3.8), (0, 15, 1.8), (19, 15, 1.76), (20, 14, 1.75), (19, 22, 1.74), (19, 14, 1.68), (0, 14, 1.66), (23, 6, 1.65), (0, 0, 1.64), (0, 3, 1.63), (22, 16, 1.59), (22, 31, 1.57), (2, 10, 1.56), (0, 7, 1.52), (4, 20, 1.51)]
+[norm] 3 bit K 2: 43 of 768 heads over 1.5 x (without a correction 27) [(0, 16, 4.48), (0, 17, 4.27), (0, 2, 2.58), (0, 3, 2.35), (0, 14, 2.35), (0, 28, 2.3), (16, 2, 2.26), (0, 15, 2.1), (18, 19, 2.05), (19, 15, 2.04), (0, 8, 2.02), (18, 18, 2.0), (18, 4, 2.0), (18, 5, 1.96), (19, 14, 1.91), (0, 27, 1.89), (22, 31, 1.86), (20, 12, 1.85), (0, 9, 1.78), (1, 22, 1.75), (16, 27, 1.72), (3, 12, 1.71), (21, 11, 1.66), (19, 22, 1.65)]
+[norm] 3 bit K 4: 35 of 768 heads over 1.5 x (without a correction 23) [(0, 17, 3.47), (0, 16, 2.96), (0, 2, 2.37), (0, 3, 2.29), (0, 28, 2.19), (0, 14, 2.12), (16, 2, 2.07), (0, 15, 2.01), (18, 5, 1.97), (20, 12, 1.91), (18, 18, 1.9), (0, 29, 1.85), (18, 19, 1.84), (22, 31, 1.84), (0, 9, 1.83), (0, 8, 1.8), (0, 27, 1.78), (18, 4, 1.77), (19, 15, 1.76), (19, 14, 1.76), (3, 12, 1.71), (1, 22, 1.68), (21, 1, 1.66), (16, 27, 1.66)]
+[norm] 3 bit K 8: 27 of 768 heads over 1.5 x (without a correction 17) [(0, 17, 2.79), (0, 16, 2.44), (0, 3, 2.29), (0, 28, 2.1), (0, 15, 2.01), (0, 2, 1.95), (1, 22, 1.86), (22, 31, 1.85), (0, 14, 1.77), (18, 18, 1.77), (19, 15, 1.77), (18, 4, 1.77), (16, 2, 1.75), (0, 8, 1.73), (0, 29, 1.68), (18, 19, 1.67), (18, 5, 1.65), (19, 14, 1.64), (0, 27, 1.61), (3, 12, 1.6), (21, 1, 1.58), (22, 8, 1.57), (16, 27, 1.56), (0, 9, 1.56)]
+[norm] 3 bit K 8 (arm X constants): 37 of 768 heads over 1.5 x (without a correction 37) [(0, 16, 3.12), (0, 17, 2.78), (0, 3, 2.22), (0, 28, 2.21), (0, 8, 2.04), (16, 2, 1.98), (0, 2, 1.97), (19, 14, 1.95), (0, 14, 1.85), (0, 27, 1.84), (19, 15, 1.84), (18, 18, 1.82), (18, 19, 1.81), (1, 22, 1.79), (22, 31, 1.79), (18, 4, 1.75), (0, 29, 1.71), (0, 9, 1.71), (0, 15, 1.68), (21, 1, 1.66), (18, 5, 1.64), (16, 27, 1.61), (16, 9, 1.6), (23, 24, 1.6)]
+[norm] 2 bit K 0: 74 of 768 heads over 1.5 x (without a correction 75) [(23, 27, 2.78), (23, 13, 2.76), (23, 7, 2.57), (19, 28, 2.49), (19, 22, 2.46), (22, 17, 2.44), (0, 3, 2.37), (20, 15, 2.31), (19, 29, 2.31), (20, 14, 2.3), (23, 6, 2.3), (20, 10, 2.28), (19, 4, 2.24), (22, 16, 2.23), (19, 27, 2.22), (19, 25, 2.22), (0, 17, 2.13), (0, 15, 2.13), (19, 24, 2.12), (19, 7, 2.12), (21, 7, 2.11), (0, 24, 2.03), (16, 8, 2.03), (19, 6, 2.02)]
+[norm] 2 bit K 2: 30 of 768 heads over 1.5 x (without a correction 35) [(0, 16, 2.19), (0, 3, 1.94), (0, 14, 1.92), (0, 15, 1.9), (19, 24, 1.89), (0, 17, 1.89), (23, 13, 1.83), (16, 8, 1.81), (16, 9, 1.75), (23, 27, 1.68), (5, 26, 1.66), (11, 15, 1.65), (18, 18, 1.62), (2, 26, 1.62), (18, 19, 1.61), (19, 4, 1.61), (16, 0, 1.6), (19, 25, 1.59), (22, 17, 1.59), (18, 6, 1.59), (1, 22, 1.58), (12, 30, 1.57), (18, 4, 1.57), (4, 21, 1.55)]
+[norm] 2 bit K 4: 14 of 768 heads over 1.5 x (without a correction 15) [(0, 16, 2.03), (0, 3, 1.93), (0, 17, 1.78), (0, 15, 1.75), (19, 24, 1.69), (0, 14, 1.65), (19, 25, 1.6), (1, 22, 1.6), (18, 6, 1.58), (11, 15, 1.56), (7, 10, 1.56), (22, 31, 1.51), (19, 14, 1.51), (16, 8, 1.5)]
+[norm] 2 bit K 8: 5 of 768 heads over 1.5 x (without a correction 5) [(0, 17, 1.58), (11, 15, 1.56), (0, 3, 1.52), (0, 16, 1.52), (1, 22, 1.52)]
+[norm] 2 bit K 8 (arm X constants): 7 of 768 heads over 1.5 x (without a correction 7) [(0, 16, 1.58), (0, 17, 1.57), (0, 3, 1.55), (1, 22, 1.54), (0, 18, 1.53), (0, 15, 1.53), (11, 15, 1.52)]
+[norm] GATE, the caller's: 2 bit K 0 74 heads, arm X's last option (2 bit K 8) 7
+t207norm: PASS
+part t207norm rc 0
+EXIT 1 1798431171

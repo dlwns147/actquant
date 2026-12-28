@@ -1,0 +1,22 @@
+QUEUED gs14 1798431392
+START 1798431403
+plan U3d (array([3]), array([768]))
+plan U3d = U3; 48 rows
+Terminated
+[br190] row 40: rsr from token 1
+[br190] row 42: rsr from token 1
+[br190] row 43: rsr from token 1
+[br190] row 45: rsr from token 1
+[br190] row 46: rsr from token 1
+[conv126] first call (48, 8192, 1) (48, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[br185] 71s steps 80 live 48 1.28 steps/s
+[br185] 133s steps 160 live 48 1.29 steps/s
+[br185] 194s steps 240 live 48 1.30 steps/s
+[br185] 254s steps 320 live 48 1.31 steps/s
+[br185] 314s steps 400 live 48 1.31 steps/s
+[br185] 375s steps 480 live 48 1.31 steps/s
+[br185] 435s steps 560 live 48 1.32 steps/s
+part s210l rc 1
+EXIT 1 1798431912

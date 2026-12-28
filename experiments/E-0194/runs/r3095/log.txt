@@ -1,0 +1,12 @@
+QUEUED gs14 1798430434
+START 1798430478
+[replay187] codec fit = fitref168(ref163.fit_parts)
+8 bit K 0: median |b| |c| no correction [0.0001 0.0001] -> [0.0001 0.0001]; read error a head, median 0.00028 -> 0.00029; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000; no correction (bad fit) 0; b, c of the two texts apart r = [0.911, 0.95]
+8 bit K 2: median |b| |c| no correction [0.0001 0.0001] -> [0.0001 0.0001]; read error a head, median 0.00036 -> 0.00036; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000; no correction (bad fit) 0; b, c of the two texts apart r = [0.963, 0.989]
+8 bit K 4: median |b| |c| no correction [0.0001 0.0001] -> [0.0001 0.0001]; read error a head, median 0.00040 -> 0.00040; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0001; no correction (bad fit) 0; b, c of the two texts apart r = [0.969, 0.99]
+8 bit K 8: median |b| |c| no correction [0.0002 0.0001] -> [0.0002 0.0001]; read error a head, median 0.00049 -> 0.00049; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000; no correction (bad fit) 2; b, c of the two texts apart r = [0.949, 0.963]; CHECK against U8z: r = [0.959, 0.955], median distance [0.0002 0.0001]
+8 bit K 8 = Xref: [0.0002 0.0001]; read error a head, median 0.00049 -> 0.00049; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000
+   8 bit: 354 s, card peak 7.5 GiB
+law207 done
+part s207l8 rc 0
+EXIT 0 1798430841

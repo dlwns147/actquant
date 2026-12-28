@@ -20,3 +20,48 @@ s207x: FAIL
 tar: E-0191/logs/s207x.log: Cannot stat: No such file or directory
 tar: Exiting with failure status due to previous errors
 part s207x rc 1
+[replay187] codec fit = fitref168(ref163.fit_parts)
+8 bit K 0: median |b| |c| no correction [0.0001 0.0001] -> [0.0001 0.0001]; read error a head, median 0.00028 -> 0.00029; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000; no correction (bad fit) 0; b, c of the two texts apart r = [0.911, 0.95]
+8 bit K 2: median |b| |c| no correction [0.0001 0.0001] -> [0.0001 0.0001]; read error a head, median 0.00036 -> 0.00036; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000; no correction (bad fit) 0; b, c of the two texts apart r = [0.963, 0.989]
+8 bit K 4: median |b| |c| no correction [0.0001 0.0001] -> [0.0001 0.0001]; read error a head, median 0.00040 -> 0.00040; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0001; no correction (bad fit) 0; b, c of the two texts apart r = [0.969, 0.99]
+8 bit K 8: median |b| |c| no correction [0.0002 0.0001] -> [0.0002 0.0001]; read error a head, median 0.00049 -> 0.00049; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000; no correction (bad fit) 2; b, c of the two texts apart r = [0.949, 0.963]; CHECK against U8z: r = [0.959, 0.955], median distance [0.0002 0.0001]
+8 bit K 8 = Xref: [0.0002 0.0001]; read error a head, median 0.00049 -> 0.00049; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000
+   8 bit: 355 s, card peak 7.5 GiB
+6 bit K 0: median |b| |c| no correction [0.0012 0.0012] -> [0.0004 0.0003]; read error a head, median 0.00087 -> 0.00086; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000; no correction (bad fit) 0; b, c of the two texts apart r = [0.965, 0.973]
+6 bit K 2: median |b| |c| no correction [0.0007 0.0004] -> [0.0003 0.0002]; read error a head, median 0.00090 -> 0.00092; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0000; no correction (bad fit) 1; b, c of the two texts apart r = [0.977, 0.988]
+6 bit K 4: median |b| |c| no correction [0.0009 0.0005] -> [0.0004 0.0002]; read error a head, median 0.00089 -> 0.00091; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0001; no correction (bad fit) 1; b, c of the two texts apart r = [0.973, 0.988]
+6 bit K 8: median |b| |c| no correction [0.0012 0.0005] -> [0.0006 0.0003]; read error a head, median 0.00095 -> 0.00093; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0002; no correction (bad fit) 1; b, c of the two texts apart r = [0.977, 0.984]; CHECK against U6z: r = [0.891, 0.763], median distance [0.0012 0.0005]
+6 bit K 8 = Xref: [0.001  0.0004]; read error a head, median 0.00096 -> 0.00096; norm > 1.5 x exact: 0 -> 0 heads []; brake 0.0006
+   6 bit: 354 s, card peak 7.5 GiB
+4 bit K 0: median |b| |c| no correction [0.0271 0.0398] -> [0.0024 0.0017]; read error a head, median 0.00725 -> 0.00786; norm > 1.5 x exact: 1 -> 3 heads [16, 17, 630]; brake 0.0001; no correction (bad fit) 2; b, c of the two texts apart r = [0.985, 0.987]
+4 bit K 2: median |b| |c| no correction [0.0256 0.016 ] -> [0.0021 0.0012]; read error a head, median 0.00615 -> 0.00656; norm > 1.5 x exact: 11 -> 13 heads [2, 3, 8, 9, 14, 16, 17, 515, 580, 581, 594, 595, 623]; brake 0.0001; no correction (bad fit) 1; b, c of the two texts apart r = [0.984, 0.986]
+4 bit K 4: median |b| |c| no correction [0.0266 0.0162] -> [0.0025 0.0013]; read error a head, median 0.00515 -> 0.00555; norm > 1.5 x exact: 7 -> 8 heads [2, 3, 16, 17, 515, 580, 594, 716]; brake 0.0004; no correction (bad fit) 1; b, c of the two texts apart r = [0.976, 0.986]
+4 bit K 8: median |b| |c| no correction [0.0328 0.0182] -> [0.003  0.0014]; read error a head, median 0.00425 -> 0.00459; norm > 1.5 x exact: 3 -> 3 heads [2, 16, 17]; brake 0.0006; no correction (bad fit) 2; b, c of the two texts apart r = [0.959, 0.985]; CHECK against U4z: r = [0.746, 0.914], median distance [0.0096 0.0048]
+4 bit K 8 = Xref: [0.0086 0.0046]; read error a head, median 0.00474 -> 0.00474; norm > 1.5 x exact: 3 -> 3 heads [2, 16, 17]; brake 0.0003
+   4 bit: 354 s, card peak 7.5 GiB
+s207l: FAIL
+part s207l rc 1
+s207l has not passed: s207v not started
+s207v: FAIL
+tar: E-0191/logs/s207v.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s207v rc 1
+s207v has not passed: s207kv not started
+s207kv: FAIL
+tar: E-0191/logs/s207kv.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s207kv rc 1
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/test207.py", line 34, in <module>
+    if mode in('x8','norm'): sys.exit(not globals()[mode]())
+                                          ^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/test207.py", line 30, in norm
+    z=np.load(B+'s207l.jsonl.npz');n=z['heads'];n=n[:,0]*32+n[:,1];N=len(n);tot={}
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+  t207norm: FAIL
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0194/b/s207l.jsonl.npz'
+part t207norm rc 1
+EXIT 1 1798430470

@@ -1,2 +1,16 @@
 QUEUED gs14 1798428132
 START 1798428155
+[br185] 1102s steps 1504 live 48 1.38 steps/s
+[br185] 1171s steps 1600 live 48 1.38 steps/s
+[br185] 1241s steps 1696 live 48 1.38 steps/s
+[br185] 1310s steps 1792 live 48 1.38 steps/s
+[br185] 1379s steps 1888 live 48 1.38 steps/s
+[br185] 1448s steps 1984 live 48 1.38 steps/s
+[br185] done {"wall": 1483.7403361797333, "steps": 2047, "rows": 48, "MF": 48, "Tmax": 3072, "gpu": "NVIDIA L40S", "peak_gib": 19.543662548065186, "ls": {"switches": 0, "reencode_s": 0.0, "calls": 0, "chk_bytes": 0, "chk_differ": 0, "join_bytes": 0, "join_differ": 0}, "plan": "/SSD/actquant_rloop/E-0194/U2.pt", "graph": {"captured": 1, "failed": null, "replays": 2046}, "hook": false}
+[br190] rsr: 32 rows, 65504 writes, codes changed 0.0912, error energy x 1.105
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 4.8; min |O-U|^2/|O|^2 0.00134
+[cmp191] ZERO: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0001, 0.0076, 0.4842], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[d170] DM 1 joins {"rows": 48, "layers_checked": 1152} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+part s209d1 rc 0
+EXIT 0 1798429671

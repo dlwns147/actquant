@@ -1,0 +1,34 @@
+QUEUED gs14 1798430831
+START 1798430842
+NVIDIA L40S
+[path] 60 rows, 50 writes, 2089 moves; heads by store at the end [444, 773, 149, 169, 188, 197]; writes and guard hits a store [(32500, 8973), (24390, 4037), (7355, 2094), (8060, 1596), (9420, 1369), (9475, 241)]; writes under the loss 46400: 0 of 18261106400 bytes differ {} (75 s)
+[row] 60 rows, 30 writes, 3 bit: 0 of 7880355840 bytes differ {}; writes, guard hits [54720.0, 5600.0] (8 s)
+[row] 60 rows, 30 writes, 2 bit: 0 of 7806627840 bytes differ {}; writes, guard hits [54720.0, 127.0] (10 s)
+{'path': 'PASS', 'row3': 'PASS', 'row2': 'PASS'}
+test210 off PASS
+t210off: PASS
+part t210off rc 0
+[d210] /SSD/actquant_rloop/E-0187/codeq/gdn126s.py with the dither at 3 bit
+[d210] /SSD/actquant_rloop/work/rloop/experiments/E-0191/code/cmp191k.py with the dither at 3 bit
+[d210] /SSD/actquant_rloop/work/rloop/experiments/E-0190/codeq/gdn190r.py with the dither at 3 bit
+NVIDIA L40S
+[row] 60 rows, 30 writes, 3 bit: 0 of 7880355840 bytes differ {}; writes, guard hits [54720.0, 5719.0] (88 s)
+[row] 60 rows, 30 writes, 2 bit: 0 of 7806627840 bytes differ {}; writes, guard hits [54720.0, 127.0] (88 s)
+[row] 60 rows, 30 writes, 4 bit: 0 of 7998320640 bytes differ {}; writes, guard hits [54720.0, 9646.0] (63 s)
+control, switch off in one of the two:
+[row] 60 rows, 30 writes, 3 bit: 3649207462 of 7880355840 bytes differ {'o': (0, 269088), 'Y': (0, 100867094), 'codes': (0, 8279448), 'aux': (0, 560544), 'CS': (0, 7794), 'ST': (0, 14856)}; writes, guard hits [54720.0, 5719.0] (68 s)
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[ref] matrix after a write, relative distance kernel - reference: median 0, 99 % 0.00088, largest 0.075 (30720 heads)
+[ref] share of its values another level: median 0, 99 % 0.0011, largest 0.055 (30720 heads)
+[ref] the same, heads at 3 bit: median 0, 99 % 0, largest 0.0074 (3887 heads)
+[ref] queue after a write: median 2.8e-08, 99 % 0.0063, largest 0.017 (30720 heads)
+[ref] output of the write: median 0.0023, 99 % 0.0029, largest 0.0064 (30720 heads)
+[ref] matrix after a conversion, convert - reference: median 0, 99 % 0, largest 0 (1576 heads)
+[ref] phase: kernel decode != torch decode at count - 1: 0 values. 3-bit heads, controls: reference without the 3-bit dither 0.374, decode at the next count 0.307, right one 0
+[ref] 24 rows, 40 writes, heads converted from > to {(8, 6): 218, (8, 4): 180, (8, 3): 201, (8, 2): 185, (6, 4): 85, (6, 3): 60, (6, 2): 63, (4, 3): 143, (4, 2): 105, (3, 2): 336}; failures [] (171 s)
+{'row3': 'PASS', 'row2': 'PASS', 'row4': 'PASS', 'control': 'PASS', 'ref': 'PASS'}
+test210 on PASS
+t210on: PASS
+part t210on rc 0
+EXIT 0 1798431435

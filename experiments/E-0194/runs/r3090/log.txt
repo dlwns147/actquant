@@ -1,0 +1,43 @@
+QUEUED gs14 1798429779
+START 1798429789
+NVIDIA L40S
+[path] 60 rows, 50 writes, 2089 moves; heads by store at the end [444, 773, 149, 169, 188, 197]; writes and guard hits a store [(32500, 8973), (24390, 4037), (7355, 2094), (8060, 1596), (9420, 1369), (9475, 241)]; writes under the loss 46400: 0 of 18261106400 bytes differ {} (81 s)
+[k8] PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[mix] matrix after a write, relative distance kernel - reference: median 0, 99 % 0.085, largest 0.27 (30720 heads)
+[mix] share of its values another level: median 0, 99 % 0.053, largest 0.25 (30720 heads)
+[mix] queue after a write: median 3.4e-08, 99 % 0.011, largest 0.025 (16076 heads)
+[mix] output of the write: median 0.0019, 99 % 0.0028, largest 0.0054 (30720 heads)
+[mix] matrix after a step of (bits, K), convert - reference: median 0, 99 % 0, largest 0 (2264 heads)
+[mix] control, heads with K < 8 against a reference that believes K = 8: median 0.414 (against the right one 0)
+[mix] 24 rows, 40 writes, 2264 heads stepped, 4024 queue entries written out at steps, options seen 20 of 20; failures [] (132 s)
+[mix] PASS
+test207 unit PASS
+t207unit: PASS
+part t207unit rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j149] extra loss ['NONE'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 0 heads, sum 0.00 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.831, 13300 tokens, 42 tokens/s; prompts of refills 4 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 13131 V tokens left it one by one; 892 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 16
+[w179] memory: torch peak from the decode slice on 12.01 GiB | ledger: largest row 27710048 B, the 8 largest rows together 0.20 GiB | not packed: KV values lie in BF16 arenas of 0.50 GiB, engine 3-bit arena (unused) 0.10, ring of 256 0.06
+[j149] head-writes under the extra loss: first store 7770306, second 0, middle [749238, 487308, 380101, 815159], as counted in the graph for every head: True; rows whose thinking ended 0 of 16; matrix read by the kernel = stored x (1 + x) in 3402 samples with the loss (largest difference of slope 0.0e+00, smallest slope 1.0000), = stored in 0 without
+[s159] 16 rows, 280 conversions of head groups; heads that arrived in the last / middle stores [6, 4, 3, 2]: [0, 4671, 3401, 2476, 2536]; writes by the kernels, stores first / last / middle [7770306, 0, 749238, 487308, 380101, 815159] head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 36700160 values
+[s207] 13084 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 13084]; queue entries written out at steps 0; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 104 times; ALL CHECKS PASS
+[k183] launched by python: {'fused': 48, 'fused_row': 0, 'old': 0, 'f32': 48, 'launches': 872, 'direct': 240, 'loss_in_kernel': 1}
+[verify207] s207x: bytes (264 B a queue entry charged) and KV widths = the table at all 13284 row-tokens, never over the cap; 13084 steps of heads over (bits, K) as in the table; 0 of 16 rows ended by full memory: PASS
+s207x SMOKE PASS
+[x8] 13300 tokens of 16 texts, 41 arrays, 0 head states by crc: EQUAL
+test207 x8 FAIL
+s207x: FAIL
+part s207x rc 1
+EXIT 1 1798430357

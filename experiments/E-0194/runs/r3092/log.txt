@@ -1,0 +1,12 @@
+QUEUED gs14 1798430423
+START 1798430443
+[replay187] codec fit = fitref168(ref163.fit_parts)
+3 bit K 0: median |b| |c| no correction [0.0979 0.1609] -> [0.0097 0.0064]; read error a head, median 0.02358 -> 0.02754; norm > 1.5 x exact: 17 -> 16 heads [0, 3, 7, 14, 15, 16, 17, 74, 148, 622, 623, 630, 654, 720, 735, 742]; brake 0.0085; no correction (bad fit) 60; b, c of the two texts apart r = [0.989, 0.989]
+3 bit K 2: median |b| |c| no correction [0.1378 0.1146] -> [0.0057 0.0033]; read error a head, median 0.01694 -> 0.02006; norm > 1.5 x exact: 27 -> 43 heads [2, 3, 8, 9, 14, 15, 16, 17, 26, 27, 28, 29, 54, 74, 108, 263, 363, 367, 370, 383, 514, 515, 517, 539]; brake 0.0042; no correction (bad fit) 1; b, c of the two texts apart r = [0.979, 0.986]
+3 bit K 4: median |b| |c| no correction [0.1469 0.1183] -> [0.0065 0.0038]; read error a head, median 0.01443 -> 0.01788; norm > 1.5 x exact: 23 -> 35 heads [2, 3, 5, 8, 9, 14, 15, 16, 17, 26, 27, 28, 29, 54, 108, 514, 515, 517, 539, 556, 580, 581, 594, 595]; brake 0.0045; no correction (bad fit) 3; b, c of the two texts apart r = [0.976, 0.987]
+3 bit K 8: median |b| |c| no correction [0.1509 0.1221] -> [0.0078 0.0041]; read error a head, median 0.01102 -> 0.01380; norm > 1.5 x exact: 17 -> 27 heads [2, 3, 8, 9, 14, 15, 16, 17, 26, 27, 28, 29, 54, 108, 514, 539, 580, 581, 594, 595, 622, 623, 673, 683]; brake 0.0057; no correction (bad fit) 2; b, c of the two texts apart r = [0.969, 0.986]; CHECK against U3z: r = [0.878, 0.919], median distance [0.0293 0.0194]
+3 bit K 8 = Xref: [0.025 0.017]; read error a head, median 0.01447 -> 0.01447; norm > 1.5 x exact: 37 -> 37 heads [2, 3, 8, 9, 14, 15, 16, 17, 26, 27, 28, 29, 54, 108, 169, 367, 514, 517, 519, 521, 539, 579, 580, 581]; brake 0.0063
+   3 bit: 354 s, card peak 7.5 GiB
+law207 done
+part s207l3 rc 0
+EXIT 0 1798430804
