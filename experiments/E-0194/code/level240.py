@@ -1,0 +1,22 @@
+"""level240.py REC.pt OUT.npz [HEADS STEP] (container; GPU when there is one): build-up curves of EVERY state head at 6, 4, 3, 2 bit under the deployed write (correction on), heads239.py's loop, recorded 256 inputs repeated to N = 2,048 writes. Saves by window of tokens since the cut: read error energy, read energy, state error over state energy; windows (0,64),(64,256),(256,1024),(1024,2048)"""
+import os,sys,time,types,numpy as np,torch
+rec,out=sys.argv[1:3];ST=int(sys.argv[3]) if len(sys.argv)>3 else 1;sys.argv=['cmp191.py','replay'];HERE=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[os.path.join(HERE,'..','..','E-0191','code')];f=os.path.join(HERE,'..','..','E-0191','code','cmp191.py');s=open(f).read();s=s[:s.index("if __name__ == '__main__' and len(sys.argv)")];C=types.ModuleType('cmp191_ref');C.__file__=f;exec(compile(s,f,'exec'),C.__dict__)
+import replay190 as R9,replay187 as RP,replay187d as RD;torch.set_grad_enabled(False);B='/SSD/actquant_rloop/';dv=torch.device('cuda' if torch.cuda.is_available() else 'cpu');torch.set_num_threads(8)
+R=torch.load(rec,map_location='cpu',weights_only=False,mmap=True);Hk,H=R['Hk'],R['H'];U0=torch.tensor(np.load(B+'E-0190/out/basis_all/rsr_table_all.npz')['UT'][0]);W=(6,4,3,2);co_={w:np.load(B+f'E-0191/out/coef/U{w}z_cmp.npz') for w in W};pl={w:torch.load(B+f'E-0194/V178w{w}.pt',map_location='cpu',weights_only=False)['plan'] for w in W}
+WN=[(0,64),(64,256),(256,1024),(1024,2048)];N=int(os.environ.get('N','2048'));al=list(range(0,768,ST));res=np.full((768,4,len(WN),3),np.nan);cod=RD.CodecD(dv);t0=time.time();deq=lambda c,s:c.view(torch.float8_e4m3fn).float()*s[...,None]
+for a0 in range(0,len(al),96):
+    HS=[divmod(x,32) for x in al[a0:a0+96]];jobs=[(j,h,w) for j,h in HS for w in W];n=len(jobs);hh=[(j,h) for j,h,_ in jobs];bits=torch.tensor([w for *_,w in jobs],device=dv)
+    wt=torch.stack([torch.as_tensor(np.asarray(pl[w][sorted(pl[w])[j]][1])).float()[h] for j,h,w in jobs]).to(dv);co=torch.tensor(np.array([[co_[w][x][j,h] for x in('ah','bh','ch')] for j,h,w in jobs]),dtype=torch.float32,device=dv);kap=torch.full((n,1,1),float(co_[4]['kap']),device=dv)
+    U=torch.stack([U0[j,h,:,:8] for j,h in hh]).to(dv);I=RP.prep(R['inputs'],hh,Hk,H,dv,R['layers'][0]['l2']);psi=cod.psi(hh,dv)
+    S=torch.stack([R['init'][j]['O0'][x] for j,x in hh]).float().to(dv);P=torch.stack([deq(R['init'][j]['qp'][:,x],R['init'][j]['qps'][:,x]) for j,x in hh]).to(dv);Q=torch.stack([deq(R['init'][j]['qv'][:,x],R['init'][j]['qvs'][:,x]) for j,x in hh]).to(dv);T0=R['init'][0]['TT0'];TT=R['T']-1
+    O=cod.q(S,bits,wt,torch.full((n,),T0-1,device=dv),psi)[0].float();A=torch.zeros(len(WN),n,3,device=dv,dtype=torch.float64);z3=torch.zeros(n,1,1,device=dv);lam=torch.full((n,),32.,device=dv)
+    for i in range(N):
+        k,v,g,be=(I[z][i%TT] for z in('k','v','a','b'));bk=be[:,None]*k;Rv=RP.fp8_rows(g[:,None,None]*(P-bk[:,None]*(k[:,None]*P).sum(-1,keepdim=True)));E=Rv[:,0,:,None]*Q[:,0,None];S=C.erase(S,k,g,be)+E;T=C.erase(O,k,g,be)+E;t=torch.full((n,),T0+i,device=dv)
+        dec,z0,rf,c=cod.q(T,bits,wt,t,psi);X,z,dec,_=C.comp_ref(T,C.correction(T,O,k,g,be,co),z0,rf,c,bits,z3,kap,.05);X,dec=X.float(),dec.float()
+        qm,u=RD.levels(bits);sp=rf*c;e0=dec-X;za=z+u*torch.where((e0<0)==(sp>0),1.,-1.);ok=(za.abs()<=qm)&(sp!=0)&(e0!=0);fl=R9.rsr(e0,sp*za-X,ok,U,lam);O=torch.where(fl,sp*za,dec)
+        P=torch.cat([Rv[:,1:],RP.fp8_rows(bk)[:,None]],1);Q=torch.cat([Q[:,1:],RP.fp8_rows(v)[:,None]],1);q=I['q'][(i+1)%TT];a=torch.einsum('nk,nkv->nv',q,S);b=torch.einsum('nk,nkv->nv',q,O)-a;m=next(m for m,(p,r) in enumerate(WN) if i<r);A[m]+=torch.stack([(b*b).sum(-1),(a*a).sum(-1),((O-S)**2).sum((1,2))/(S**2).sum((1,2)).clamp_min(1e-30)],1)
+        if a0==0 and i in(9,99): print(i,round(time.time()-t0,1),'s, device',dv,flush=True)
+    A=(A/torch.tensor([r-p for p,r in WN],device=dv)[:,None,None]).permute(1,0,2).cpu().numpy()
+    for x,(j,h,w) in enumerate(jobs): res[32*j+h,W.index(w)]=A[x]
+    print('heads to',al[min(a0+96,len(al))-1],round(time.time()-t0),'s',flush=True)
+np.savez(out,res=res,W=W,WN=WN);l=res[al,:,-1,2];print('heads',len(al),'state error level in the last window at 6 4 3 2 bit, median',np.median(l,0).round(3),'| 4 bit above 3 bit in',int((l[:,1]>l[:,2]).sum()),', above 2 bit in',int((l[:,1]>l[:,3]).sum()),'| read error: 4 > 3 in',int((res[al,1,-1,0]>res[al,2,-1,0]).sum()),'4 > 2',int((res[al,1,-1,0]>res[al,3,-1,0]).sum()),'3 > 2',int((res[al,2,-1,0]>res[al,3,-1,0]).sum()));print('LEVEL240 done')

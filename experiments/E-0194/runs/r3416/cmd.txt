@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh '{gpu}' k235.sh q179c50V_p7

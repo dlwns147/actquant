@@ -1,0 +1,9 @@
+4318 rows 120 texts by source {'m': 1438, 'n': 720, 'o': 720, 'p': 1440} KL quantiles [0.1, 7.8, 72.8, 545.7, 7725.2]
+X's price (one power)  left-out texts: rms log error 0.709; below 50 nats 0.675, 50-300 0.630, above 0.872; on-path rows 0.631, rank a text 0.976
+x ridge 0              left-out texts: rms log error 0.396; below 50 nats 0.300, 50-300 0.411, above 0.512; on-path rows 0.289, rank a text 0.976
+xl ridge 0             left-out texts: rms log error 0.320; below 50 nats 0.262, 50-300 0.320, above 0.406; on-path rows 0.267, rank a text 0.978
+xlh ridge 3            left-out texts: rms log error 0.294; below 50 nats 0.253, 50-300 0.285, above 0.372; on-path rows 0.261, rank a text 0.980
+xlh ridge 1            left-out texts: rms log error 0.288; below 50 nats 0.251, 50-300 0.275, above 0.363; on-path rows 0.257, rank a text 0.981
+xlh ridge 0.3          left-out texts: rms log error 0.286; below 50 nats 0.251, 50-300 0.271, above 0.359; on-path rows 0.254, rank a text 0.982
+chosen ('xlh', 0.3)
+power 1.204 floor 246.03 median price 6 4 3 2 [0.07, 0.152, 0.495, 2.263] mean [0.35, 5.0, 4.37, 9.77] | L0 heads 17, 16: [[12.8, 1348.9, 522.4, 164.5], [9.4, 1118.4, 364.1, 217.3]] | heads with 4 bit above 3: 30 above 2: 10

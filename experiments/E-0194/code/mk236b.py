@@ -11,7 +11,7 @@ def cut(st,F):
 P={}
 for F in(2,4,6,8):
     for a in 'XHL': P[f'{a}{F}'],g=cut(Q[a][0],F*1e6);print(a,F,int(g),'layers 0-5, 6-17, 18-23 mean bit',[P[f'{a}{F}'][i:j].mean().round(2) for i,j in((0,192),(192,576),(576,768))])
-    P[f'G{F}']=np.array(S.gga(S.UB-F*1e6));print('G',F,int(S.UB-96-S.B[np.searchsorted(W,P[f'G{F}'])].sum()))
+    P[f'G{F}']=np.array(S.gga(int(S.UB-F*1e6)));print('G',F,int(S.UB-96-S.B[np.searchsorted(W,P[f'G{F}'])].sum()))
     print('  heads whose width differs, X-H, L-H, G-H:',[int((P[f'{a}{F}']!=P[f'H{F}']).sum()) for a in 'XLG'])
 KV={}
 for a in 'XH':

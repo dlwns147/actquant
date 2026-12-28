@@ -1,0 +1,7 @@
+power 0.57620853895828 offset -12.406787262939758
+X price 0.7091820978353927
+x 0 100 rms in sample 0.394 power 1.01 floor 170.87 [('x', 100, 1)] 10.8 s
+x 0 400 rms in sample 0.394 power 1.01 floor 173.05 [('x', 164, 0)] 17.0 s
+x 0 1500 rms in sample 0.394 power 1.01 floor 173.05 [('x', 164, 0)] 16.8 s
+xl 0 100 rms in sample 0.32 power 1.24 floor 350.5 [('xl', 100, 1)] 10.5 s
+xl 0 400 rms in sample 0.315 power 1.23 floor 411.33 [('xl', 400, 1)] 40.0 s

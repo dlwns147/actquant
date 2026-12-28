@@ -1,0 +1,25 @@
+QUEUED gs14 1798482085
+START 1798484237
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 95 slots x 10240 tokens, pages (1286216, 367232) = 5.257 GiB (the most the 95 hungriest rows can hold together) in place of 29.7 GiB BF16
+[refill] 95 rows in 95 slots: 9682 steps, occupancy 0.736, 676875 tokens, 770 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 674880 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 95
+[pkv179k] pools 5382.9 MiB for 95 rows (56.66 a row), least free pages (code, side) [2344, 0] of [1286216, 367232]; held now 5373.8 MiB; beside it table 11.16, exact first tokens 0.03 MiB; BF16 arenas would be 30400 MiB
+[p163] packed store, 95 rows x 10240 tokens: allocated before the slice 18.41, peak from there on 27.07 GiB (model load 24.15)
+[pkv179k] memory: torch peak from the decode slice on 27.07 GiB (weights in it) | ledger: largest row 103153760 B, the 95 largest rows together 6.59 GiB | allocated: KV pages 5.26 GiB, two rings of 256 0.74 (ledger 0.37), tables 0.011, engine arena left 0.075
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k new K block: pages = its codes: 76 times, largest relative error 0.00e+00, bit for bit 76
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 304 times; ALL CHECKS PASS
+[verify207] q179c50V_p15: bytes (264 B a queue entry charged) and KV widths = the table at all 676780 row-tokens, never over the cap; 44183 steps of heads over (bits, K) as in the table; 0 of 95 rows ended by full memory: PASS
+q179c50V_p15 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179c50V_p15 rc 0
+EXIT 0 1798485150

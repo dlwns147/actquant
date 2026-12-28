@@ -1,0 +1,12 @@
+N4 0.5 H reach 4567 4567 first cut 1496 1496 | largest gap in state bytes 1.10 MB at token 2008: state MB X 10.64 H 9.55, KV bits X 3.62 H 3.89, heads differing 549 | mean over tokens: heads differing 415
+N4 0.5 L reach 4567 4567 first cut 1496 1496 | largest gap in state bytes 1.32 MB at token 2648: state MB X 9.70 L 11.02, KV bits X 2.88 L 2.62, heads differing 609 | mean over tokens: heads differing 494
+N8 0.5 H reach 11351 11351 first cut 5080 5080 | largest gap in state bytes 1.52 MB at token 5464: state MB X 11.73 H 10.21, KV bits X 3.86 H 4.00, heads differing 602 | mean over tokens: heads differing 471
+N8 0.5 L reach 11351 11351 first cut 5080 5080 | largest gap in state bytes 2.00 MB at token 9816: state MB X 9.44 L 11.44, KV bits X 2.16 L 2.06, heads differing 613 | mean over tokens: heads differing 547
+N16 0.5 H reach 22999 22999 first cut 11224 11224 | largest gap in state bytes 1.98 MB at token 11608: state MB X 12.34 H 10.36, KV bits X 3.91 H 3.98, heads differing 637 | mean over tokens: heads differing 501
+N16 0.5 L reach 22999 22999 first cut 11224 11224 | largest gap in state bytes 1.85 MB at token 21592: state MB X 9.60 L 11.45, KV bits X 2.05 L 2.00, heads differing 607 | mean over tokens: heads differing 565
+N4 0.6 H reach 5120 5120 first cut 2136 2136 | largest gap in state bytes 1.27 MB at token 2776: state MB X 10.86 H 9.59, KV bits X 3.61 H 3.83, heads differing 575 | mean over tokens: heads differing 509
+N4 0.6 L reach 5120 5120 first cut 2136 2136 | largest gap in state bytes 1.67 MB at token 3800: state MB X 9.72 L 11.40, KV bits X 2.72 L 2.52, heads differing 614 | mean over tokens: heads differing 579
+N8 0.6 H reach 12288 12288 first cut 6488 6488 | largest gap in state bytes 1.71 MB at token 6872: state MB X 12.13 H 10.42, KV bits X 3.88 H 4.00, heads differing 622 | mean over tokens: heads differing 554
+N8 0.6 L reach 12288 12288 first cut 6488 6488 | largest gap in state bytes 1.70 MB at token 12120: state MB X 9.75 L 11.45, KV bits X 2.19 L 2.11, heads differing 620 | mean over tokens: heads differing 621
+N16 0.6 H reach 24576 24576 first cut 13784 13784 | largest gap in state bytes 2.05 MB at token 14424: state MB X 12.38 H 10.33, KV bits X 3.88 H 3.94, heads differing 640 | mean over tokens: heads differing 574
+N16 0.6 L reach 24576 24576 first cut 13784 13784 | largest gap in state bytes 1.11 MB at token 24408: state MB X 10.34 L 11.45, KV bits X 2.23 L 2.20, heads differing 623 | mean over tokens: heads differing 629

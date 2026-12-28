@@ -1,0 +1,59 @@
+QUEUED gs14 1798485238
+START 1798485251
+[replay187] codec fit = fitref168(ref163.fit_parts)
+writes 1535 of 1536 heads 768 text c000T_R0
+9 2.5 s, GB 1.8
+99 5.1 s, GB 1.8
+heads to 47 47 s
+heads to 95 92 s
+heads to 143 138 s
+heads to 191 183 s
+heads to 239 228 s
+heads to 287 273 s
+heads to 335 318 s
+heads to 383 363 s
+heads to 431 408 s
+heads to 479 453 s
+heads to 527 498 s
+heads to 575 543 s
+heads to 623 588 s
+heads to 671 633 s
+heads to 719 678 s
+heads to 767 724 s
+L0h16 c read error / true read, last window 6 4 3 2: [0.027 1.523 2.915 0.265] state [ 0.65 22.04 18.51  2.58] scale / r arm [1.03 3.26 2.91 1.11]
+L0h16 z read error / true read, last window 6 4 3 2: [0.026 1.561 1.088 0.271] state [ 0.33 23.85 12.57  2.54] scale / r arm [1.05 3.35 2.32 1.09]
+L0h16 r read error / true read, last window 6 4 3 2: [0.019 0.156 0.205 0.509] state [0.3  1.83 1.84 2.79] scale / r arm [1. 1. 1. 1.]
+L0h16 m read error / true read, last window 6 4 3 2: [0.002 0.067 0.218 1.277] state [ 0.04  1.09  3.55 10.24] scale / r arm [1.   1.19 1.96 2.52]
+L0h16 p read error / true read, last window 6 4 3 2: [0.018 1.076 0.848 0.274] state [ 0.43 17.93 12.31  2.5 ] scale / r arm [1.06 3.23 2.85 1.14]
+L0h17 c read error / true read, last window 6 4 3 2: [0.031 1.746 3.199 0.271] state [ 0.45 21.94 17.02  2.32] scale / r arm [1.07 3.5  2.86 1.05]
+L0h17 z read error / true read, last window 6 4 3 2: [0.022 1.679 1.015 0.291] state [ 0.38 19.39 10.65  2.36] scale / r arm [1.06 3.4  2.14 1.05]
+L0h17 r read error / true read, last window 6 4 3 2: [0.016 0.126 0.178 0.47 ] state [0.3  1.54 1.93 2.94] scale / r arm [1. 1. 1. 1.]
+L0h17 m read error / true read, last window 6 4 3 2: [0.003 0.054 0.298 1.382] state [0.04 0.94 3.68 8.63] scale / r arm [1.   1.28 2.07 2.39]
+L0h17 p read error / true read, last window 6 4 3 2: [0.032 1.157 1.97  0.319] state [ 0.4  16.67 13.84  2.3 ] scale / r arm [1.06 3.45 2.91 1.08]
+L0h6 c read error / true read, last window 6 4 3 2: [0.    0.001 0.005 0.016] state [0.   0.02 0.1  0.28] scale / r arm [1.   1.01 1.04 1.05]
+L0h6 z read error / true read, last window 6 4 3 2: [0.    0.001 0.005 0.019] state [0.   0.02 0.1  0.29] scale / r arm [1.   1.01 1.04 1.04]
+L0h6 r read error / true read, last window 6 4 3 2: [0.    0.001 0.004 0.013] state [0.   0.02 0.09 0.24] scale / r arm [1. 1. 1. 1.]
+L0h6 m read error / true read, last window 6 4 3 2: [0.    0.    0.001 0.002] state [0.   0.   0.01 0.04] scale / r arm [1.   1.   1.01 1.  ]
+L0h6 p read error / true read, last window 6 4 3 2: [0.    0.001 0.008 0.022] state [0.   0.02 0.09 0.28] scale / r arm [0.99 1.   1.03 1.05]
+L2h11 c read error / true read, last window 6 4 3 2: [0.    0.003 0.015 0.048] state [0.   0.03 0.15 0.39] scale / r arm [1.   1.01 1.05 1.05]
+L2h11 z read error / true read, last window 6 4 3 2: [0.    0.002 0.014 0.052] state [0.   0.03 0.15 0.4 ] scale / r arm [1.   1.01 1.04 1.05]
+L2h11 r read error / true read, last window 6 4 3 2: [0.    0.003 0.014 0.041] state [0.   0.03 0.13 0.34] scale / r arm [1. 1. 1. 1.]
+L2h11 m read error / true read, last window 6 4 3 2: [0.    0.    0.002 0.005] state [0.   0.   0.02 0.05] scale / r arm [1.   1.   1.01 1.  ]
+L2h11 p read error / true read, last window 6 4 3 2: [0.    0.002 0.019 0.057] state [0.   0.03 0.15 0.39] scale / r arm [1.06 1.07 1.11 1.12]
+L0h9 c read error / true read, last window 6 4 3 2: [0.008 0.101 0.089 0.128] state [0.25 4.77 4.16 1.  ] scale / r arm [1.05 2.8  2.04 0.72]
+L0h9 z read error / true read, last window 6 4 3 2: [0.006 0.124 0.127 0.152] state [0.27 5.16 3.7  1.02] scale / r arm [1.02 2.59 1.71 0.73]
+L0h9 r read error / true read, last window 6 4 3 2: [0.004 0.048 0.022 0.289] state [0.17 0.87 0.71 1.93] scale / r arm [1. 1. 1. 1.]
+L0h9 m read error / true read, last window 6 4 3 2: [0.    0.013 0.048 0.44 ] state [0.02 0.4  1.88 1.98] scale / r arm [1.   1.29 1.82 1.73]
+L0h9 p read error / true read, last window 6 4 3 2: [0.008 0.138 0.508 0.09 ] state [0.29 5.65 5.15 1.04] scale / r arm [1.06 2.82 2.14 0.77]
+L0h19 c read error / true read, last window 6 4 3 2: [0.004 0.09  0.226 0.859] state [0.41 3.03 1.99 0.95] scale / r arm [0.97 1.52 1.03 0.33]
+L0h19 z read error / true read, last window 6 4 3 2: [0.004 0.062 0.005 0.89 ] state [0.58 0.77 0.6  0.95] scale / r arm [1.02 1.21 1.14 0.33]
+L0h19 r read error / true read, last window 6 4 3 2: [0.002 0.006 0.005 1.121] state [0.35 0.56 0.39 2.62] scale / r arm [1. 1. 1. 1.]
+L0h19 m read error / true read, last window 6 4 3 2: [0.001 0.008 0.012 0.438] state [0.04 0.36 0.66 1.11] scale / r arm [0.97 1.08 1.2  0.89]
+L0h19 p read error / true read, last window 6 4 3 2: [0.006 0.012 0.183 0.873] state [0.43 2.35 1.73 0.95] scale / r arm [1.02 1.53 1.07 0.33]
+c heads 768 read error: 4 > 3 in 39 4 > 2 in 24 3 > 2 in 51 | median state error [0.015 0.182 0.452 0.885]
+z heads 768 read error: 4 > 3 in 73 4 > 2 in 20 3 > 2 in 26 | median state error [0.015 0.157 0.357 0.901]
+r heads 768 read error: 4 > 3 in 58 4 > 2 in 5 3 > 2 in 13 | median state error [0.015 0.147 0.323 1.198]
+m heads 768 read error: 4 > 3 in 14 4 > 2 in 0 3 > 2 in 4 | median state error [0.002 0.035 0.148 0.514]
+p heads 768 read error: 4 > 3 in 50 4 > 2 in 34 3 > 2 in 72 | median state error [0.016 0.193 0.452 0.892]
+LONG242 done
+EXIT 0 1798486079

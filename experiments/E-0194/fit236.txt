@@ -1,0 +1,24 @@
+1438 rows 80 texts; FK a row: quantiles [0.1, 17.8, 180.6, 714.7, 2732.2]
+bytes (one power)        left-out texts: rank a text 0.344, share of log-variance 0.206, rms log error 1.074
+X's price (one power)    left-out texts: rank a text 0.773, share of log-variance 0.720, rms log error 0.638
+w ridge 0                left-out texts: rank a text 0.886, share of log-variance 0.829, rms log error 0.499
+x ridge 0                left-out texts: rank a text 0.910, share of log-variance 0.875, rms log error 0.425
+layer ridge 0            left-out texts: rank a text 0.901, share of log-variance 0.847, rms log error 0.471
+grad ridge 0             left-out texts: rank a text 0.917, share of log-variance 0.876, rms log error 0.424
+full ridge 3             left-out texts: rank a text 0.924, share of log-variance 0.886, rms log error 0.407
+full ridge 1             left-out texts: rank a text 0.925, share of log-variance 0.889, rms log error 0.402
+full ridge 0.3           left-out texts: rank a text 0.928, share of log-variance 0.890, rms log error 0.400
+full ridge 0.1           left-out texts: rank a text 0.927, share of log-variance 0.888, rms log error 0.403
+chosen ('full', 0.3)
+power 0.981
+median price by width 6 4 3 2: [0.004, 2.2173, 2.2233, 28.293] mean [0.0041, 43.9247, 43.9309, 112.9055]
+layers 0 to 3 mean [0.004, 185.276, 185.282, 306.545]
+layers 4 to 7 mean [0.004, 14.627, 14.634, 60.021]
+layers 8 to 11 mean [0.004, 31.004, 31.01, 100.947]
+layers 12 to 15 mean [0.004, 24.936, 24.942, 137.08]
+layers 16 to 19 mean [0.004, 3.654, 3.66, 37.076]
+layers 20 to 23 mean [0.004, 4.051, 4.057, 35.764]
+KV mean 3, 2 bit: K [26.654, 128.23] V [34.869, 83.736]
+new    17 sets: against FK 0.914 (unseen 8: 0.929), against loss of right 0.835 (0.786) | Y:705 A:1.02e+03 G:3.14e+03 S:5.45e+03 Q:1.26e+04 P:1.26e+04 J:1.35e+04 W:1.41e+04 V:1.49e+04 T:1.65e+04 K:1.7e+04 Z:2e+04 U:2.47e+04 F:3.01e+04 L:3.37e+04 C:4.03e+04 D:4.15e+04
+X      17 sets: against FK 0.608 (unseen 8: 0.190), against loss of right 0.582 (0.048) | A:0.000105 Y:0.00156 Q:0.00423 T:0.00793 J:0.00819 G:0.00826 P:0.0085 U:0.0115 W:0.0121 L:0.0141 V:0.0146 F:0.0159 S:0.0207 K:0.0747 Z:0.129 C:0.188 D:0.262
+bytes  17 sets: against FK 0.381 (unseen 8: 0.683), against loss of right 0.264 (0.610) | S:5.53e+05 Q:8.03e+05 P:1e+06 K:1.11e+06 V:1.79e+06 W:1.87e+06 G:1.97e+06 F:1.97e+06 J:1.97e+06 U:1.97e+06 Y:1.97e+06 A:2.21e+06 D:2.21e+06 C:2.21e+06 Z:2.21e+06 T:3.15e+06 L:6.29e+06

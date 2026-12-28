@@ -1,0 +1,6 @@
+4318 rows 120 texts; level files 4
+xlvh ridge 1           left-out texts: rms log error 0.286; below 50 nats 0.250, 50-300 0.271, above 0.361; on-path rows 0.253, rank a text 0.981
+xlvh ridge 0.3         left-out texts: rms log error 0.284; below 50 nats 0.250, 50-300 0.268, above 0.358; on-path rows 0.250, rank a text 0.982
+chosen ('xlvh', 0.3)
+power 1.196 floor 282.72 median price 6 4 3 2 [0.05, 0.086, 0.391, 2.63] mean [0.41, 5.93, 5.14, 11.73] | L0 heads 17, 16: [[11.6, 1602.1, 614.2, 184.4], [7.7, 1325.6, 430.1, 259.4]] | heads with 4 bit above 3: 63 above 2: 15
+rc 0

@@ -1,0 +1,45 @@
+40 texts; mean summed KL (uncut || cut, the frozen one | cut || uncut)
+X2        9.2       9.2
+H2       40.2      41.8
+L2       21.5      23.2
+G2        9.2       9.2
+X4       10.0      10.0
+H4       39.6      42.3
+L4       42.6      44.3
+G4       11.7      11.8
+X6       29.7      29.9
+H6       49.7      51.6
+L6       73.9      78.2
+G6       41.8      42.2
+X8      244.6     376.5
+H8      173.2     190.8
+L8      451.5     576.2
+G8      395.7     548.5
+XJ      625.5    1040.9
+HJ      481.2     592.7
+H2 against X2, KL uncut||cut: +338.7 % [322.0, 356.0], lower in 0 % of texts
+H2 against X2, KL cut||uncut: +356.2 % [324.9, 401.1], lower in 0 % of texts
+H2 against L2, KL uncut||cut: +87.1 % [82.5, 91.9], lower in 0 % of texts
+H2 against L2, KL cut||uncut: +79.8 % [59.8, 95.7], lower in 0 % of texts
+H2 against G2, KL uncut||cut: +334.9 % [318.6, 350.7], lower in 0 % of texts
+H2 against G2, KL cut||uncut: +352.5 % [321.7, 395.1], lower in 0 % of texts
+H4 against X4, KL uncut||cut: +296.6 % [285.4, 307.3], lower in 0 % of texts
+H4 against X4, KL cut||uncut: +324.2 % [293.8, 369.8], lower in 0 % of texts
+H4 against L4, KL uncut||cut: -7.2 % [-8.4, -5.8], lower in 90 % of texts
+H4 against L4, KL cut||uncut: -4.7 % [-6.9, -1.8], lower in 92 % of texts
+H4 against G4, KL uncut||cut: +237.2 % [227.9, 246.3], lower in 0 % of texts
+H4 against G4, KL cut||uncut: +258.1 % [232.7, 297.3], lower in 0 % of texts
+H6 against X6, KL uncut||cut: +67.5 % [63.3, 71.3], lower in 0 % of texts
+H6 against X6, KL cut||uncut: +72.4 % [65.3, 81.5], lower in 0 % of texts
+H6 against L6, KL uncut||cut: -32.8 % [-34.5, -31.2], lower in 100 % of texts
+H6 against L6, KL cut||uncut: -34.0 % [-35.5, -32.4], lower in 100 % of texts
+H6 against G6, KL uncut||cut: +18.7 % [15.5, 21.9], lower in 5 % of texts
+H6 against G6, KL cut||uncut: +22.3 % [16.5, 29.5], lower in 8 % of texts
+H8 against X8, KL uncut||cut: -29.2 % [-42.6, -15.4], lower in 92 % of texts
+H8 against X8, KL cut||uncut: -49.3 % [-63.2, -32.6], lower in 98 % of texts
+H8 against L8, KL uncut||cut: -61.6 % [-62.9, -60.4], lower in 100 % of texts
+H8 against L8, KL cut||uncut: -66.9 % [-68.3, -65.5], lower in 100 % of texts
+H8 against G8, KL uncut||cut: -56.2 % [-57.9, -54.5], lower in 100 % of texts
+H8 against G8, KL cut||uncut: -65.2 % [-67.8, -62.6], lower in 100 % of texts
+HJ against XJ, KL uncut||cut: -23.1 % [-29.0, -17.5], lower in 98 % of texts
+HJ against XJ, KL cut||uncut: -43.1 % [-50.0, -36.0], lower in 100 % of texts

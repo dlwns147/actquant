@@ -1,0 +1,37 @@
+4318 rows 120 texts by source {'m': 1438, 'n': 720, 'o': 720, 'p': 1440} KL quantiles [0.1, 7.8, 72.8, 545.7, 7725.2]
+X's price (one power)  left-out texts: rms log error 0.709; below 50 nats 0.675, 50-300 0.630, above 0.872; on-path rows 0.631, rank a text 0.976
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: overflow encountered in power
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:36: RuntimeWarning: invalid value encountered in subtract
+  X,lam=design(form);n=X.shape[1];hd='h' in form;c=C[tr];g=np.unique(gi[tr],return_inverse=True)[1];m=np.bincount(g);cen=lambda q:q-(np.bincount(g,q)/m)[g];yc=cen(y[tr])
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: overflow encountered in exp
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: divide by zero encountered in log
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: overflow encountered in power
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:36: RuntimeWarning: invalid value encountered in subtract
+  X,lam=design(form);n=X.shape[1];hd='h' in form;c=C[tr];g=np.unique(gi[tr],return_inverse=True)[1];m=np.bincount(g);cen=lambda q:q-(np.bincount(g,q)/m)[g];yc=cen(y[tr])
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: overflow encountered in exp
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: divide by zero encountered in log
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+x ridge 0              left-out texts: rms log error 0.602; below 50 nats 0.579, 50-300 0.551, above 0.711; on-path rows 0.541, rank a text 0.941
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: overflow encountered in power
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:36: RuntimeWarning: invalid value encountered in subtract
+  X,lam=design(form);n=X.shape[1];hd='h' in form;c=C[tr];g=np.unique(gi[tr],return_inverse=True)[1];m=np.bincount(g);cen=lambda q:q-(np.bincount(g,q)/m)[g];yc=cen(y[tr])
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: overflow encountered in power
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:36: RuntimeWarning: invalid value encountered in subtract
+  X,lam=design(form);n=X.shape[1];hd='h' in form;c=C[tr];g=np.unique(gi[tr],return_inverse=True)[1];m=np.bincount(g);cen=lambda q:q-(np.bincount(g,q)/m)[g];yc=cen(y[tr])
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: overflow encountered in exp
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: overflow encountered in exp
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: divide by zero encountered in log
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fit240_fit240a.py:38: RuntimeWarning: divide by zero encountered in log
+  ga,fl=np.exp(z[0]),np.exp(z[1]);b=z[2:2+n];e=z[2+n:];q=np.exp(np.clip(X@b+(e if hd else 0),-20,12));s=c@q+1e-6;pw=s**ga;d=fl+pw;r=cen(np.log(d))-yc;dr=cen(r)*2
+Terminated
+rc 143

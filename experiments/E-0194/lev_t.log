@@ -1,0 +1,6 @@
+[replay187] codec fit = statecodecs(E-0067)
+9 0.3 s, device cpu
+heads to 679 2 s
+heads 8 state error level in the last window at 6 4 3 2 bit, median [0. 0. 0. 0.] | 4 bit above 3 bit in 0 , above 2 bit in 0 | read error: 4 > 3 in 0 4 > 2 0 3 > 2 0
+LEVEL240 done
+rc 0
