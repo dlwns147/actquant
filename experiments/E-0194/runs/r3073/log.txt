@@ -1,0 +1,21 @@
+QUEUED gs14 1798420905
+START 1798420946
+Terminated
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk179kq.py", line 3, in <module>
+    _f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mk179k.py');_s=open(_f).read();_a="a in 'jsuf'";assert _s.count(_a)==1;exec(compile(_s.replace(_a,"a in 'jsufw'"),_f,'exec'),globals())
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk179k.py", line 36, in <module>
+    if __name__=='__main__': globals()[sys.argv[1]](*sys.argv[2:])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk179k.py", line 10, in forced
+    D=json.load(open(SP+f's179{a}.json'));G=rd(B+f's179{a}.jsonl');assert [x['rid'] for x in D['rows']]==[g['rid'] for g in G];g=[x['gen'] for x in G];g[1]=g[0]
+                                            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/mk179k.py", line 8, in <lambda>
+    A='/SSD/actquant_rloop/';SP=A+'E-0191/specs/';B=A+'E-0194/b/';rd=lambda f:[json.loads(l) for l in open(f)]
+                                                                                                      ^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0194/b/s179q.jsonl'
+tar: E-0191/logs/s179kq.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s179kq rc 143
+EXIT 1 1798421243

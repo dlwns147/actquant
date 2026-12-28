@@ -1,0 +1,15 @@
+1. **The write error feeds back into the next erase.** Let \(A_t=g_t(I-\beta_t k_tk_t^\top)\), and let \(\Delta_t\) be the stored state minus the reference state before the write. With the same recorded inputs, \(D_t-D_t^{\rm ref}=(A_t-I)\Delta_t\). If \(r_t=M'_t-S_t\) is the codec residual, then
+\[
+\Delta_{t+1}=A_t\Delta_t+r_t.
+\]
+Zeroing the mean projections of \(r_t\) onto \(D_t,E_t\) leaves the inherited error and the residual components that later queries see. For fixed inputs, ignoring \(a\) and noise, the write law gives \((1+b)(I-A)M_*=(1+c)E\). Equal \(b,c\) preserve the fixed point where it exists, while changing the speed of approach. Nearest’s signed values at 3 bits, \(-.270,-.248\), are close. That explains why the bias can be less damaging than its size suggests. The replay shows the tradeoff directly: the multiplier rule shrinks both projections while mean read error rises from .076 to .089.
+
+2. **Choose the legal write with the lowest expected future output KL.** At the width chosen by the allocator, let \(C\) be a small set of candidate decoded writes using the same bytes, and \(Q_0\) the ordinary write. A local approximation gives
+\[
+Q_*=\arg\min_{Q\in C}\bigl[2v^\top d+d^\top H d\bigr],\qquad d=Q-Q_0.
+\]
+Here \(v=\mathbb E\sum_s J_s^\top F_s e_s\) and \(H=\mathbb E\sum_s J_s^\top F_s J_s\). \(e_s\) is the baseline logit error, \(F_s\) the reference softmax Fisher matrix, and \(J_s\) the sensitivity to this write through the later recurrence and reads. The cross term lets a write cancel predictable inherited error. Estimate both terms on calibration continuations under the actual width schedule. This derives a choice without hand-set coefficients. Exact future logits and inherited error are unavailable at generation time, so the formula is a testable approximation. There is no universal pair of write multipliers implied by the recurrence.
+
+3. **Refute it on short, held-out whole-model replays.** Use recorded .50 schedules and paired windows spanning real cuts, including entry into 2 bits. Keep the codec, KV, bytes and tokens identical. Compare nearest, the current table, and one fitted \((b,c)\) per head shared across widths, fitted on separate calibration windows by the same KL objective. Include those writes in the candidate set. Use up to one GPU-hour for calibration and one for held-out replay, sizing the windows from the first batch’s timing. Read cumulative output KL through the post-cut window. If the selector cannot beat the best simple rival on held-out KL, drop it before an answer run.
+
+4. **The strongest remaining candidate is joint state/KV allocation under the live cap.** State damage builds after a cut, and lowering state buys reach when KV-only fills memory. The measured advantage mostly comes from allowing state to drop at all. Age-aware pricing saved only 0.2–1.2% held-out KL, below the frozen 3% bar, and fixed ranking was close. The allocation claim is killed if a simple fixed ordering with a state drop matches it at equal bytes, including at a common generation length. The post-cut buildup remains a measured finding either way.

@@ -1,0 +1,1 @@
+2026-12-28 09:50 go on for the loss that remains: nobody has measured what keeping write strength across width cuts is worth in answers; SR and Weyl dither at the same widths are the rivals owed first (step 200 replay), BDR after

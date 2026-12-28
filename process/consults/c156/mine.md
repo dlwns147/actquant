@@ -1,0 +1,7 @@
+# My derivation, before Codex
+One write: S = M + D + E (M stored, D = decay + erase, E = new content). Codec at width w: codes on a grid, M' = Q_w(.). What must hold at ANY width, for the recurrence to stay the original's: the error e = M' - S has no component along the change that is written, because that component is the same sign write after write and adds up (b, c < 0), while the rest is noise.
+   min over codes ||M' - S||^2   subject to  <M' - S, D> = 0,  <M' - S, E> = 0
+Lagrangian splits over elements: M'_ij = nearest level to X = S + lam D + mu E. So the correction form X = M + (1+lam) D + (1+mu) E is not assumed, it is the solution; lam, mu are multipliers of THIS write, head, width, solved from the write itself (<Q(X(lam)), D> is monotone in lam). Tables b, c = open-loop averages of those multipliers.
+Consequences: no calibration, no table a width, no clip .5, no brake 5 %; a width change needs nothing; mixed heads independent; zero stored bytes; cost = a few more rounding passes a write.
+Open: discrete, so met up to one element's step; 2 bit; blow-up (constraint on M or S as well?); near: SQuat (error orthogonal to query subspace, KV), BDR (elementwise), stochastic rounding (unbiased, more noise), DFQ bias correction.
+Kill test on recorded writes: law b, c within .02 at 2,3,4,6 bit AND after a switch; noise energy not above table version; no blow-up over 1,000+ writes; read error (or KL) not above table version.

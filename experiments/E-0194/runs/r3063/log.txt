@@ -1,0 +1,14 @@
+QUEUED gs14 1798419028
+START 1798419039
+[replay187] codec fit = fitref168(ref163.fit_parts)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/proj200.py", line 53, in <module>
+    t=time.time();o=run(arm,sc)
+                    ^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/proj200.py", line 48, in run
+    out.append(dict(bits=bw,law=fitlaw(G).cpu().numpy(),gr=gr.cpu().numpy(),**{k:(x/c_).cpu().numpy() for k,x in a.items()}))
+                                ^^^^^^^^^
+  File "<string>", line 16, in fitlaw
+RuntimeError: torch.linalg.lstsq: `driver` other than `gels` is not supported on CUDA
+part s200x rc 1
+EXIT 1 1798419053

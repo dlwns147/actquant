@@ -1,1 +1,1 @@
-none
+move: When concurrent requests in a hybrid language model fill a shared memory pool, estimate the remaining prediction damage and bytes freed by each possible precision cut to their recurrent states or attention caches. Apply the cut with the lowest estimated damage per byte freed across all active requests.

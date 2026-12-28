@@ -414,3 +414,10 @@
 - 12-28 09:25 user: "지금 당장으로는 우리만의 기여가 쓰기 보정같은데 쓰기 보정 유무의 결과는 이전 고정배분박에 없나? 우리 방법에서 유무를 확잉하려면 얼마나 걸리지" -> question; the ablation of our method with / without the write correction is wanted now [for: D1; question + direction]
 - 12-28 09:30 user: "그니까 굳이 다른 배분에 비교하지말고 우리 방법 쓰기 보정 abaltion 을 하는게 낫지 않나" -> direction: the write correction is shown by its ablation inside OUR method, not by other allocations [for: D1; direction]
 - 12-28 09:44 user: "그니까 쓰기 보정이 뭐 관련 연구가 잇는건 상관 없는데 우리는 그걸 state mixed dynamic precision 에 맞게 적용한게 기여아닌가" -> direction: contribution = the write correction made for a state whose precision is mixed and changes during generation [for: D1; direction]
+- 12-28 09:48 user: "보정식이 없나 state mixed dynamic precision 의" -> question, answered with the running formula [for: D1; question]
+- 12-28 09:48 user: "dynamic state mixed precision 만의 보정식이 기여점이 될건데 휴리스틱 베재하고 논의해서 프로세스 밟아봐 기존 연구도 참고하고" -> direction: derive OUR correction formula for a state of mixed, changing precision, no heuristics; discuss (Codex), prior work, then test [for: D1; direction]
+
+- 2026-12-28 10:01 user: "메인 실험 결과랑 보정 없는 결과는 언제나옴" -> reading: when are the main table and arm O done. [for: D1; question]
+- 2026-12-28 10:12 user: "보정 유무 더 재봐 다른 세팅에서 그럼" -> reading: arm O against X in further settings. [for: D1; direction]
+- 2026-12-28 10:27 user, on the width-following ablation: "굳이? 보정이 얼마나 영향끼치는지 확인용인데 애초에" -> reading: no finer ablation; on / off is only to see how much the correction does. [for: D1; direction]
+- 2026-12-28 10:27 user: "최대한 빨리 보정 유무실험 끝내고 프로세스 계속 진행해봐" [for: D1; direction]
