@@ -1,0 +1,14 @@
+S 196 right 73.0 {'right': 143, 'noparse': 50, 'notended': 3} | over the .60 cap at some token: 0
+U 196 right 90.8 {'right': 178, 'noparse': 13, 'notended': 4, 'wrong': 1} | over the .60 cap at some token: 100
+A 196 right 90.8 {'right': 178, 'noparse': 16, 'notended': 1, 'wrong': 1} | over the .60 cap at some token: 100
+xU - xS: +17.9 [10.9, 25.0] | right only in U 46 only in S 11
+xA - xS: +17.9 [11.2, 24.9] | right only in A 46 only in S 11
+xA - xU: +0.0 [-3.5, 3.6] | right only in A 5 only in U 5
+raised only where it fits the .60 cap (p119):
+xUc - xS: +7.1 [2.5, 12.0] | right only in Uc 18 only in S 4
+xAc - xS: +7.1 [2.5, 12.0] | right only in Ac 18 only in S 4
+right in U, not in S: 46 , of these over the cap 28
+X main run on the same items: right 91.3 196
+XW main run on the same items: right 74.0 196
+XW again + raised answer, by kind of loss of the first run -> now (U):
+Counter({(True, 'right', 'right'): 103, (True, 'noparse', 'right'): 32, (False, 'right', 'right'): 29, (False, 'noparse', 'right'): 13, (True, 'right', 'noparse'): 6, (True, 'noparse', 'noparse'): 3, (False, 'right', 'noparse'): 3, (False, 'notended', 'notended'): 2, (False, 'noparse', 'noparse'): 1, (True, 'notended', 'right'): 1, (False, 'noparse', 'notended'): 1, (False, 'right', 'notended'): 1, (False, 'right', 'wrong'): 1})

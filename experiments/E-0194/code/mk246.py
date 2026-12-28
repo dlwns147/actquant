@@ -1,0 +1,56 @@
+"""mk246.py (host): step 246, the rise of step 245 PAID INSIDE THE CAP. XR = XW up to and with </think> (its own texts, both seeds, maths and puzzles, every text whose thinking closed; the others are the same text in XR and XW and keep XW's result); at the first multiple of 128 after </think> the 162 heads go 2 -> 6 bit and the bytes are paid at once by X's own queue (state heads and KV units, least damage a byte first). While the answer is written the 162 are the LAST to go down (6 > 4 > 3 > 2, all together, only when nothing else is left), so XR never ends earlier than XW. Cap on, as in the main runs. New sampling seed for the answer
+Cells: b60 (primary), b50, then c50
+FROZEN: XR - XW on all 400 texts of a cell, main table's grader, items bootstrap. b60: PAYS if puzzles >= +8 with lower end > 0 and maths >= -3. XR - X total beside it. Below +3 on puzzles: the rise is worth nothing under a real cap
+Forecast (lead): b60 puzzles +13, maths 0, total 87 (X 66.5); b50 puzzles +8, total 83"""
+import json,os,sys,numpy as np,sched179 as S
+from verify245 import walk
+from verify179 import grid
+D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/';SP=D+'E-0191/specs/';TE=248069;B6,B4_,B3,B2_=(float(S.B[S.W.index(w)]) for w in(6,4,3,2));W0=sorted(int(h) for h in np.load(D+'E-0194/sets220.npz')['slow162'])
+HERE=os.path.dirname(os.path.abspath(__file__));x,_=S.load(S.O+'p179h_k1');st,kv=S.prices(x,np.arange(32));m=S.menu(HERE+'/cells_all.npz',[]);assert m[W0][:,[S.W.index(w) for w in(2,3,4,6)]].all()
+H=[S.hull(st[i],m[i]) for i in range(768)];DV=kv.T.ravel()
+def solve(M,p,T,n1):
+    q=np.zeros(768,int);r=np.full(768,np.inf);f=np.zeros(768)
+    def upd(i):
+        r[i]=np.inf
+        if q[i]<len(H[i]): a,b=H[i][q[i]];f[i]=S.B[a]-S.B[b];r[i]=(st[i,b]-st[i,a])/f[i]
+    for i in W0: q[i]=len(H[i])
+    for i in range(768): upd(i)
+    cut=np.zeros(128,bool);s=float(S.UB)-162*(S.B[4]-S.B[0]);E=[(p,'s',i,2) for i in W0];up=None;L={6:B6,4:B4_,3:B3,2:B2_}
+    for n in grid(p,p+T):
+        b=n//128
+        if n==n1: up=6;s+=162*(B6-B2_)
+        while s+S.WIN+b*(S.B4-(S.SV*cut).sum())>M:
+            a=~cut;a[64:]&=cut[:64];y=np.where(a,DV/(S.SV*b),np.inf) if b else np.full(128,np.inf);j=int(y.argmin());i=int(r.argmin())
+            if y[j]==np.inf and r[i]==np.inf:
+                if up and up>2: w={6:4,4:3,3:2}[up];s-=162*(L[up]-L[w]);up=w;continue
+                return done(E,n1,up,n),n-1
+            if r[i]<=y[j]: E.append((n,'s',i,S.W[H[i][q[i]][1]]));s-=f[i];q[i]+=1;upd(i)
+            else: cut[j]=1;E.append((n,'k',j%64,3-j//64))
+        if up and n>=n1 and (not UPS or UPS[-1][1]!=up): UPS.append((n,up))
+    return done(E,n1,up,None),p+T
+def done(E,n1,up,n):
+    if n: E=[e for e in E if e[0]<n]
+    last=2
+    for k,w in UPS:
+        if w!=last: E+=[(k,'s',i,w) for i in W0];last=w
+    return E
+def tab(E):
+    T={}
+    for k,v in S.table(sorted(E,key=lambda e:e[0]),'Q'): T[k]={**({'v':[[w,8,g] for w,g in v['m']]} if 'm' in v else {}),**({'l':v['l']} if 'l' in v else {})}
+    return [[k,T[k]] for k in sorted(T)]
+h0={k:v for k,v in json.load(open(SP+'q179c50V_hW1.json')).items() if k not in('rows','mf')}
+if __name__=='__main__':
+  for c in sys.argv[1].split(','):
+    T=S.LIM[{'a':'N4','b':'N8','c':'N16'}[c[0]]]
+    for z in '01':
+        E0={r['rid']:r for r in json.load(open(SP+f'q179{c}XW{z}.json'))['rows']};R=[];st_=[]
+        for l in open(D+f'E-0194/b/q179{c}XW{z}.jsonl'):
+            y=json.loads(l);e=E0[y['rid']]
+            if TE not in y['gen']: continue
+            g=y['gen'][:y['gen'].index(TE)+1];p=len(e['prompt_ids']);k=len(g);n1=-(-(p+k+1)//128)*128
+            if k>=T-1 or n1>=p+T: continue
+            UPS=[];M=e['meta']['M'];EE,end=solve(M,p,T,n1);t=tab(EE);old=[[a,{**({'v':[[w,8,q] for w,q in v['m']]} if 'm' in v else {}),**({'l':v['l']} if 'l' in v else {})}] for a,v in e['meta']['tab']]
+            assert [q for q in t if q[0]<n1]==[q for q in old if q[0]<n1],'the text before </think> had another table'
+            w=walk(t,h0['k0'],p,p+T,M,all_=False,every=False);w0=walk(old,h0['k0'],p,p+T,M,all_=False,every=False);assert max(w)>=max(w0),('ends earlier',max(w),max(w0));assert max(v[0] for v in w.values())<=M
+            st_.append((UPS[0][1] if UPS else 2,max(w)-p-k,e['meta']['task']));R.append(dict(e,rid=f"{e['group']}_246{c}XR#{int(z)+1}",hist=g,t_b=k,seed=e['seed']+7919*4,meta=dict(e['meta'],tab=t,arm='s246'+c,by='step 246')))
+        R.sort(key=lambda r:-len(r['hist']));n=f'q179c50V_y{c}{z}';json.dump(dict(h0,mf=25,rows=R),open(SP+n+'.json','w'));u=[a for a,_,_ in st_];print(n,len(R),'texts; width reached at the rise',{w:u.count(w) for w in(6,4,3,2)},'; tokens the answer may take, 5 / 50 %',np.percentile([b for _,b,_ in st_],[5,50]).round().tolist(),flush=True)
