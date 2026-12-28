@@ -1,0 +1,4 @@
+# My view (12-28 16:1x), not for Codex
+Goal, literally: P(the text ends right before memory is gone). Ended texts are right 95 to 100 %, so it is P(T <= reach). A cut moves both sides: it buys reach, and it changes the chance a token to close. Our price sees only squared harm. V bought 384 tokens and lengthened N16 puzzles by about 1,300: a net loss. State cuts (X against N) buy about 1,900 tokens and lengthen nothing. So "net reach" separates V from X where our price does not.
+Danger: E-0179's hazard cost ordered 49 of 63 pairs, yet its DP plan lost 17 points; steps 22, 24, 44 failed. So no per-head score before step 213b shows that the hazard on given texts has the right sign for V, T, O. The task-opposite sign may be a chance find (25 contrasts).
+If 213b passes: one signed term, derived; first at the level of ACTIONS (queue, dither, state, KV), not heads.

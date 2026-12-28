@@ -1,1 +1,20 @@
-/data-store1/leesangjun/kit_jobs/job/1228-152925-451e7fc4/log/aqrl_E-0194-slurm-q179a70G0_1941669.log
+slurmstepd-n101: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n101: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-35ea72c0-54ac-3515-2326-8ac45e48764e)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 6144 tokens, pages (582144, 291072) = 2.498 GiB (the most the 100 hungriest rows can hold together) in place of 18.8 GiB BF16
+[refill] 200 rows in 100 slots: 10238 steps, occupancy 0.832, 852388 tokens, 2042 tokens/s; prompts of refills 19 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 850700 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 200
+[pkv179k] pools 2558.2 MiB for 100 rows (25.58 a row), least free pages (code, side) [119296, 59648] of [582144, 291072]; held now 2034.0 MiB; beside it table 7.06, exact first tokens 0.03 MiB; BF16 arenas would be 19200 MiB
+[p163] packed store, 200 rows x 6144 tokens: allocated before the slice 12.14, peak from there on 20.33 GiB (model load 18.19)
+[pkv179k] memory: torch peak from the decode slice on 20.33 GiB (weights in it) | ledger: largest row 45924448 B, the 100 largest rows together 4.23 GiB | allocated: KV pages 2.50 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.007, engine arena left 0.079
+[j107] check pkv179k new K block: pages = its codes: 53 times, largest relative error 0.00e+00, bit for bit 53
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 344 times; ALL CHECKS PASS
+[mk179] q179a70G0_pk.jsonl: bytes and widths = the formula at all 852188 row-tokens, never over the cap; 0 of 200 rows ended by full memory, each at the last token that fits: PASS
+q179a70G0 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

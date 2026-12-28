@@ -64,6 +64,8 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 
 ## Queue
 What the user asked for or is owed:
+- 2026-12-28 16:40 (user, DIRECTION, FIRST): "그니까 근본 원인 해결책을 프로세스 밟으면서 다 같이 제안하게 해 너만 제안하지 말고" -> ideas round i4: Codex, Gemini, Claude propose cause + solution blind, then read each other; one agreed test follows.
+- 2026-12-28 15:5x (user): "GGA 2 3 4 6 8 @4 @5 @6 에 PMQKV를 적용한걸 재야 한다고 생각하나? 이건 베이스라인 추가니까 진행할거면 낮은 우선도로 진행하셈 slurm 을쓰든" -> yes; step 214, low priority.
 - 2026-12-28 15:2x (user): "70% 80% 벤치마크 측정해봐 slurm같은데 던져서 진행 중요도는 낮게하고" -> X, N, G, S at N4, N8, N16, caps .70 and .80, on Slurm, low priority.
 - 2026-12-28 12:5x (user): "그리고 디더 쓸거면 3비트도 쓰는게 낫지 않나 그럼?" -> ANSWERED 14:43: no; with it 57.2 against 64.2 right, -7.0 [-12.5, -1.5] (N4 .50, step 210).
 - 12-28 12:0x (owed to the user, asked again): W4 reference row with nothing else compressed at N4, N8, N16 (does W4 or the 8-bit state lengthen maths?); not launched without their word.

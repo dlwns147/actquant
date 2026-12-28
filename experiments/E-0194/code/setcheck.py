@@ -10,8 +10,14 @@ for n in sys.argv[1:]:
         if d.get(f)!=v: e.append((f,d.get(f),'settled',v))
     if len(d['rows'])!=200: e.append(('rows',len(d['rows'])))
     by=M.get('state') or d.get('ledger_state') or d.get('ub')
-    w=[8]*768 if k[3] in 'XN' else {**json.load(open(H+'/wid212.json')),**json.load(open(H+'/wid196.json')),**json.load(open(H+'/wid179g.json'))}[d['plan']]
+    w=[8]*768 if k[3] in 'XN' else {**json.load(open(H+'/wid214.json')),**json.load(open(H+'/wid212.json')),**json.load(open(H+'/wid196.json')),**json.load(open(H+'/wid179g.json'))}[d['plan']]
     if by!=96+sum(map(c,w)): e.append(('state bytes are not those of its widths WITH the PW queue',by,96+sum(map(c,w))))
+    if a['driver']=='joint214':      # A, H, I (step 214): the plan's own bytes everywhere, the arm's mean width, blocks from cap and state, KV side of arm N
+        S=96+sum(map(c,w));y={r['rid'].split('_')[0]:r for r in L(f'q179{k[1]}{k[2]}N{k[4]}')['rows']}
+        if d['plan']!=a['plan'] or sum(w)>768*a['mean_bits']: e.append(('plan',d['plan'],sum(w)))
+        if {d['pb'],d['ledger_state'],d['real']}|{r['meta'].get('state') for r in d['rows']}!={S}: e.append(('state bytes differ between head and rows',S))
+        z=[r['rid'] for r in d['rows'] if r['meta']['pmk']!=dict(y[r['rid'].split('_')[0]]['meta']['pmk'],nb=(r['meta']['M']-S-4194304-32768)//589824) or r['meta']['j']!='PMK']
+        if z: e.append(('KV side is not arm N\'s, or blocks not those of cap and state',z[:3]))
     q={r['rid'].split('_')[0]:r for r in x['rows']}
     for r in d['rows']:
         o=q.get(r['rid'].split('_')[0]);m=r['meta']

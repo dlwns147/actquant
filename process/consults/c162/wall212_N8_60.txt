@@ -1,0 +1,3 @@
+N8 .60 all right 66.5 against 58.2 at .50 | inside the wall +0.5 [-5.2, 6.0] | beyond +7.8 [5.2, 10.5]
+N8 .60 math right 40.1 against 39.6 at .50 | inside the wall -7.7 [-15.9, 0.5] | beyond +8.2 [4.4, 12.1]
+N8 .60 zebra right 88.5 against 73.9 at .50 | inside the wall +7.3 [0.0, 14.7] | beyond +7.3 [4.1, 11.0]

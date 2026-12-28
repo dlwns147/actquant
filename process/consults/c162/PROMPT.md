@@ -1,0 +1,11 @@
+You are a research partner. Read every file here except mine.md (do not open it). Read-only, no runs. Setting and numbers: facts.md. Goal: under a fixed memory cap, KV cache and recurrent state are lowered step by step while the text grows; we need a contribution in the METHOD that is ours, derived, not a heuristic. Added forgetting, token dropping, memory shared between texts and reordering inside the present price are excluded.
+
+New, post hoc, no new GPU: (1) task212.txt, wall212*.txt: at a length every arm can reach, MORE memory (cap .60 against .50, so cuts come later) makes maths worse (-6.9 [-11.8, -2.3]) and puzzles better (+3.4 [-0.5, 7.3]); the same for an 8-bit state never cut (maths -9.3). About 25 contrasts were looked at. (2) elas212.txt: length change by task against our method; arm V (write queue shortened) bought 384 tokens of reach and lengthened N16 puzzles by 5.9 % of 22,200 tokens; cutting the state itself lengthens nothing measurable. (3) Three blind idea authors (idea_*.md): two say the choice inside the present price is used up; one says a cut buys bytes and may induce length ("net reach").
+Running: read213b.py (rule frozen): on 64 given maths texts, does the sum of p(</think>) fall for V, T, O against our method X, as their answers did?
+
+Answer in at most 600 words:
+Q1. Is (1) likely a real sign effect of a state cut or chance? Name the one reading of runs at caps .70 and .80 (N8, N16, coming) that decides, and any flaw in our reading of it.
+Q2. The goal is P(text ends right before memory is gone). Derive the first-order change of that probability for one cut: reach bought against change of the closing hazard, with the sign kept. Which term does a squared price on fixed texts drop, and is that term measurable without benchmark items? Earlier attempts to rank HEADS by a hazard gradient failed in accuracy (49 of 63 plan pairs ordered, the plan it chose lost 17 points): say why this would or would not fail the same way.
+Q3. Is there a contribution here beyond published work (GGA+PW 2610.39931, PM-KVQ 2505.18610, 2606.00206, 2612.12939, 2611.38968)? What exactly, and what is the cheapest test that kills it?
+Q4. If you think another root cause is better supported by these files, name it and its test.
+State what you are unsure of.

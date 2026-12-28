@@ -1,0 +1,1 @@
+env PART=L40S,RTX6000ADA,RTXPro6000 QOS=normal EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjob194.sh q179a50H1 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/seed180.sh /SSD/actquant_rloop/E-0194/triton/union180.tar; bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k214.sh q179a50H1'

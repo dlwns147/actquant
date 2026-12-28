@@ -1,0 +1,19 @@
+**Q1.** I’d treat this as a plausible cap-schedule effect, with weak evidence that a state cut caused it. The maths estimate is −6.9 pp, but it emerged from roughly 25 contrasts. The puzzle interval includes zero. The −9.3 pp comparison uses the same .50 X reference and changes the KV schedule as well as keeping state at 8 bits.
+
+Before opening .70/.80, freeze one paired readout across N8/N16: the cap-by-task interaction in correct completion at the same verified reachable deadlines, with both seeds clustered by item. The prediction is that maths loses ground relative to puzzles as cuts move later. Check actual cut times and reach first. The wall logs for N8/N16 currently show filename errors, and the selected last deadlines need allocator verification. Reusing items tests consistency across schedules. Isolating a state-cut effect requires a same-prefix fork with KV held fixed.
+
+**Q2.** Conditional on the prefix at the cut, let \(h_t=P(T=t\mid T\ge t)\) be the natural completion hazard and \(S(L)=\prod_{t\le L}(1-h_t)\). A cut moves the reachable deadline from \(L\) to \(L+d\), where \(d\) comes from actual packed capacity. Differentiating \(P(T\le L)=1-S(L)\) over the old horizon gives
+\[
+\Delta P \simeq
+S(L)\left[1-\prod_{L<t\le L+d}(1-h_t)\right]
++S(L)\sum_{t\le L}\frac{\delta h_t}{1-h_t}.
+\]
+The first term counts completions in the purchased interval under the reference continuation. In continuous time its first-order form is \(S(L)h(L)d\). The second term is signed and can outweigh the first. Where later cuts are required anyway, use the change in **terminal** reach. A squared fixed-text price discards the signed hazard response and misses changes in which prefixes generation visits.
+
+Paired free rollouts from non-benchmark calibration prefixes can estimate the response without answer labels. The frozen `read213b.py` test measures a narrower quantity, summed `</think>` probability on supplied paths. Passing would support a direct closing-token effect. Whole-action rollouts include nonlinear and trajectory effects that head gradients miss, but still need held-out validation. Ordering 49/63 pairs while choosing a plan that lost 17 points makes selection at the top the relevant test.
+
+**Q3.** The candidate is a terminal allocation rule: preserve X through exhaustion, then choose a feasible surrender of protected recurrent writes by predicted completion gain over the exact KV pages it buys. This adds an action at X’s wall. The specific hybrid operation is trading recurrent write protection for growing KV. The cited work already covers write protection and length, progressive KV, quantization-induced overthinking, calibration-window bias, and joint quantization. [GGA+PW](https://arxiv.org/abs/2610.39931), [PM-KVQ](https://arxiv.org/abs/2505.18610), [overthinking](https://arxiv.org/abs/2606.00206), [Corrected Fisher](https://arxiv.org/abs/2612.12939), [joint quantization](https://arxiv.org/abs/2611.38968).
+
+Cheapest prospective kill: fork exhausted N4 X prefixes for exactly the reclaimable pages, comparing intact PW with diagnostic extra memory against a one-time merge into the 2-bit state. Drop this avenue if the intact branch’s upper 95% bound is below a 3 pp correct-completion gain over the full cohort. If plain merging captures the gain, it sets the baseline.
+
+**Q4.** Queue exposure has stronger evidence than a general state-width effect. V’s N16 puzzle increase is about 1,310 **common-deadline restricted** tokens against 384 bought, and its puzzle deficit starts before the first width cut. The terminal fork tests whether preserving the prefix avoids that penalty. For T, the norm excursions motivate long, full-amplitude fixed-token replay of late norm tails and closing probabilities. I’m unsure how much comes from recurrent amplification versus sampled-text feedback, and whether either leaves useful headroom at the wall.
