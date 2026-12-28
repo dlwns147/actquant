@@ -1,0 +1,5 @@
+"""tie221.py (host): X's own prices (damage a token of one head at 6/4/3/2 bit, state part of sched179.prices) by quarter of own half life, against the measured change of right answers (steps 219, 221)"""
+import numpy as np,sched179 as S
+x,_=S.load(S.O+'p179h_k1');st,kv=S.prices(x,np.arange(32));print('state price',np.shape(st));f=np.load(S.O.split('E-0194')[0]+'E-0194/feat217.npz') if 'E-0194' in S.O else np.load('/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/feat217.npz');o=np.argsort(f['half'],kind='stable');sv=np.load('/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/sets220.npz')['slow162'];w=f['x'];slow=np.zeros(768,bool);slow[o[384:]]=1;st=np.asarray(st)
+for n,q in [*zip('ABCD',np.split(o,4)),('W',sv),('V',np.where(slow&(w==3))[0])]: print(n,len(q),'sum',np.array2string(st[q].sum(0),precision=6),'share of the ten dearest at 3 bit %.2f'%(np.sort(st[q][:,1])[-10:].sum()/st[q][:,1].sum()))
+np.savez('/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/state_price_X.npz',st=st)

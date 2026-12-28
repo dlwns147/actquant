@@ -11,7 +11,7 @@ for t in('math','zebra'):
     for a in A: p,b=D(t,a);e,c=D(t,a,'stopped');print(t,a,'right %.1f ended %.1f'%(100*G[t,a,'right'][0],100*G[t,a,'stopped'][0]),'| d right %+.1f %s ended %+.1f %s | log odds %+.2f'%(100*p,q(b),100*e,q(c),lo(G[t,a,'right'][0])-lo(G[t,'hR','right'][0])))
 print();win=[];any3=False
 for a in A[1:]:
-    p=(D('math',a)[0]+D('zebra',a)[0])/2;b=(D('math',a)[1]+D('zebra',a)[1])/2;print('B',a,'%+.1f'%(100*p),q(b));ok=a!='hE' and p>.03 and D('zebra',a)[0]>=0;any3|=ok;win+=[a]*(ok and np.percentile(b,2.5)>0)
+    p=(D('math',a)[0]+D('zebra',a)[0])/2;b=(D('math',a)[1]+D('zebra',a)[1])/2;print('B',a,'%+.1f'%(100*p),q(b));ok=a!='hE' and round(p,6)>.03 and D('zebra',a)[0]>=0;any3|=ok;win+=[a]*int(bool(ok and np.percentile(b,2.5)>0))
 if 'hD' in A:
     p=D('zebra','hA')[0]+D('zebra','hB')[0]-D('zebra','hC')[0]-D('zebra','hD')[0];b=D('zebra','hA')[1]+D('zebra','hB')[1]-D('zebra','hC')[1]-D('zebra','hD')[1]
     print('puzzles fast half - slow half %+.1f'%(100*p),q(b),'PROPERTY HOLDS' if np.percentile(b,2.5)>0 else 'property not shown');print('EARLY CUT','PAYS '+str(win) if win else 'OPEN' if any3 else 'KILLED')

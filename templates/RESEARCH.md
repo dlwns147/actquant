@@ -5,11 +5,11 @@ Updated: {date}
 ## Compare against
 <!-- What every new comparison is measured against, so nothing on file is bought again. One table per goal under a ### heading. A row is rewritten when a better or
 corrected number arrives at the same items, setting and limit (another setting: its own row, never over this one); no row for a date. A measured number names its run, a
-published one its paper; "unmeasured" where it is so. One the partner has not read says so. -->
+published one its paper; "unmeasured" where it is so (in the ideal row: with the next useful test, or why none is to be had). One the partner has not read says so. -->
 ### {goal}
 | what | number (items, setting, limit) | run or paper |
 |---|---|---|
-| the ideal version (the ceiling: the loss gone) | | |
+| the ideal version (the ceiling: the loss gone), on the recipe now in use | number or interval; over the strongest practical one: L to U against M, and what it bounds | |
 | the strongest published method, tuned | | |
 | the simplest remedy | | |
 | our best | | |

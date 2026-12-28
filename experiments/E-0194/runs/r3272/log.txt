@@ -8,3 +8,13 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j166] codec nearest rounding + FP8 queue of 8 writes (E-0189 n-*), no quad phase, no RSR, no constants
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[refill] 1 rows in 1 slots: 24575 steps, occupancy 1.000, 24576 tokens, 51 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 24575 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 1
+[w179] memory: torch peak from the decode slice on 11.32 GiB | ledger: largest row 189186144 B, the 1 largest rows together 0.18 GiB | not packed: KV values lie in BF16 arenas of 0.78 GiB, engine 3-bit arena (unused) 0.17, ring of 256 0.01
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 12 times; ALL CHECKS PASS
+[mk179] e179c80G.jsonl: bytes and widths = the formula at all 24575 row-tokens, never over the cap; 0 of 1 rows ended by full memory, each at the last token that fits: PASS
+e179c80G complete
+part e179c80G rc 0
+EXIT 0 1798454952

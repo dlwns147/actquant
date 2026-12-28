@@ -1,0 +1,7 @@
+"""mk222.py (host): step 222, fork of step 215 (same items, seeds, references fR, fS): X's last widths, but EVERY 2-bit head of the slow half by own half life (15 tokens and more; 88 + 115 = 203 heads) at 3 bit: arm fY. .26 MB more than fS. Supersedes the cut-off of step 220 (31.6 tokens), which left 49 of step 217's implicated heads at 2 bit (partner p109); step 219: heads of 15 to 79 tokens carry most of the puzzle harm
+FROZEN (right): FIXED if puzzles fY - fS >= +25 with lower end > 0; NOT if < +10; else OPEN. Beside it maths fY - fR. Forecast (12-28 19:5x): puzzles 40, maths 50"""
+import json,numpy as np
+A='/data-store1/leesangjun/SSD/SJ/actquant_rloop/';SP=A+'E-0191/specs/';f=np.load(A+'E-0194/feat217.npz');w=f['x'];o=np.argsort(f['half'],kind='stable');slow=np.zeros(768,bool);slow[o[384:]]=1;S=np.where(slow&(w==2))[0];o49=np.setdiff1d(np.where((f['hx']>2)&(w==2))[0],np.load(A+'E-0194/sets220.npz')['slow162']);print('lifted',len(S),'of the 49',int(np.isin(o49,S).sum()),'/',len(o49));v=w.copy();v[S]=3
+G=[[b,8,[int(h) for h in np.where(v==b)[0]]] for b in(6,4,3,2)];print({b:len(h) for b,_,h in G})
+for Z in '12':
+    d=json.load(open(SP+f'q179c50V_fS{Z}.json'));d['rows']=[dict(x,rid=x['rid'].replace('_215fS#','_222fY#'),meta=dict(x['meta'],arm='s222fY',tab=[[k,dict(e,v=G) if 'v' in e else e] for k,e in x['meta']['tab']],by='step 222')) for x in d['rows']];assert all('_222' in r['rid'] for r in d['rows']);json.dump(d,open(SP+f'q179c50V_fY{Z}.json','w'))

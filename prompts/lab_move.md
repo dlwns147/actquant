@@ -10,3 +10,4 @@ Answer none for: an experiment that finds a cause or explains a difference (swap
 Most texts hold none.
 
 Answer with one line only: `none`, or `move: <one or two plain sentences: what is observed, what is decided or changed from it, in which kind of system. No project names, run ids, numbers or claims of novelty>`
+The text may end with `# Candidates compared before`. Leave them aside until you have your answer. Only then, when it is a `move`, begin the line with `covered:` in place of `move:` if one single candidate includes all of its observations, choices and trade-offs together. A choice added to a trade-off compared before makes a new method, even when another candidate covered that choice apart. When unclear, keep `move:`.

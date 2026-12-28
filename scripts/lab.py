@@ -524,8 +524,11 @@ def look(e: str) -> int:
             new_ = new_[:new_.rstrip("\n").rfind("\n") + 1]
         if not new_.strip():
             return 0
+        # candidates compared before (`prior new`), once both answered and nothing is left to decide, are not bought twice (12-28: k6, k61); after the text, so they do not hide a new method
+        had = [head_of(k) for k in prior_dirs(PRIOR_NEW) if (k / "ended").is_file() and len(v := verdicts(k)) == len(SEATS) and (set(v.values()) == {"GO"} or (k / "decision.md").is_file())]
         ask = ((KIT / "prompts" / "lab_move.md").read_text() + f"\n# Question\n{q[10:]}\n\n# Methods already checked\n"
-               + ("".join(f"- {h.partition(': ')[2]}\n" for h in heads if h.startswith("Method: ")) or "(none)\n") + f"\n# New notebook text\n{new_}")
+               + ("".join(f"- {h.partition(': ')[2]}\n" for h in heads if h.startswith("Method: ")) or "(none)\n") + f"\n# New notebook text\n{new_}"
+               + (f"\n# Candidates compared before\n" + "".join(f"- {h.partition(': ')[2]}\n" for h in had) if had else ""))
         out = d / "prior" / "look.txt"
         out.unlink(missing_ok=True)
         cmd = ["codex", "exec", "-m", "gpt-6.2-sol", "-c", "model_reasoning_effort=low", "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(d / "prior"),
@@ -539,7 +542,7 @@ def look(e: str) -> int:
                 pass
         t = out.read_text(errors="replace").strip() if out.is_file() else ""
         m = re.search(r"^\W*move: *(.+)", t, re.M | re.S)
-        if not m and not re.match(r"\W*none\b", t, re.I):
+        if not m and not re.match(r"\W*(none|covered)\b", t, re.I):
             return 1                                          # no answer: the same text again at the next hourly check
         if m:
             prior(e, m.group(1))

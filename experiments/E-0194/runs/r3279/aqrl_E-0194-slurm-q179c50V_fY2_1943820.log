@@ -1,0 +1,21 @@
+slurmstepd-n98: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n98: error: Setting TMPDIR to /tmp
+seed180: 966 entries, 336 folders
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-d2b3d89b-2a47-b966-57e5-fa95b4c50dad)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 16384 tokens, pages (3065355, 769344) = 12.427 GiB (the most the 100 hungriest rows can hold together) in place of 50.0 GiB BF16
+[refill] 200 rows in 100 slots: 28670 steps, occupancy 0.939, 2693706 tokens, 1477 tokens/s; prompts of refills 19 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 2689711 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 200
+[pkv179k] pools 12725.4 MiB for 100 rows (127.25 a row), least free pages (code, side) [374050, 93952] of [3065355, 769344]; held now 11048.7 MiB; beside it table 18.77, exact first tokens 0.03 MiB; BF16 arenas would be 51200 MiB
+[p163] packed store, 200 rows x 16384 tokens: allocated before the slice 25.77, peak from there on 35.09 GiB (model load 31.82)
+[pkv179k] memory: torch peak from the decode slice on 35.09 GiB (weights in it) | ledger: largest row 145897056 B, the 100 largest rows together 13.25 GiB | allocated: KV pages 12.43 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.018, engine arena left 0.079
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 2 times, largest relative error 0.00e+00, bit for bit 2
+[j107] check pkv179k new K block: pages = its codes: 224 times, largest relative error 0.00e+00, bit for bit 224
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 1304 times; ALL CHECKS PASS
+[verify207] q179c50V_fY2: bytes (264 B a queue entry charged) and KV widths = the table at all 2693506 row-tokens, never over the cap; 153600 steps of heads over (bits, K) as in the table; 0 of 200 rows ended by full memory: PASS
+q179c50V_fY2 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT
