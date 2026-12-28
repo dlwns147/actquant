@@ -1,0 +1,7 @@
+== c50: 348 of 400 answers written again
+X    right  65.5 math  41.5 zebra  89.5 | ended  67.5
+XW   right  77.8 math  88.0 zebra  67.5 | ended  89.0
+XR   right  79.8 math  86.5 zebra  73.0 | ended  89.5
+XR - X    all +14.2 [7.2, 21.2] | math +45.0 [36.3, 53.3] | zebra -16.5 [-23.8, -9.2]
+XR - XW   all +2.0 [-0.8, 4.8] | math -1.5 [-3.8, 0.5] | zebra +5.5 [0.4, 10.8]
+on the texts written again (task, right before, right now): {('math', True, True): 169, ('math', False, False): 17, ('math', False, True): 2, ('math', True, False): 5, ('zebra', False, True): 19, ('zebra', True, True): 120, ('zebra', False, False): 8, ('zebra', True, False): 8}

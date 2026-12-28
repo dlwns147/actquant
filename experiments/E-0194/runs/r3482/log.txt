@@ -1,0 +1,41 @@
+QUEUED gs14 1798498708
+START 1798498719
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 225, in main185
+    if hasattr(eng.state_store,'slices'): eng.state_store.slices=[]
+                                                                    
+  File "refill162c(joint207.py)", line 334, in build
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/pkv179k.py", line 121, in make
+    st=Store(eng.att,MF,J.T2//128,capacity([need(x) for x in X],MF),eng.dev,any(x['meta']['j']=='PMK' for x in X));slim(g['P']);f0=J.f0;h=st.held();J.f0=lambda q,Ly,meta,done,*a:f0(q,Ly,meta,torch.where(J.a2[:len(done)]>0,0,done),*a)
+                                            ^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/pkv179k.py", line 120, in need
+    def need(x): m=x['meta'];p=len(x['prompt_ids']);return needs(g['TAB'](p//128,m['M'],p,m['tab']) if m['j']=='Tab' else R(m['j'],p//128,m['M'],p,m.get('pmk'),m.get('kvw',2)),p,p+x['n_end'])
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/pkv179k.py", line 102, in needs
+    try: L.add(1,n)
+         ^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint164.py", line 34, in add
+    def add(s,k,n): assert k==1 and n%128==0;s.wu=list(s.u);s.wn=None;s.b.append(max(s.u));s.slot.append(s.a);s.a+=1;s.act(n);return []
+                                                                                                                     ^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint207.py", line 21, in act
+    assert d<0 and (w<h or w==h and K<s.hk[x]) and (to==0 or use[to-2][x]),('not a step this head may make',n,x,(h,s.hk[x]),(w,K),d);s.sb+=d;s.hk[x]=K;s.vp.append((n,x,w,K))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('not a step this head may make', 12288, 35, (2, 8), (8, 8), 11520)
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k183] launched by python: {'fused': 0, 'fused_row': 0, 'old': 0, 'f32': 0, 'launches': 0, 'direct': 0, 'loss_in_kernel': 1}
+q179c50V_zb600 FAIL
+tar: E-0191/logs/q179c50V_zb600.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179c50V_zb600 rc 1
+EXIT 1 1798498745

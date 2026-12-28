@@ -1,0 +1,63 @@
+{'lost': 41, 'both': 141} | X close position, median: lost 12635.0 both 12428.0
+X lost 0K 41 wait 1.90 contra 1.64 restart 0.11 case 0.70 sol 0.00 distinct 0.09
+X lost 4K 41 wait 2.49 contra 2.13 restart 0.13 case 0.62 sol 0.05 distinct 0.08
+X lost 8K 38 wait 2.53 contra 1.80 restart 0.04 case 0.34 sol 0.11 distinct 0.10
+X lost 12K 9 wait 2.65 contra 2.37 restart 0.14 case 0.15 sol 0.05 distinct 0.11
+X lost 16K 3 wait 2.52 contra 0.94 restart 0.00 case 0.00 sol 0.11 distinct 0.09
+X both 0K 141 wait 1.91 contra 1.50 restart 0.12 case 0.73 sol 0.00 distinct 0.09
+X both 4K 140 wait 2.37 contra 2.33 restart 0.13 case 0.82 sol 0.02 distinct 0.08
+X both 8K 111 wait 2.65 contra 1.91 restart 0.05 case 0.58 sol 0.08 distinct 0.10
+X both 12K 49 wait 3.41 contra 1.59 restart 0.03 case 0.80 sol 0.12 distinct 0.11
+X both 16K 2 wait 2.32 contra 0.78 restart 0.00 case 0.00 sol 0.39 distinct 0.13
+XW lost 0K 41 wait 1.89 contra 1.79 restart 0.18 case 0.76 sol 0.00 distinct 0.09
+XW lost 4K 40 wait 2.62 contra 3.22 restart 0.22 case 1.18 sol 0.04 distinct 0.08
+XW lost 8K 34 wait 2.65 contra 3.97 restart 0.25 case 1.40 sol 0.05 distinct 0.08
+XW lost 12K 31 wait 2.62 contra 4.04 restart 0.25 case 1.66 sol 0.02 distinct 0.08
+XW lost 16K 30 wait 2.93 contra 4.17 restart 0.23 case 1.17 sol 0.01 distinct 0.08
+XW both 0K 141 wait 1.96 contra 1.86 restart 0.19 case 0.84 sol 0.01 distinct 0.09
+XW both 4K 129 wait 2.53 contra 2.74 restart 0.19 case 1.11 sol 0.12 distinct 0.09
+XW both 8K 73 wait 2.80 contra 2.81 restart 0.18 case 0.78 sol 0.20 distinct 0.09
+XW both 12K 34 wait 2.61 contra 2.49 restart 0.17 case 0.64 sol 0.25 distinct 0.10
+XW both 16K 11 wait 2.63 contra 2.47 restart 0.12 case 0.61 sol 0.26 distinct 0.09
+---- lost, tail p4z1940244#1 23016
+? No, that fails.
+
+How about this:
+H1: Peter, Timothy, Root beer, P50, Lilies
+H2: Eric, Meredith, Milk, OnePlus, Carnations
+H3: Arnold, Bella, Water, Samsung, Iris
+H4: Carol, Bella, Boba, Huawei, Tulips
+H5: Bob, Fred, Coffee, Xiaomi, Daffodils
+
+Check clues:
+1. Milk(2) > Root beer(1). Yes.
+2. Tulips(4) > Carol(4)? No. Must be strictly >.
+   - If Tulips at 5, Carol at 4: 5 > 4 Yes.
+   - So H5 Flower=Tulips.
+   - H4 Name=Carol, Child=Bella.
+   - H5 Name=Bob, Child=?.
+   - H4 Phone=Huawei?
+   - H5 Phone=Xiaomi? But Daffodils must be somewhere.
+   - If Daffodils at 5, then Lilies at 2.
+     - |5-2|=3. Yes.
+     - H2 Flower=Lilies.
+     - H5 Flower=Daffodils.
+     - Then H4 Flower=Tulips.
+     - H3 Flower=Iris.
+     - Now H4: Carol, Boba, Tulips, Child=Bella.
+     - H5: Name=Bob, Phone=Xiaomi, Drink=?, Flower=Daffodils, Child=Fred.
+       - But Daffodils = Xiaomi = Child Fred. So H5 Name=Bob, Phone=Xiaomi, Flower=Daffodils, Child=Fred.
+       - But Water is at 3. Boba at 4. But H4 is Boba? Wait, Water at 3 means H4 is Boba? But H4 is Boba? Let's reassign drinks.
+- Let's restart drinks.
+  - H1: Root beer
+  - H2: Milk
+  - H3: Water
+  - H4: Boba
+  - H5: Coffee? Or Root beer?
+  - Check Clue 1: Milk (H2) > Root beer (H1). Yes.
+  - Check Clue 5: Water (H3
+items with one attempt closed, one not 29
+4096 contra pairs 23 failed attempt more 9 fewer 13 tied 1 mean 0.52
+4096 case pairs 23 failed attempt more 10 fewer 12 tied 1 mean -1.26
+8192 contra pairs 12 failed attempt more 7 fewer 5 tied 0 mean 1.58
+8192 case pairs 12 failed attempt more 5 fewer 5 tied 2 mean -0.42

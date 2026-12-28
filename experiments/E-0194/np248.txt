@@ -1,0 +1,18 @@
+== y {("Expecting ',' delimiter", 'right once the comma is put in'): 7, ("Expecting ',' delimiter", 'not'): 1, ('Extra data', 'not'): 2}
+tokens from "{" to the fault [335, 453, 476, 487, 522, 553, 723, 892, 1081, 1115]
+('p4z1940272_246b60XR#1', "Expecting ',' delimiter", 'ow monster. The remaining name for House 4 is Bob. House 5\'s phone is the iPhone 13."\n    "solution": {\n        "House 1": {\n            "Name": "Arno')
+('p4z1940149_246b60XR#1', "Expecting ',' delimiter", 'use 5. Remaining Birthday mar is in House 1. Remaining Height very tall is in House 2."\n  "solution": {\n        "House 1": {\n            "Name": "Eric')
+('p4z1940118_246b60XR#1', "Expecting ',' delimiter", 's Horse. Remaining height for House 2 is Short. Remaining name for House 5 is Carol."\n    "solution": {\n        "House 1": {\n            "Name": "Bob"')
+('p4z1940168_246b60XR#1', "Expecting ',' delimiter", 'be Ranch (Stir fry) unless the person eats both, which is not allowed. Wait, Clue 4 says "The person who loves stir fry is the person in a ranch-style')
+('p4z1940503_246b60XR#1', "Expecting ',' delimiter", 'Finally, Clue 11 and 7 confirm Master/Volleyball at House 4 and Bachelor at House 6."\n    "solution": {\n        "House 1": {\n            "Name": "Alic')
+('p4z1940444_246b60XR#1', "Expecting ',' delimiter", 'ith Clue 9. Thus the solution is Carol=3, Bob=6, Arnold=5, Eric=1, Peter=4, Alice=2."\n    "solution": {\n        "House 1": {\n            "Name": "Eric')
+('p4z1940563_246b60XR#1', 'Extra data', 'OK. Clue 1: Dragonfruit (H4) and Alice (H3) are neighbors - OK. All clues satisfied."\n  }\n}')
+== z {('parses, no key solution', 'not'): 5, ('Invalid control character at', 'not'): 4, ("Expecting ',' delimiter", 'right once the comma is put in'): 16, ("Expecting ',' delimiter", 'not'): 4, ('Extra data', 'not'): 9}
+tokens from "{" to the fault [209, 256, 295, 309, 323, 325, 331, 361, 375, 380, 402, 404, 414, 414, 415, 451, 452, 481, 490, 520, 522, 542, 545, 553, 555, 585, 603, 638, 684, 739, 804, 871, 1182]
+('p4z1940511_248b60XCR#1', 'parses, no key solution', '\n\n{\n    "reasoning": "First, we know Alice is in House 2 (Clue 10) and Peter is in House 4 (Clue 7). Carol is the tall person and smokes Prince (Clues 4 & 5). Arnold is very short (Clue 9) and smokes Dunhill (Clue 1). Since Yellow Monster is directly')
+('p4z1940566_248b60XCR#1', 'Invalid control character at', 'es House 1). Carol gets remaining Oneplus 9. Arnold\'s hobby is Photography by elimination.\n",\n    "solution": {\n        "House 1": {\n            "Name')
+('p4z1940179_248b60XCR#1', "Expecting ',' delimiter", 'r H1 is Science fiction. Remaining Vacation for H3 is Cultural. All clues satisfied."\n    "solution": {\n        "House 1": {\n            "Name": "Pete')
+('p4z1940041_248b60XCR#1', 'parses, no key solution', '\n\n{\n    "reasoning": "From Clue 10, Alice is in House 5. From Clues 4 and 7, Arnold uses Xiaomi Mi 11 and his mother\'s name is Holly. Clue 11 gives Peter uses Google Pixel 6. Clue 6 establishes Mother Janelle is directly left of Mother Penny. Clue 2 ')
+('p4z1940102_248b60XCR#1', "Expecting ',' delimiter", ' Historical Fiction (H3), Biography (H4), Fantasy (H5), leaving Romance for House 2."\n    "solution": {\n        "House 1": {\n            "Name": "Arno')
+('p4z1940279_248b60XCR#1', "Expecting ',' delimiter", 'name, Bob, and House 2 gets the last birthday, February, and education, high school."\n    "solution": {\n        "House 1": {\n            "Name": "Alic')
+('p4z1940150_248b60XCR#1', "Expecting ',' delimiter", 'kes dunhill. House 1 smokes blends. The remaining book genre for House 5 is romance."\n    "solution": {\n        "House 1": {\n            "Name": "Eric')

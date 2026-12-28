@@ -1,0 +1,9 @@
+b60 X math 182 close 47.8 % median close 8956 loops in the last 2,048 (rep > .5) among the rest 0
+b60 X zebra 218 close 92.2 % median close 8048 loops in the last 2,048 (rep > .5) among the rest 0
+b60 XW math 182 close 97.3 % median close 3413 loops in the last 2,048 (rep > .5) among the rest 0
+b60 XW zebra 218 close 89.9 % median close 5367 loops in the last 2,048 (rep > .5) among the rest 0
+b60 XC math 182 close 95.6 % median close 3842 loops in the last 2,048 (rep > .5) among the rest 0
+b60 XC zebra 218 close 88.5 % median close 5856 loops in the last 2,048 (rep > .5) among the rest 0
+c50 X puzzles not closed 18 | stopped inside 0 | at the limit 0 | full memory 18 | loop tails 0 | X closed the same item+seed 0 | rep median 0.01
+c50 XW puzzles not closed 45 | stopped inside 11 | at the limit 0 | full memory 34 | loop tails 0 | X closed the same item+seed 41 | rep median 0.00
+closed under XW, zebra 155 median close X 12576.5 XW 10516.0

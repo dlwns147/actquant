@@ -1,0 +1,2 @@
+b60 chosen by prompt 367.0 of 400 XR 360.0 XR - chosen -1.8 [-5.0, 1.2]
+b50 chosen by prompt 353.0 of 400 XR 350.0 XR - chosen -0.8 [-4.0, 2.8]
