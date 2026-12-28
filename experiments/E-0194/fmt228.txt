@@ -1,0 +1,28 @@
+b 50 218
+   X  {'right': 161, 'grid wrong, >= half the cells right': 2, 'not ended': 55}
+   XW {'right': 153, 'grid right, keys broken': 31, 'no answer': 13, 'not ended': 19, 'grid wrong, >= half the cells right': 2}
+   right in X, not in XW: {'grid right, keys broken': 25, 'no answer': 8, 'not ended': 6, 'grid wrong, >= half the cells right': 2} | right in XW, not in X (X was): {'not ended': 32, 'grid wrong, >= half the cells right': 1}
+b 60 218
+   X  {'right': 193, 'not ended': 24, 'grid right, keys broken': 1}
+   XW {'right': 157, 'grid right, keys broken': 29, 'no answer': 14, 'not ended': 16, 'grid wrong, >= half the cells right': 2}
+   right in X, not in XW: {'grid right, keys broken': 23, 'no answer': 12, 'not ended': 9, 'grid wrong, >= half the cells right': 2} | right in XW, not in X (X was): {'not ended': 10}
+b 50 218
+   X  {'right': 161, 'grid wrong, >= half the cells right': 2, 'not ended': 55}
+   XW {'right': 153, 'grid right, keys broken': 31, 'no answer': 13, 'not ended': 19, 'grid wrong, >= half the cells right': 2}
+   right in X, not in XW: {'grid right, keys broken': 25, 'no answer': 8, 'not ended': 6, 'grid wrong, >= half the cells right': 2} | right in XW, not in X (X was): {'not ended': 32, 'grid wrong, >= half the cells right': 1}
+b 60 218
+   X  {'right': 193, 'not ended': 24, 'grid right, keys broken': 1}
+   XW {'right': 157, 'grid right, keys broken': 29, 'no answer': 14, 'not ended': 16, 'grid wrong, >= half the cells right': 2}
+   right in X, not in XW: {'grid right, keys broken': 23, 'no answer': 12, 'not ended': 9, 'grid wrong, >= half the cells right': 2} | right in XW, not in X (X was): {'not ended': 10}
+c 50 200
+   X  {'right': 179, 'not ended': 19, 'grid right, keys broken': 2}
+   XW {'right': 135, 'not ended': 40, 'no answer': 8, 'grid right, keys broken': 16, 'grid wrong, >= half the cells right': 1}
+   right in X, not in XW: {'not ended': 32, 'no answer': 6, 'grid right, keys broken': 14, 'grid wrong, >= half the cells right': 1} | right in XW, not in X (X was): {'not ended': 8, 'grid right, keys broken': 1}
+a 50 350
+   X  {'right': 226, 'not ended': 124}
+   XW {'right': 295, 'not ended': 35, 'grid right, keys broken': 8, 'no answer': 12}
+   right in X, not in XW: {'not ended': 14, 'grid right, keys broken': 3, 'no answer': 8} | right in XW, not in X (X was): {'not ended': 94}
+a 60 350
+   X  {'right': 267, 'not ended': 83}
+   XW {'right': 318, 'no answer': 11, 'grid right, keys broken': 11, 'not ended': 9, 'grid wrong, < half': 1}
+   right in X, not in XW: {'no answer': 9, 'grid right, keys broken': 7, 'not ended': 3, 'grid wrong, < half': 1} | right in XW, not in X (X was): {'not ended': 71}

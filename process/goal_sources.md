@@ -436,3 +436,5 @@
 - 2026-12-28 21:18 user: "GS14 GPU 다 써 그냥" -> reading: all eight gs14 cards again (replaces "4 5 6 7 only" of 19:42); Slurm to the full stays. [for: all; how to work]
 
 - 2026-12-28 21:44 user: "정답률을 직접 사용하는방법이잖아" (on the candidate score: covariance of right / wrong with the first-order effect) -> reading: an objection: the score uses the right rate directly; a score of ours must not (agrees with G-89: accuracy is the verdict only). [for: D1; direction]
+
+- 2026-12-28 21:48 user: "그니까 정답률에 대한 근본적인 분석을 반영해서 해결책을 제안해야지 accuracy 만 보는게 아니라 토큰 로짓 등 모든 걸 고려해서" -> reading: first explain WHY answers become right or wrong from tokens, logits, errors, failures; the solution and its score follow from that mechanism, never from the accuracy number itself. [for: D1; direction, first]

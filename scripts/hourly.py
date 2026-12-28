@@ -106,6 +106,12 @@ for c in "$@"; do d=${c%/*}; [ -e "$c" ] || [ -L "$c" ] || continue; [ -L "$d" ]
 '''
 
 
+def tz() -> str:
+    """This machine's offset for the shell of a route: a container's clock is UTC and needs no zone files for this form (12-28: a removal of 13:02 was written down as 04:02)."""
+    m = -time.localtime().tm_gmtoff // 60
+    return f"TZ='<LOC>{'-' if m < 0 else ''}{abs(m) // 60}:{abs(m) % 60:02d}'"
+
+
 def temporary() -> set:
     """The investigations whose storage folders are temporary."""
     return {f.parent.name for f in Path("experiments").glob("E-*/log.md") if f"\n{TEMPORARY}" in f.read_text(errors="replace").split("## Notebook", 1)[0]}
@@ -210,7 +216,7 @@ def temp_sweep(route: str, globs: list, live: list, rows_kept: list, wanted) -> 
         kept.update({"in use there": sum(k for x, k in go if x in busy)} if busy else {})
         go = [(x, k) for x, k in go if x not in busy]
     if go:
-        d = subprocess.run(shlex.split(route) + ["bash -s -- " + " ".join(shlex.quote(x) for x, _ in go)], input=TEMP_REMOVE, capture_output=True, text=True, timeout=3600)
+        d = subprocess.run(shlex.split(route) + [tz() + " bash -s -- " + " ".join(shlex.quote(x) for x, _ in go)], input=TEMP_REMOVE, capture_output=True, text=True, timeout=3600)
         if d.returncode:
             kept[f"failed to remove (rc {d.returncode})"] = sum(k for _, k in go)
         else:
@@ -433,7 +439,7 @@ def scratch() -> int:
                 kept["in use there"] = len(go) - len(free)
             if free:
                 what = " ".join(shlex.quote(x) for x, _ in free)
-                d = subprocess.run(shlex.split(route) + ["DO=remove bash -s -- " + " ".join(shlex.quote(x) for x in [str(len(files)), *files]) + " " + what if files
+                d = subprocess.run(shlex.split(route) + [f"DO=remove {tz()} bash -s -- " + " ".join(shlex.quote(x) for x in [str(len(files)), *files]) + " " + what if files
                                                          else "rm -rf -- " + what], input=LARGE_LIST if files else "", capture_output=True, text=True, timeout=3600)
                 if d.returncode:
                     kept["remove failed (rc %d)" % d.returncode] = len(free)
