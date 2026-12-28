@@ -1,0 +1,109 @@
+9 texts, tokens after the cut a text 5802 | hinge found in 0
+## DS
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A   38.7246 [33.1165, 44.6970] thinking 35.3621, from the hinge on 0.0000
+G  175.3614 [143.9614, 206.3010] thinking 161.5993, from the hinge on 0.0000
+W  578.0909 [492.5381, 663.5384] thinking 524.4724, from the hinge on 0.0000
+Q  292.8441 [180.1783, 430.6945] thinking 263.0618, from the hinge on 0.0000
+P  364.4850 [215.9640, 532.9326] thinking 326.5873, from the hinge on 0.0000
+V  439.7281 [271.6654, 630.6260] thinking 395.0990, from the hinge on 0.0000
+D 1204.6361 [1002.9363, 1420.0197] thinking 1082.2736, from the hinge on 0.0000
+F 1218.3228 [833.7682, 1626.5103] thinking 1127.2198, from the hinge on 0.0000
+C 1134.5120 [936.9835, 1355.9414] thinking 1019.8622, from the hinge on 0.0000
+-> gap 1.67 (needs 2) | W between: False | hinge W/G 0.00 (needs 2) | order N A G Q P V W C D F | fails
+## RK
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A    6.1628 [5.1879, 7.1960] thinking 5.6693, from the hinge on 0.0000
+G   82.6185 [68.5080, 96.9600] thinking 75.8509, from the hinge on 0.0000
+W  416.9233 [355.0530, 481.6180] thinking 383.4523, from the hinge on 0.0000
+Q  155.7272 [80.3017, 252.9509] thinking 139.4394, from the hinge on 0.0000
+P  203.0552 [102.4340, 318.4522] thinking 177.0773, from the hinge on 0.0000
+V  258.3470 [145.6384, 387.9733] thinking 227.3885, from the hinge on 0.0000
+D  919.8134 [777.1622, 1070.0110] thinking 838.3566, from the hinge on 0.0000
+F  785.6558 [523.1073, 1065.3632] thinking 724.0336, from the hinge on 0.0000
+C  666.4950 [540.2141, 817.3407] thinking 597.6525, from the hinge on 0.0000
+-> gap 1.88 (needs 2) | W between: False | hinge W/G 0.00 (needs 2) | order N A G Q P V W C F D | fails
+## FK
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A    6.1575 [5.1740, 7.1898] thinking 5.6683, from the hinge on 0.0000
+G   81.1300 [67.4977, 94.9812] thinking 74.4365, from the hinge on 0.0000
+W  373.8233 [318.7272, 434.7516] thinking 346.1130, from the hinge on 0.0000
+Q   84.7452 [50.3741, 130.4271] thinking 76.4869, from the hinge on 0.0000
+P  103.7794 [66.3584, 146.8147] thinking 90.4325, from the hinge on 0.0000
+V  153.8994 [106.8828, 206.8050] thinking 135.6539, from the hinge on 0.0000
+D  762.0745 [655.4783, 870.1342] thinking 704.7654, from the hinge on 0.0000
+F  318.4411 [229.3351, 409.5974] thinking 294.5062, from the hinge on 0.0000
+C  411.1194 [347.5448, 479.7434] thinking 375.3015, from the hinge on 0.0000
+-> gap 1.04 (needs 2) | W between: False | hinge W/G 0.00 (needs 2) | order N A G Q P V F W C D | fails
+## CX
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A    1.2860 [1.0537, 1.5498] thinking 1.1566, from the hinge on 0.0000
+G   21.7985 [17.6852, 25.8988] thinking 19.3023, from the hinge on 0.0000
+W  174.0119 [145.2599, 205.6481] thinking 154.7497, from the hinge on 0.0000
+Q  188.8155 [63.0557, 350.3064] thinking 164.5279, from the hinge on 0.0000
+P  229.8421 [83.2537, 424.1964] thinking 152.2992, from the hinge on 0.0000
+V  281.5622 [106.1831, 505.2271] thinking 189.0542, from the hinge on 0.0000
+D  549.2047 [447.4207, 659.7374] thinking 486.7360, from the hinge on 0.0000
+F  594.3326 [379.4778, 844.2243] thinking 504.3281, from the hinge on 0.0000
+C  414.8351 [303.6734, 542.9443] thinking 381.5012, from the hinge on 0.0000
+-> gap 8.66 (needs 2) | W between: True | hinge W/G 0.00 (needs 2) | order N A G W Q P V C D F | PASS
+## OP
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A   18.8469 [16.1557, 21.6055] thinking 17.2559, from the hinge on 0.0000
+G   78.5752 [64.7697, 92.1001] thinking 72.4380, from the hinge on 0.0000
+W  234.1236 [199.8438, 268.6751] thinking 212.3225, from the hinge on 0.0000
+Q  100.0333 [66.9048, 141.6736] thinking 90.1150, from the hinge on 0.0000
+P  119.8095 [79.7424, 164.8210] thinking 104.4947, from the hinge on 0.0000
+V  150.7473 [103.8746, 202.6982] thinking 132.2337, from the hinge on 0.0000
+D  435.8068 [369.8936, 502.7172] thinking 392.4328, from the hinge on 0.0000
+F  316.5221 [227.4019, 405.5373] thinking 289.7167, from the hinge on 0.0000
+C  363.1397 [305.8432, 424.4720] thinking 330.0256, from the hinge on 0.0000
+-> gap 1.27 (needs 2) | W between: False | hinge W/G 0.00 (needs 2) | order N A G Q P V W F C D | fails
+## SO
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A    5.0351 [4.3367, 5.7221] thinking 4.7299, from the hinge on 0.0000
+G   24.0221 [19.9740, 27.8922] thinking 22.3918, from the hinge on 0.0000
+W   79.3938 [68.4103, 90.5053] thinking 72.7467, from the hinge on 0.0000
+Q   28.1063 [19.1218, 39.1183] thinking 25.5604, from the hinge on 0.0000
+P   35.0080 [23.3875, 48.0590] thinking 31.9462, from the hinge on 0.0000
+V   45.7227 [31.7272, 61.7443] thinking 41.8716, from the hinge on 0.0000
+D  156.4842 [132.1711, 181.3610] thinking 141.2946, from the hinge on 0.0000
+F  105.4167 [75.3051, 136.4482] thinking 98.3479, from the hinge on 0.0000
+C  127.8835 [106.5270, 150.6608] thinking 115.5010, from the hinge on 0.0000
+-> gap 1.17 (needs 2) | W between: False | hinge W/G 0.00 (needs 2) | order N A G Q P V W F C D | fails
+## TV
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A   51.6135 [44.0875, 59.0470] thinking 47.6478, from the hinge on 0.0000
+G  187.0297 [159.1666, 214.9663] thinking 172.5269, from the hinge on 0.0000
+W  401.4249 [345.5411, 458.5187] thinking 370.4654, from the hinge on 0.0000
+Q  147.4592 [115.8645, 181.5106] thinking 135.3141, from the hinge on 0.0000
+P  174.5893 [136.6458, 214.6069] thinking 161.4635, from the hinge on 0.0000
+V  228.9230 [183.9612, 275.6398] thinking 211.0169, from the hinge on 0.0000
+D  575.5322 [497.7368, 653.2758] thinking 529.2810, from the hinge on 0.0000
+F  319.2909 [249.5728, 387.6969] thinking 297.5004, from the hinge on 0.0000
+C  427.1127 [364.6538, 489.9528] thinking 390.5067, from the hinge on 0.0000
+-> gap 0.79 (needs 2) | W between: False | hinge W/G 0.00 (needs 2) | order N A Q P G V F W C D | fails
+## DH
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A    1.4018 [-1.0278, 3.7254] thinking 1.0372, from the hinge on 0.0000
+G    1.3575 [-17.6941, 21.2069] thinking 2.7263, from the hinge on 0.0000
+W   17.3673 [-8.9447, 44.3221] thinking 6.4543, from the hinge on 0.0000
+Q   84.3545 [51.8194, 119.9409] thinking 74.6515, from the hinge on 0.0000
+P  104.8449 [60.3208, 154.7561] thinking 97.1703, from the hinge on 0.0000
+V  104.3717 [55.7490, 162.6897] thinking 97.4253, from the hinge on 0.0000
+D  145.6035 [87.3997, 213.6648] thinking 112.6045, from the hinge on 0.0000
+F  380.6696 [260.3092, 507.1418] thinking 354.8901, from the hinge on 0.0000
+C  399.8450 [330.3539, 471.4861] thinking 359.1961, from the hinge on 0.0000
+-> gap 60.18 (needs 2) | W between: True | hinge W/G 0.00 (needs 2) | order N G A W Q V P D F C | PASS
+## SG
+N    0.0000 [0.0000, 0.0000] thinking 0.0000, from the hinge on 0.0000
+A    7.5646 [5.0979, 10.3681] thinking 6.7066, from the hinge on 0.0000
+G   83.9760 [59.2330, 110.1740] thinking 78.5772, from the hinge on 0.0000
+W  434.2905 [366.6949, 502.2208] thinking 389.9066, from the hinge on 0.0000
+Q  240.0818 [133.8736, 371.3672] thinking 214.0909, from the hinge on 0.0000
+P  307.9001 [165.1261, 470.7537] thinking 274.2476, from the hinge on 0.0000
+V  362.7188 [201.1903, 550.5172] thinking 324.8138, from the hinge on 0.0000
+D 1065.4170 [876.8603, 1271.5411] thinking 950.9611, from the hinge on 0.0000
+F 1166.3253 [784.9809, 1571.7976] thinking 1078.9238, from the hinge on 0.0000
+C 1066.3400 [875.5701, 1282.0468] thinking 956.8485, from the hinge on 0.0000
+-> gap 2.86 (needs 2) | W between: False | hinge W/G 0.00 (needs 2) | order N A G Q P V W D C F | fails

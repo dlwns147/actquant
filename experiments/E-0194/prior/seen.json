@@ -1,1 +1,1 @@
-{"at": 1470154, "last": "peline valid (second uncut row differs from the first by exactly 0; given-token means and entropy of R, W, G, V, F match step 229). One text, no verdict: only Codex's form meets the frozen rule on it\n"}
+{"at": 1475729, "last": "e answer block (1.35, needs 2) and is unstable between batches (176 against 26 for one text); plain entropy rise 4.01x, steady; forward KL (LoopKV's) puts harmless W 396 above harmful P 256 and V 337\n"}

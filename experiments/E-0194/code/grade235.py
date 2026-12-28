@@ -37,7 +37,7 @@ if __name__=='__main__':
         for fm in('xml','yaml','csv','bars'):
             sol=[(1,dict(Name='Al',Food='grilled cheese')),(2,dict(Name='Bo',Food='pizza'))];s=mk235.show(fm,'we see it.\n'[:-1],sol);assert parse(s,fm)==dict(sol),fm;assert parse('```\n'+s+'\n```',fm)==dict(sol) or fm in('csv','bars');assert parse(s[:len(s)*2//3],fm)!=dict(sol)
         print('parsers ok');sys.exit()
-    A=[a for a in 'RAWGQPVDFCJKL' if os.path.exists(D+f'E-0194/b/q179c50V_j{a}1.jsonl')];Z={};F={}
+    A=[a for a in 'RAWGQPVDFCJKLSTUYZ' if os.path.exists(D+f'E-0194/b/q179c50V_j{a}1.jsonl')];Z={};F={}
     for a in A:
         for l in open(D+f'E-0194/b/q179c50V_j{a}1.jsonl'): x=json.loads(l);Z[a,x['group']]=score(x);F[x['group']]=x['meta']['fmt']
     I=sorted(F);rg=np.random.default_rng(235).integers(0,len(I),(4000,len(I)));r={a:np.array([Z[a,i]=='right' for i in I],float) for a in A};out={}
