@@ -64,7 +64,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 
 ## Queue
 What the user asked for or is owed:
-- 2026-12-28 12:5x (user): "그리고 디더 쓸거면 3비트도 쓰는게 낫지 않나 그럼?" -> consult c159, then an accuracy test in our own method (replay read error alone cannot decide: it calls the 2-bit dither worse too).
+- 2026-12-28 12:5x (user): "그리고 디더 쓸거면 3비트도 쓰는게 낫지 않나 그럼?" -> ANSWERED 14:43: no; with it 57.2 against 64.2 right, -7.0 [-12.5, -1.5] (N4 .50, step 210).
 - 12-28 12:0x (owed to the user, asked again): W4 reference row with nothing else compressed at N4, N8, N16 (does W4 or the 8-bit state lengthen maths?); not launched without their word.
 - 2026-12-28 11:27 (user, DIRECTION, FIRST): "다 재고 나면 우리의 기여점을 어디서 찾아야할지 계속 프로세스 밟아서 테스트해 스코어든 방법이든 state 쪽이든" -> candidates one after another: prior, cheap test, answers.
 - 12-28 09:48 (user, DIRECTION, FIRST): "dynamic state mixed precision 만의 보정식이 기여점이 될건데 휴리스틱 베재하고 논의해서 프로세스 밟아봐 기존 연구도 참고하고" -> consult c156, prior, CPU replay of the derived formula, then accuracy in our own method.

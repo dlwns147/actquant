@@ -18,3 +18,17 @@ U3dp1 ok
 U3d deployed mean a b c [-0.0095, -0.0324, -0.0349] bad 3
 U3d pass 1 mean a b c [-0.0095, -0.0021, -0.0041]
 /SSD/actquant_rloop/E-0191/out/coef/U3du_cmp.npz
+[law210] 3-bit dither on: kernels, prefill, stored state
+[cmp191] constants U3du: heads with a correction 765 of 768, kap 0.5, tau 0.05
+[law210f] fast decode = the old one in 60 calls
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 1.59; min |O-U|^2/|O|^2 0.000114
+[cmp191] U3du: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0, 0.0021, 0.4945], codes changed before RSR [0.0034, 0.0304, 0.1895]; share of the correction let through by the grid, percentiles 5 50 95 [0.775, 0.893, 0.945]
+U3du ok
+law U3d: median a b c [-0.0087 -0.0202 -0.0215], |a| |b| |c| [0.0087 0.0209 0.0215]
+law U3du: median a b c [-0.009   0.0004 -0.0001], |a| |b| |c| [0.009  0.0047 0.002 ]
+constants bh, ch, median: T [0.0222, 0.0243]  X [0.1956, 0.1372] ; heads without a correction 3
+written /SSD/actquant_rloop/E-0191/out/coef/U3dz_cmp.npz
+mk210 const PASS
+s210l: PASS
+part s210l rc 0
+EXIT 0 1798433605
