@@ -1,0 +1,23 @@
+QUEUED gs14 1798436849
+START 1798436859
+U2n deployed mean a b c [-0.0055, -0.3425, -0.3557] bad 5
+/SSD/actquant_rloop/E-0191/out/coef/U2np1_cmp.npz
+[nod209] /SSD/actquant_rloop/E-0187/code/br184q.py assert relaxed
+[nod209] /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py assert relaxed
+[nod209] dither off; the encode count is a buffer of zeros the kernels take as an argument and do not use 0 48
+[cmp191] constants U2np1: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 1.87; min |O-U|^2/|O|^2 4.98e-06
+[cmp191] U2np1: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0121, 0.1063, 0.9978], codes changed before RSR [0.0149, 0.0297, 0.5422]; share of the correction let through by the grid, percentiles 5 50 95 [0.297, 0.735, 0.939]
+U2np1 ok
+U2n deployed mean a b c [-0.0055, -0.3425, -0.3557] bad 5
+U2n pass 1 mean a b c [-0.008, -0.0223, 0.009]
+/SSD/actquant_rloop/E-0191/out/coef/U2nu_cmp.npz
+[nod209] /SSD/actquant_rloop/E-0187/code/br184q.py assert relaxed
+[nod209] /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py assert relaxed
+[nod209] dither off; the encode count is a buffer of zeros the kernels take as an argument and do not use 0 48
+[cmp191] constants U2nu: heads with a correction 763 of 768, kap 0.5, tau 0.05
+[brn11] samples 124; twin max |log p diff| unsampled 0.0, in sampled steps 8.31; min |O-U|^2/|O|^2 4.02e-06
+[cmp191] U2nu: head-writes 48783360; percentiles 50 95 100 over heads: guard share [0.0128, 0.1667, 0.9978], codes changed before RSR [0.0146, 0.0357, 0.603]; share of the correction let through by the grid, percentiles 5 50 95 [0.357, 0.723, 0.936]
+U2nu ok
+part s211l rc 0
+EXIT 0 1798437482

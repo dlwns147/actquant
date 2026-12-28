@@ -139,7 +139,7 @@ if __name__=='__main__':
     v=sys.argv[1:];opt=lambda k,d:(lambda i:[v.pop(i),v.pop(i)][1])(v.index(k)) if k in v else d
     if v==['test']: test();sys.exit()
     lead,arms=opt('--lead','R'),opt('--arms','R,P,G,U').split(',')
-    if len(v)<2 or v[1] not in('60','50','70') or v[0] not in('end','grade','read') or v[2:3] and v[2] not in CL or v[0]!='read' and len(v)<3: sys.exit(__doc__)
+    if len(v)<2 or v[1] not in('60','50','70','80') or v[0] not in('end','grade','read') or v[2:3] and v[2] not in CL or v[0]!='read' and len(v)<3: sys.exit(__doc__)
     if v[0]=='read': assert lead in arms;read(v[1],v[2] if v[2:] else 'abc',arms,lead)
     else:
         arms=v[3].split(',') if v[3:] else cells(v[1],v[2],arms);need([n for a in arms for n in parts(v[1],v[2],a)])

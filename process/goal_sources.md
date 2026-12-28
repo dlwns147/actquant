@@ -425,3 +425,4 @@
 - 2026-12-28 11:27 user: "다 재고 나면 우리의 기여점을 어디서 찾아야할지 계속 프로세스 밟아서 테스트해 스코어든 방법이든 state 쪽이든" -> reading: after the on / off runs, keep searching and testing for our contribution: score, method or state side. [for: D1; direction]
 - 2026-12-28 12:18 user: "slide 7 에서 2비트가 낮아진 이유가 디더가 추가해서라매? 디더 없는 결과를 측정하든가 해라 슬라이드는 수정하지 말고" -> reading: the lost share at 2 bit without dither; answered by step 209 [for: D1; question]
 - 2026-12-28 12:5x user: "그리고 디더 쓸거면 3비트도 쓰는게 낫지 않나 그럼?" -> reading: test dither at 3 bit in our method [for: D1; direction]
+- 2026-12-28 15:24 user: "70% 80% 벤치마크 측정해봐 slurm같은데 던져서 진행 중요도는 낮게하고" -> reading: main table (X, N, G, S; N4, N8, N16) at caps .70 and .80, on Slurm, low priority, behind the contribution work [for: D1; direction]

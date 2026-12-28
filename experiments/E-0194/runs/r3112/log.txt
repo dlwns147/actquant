@@ -1,0 +1,20 @@
+QUEUED gs14 1798436790
+START 1798436801
+U2n deployed mean a b c [-0.0055, -0.3425, -0.3557] bad 5
+/SSD/actquant_rloop/E-0191/out/coef/U2np1_cmp.npz
+[nod209] /SSD/actquant_rloop/E-0187/code/br184q.py assert relaxed
+[nod209] /SSD/actquant_rloop/work/rloop/experiments/E-0190/code/br190.py assert relaxed
+[nod209] dither off; the encode count is a buffer of zeros the kernels take as an argument and do not use 0 48
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/nod209f.py", line 10, in <module>
+    f=X+'E-0191/code/brn12_191.py';__file__=f;exec(compile(open(f).read(),f,'exec'),globals())
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/brn12_191.py", line 8, in <module>
+    import cmp191 as CM
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/cmp191.py", line 161, in <module>
+    assert str(Z['plan']) in ('any', os.path.basename(os.environ['E168_PLAN'])[:-3]), ('constants of another plan', str(Z['plan']), os.environ['E168_PLAN'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('constants of another plan', 'U2n', '/SSD/actquant_rloop/E-0194/U2.pt')
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+part s211l rc 0
+EXIT 0 1798436816

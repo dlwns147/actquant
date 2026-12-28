@@ -1,0 +1,109 @@
+QUEUED gs14 1798438507
+START 1798438518
+NVIDIA L40S
+[d211] subtractive dither at 2 bit (arm X)
+[path] 60 rows, 50 writes, 2089 moves; heads by store at the end [444, 773, 149, 169, 188, 197]; writes and guard hits a store [(32500, 8973), (24390, 4037), (7355, 2094), (8060, 1596), (9420, 1369), (9475, 241)]; writes under the loss 46400: 0 of 18261106400 bytes differ {} (7 s)
+[row] 60 rows, 30 writes, 3 bit: 0 of 7880355840 bytes differ {}; writes, guard hits [54720.0, 5600.0] (3 s)
+[row] 60 rows, 30 writes, 2 bit: 0 of 7806627840 bytes differ {}; writes, guard hits [54720.0, 127.0] (3 s)
+{'path': 'PASS', 'row3': 'PASS', 'row2': 'PASS'}
+test211 off PASS
+t211off: PASS
+part t211off rc 0
+NVIDIA L40S
+  if isinstance(f,J): f.hash=None
+[on] zero dither in ['gdn126s', 'gdn190r', 'cmp191k', 'kern158', 'kern180', 'kern183']
+[on] cache keys: unchanged ['_f32'] , new ['_comp', '_k1', '_k2', '_m0', '_rsr', '_sts']
+[row] 60 rows, 30 writes, 2 bit: 0 of 7806627840 bytes differ {}; writes, guard hits [54720.0, 2380.0] (13 s)
+[row] 60 rows, 30 writes, 3 bit: 0 of 7880355840 bytes differ {}; writes, guard hits [54720.0, 5600.0] (10 s)
+against the true DM = 0 branches, one write:
+[row] 60 rows, 1 writes, 2 bit: 1 of 260220928 bytes differ {'ST': (0, 1)}; writes, guard hits [1824.0, 867.0] (7 s)
+control, one of the two with the dither:
+[row] 60 rows, 30 writes, 2 bit: 3583321231 of 7806627840 bytes differ {'Y': (0, 94137214), 'codes': (0, 6036107), 'CS': (0, 17069), 'ST': (0, 16962), 'o': (1, 358049), 'aux': (1, 1631252)}; writes, guard hits [54720.0, 2380.0] (4 s)
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[ref] matrix after a write, relative distance kernel - reference: median 0, 99 % 0.00073, largest 0.049 (30720 heads)
+[ref] share of its values another level: median 0, 99 % 0.00098, largest 0.055 (30720 heads)
+[ref] the same, heads at 2 bit: median 0, 99 % 0, largest 0.0078 (16899 heads)
+[ref] queue after a write: median 2.8e-08, 99 % 0.0063, largest 0.017 (30720 heads)
+[ref] output of the write: median 0.0023, 99 % 0.0029, largest 0.0064 (30720 heads)
+[ref] matrix after a conversion, convert - reference: median 0, 99 % 0, largest 0 (1576 heads)
+[ref] kernel decode != torch decode: 0 values; torch decode at the next count != at this one: 0. 2-bit heads: reference 0, control with the dither 0.486; in the refilled slot 279 head-writes, median 0
+[ref] 24 rows, 40 writes, heads converted from > to {(8, 6): 218, (8, 4): 180, (8, 3): 201, (8, 2): 185, (6, 4): 85, (6, 3): 60, (6, 2): 63, (4, 3): 143, (4, 2): 105, (3, 2): 336}; failures [] (90 s)
+{'names': 'PASS', 'row2': 'PASS', 'row3': 'PASS', 'zero': 'PASS', 'control': 'PASS', 'ref': 'PASS'}
+test211 on PASS
+t211on: PASS
+part t211on rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[d211] arm B: no dither at 2 bit, nearest level at every width; kernels of ['gdn126s', 'cmp191k', 'kern158', 'gdn190r', 'kern183']
+[j211] arm B, no dither: state constants U8z (kap 0.5 ) > ['U6z', 'U4z', 'U3z', 'U2nz'] , heads with an added loss 0 , prompt scale 1
+[j149] extra loss ['NONE'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 0 heads, sum 0.00 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.831, 13300 tokens, 44 tokens/s; prompts of refills 4 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 13131 V tokens left it one by one; 892 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 16
+[w179] memory: torch peak from the decode slice on 12.01 GiB | ledger: largest row 27710048 B, the 8 largest rows together 0.20 GiB | not packed: KV values lie in BF16 arenas of 0.50 GiB, engine 3-bit arena (unused) 0.10, ring of 256 0.06
+[j149] head-writes under the extra loss: first store 7750872, second 0, middle [741610, 480525, 371315, 801726], as counted in the graph for every head: True; rows whose thinking ended 1 of 16; matrix read by the kernel = stored x (1 + x) in 3383 samples with the loss (largest difference of slope 0.0e+00, smallest slope 1.0000), = stored in 22 without
+[s159] 16 rows, 280 conversions of head groups; heads that arrived in the last / middle stores [6, 4, 3, 2]: [0, 4671, 3401, 2476, 2536]; writes by the kernels, stores first / last / middle [7770306, 0, 749238, 487308, 380101, 815159] head-writes = the table for every single head: True; kernel decode != torch decode in the first step after a conversion: 0 of 36700160 values
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 104 times; ALL CHECKS PASS
+[d211] kernels that ran took it: True
+[k183] launched by python: {'fused': 48, 'fused_row': 0, 'old': 0, 'f32': 48, 'launches': 872, 'direct': 240, 'loss_in_kernel': 1}
+[verify179] s179b: bytes and widths = the table at all 13284 row-tokens, never over the cap; 0 of 16 rows ended by full memory: PASS
+s179b SMOKE PASS
+[same] 5479 tokens of 16 texts before their first 2-bit head: EQUAL; texts that differ after it: 16
+test211 same PASS
+s179b: PASS
+part s179b rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[mk179k] s179kb: 16 rows, given tokens [1000, 1000, 800, 900, 1000, 600, 700, 800, 900, 1000, 600, 700, 800, 900, 1000, 600]
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (22675, 6464) = 0.093 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[refill] 16 rows in 8 slots: 1998 steps, occupancy 0.831, 13300 tokens, 47 tokens/s; prompts of refills 4 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 13131 V tokens left it one by one; 892 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 16
+[pkv179k] pools 94.9 MiB for 8 rows (11.86 a row), least free pages (code, side) [382, 384] of [22675, 6464]; held now 93.0 MiB; beside it table 0.19, exact first tokens 0.03 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 16 rows x 2048 tokens: allocated before the slice 10.04, peak from there on 11.51 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.51 GiB (weights in it) | ledger: largest row 27710048 B, the 8 largest rows together 0.20 GiB | allocated: KV pages 0.09 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[j107] check attention against dense torch, rows with 2-bit blocks: 4376 times, largest relative error 2.38e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 104 times, largest relative error 1.14e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 11 times, largest relative error 0.00e+00, bit for bit 11
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 37 times, largest relative error 0.00e+00, bit for bit 37
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 26 times, largest relative error 0.00e+00, bit for bit 26
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 38 times, largest relative error 0.00e+00, bit for bit 38
+[j107] check pkv179k new K block: pages = its codes: 104 times, largest relative error 0.00e+00, bit for bit 104
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 112 times, largest relative error 0.00e+00, bit for bit 112
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 446 times, largest relative error 0.00e+00, bit for bit 446
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 136 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 446 times, largest relative error 0.00e+00, bit for bit 446
+[j107] check w179 bytes held, counted token by token, <= the ledger: 13284 times, largest relative error 0.00e+00, bit for bit 13284
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 104 times; ALL CHECKS PASS
+[verify179] s179kb: bytes and widths = the table at all 13284 row-tokens, never over the cap; 0 of 16 rows ended by full memory: PASS
+[mk179k] s179kb: log-prob of the token, distance packed - BF16 engine over 12285 forced tokens: median, 90 %, 99 %, largest [0.0, 0.0321, 0.1572, 0.5229]; last 200 tokens of each row [0.0, 0.0438, 0.2019, 0.3428]; two slots of the packed run, one text [0.0, 0.0, 0.0, 0.0]
+[mk179k] s179kb: of </think>, distance packed - BF16 engine over 12285 forced tokens: median, 90 %, 99 %, largest [0.0782, 0.25, 0.5544, 4.1445]; last 200 tokens of each row [0.0976, 0.2794, 0.586, 4.0781]; two slots of the packed run, one text [0.0, 0.0, 0.0, 0.0]
+[mk179k] s179kb: entropy, distance packed - BF16 engine over 12285 forced tokens: median, 90 %, 99 %, largest [0.0002, 0.0274, 0.0848, 0.3169]; last 200 tokens of each row [0.0003, 0.0316, 0.0951, 0.2078]; two slots of the packed run, one text [0.0, 0.0, 0.0, 0.0]
+[mk179k] s179kb: mean signed distance -0.00089 nats a token (standard error 0.00030) PASS
+s179kb SMOKE PASS
+s179kb: PASS
+part s179kb rc 0
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[norm] 2 bit, B: nearest, U2nz: heads over 1.5 x the exact norm 37 of 768 [(0, 15, 2.04), (1, 22, 1.97), (0, 3, 1.94), (0, 28, 1.93), (22, 31, 1.89), (0, 14, 1.88), (0, 17, 1.88), (18, 18, 1.88), (0, 16, 1.87), (18, 19, 1.8), (16, 2, 1.79), (0, 2, 1.75), (19, 15, 1.74), (18, 4, 1.73), (19, 14, 1.72), (18, 5, 1.72), (3, 12, 1.71), (21, 1, 1.7), (22, 8, 1.69), (22, 5, 1.68), (16, 9, 1.67), (23, 6, 1.63), (21, 11, 1.61), (9, 17, 1.61)]; median |a| |b| |c| left [0.005  0.0419 0.0269]; read error median 0.03313 mean 0.08817; brake 0.0481
+[norm] 2 bit, X: dither, U2z: heads over 1.5 x the exact norm 7 of 768 [(0, 16, 1.58), (0, 17, 1.57), (0, 3, 1.55), (1, 22, 1.54), (0, 18, 1.53), (0, 15, 1.53), (11, 15, 1.52)]; median |a| |b| |c| left [0.0476 0.0155 0.0083]; read error median 0.04578 mean 0.16046; brake 0.0096
+[norm] 2 bit, nearest, U2z: heads over 1.5 x the exact norm 23 of 768 [(0, 28, 2.23), (0, 15, 2.11), (0, 16, 1.95), (0, 3, 1.91), (0, 14, 1.91), (0, 17, 1.87), (0, 8, 1.82), (18, 18, 1.79), (16, 2, 1.78), (19, 14, 1.75), (19, 15, 1.71), (23, 6, 1.68), (18, 5, 1.65), (0, 2, 1.64), (18, 19, 1.63), (18, 4, 1.61), (18, 6, 1.6), (0, 29, 1.59), (22, 31, 1.59), (1, 22, 1.59), (0, 9, 1.57), (22, 8, 1.56), (21, 1, 1.52)]; median |a| |b| |c| left [0.0025 0.1867 0.1826]; read error median 0.02673 mean 0.06415; brake 0.0250
+[norm] diagnostic: arm B 37 heads, arm X 7, nearest with X's constants 23
+test211 norm done
+s211n: PASS
+part s211n rc 0
+EXIT 0 1798439420

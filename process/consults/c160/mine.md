@@ -1,0 +1,1 @@
+My view: worth one test at N4 .50, because the dither at 2 bit is inherited and its gain was measured without the correction; T at 3 bit showed that correction + nearest beats dither + correction. But at 2 bit nearest loses 32 % of a change (needs gain 1.48), worst heads 70 %, 12 to 14 heads grow without it. Forecast -6 to +4.
