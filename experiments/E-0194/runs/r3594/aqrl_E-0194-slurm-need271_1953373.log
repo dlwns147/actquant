@@ -1,0 +1,5 @@
+slurmstepd-n96: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n96: error: Setting TMPDIR to /tmp
+[need271] DONE 52 texts 3748 windows 83 s
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

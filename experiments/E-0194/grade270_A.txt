@@ -1,0 +1,3 @@
+arm | accuracy % | partial accuracy % | ended by itself % | right among ended % | tokens
+A | 33 | 33.2 | 76 | 41 | 6988
+texts whose solution the released scorer cannot read: 1

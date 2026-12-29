@@ -1,0 +1,21 @@
+nothing cut (Z): right 70.6
+cap .50 | right % of 420 | lines 116 to 260 | ends by itself % | tokens
+  OUR METHOD             | 63.3 | 74.3 | 0 | 6285
+  PM-KVQ, 8-bit state    | 44.7 | 60.0 | 0 | 4365
+  PM-KVQ, GGA+PW 4 bit   | 49.2 | 59.1 | 1 | 5643
+  PM-KVQ, GGA+PW 5 bit   | 52.2 | 65.2 | 0 | 5389
+  PM-KVQ, GGA+PW 6 bit   | 48.6 | 61.4 | 0 | 5005
+  X - PM-KVQ, 8-bit state : right +18.6 [16.0, 21.3] | in the window +14.2 [10.4, 18.3] | new errors 215:374 of 8216 -1.94 [-2.48, -1.42] | over 32 lines 119:151 of 1356 -2.36 [-4.11, -0.59]
+  X - PM-KVQ, GGA+PW 4 bit: right +14.1 [11.7, 16.7] | in the window +15.2 [11.7, 18.8] | new errors 202:412 of 8195 -2.56 [-3.13, -2.01] | over 32 lines 107:167 of 1376 -4.36 [-6.60, -2.17]
+  X - PM-KVQ, GGA+PW 5 bit: right +11.1 [8.7, 13.4] | in the window +9.0 [5.7, 12.3] | new errors 229:390 of 8874 -1.81 [-2.39, -1.24] | over 32 lines 122:173 of 1421 -3.59 [-5.69, -1.44]
+  X - PM-KVQ, GGA+PW 6 bit: right +14.7 [12.1, 17.3] | in the window +12.9 [9.2, 16.7] | new errors 218:362 of 8396 -1.72 [-2.24, -1.16] | over 32 lines 116:166 of 1374 -3.64 [-5.66, -1.58]
+cap .60 | right % of 420 | lines 215 to 405 | ends by itself % | tokens
+  OUR METHOD             | 70.6 | 58.0 | 95 | 7140
+  PM-KVQ, 8-bit state    | 60.1 | 41.7 | 1 | 6776
+  PM-KVQ, GGA+PW 4 bit   | 57.5 | 37.3 | 79 | 7265
+  PM-KVQ, GGA+PW 5 bit   | 62.9 | 46.5 | 93 | 7109
+  PM-KVQ, GGA+PW 6 bit   | 62.7 | 44.8 | 88 | 7091
+  X - PM-KVQ, 8-bit state : right +10.5 [7.6, 13.7] | in the window +16.3 [12.5, 20.3] | new errors 241:447 of 7168 -2.87 [-3.62, -2.18] | over 32 lines 115:202 of 1522 -5.72 [-7.65, -3.80]
+  X - PM-KVQ, GGA+PW 4 bit: right +13.1 [10.5, 15.9] | in the window +20.7 [16.9, 24.8] | new errors 243:484 of 6549 -3.68 [-4.47, -2.92] | over 32 lines 124:210 of 1459 -5.89 [-8.11, -3.73]
+  X - PM-KVQ, GGA+PW 5 bit: right +7.7 [5.1, 10.6] | in the window +11.5 [8.0, 15.2] | new errors 278:459 of 7933 -2.28 [-2.98, -1.64] | over 32 lines 137:216 of 1597 -4.95 [-7.14, -2.87]
+  X - PM-KVQ, GGA+PW 6 bit: right +7.9 [5.2, 10.9] | in the window +13.2 [9.4, 17.0] | new errors 250:446 of 7637 -2.57 [-3.17, -1.98] | over 32 lines 117:210 of 1551 -6.00 [-7.98, -4.08]

@@ -1,0 +1,8 @@
+nothing cut (Z): right 70.6
+cap .50 | right % of 420 | lines 116 to 260 | ends by itself % | tokens
+  PM-KVQ, 8-bit state    | 44.7 | 60.0 | 0 | 4365
+  PM-KVQ, GGA+PW 4 bit   | 49.2 | 59.1 | 1 | 5643
+  PM-KVQ, GGA+PW 5 bit   | 52.2 | 65.2 | 0 | 5389
+  PM-KVQ, GGA+PW 6 bit   | 48.6 | 61.4 | 0 | 5005
+cap .60 | right % of 420 | lines 215 to 405 | ends by itself % | tokens
+  PM-KVQ, 8-bit state    | 60.1 | 41.7 | 1 | 6776

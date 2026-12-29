@@ -1,0 +1,50 @@
+ch.
+     |- Try 144 / 12 = 12. Evaluate 12 == 12, target found!
+
+Now we have found the target, let's trace back the solution:
+Final step: 144 / 12 = 12
+The step before: 18 - 6 = 12
+The first step: 16 * 9 = 144
+
+Output the solution in the required format:
+<Solution>
+16 * 9 = 144
+18 - 6 = 12
+144 / 12 = 12
+</Solution>
+
+
+[Problem]
+Now, solve the following problem. Note that:
+- Please carefully read the approach and examples provided above, and follow them to solve the problem.
+- Please ALWAYS include your search procedure (after # Search Procedure). The search procedure should follow the format of the examples provided above.
+- Please mark your answer with <Solution> and </Solution> tags. The solution should be a sequence of three equations exactly following the format of the examples above, with no additional text in between.
+
+Numbers: [6, 12, 5, 39]
+Target: 13
+assistant
+<think>
+
+</think>
+
+
+=====
+# Search Procedure
+Initial number set: [6, 12, 5, 39], target: 13. Options for choosing two numbers: [(6, 12), (6, 5), (6, 39), (12, 5), (12, 39), (5, 39)].
+ |- Pick two numbers (6, 12) (numbers left: [5, 39]). Try possible operations.
+  |- Try 12 + 6 = 18. Add 18 to the number set. Current number set: [18, 5, 39], target: 13. Options for choosing two numbers: [(18, 5), (18, 39), (5, 39)].
+   |- Pick two numbers (18, 5) (numbers left: [39]). Try possible operations.
+    |- Try 18 + 5 = 23. Add 23 to the number set. Current number set: [23, 39], target: 13, just two numbers left.
+     |- Try 39 + 23 = 62. Evaluate 62 != 13, drop this branch.
+     |- Try 39 - 23 = 16. Evaluate 16 != 13, drop this branch.
+     |- Try 39 * 23 = 897. Evaluate 897 != 13, drop this branch.
+     |- Try 39 / 23 = 1.7. 1.7 is a decimal, drop this branch.
+    |- Try 18 - 5 = 13. Add 13 to the number set. Current number set: [13, 39], target: 13, just two numbers left.
+     |- Try 39 + 13 = 52. Evaluate 52 != 13, drop this branch.
+     |- Try 39 - 13 = 26. Evaluate 26 != 13, drop this branch.
+     |- Try 39 * 13 = 507. Evaluate 507 != 13, drop this branch.
+     |- Try 39 / 13 = 3. Evaluate 3 != 13, drop this branch.
+    |- Try 18 * 5 = 90. Add 90 to the number set. Current number set: [90, 39], target: 13, just two numbers left.
+     |- Try 90 + 39 = 129. Evaluate 129 != 13, drop this branch.
+     |- Try 90 - 39 = 51. Evaluate 51 != 13, drop this branch.
+     |- Try 90 * 39 = 3510. 3510 exceeds the maxim

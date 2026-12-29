@@ -1,0 +1,2 @@
+price texts: mean need 0.370 nats a token, share > 0 0.82, share > 1 nat 0.112, share of all need in the top 10 % of tokens 0.69
+counters, need in nats: left number, value over 16 lines back 4.86, 7 to 16 2.71, up to 6 0.90; every other token 0.434 | CHECK PASS
