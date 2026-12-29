@@ -1,0 +1,27 @@
+40 texts; H 203 to 512 , shorter than 512 in 7
+R    KL in the next H tokens     0.00 [0.00, 0.00] median    0.00 | inside the stretch     0.00 | log p lost at the comma mean   0.000, over 1 nat in 0
+N    KL in the next H tokens     0.00 [0.00, 0.00] median    0.00 | inside the stretch     0.00 | log p lost at the comma mean   0.000, over 1 nat in 0
+A20  KL in the next H tokens    15.94 [14.70, 17.18] median   15.56 | inside the stretch     3.88 | log p lost at the comma mean   0.060, over 1 nat in 1
+A40  KL in the next H tokens    14.05 [12.72, 15.35] median   15.27 | inside the stretch     3.39 | log p lost at the comma mean   0.039, over 1 nat in 0
+A60  KL in the next H tokens    14.32 [12.76, 16.23] median   13.63 | inside the stretch     3.44 | log p lost at the comma mean   0.034, over 1 nat in 0
+A80  KL in the next H tokens    14.11 [12.42, 15.84] median   13.74 | inside the stretch     3.69 | log p lost at the comma mean   0.032, over 1 nat in 0
+AE   KL in the next H tokens     6.52 [5.96, 7.10] median    6.09 | inside the stretch     3.46 | log p lost at the comma mean   0.021, over 1 nat in 0
+B0   KL in the next H tokens     7.32 [6.57, 8.09] median    7.28 | inside the stretch     2.25 | log p lost at the comma mean   0.049, over 1 nat in 0
+B1   KL in the next H tokens    12.41 [11.23, 13.57] median   12.49 | inside the stretch     2.53 | log p lost at the comma mean   0.047, over 1 nat in 0
+B2   KL in the next H tokens    12.79 [10.96, 14.61] median   11.91 | inside the stretch     3.81 | log p lost at the comma mean   0.059, over 1 nat in 0
+B3   KL in the next H tokens    10.63 [8.55, 12.71] median    9.00 | inside the stretch     3.83 | log p lost at the comma mean   0.057, over 1 nat in 0
+F60  KL in the next H tokens     0.67 [0.59, 0.75] median    0.64 | inside the stretch     0.43 | log p lost at the comma mean   0.031, over 1 nat in 0
+F0   KL in the next H tokens     0.71 [0.63, 0.81] median    0.66 | inside the stretch     0.27 | log p lost at the comma mean   0.007, over 1 nat in 0
+F1   KL in the next H tokens     0.81 [0.72, 0.89] median    0.80 | inside the stretch     0.50 | log p lost at the comma mean   0.011, over 1 nat in 0
+S60  KL in the next H tokens    14.17 [12.53, 16.14] median   13.48 | inside the stretch     3.12 | log p lost at the comma mean   0.051, over 1 nat in 1
+S0   KL in the next H tokens     7.03 [6.36, 7.72] median    7.12 | inside the stretch     2.03 | log p lost at the comma mean   0.031, over 1 nat in 0
+S1   KL in the next H tokens    11.83 [10.66, 12.96] median   12.09 | inside the stretch     2.07 | log p lost at the comma mean   0.036, over 1 nat in 0
+L1   KL in the next H tokens    10.20 [9.32, 11.09] median    9.69 | inside the stretch   524.84 | log p lost at the comma mean   0.064, over 1 nat in 0
+L2   KL in the next H tokens    14.41 [13.12, 15.74] median   14.24 | inside the stretch   525.92 | log p lost at the comma mean   0.068, over 1 nat in 0
+q = 0.68 [0.61, 0.74] (3 = supported, 1.5 = refuted)
+L2 14.406, L1 10.198: KL on the same tokens, difference +4.208 [3.514, 4.921], larger in 39 of 40
+L2 0.068, L1 0.064: log p lost at the comma, difference +0.004 [-0.031, 0.039], larger in 23 of 40
+B0 7.321, AE 4.112: KL on the same tokens, difference +3.209 [2.619, 3.833], larger in 40 of 40
+B0 0.049, AE 0.021: log p lost at the comma, difference +0.029 [-0.003, 0.081], larger in 20 of 40
+S0 7.026, F0 0.713: KL on the same tokens, difference +6.312 [5.697, 6.951], larger in 40 of 40
+S0 0.031, F0 0.007: log p lost at the comma, difference +0.024 [0.003, 0.047], larger in 21 of 40
