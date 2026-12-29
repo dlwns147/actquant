@@ -1,0 +1,9 @@
+QUEUED gs14 1798553125
+START 1798553136
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/e185/assets/E-0191/specs/q179c50V_y1.json'
+tar: E-0191/logs/q179c50V_y1.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179c50V_y1 rc 2
+EXIT 1 1798553140

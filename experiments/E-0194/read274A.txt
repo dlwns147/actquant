@@ -1,0 +1,21 @@
+/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/read274.py:30: RuntimeWarning: Mean of empty slice.
+  for d in(-1,0,1,2): h=m[N0+d:N0+d+n];x=v['X0'][:len(h),2];print('offset',d,'KL on number tokens %.4f, others %.4f'%(x[h].mean(),x[~h].mean()))
+/login2-home/leesangjun/.local/lib/python3.9/site-packages/numpy/_core/_methods.py:138: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+8 texts
+offset -1 KL on number tokens nan, others 0.0182
+offset 0 KL on number tokens nan, others 0.0182
+offset 1 KL on number tokens nan, others 0.0182
+offset 2 KL on number tokens nan, others 0.0182
+tokens read back a text [0, 112, 92, 60, 60, 140, 74, 52] far [0, 14, 12, 8, 20, 18, 10, 14]
+gate R = 0: 0.0
+R   recall KL a text    0.000 (0.00 of X0) | over 32 lines   0.000 | other tokens   0.000
+X0  recall KL a text    1.985 (1.00 of X0) | over 32 lines   0.717 | other tokens   5.424
+X7  recall KL a text    1.374 (0.69 of X0) | over 32 lines   0.359 | other tokens   3.474
+A3  recall KL a text    0.241 (0.12 of X0) | over 32 lines   0.043 | other tokens   1.636
+K3  recall KL a text    0.487 (0.25 of X0) | over 32 lines   0.129 | other tokens   2.236
+V3  recall KL a text    1.480 (0.75 of X0) | over 32 lines   0.828 | other tokens   4.677
+8 texts ['n011_E', 'n018_E', 'n026_E', 'n028_E', 'n031_E', 'n037_E', 'n038_E', 'n045_E']
+one unit at 3 bit, share of X0 recall KL removed, best 14: [('K3.0', 0.314), ('V0.0', 0.312), ('K2.0', 0.31), ('V0.3', 0.287), ('V2.2', 0.278), ('K0.3', 0.278), ('V1.3', 0.236), ('K1.3', 0.215), ('K1.1', 0.208), ('K1.2', 0.199), ('V0.2', 0.197), ('V3.0', 0.179), ('K3.1', 0.179), ('K3.2', 0.151)] worst [('K7.0', -0.03), ('V1.1', -0.054), ('K2.1', -0.063), ('V3.3', -0.08)]
+X's seven: [('K0.3', 0.278), ('K1.1', 0.208), ('K2.2', 0.122), ('K3.0', 0.314), ('K3.2', 0.151), ('K4.2', 0.088), ('V7.1', 0.014)] sum 1.175, best seven 2.015, all 64 6.087
+chosen on four, added up on the other four, minus X7: mean -0.939 of X0 [-2.335, 0.572] -> NOT run
