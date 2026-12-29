@@ -1,0 +1,18 @@
+N4 X .80: both right by the reach 194, X .50 length / its length 1.003 [0.961, 1.046] | only X .50 63, only X .80 69 of 400
+N4 N .80: both right by the reach 187, X .50 length / its length 1.073 [1.005, 1.145] | only X .50 70, only N .80 75 of 400
+   noise: two seeds of X .50 differ in 89 of 200 = 178 of 400
+   check: bytes needed by the next token over the memory at a full end: min 57392 max 57392
+   pool of 8: right 76.2 (between draws 0.0) | each alone 65.8 | no limit 76.2
+   pool of 32: right 76.2 (between draws 0.4) | each alone 65.8 | no limit 76.2
+N8 X .80: both right by the reach 205, X .50 length / its length 0.997 [0.975, 1.020] | only X .50 28, only X .80 41 of 400
+N8 N .80: both right by the reach 193, X .50 length / its length 0.976 [0.935, 1.017] | only X .50 40, only N .80 53 of 400
+   noise: two seeds of X .50 differ in 55 of 200 = 110 of 400
+   check: bytes needed by the next token over the memory at a full end: min 122928 max 122928
+   pool of 8: right 68.0 (between draws 0.0) | each alone 61.5 | no limit 68.0
+   pool of 32: right 67.9 (between draws 0.5) | each alone 61.5 | no limit 68.0
+N16 X .80: both right by the reach 218, X .50 length / its length 0.975 [0.949, 1.001] | only X .50 44, only X .80 31 of 400
+N16 N .80: both right by the reach 194, X .50 length / its length 0.973 [0.938, 1.009] | only X .50 68, only N .80 40 of 400
+   noise: two seeds of X .50 differ in 56 of 200 = 112 of 400
+   check: bytes needed by the next token over the memory at a full end: min 319536 max 319536
+   pool of 8: right 67.2 (between draws 0.0) | each alone 62.3 | no limit 67.2
+   pool of 32: right 67.2 (between draws 0.6) | each alone 62.3 | no limit 67.2
