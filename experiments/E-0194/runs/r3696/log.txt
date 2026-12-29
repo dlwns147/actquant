@@ -1,0 +1,102 @@
+QUEUED gs14 1798562229
+START 1798562250
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 2048 tokens, pages (5440, 2688) = 0.023 GiB (the most the 4 hungriest rows can hold together) in place of 0.2 GiB BF16
+[refill] 6 rows in 4 slots: 1598 steps, occupancy 0.688, 4403 tokens, 82 tokens/s; prompts of refills 1 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 4242 V tokens left it one by one; 540 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9953; rows ended by full memory 1 of 6
+[pkv179k] pools 23.9 MiB for 4 rows (5.97 a row), least free pages (code, side) [1088, 512] of [5440, 2688]; held now 19.1 MiB; beside it table 0.09, exact first tokens 0.12 MiB; BF16 arenas would be 256 MiB
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.90, peak from there on 10.57 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.57 GiB (weights in it) | ledger: largest row 26493024 B, the 4 largest rows together 0.09 GiB | allocated: KV pages 0.02 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[j107] check attention against dense torch, rows with 2-bit blocks: 1712 times, largest relative error 1.52e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 96 times, largest relative error 1.25e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 56 times, largest relative error 0.00e+00, bit for bit 56
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k new K block: pages = its codes: 34 times, largest relative error 0.00e+00, bit for bit 34
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 270 times, largest relative error 0.00e+00, bit for bit 270
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 46 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 270 times, largest relative error 0.00e+00, bit for bit 270
+[j107] check w179 bytes held, counted token by token, <= the ledger: 4397 times, largest relative error 0.00e+00, bit for bit 4397
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 34 times; ALL CHECKS PASS
+[state276] E276=0: the present engine
+[state276] tap: 69 looks at 6 texts
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 2048 tokens, pages (5440, 2688) = 0.023 GiB (the most the 4 hungriest rows can hold together) in place of 0.2 GiB BF16
+[refill] 6 rows in 4 slots: 1598 steps, occupancy 0.688, 4403 tokens, 78 tokens/s; prompts of refills 1 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 4242 V tokens left it one by one; 540 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9953; rows ended by full memory 1 of 6
+[pkv179k] pools 23.9 MiB for 4 rows (5.97 a row), least free pages (code, side) [1088, 512] of [5440, 2688]; held now 19.1 MiB; beside it table 0.09, exact first tokens 0.12 MiB; BF16 arenas would be 256 MiB
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.66, peak from there on 10.28 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.28 GiB (weights in it) | ledger: largest row 26493024 B, the 4 largest rows together 0.09 GiB | allocated: KV pages 0.02 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[j107] check attention against dense torch, rows with 2-bit blocks: 1712 times, largest relative error 1.52e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 96 times, largest relative error 1.25e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 56 times, largest relative error 0.00e+00, bit for bit 56
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k new K block: pages = its codes: 34 times, largest relative error 0.00e+00, bit for bit 34
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 270 times, largest relative error 0.00e+00, bit for bit 270
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 46 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 270 times, largest relative error 0.00e+00, bit for bit 270
+[j107] check w179 bytes held, counted token by token, <= the ledger: 4397 times, largest relative error 0.00e+00, bit for bit 4397
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 34 times; ALL CHECKS PASS
+[state276] tap: 69 looks at 6 texts
+[state276] fixed state: allocated 55.7 MiB for 4 texts = 14598144 B a text (its ledger less 96 B of counters); KV pool 23.9 MiB, least free pages [1088, 512]; no workspace, no cut; exact FP32 slab of 192.0 MiB not allocated
+[state276] 276d: no index tensors kept (24 layouts, 0.02 MiB of start places), one step matrix SS of 8.0 MiB, no SO, copies of the KV check on the host
+[mk179] d276n.jsonl: bytes and widths = the formula at all 4397 row-tokens, never over the cap; 1 of 6 rows ended by full memory, each at the last token that fits: PASS
+[cmp276] 42 arrays of 6 files; 69 looks x (768 state heads + 64 KV units)
+[cmp276] A d276n_old.jsonl: before the slice 9.899, peak 10.567 GiB, 1598 steps in 54 s = 29.77 a second, 4 slots, NVIDIA L40S
+[cmp276] B d276n.jsonl: before the slice 9.658, peak 10.284 GiB, 1598 steps in 57 s = 28.27 a second, 4 slots, NVIDIA L40S
+[cmp276] 6 texts, 4403 tokens: SAME
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 2048 tokens, pages (5440, 2688) = 0.023 GiB (the most the 4 hungriest rows can hold together) in place of 0.2 GiB BF16
+[refill] 6 rows in 4 slots: 1598 steps, occupancy 0.688, 4403 tokens, 116 tokens/s; prompts of refills 1 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 4242 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 1 of 6
+[pkv179k] pools 23.9 MiB for 4 rows (5.97 a row), least free pages (code, side) [1088, 512] of [5440, 2688]; held now 19.1 MiB; beside it table 0.09, exact first tokens 0.12 MiB; BF16 arenas would be 256 MiB
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.90, peak from there on 10.53 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.53 GiB (weights in it) | ledger: largest row 26493024 B, the 4 largest rows together 0.09 GiB | allocated: KV pages 0.02 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k new K block: pages = its codes: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 0 times; ALL CHECKS PASS
+[state276] E276=0: the present engine
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 2048 tokens, pages (5440, 2688) = 0.023 GiB (the most the 4 hungriest rows can hold together) in place of 0.2 GiB BF16
+[refill] 6 rows in 4 slots: 1598 steps, occupancy 0.688, 4403 tokens, 115 tokens/s; prompts of refills 1 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 4242 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 1 of 6
+[pkv179k] pools 23.9 MiB for 4 rows (5.97 a row), least free pages (code, side) [1088, 512] of [5440, 2688]; held now 19.1 MiB; beside it table 0.09, exact first tokens 0.12 MiB; BF16 arenas would be 256 MiB
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.66, peak from there on 10.24 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.24 GiB (weights in it) | ledger: largest row 26493024 B, the 4 largest rows together 0.09 GiB | allocated: KV pages 0.02 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k new K block: pages = its codes: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 0 times; ALL CHECKS PASS
+[state276] fixed state: allocated 55.7 MiB for 4 texts = 14598144 B a text (its ledger less 96 B of counters); KV pool 23.9 MiB, least free pages [1088, 512]; no workspace, no cut; exact FP32 slab of 192.0 MiB not allocated
+[state276] 276d: no index tensors kept (24 layouts, 0.02 MiB of start places), one step matrix SS of 8.0 MiB, no SO, copies of the KV check on the host
+[cmp276] A d276n_old0.jsonl: before the slice 9.899, peak 10.527 GiB, 1598 steps in 38 s = 42.23 a second, 4 slots, NVIDIA L40S
+[cmp276] B d276n_new0.jsonl: before the slice 9.658, peak 10.243 GiB, 1598 steps in 38 s = 41.75 a second, 4 slots, NVIDIA L40S
+[cmp276] 6 texts, 4403 tokens: SAME
+[cmp276] A d276n.jsonl: before the slice 9.658, peak 10.284 GiB, 1598 steps in 57 s = 28.27 a second, 4 slots, NVIDIA L40S
+[cmp276] B d276n_new0.jsonl: before the slice 9.658, peak 10.243 GiB, 1598 steps in 38 s = 41.75 a second, 4 slots, NVIDIA L40S
+[cmp276] 6 texts, 4403 tokens: SAME
+d276n SMOKE PASS
+part d276n rc 0
+EXIT 0 1798562504

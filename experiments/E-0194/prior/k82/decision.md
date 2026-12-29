@@ -1,0 +1,1 @@
+2026-12-30 00:49 The pooled state / KV memory is plumbing, needed so that measured peak follows the ledger; it is published (Native Dual Pools 2610.15755, StateTier 2612.07603, Downshift 2612.18060) and is claimed to nobody. The work goes on for the loss that remains: equal MEASURED peak of all arms (D1), and step 278's measured KL of lowering a state head further than 2 bit

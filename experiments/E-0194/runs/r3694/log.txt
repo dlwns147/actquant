@@ -1,0 +1,71 @@
+QUEUED gs14 1798561851
+START 1798561933
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 2048 tokens, pages (5440, 2688) = 0.023 GiB (the most the 4 hungriest rows can hold together) in place of 0.2 GiB BF16
+[refill] 6 rows in 4 slots: 1598 steps, occupancy 0.688, 4403 tokens, 85 tokens/s; prompts of refills 1 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 4242 V tokens left it one by one; 540 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9953; rows ended by full memory 1 of 6
+[pkv179k] pools 23.9 MiB for 4 rows (5.97 a row), least free pages (code, side) [1088, 512] of [5440, 2688]; held now 19.1 MiB; beside it table 0.09, exact first tokens 0.12 MiB; BF16 arenas would be 256 MiB
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.90, peak from there on 10.57 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.57 GiB (weights in it) | ledger: largest row 26493024 B, the 4 largest rows together 0.09 GiB | allocated: KV pages 0.02 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[j107] check attention against dense torch, rows with 2-bit blocks: 1712 times, largest relative error 1.52e-03
+[j107] check attention against dense torch, rows without 2-bit blocks: 96 times, largest relative error 1.25e-04
+[j107] check attention of rows without a 2-bit block = the engine, bits: 56 times, largest relative error 0.00e+00, bit for bit 56
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k new K block: pages = its codes: 34 times, largest relative error 0.00e+00, bit for bit 34
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 270 times, largest relative error 0.00e+00, bit for bit 270
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 46 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 270 times, largest relative error 0.00e+00, bit for bit 270
+[j107] check w179 bytes held, counted token by token, <= the ledger: 4397 times, largest relative error 0.00e+00, bit for bit 4397
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 34 times; ALL CHECKS PASS
+[state276] E276=0: the present engine
+[state276] tap: 69 looks at 6 texts
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 2048 tokens, pages (5440, 2688) = 0.023 GiB (the most the 4 hungriest rows can hold together) in place of 0.2 GiB BF16
+[refill] 6 rows in 4 slots: 1598 steps, occupancy 0.688, 4403 tokens, 77 tokens/s; prompts of refills 1 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 4242 V tokens left it one by one; 540 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9953; rows ended by full memory 1 of 6
+[pkv179k] pools 23.9 MiB for 4 rows (5.97 a row), least free pages (code, side) [1088, 512] of [5440, 2688]; held now 19.1 MiB; beside it table 0.09, exact first tokens 0.12 MiB; BF16 arenas would be 256 MiB
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.66, peak from there on 10.28 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.28 GiB (weights in it) | ledger: largest row 26493024 B, the 4 largest rows together 0.09 GiB | allocated: KV pages 0.02 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[state276] tap: 69 looks at 6 texts
+[state276] fixed state: allocated 55.7 MiB for 4 texts = 14598144 B a text (its ledger less 96 B of counters); KV pool 23.9 MiB, least free pages [1088, 512]; no workspace, no cut; exact FP32 slab of 192.0 MiB not allocated
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.66, peak from there on 10.28 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.28 GiB (weights in it) | ledger: largest row 26493024 B, the 4 largest rows together 0.09 GiB | allocated: KV pages 0.02 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[state276] fixed state: allocated 55.7 MiB for 4 texts = 14598144 B a text (its ledger less 96 B of counters); KV pool 23.9 MiB, least free pages [1088, 512]; no workspace, no cut; exact FP32 slab of 192.0 MiB not allocated
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill276c.py", line 5, in <module>
+    exec(compile(_tc,_fc,'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill276.py", line 9, in <module>
+    __file__=_f6;exec(compile(_t6.replace(_a6,"exec(compile(_in6(open(_e).read()),_e,'exec'),globals())"),_f6,'exec'),globals())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint184.py)", line 382, in main
+  File "refill162c(joint184.py)", line 303, in finish
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/state276c.py", line 52, in finish
+    ss=Z.T.eng.state_store;assert not Z.G['PR']._PL and ss.SO is None and ss.SSf is not None;m=2**20;Y=Z.G['S158'].C.BUF.get('Y') if Z.T.joint else None;assert not Z.T.joint or Y.data_ptr()==ss.SSf.data_ptr()
+                                                                          ^^^^^^
+AttributeError: 'FastStoreK' object has no attribute 'SSf'. Did you mean: 'SS'?
+[d170] DM 0 joins {"rows": 6, "layers_checked": 144} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[full179k] 35 copies, 35 compared with deepcopy: same
+c276n SMOKE FAIL
+part c276n rc 1
+EXIT 1 1798562078

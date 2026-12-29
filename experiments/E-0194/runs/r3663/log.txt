@@ -1,0 +1,20 @@
+QUEUED gs14 1798559355
+START 1798559377
+    lhs = self.visit(node.value)
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ast.py", line 407, in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ast.py", line 417, in generic_visit
+    self.visit(value)
+  File "/usr/lib/python3.12/ast.py", line 407, in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 193, in visit_Attribute
+    self.record_reference(ret)
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/jit.py", line 142, in record_reference
+    raise RuntimeError(f"Unsupported function referenced: {val}")
+RuntimeError: Unsupported function referenced: <built-in method eye of type object at 0x7fa5fe2e5180>
+FAIL
+part 26-28 rc 1
+EXIT 1 1798559438
