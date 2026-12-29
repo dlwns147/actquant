@@ -1,5 +1,7 @@
-"""read285.py (host): step 285 by the rule frozen in mk285.py, written before output. KL (nothing lowered || arm), column 2 of sx, summed from the first step of either arm to the common end (text end, both reaches, class length). Texts in which an arm has no step before that end are left out and counted (no log ratio). Beside: ratio of the means, KL a token by 512 tokens, K after X's end"""
-import json,numpy as np,os
+"""read285.py (host): step 285 by the rule frozen in mk285.py, written before output. KL (nothing lowered || arm), column 2 of sx, summed from the first step of either arm to the common end (text end, both reaches, class length). Texts in which an arm has no step before that end are left out and counted (no log ratio). Beside: ratio of the means, KL a token by 512 tokens, K after X's end
+read285.py ref: the same with every window ending at the reference row's own first cut (p137: R gets one K head to 3 bit in its last block) -> read285r.txt"""
+import json,sys,numpy as np,os
+REF=sys.argv[1:]==["ref"]
 D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/q179c50V_h285_';I=json.load(open('../info285.json'));LIM=dict(N4=5120,N8=12288);V={}
 for k in range(1,9):
     f=D+f'{k}.jsonl.sx.npz'
@@ -13,7 +15,7 @@ for c in('N4','N8'):
     for r in(50,60):
         t=f'{c}_{r}';X,K=V['X'+t],V['K'+t];R=[];S=[];af=[];W=[]
         for q in sorted(X):
-            ex,tx=I[f'{q}_285X{t}#1'];ek,tk=I[f'{q}_285K{t}#1'];e=min(ex,ek,LIM[c]);s=min(tx,tk)
+            ex,tx=I[f'{q}_285X{t}#1'];ek,tk=I[f'{q}_285K{t}#1'];rc=I[f'{q}_285R#1'][1] if REF else 1<<30;ex,ek=min(ex,rc),min(ek,rc);e=min(ex,ek,LIM[c]);s=min(tx,tk)
             if max(tx,tk)>=e-1: continue
             a,b=X[q][s:e].sum(),K[q][s:e].sum();R.append(np.log(b/a));S.append((a,b));W.append([[v[u:u+512].mean() if u+512<=e else np.nan for u in range(s,s+5*512,512)] for v in(X[q],K[q])])
             if ek>ex and min(ek,LIM[c])>ex+64: af.append((K[q][ex:min(ek,LIM[c])].mean(),X[q][max(s,ex-512):ex].mean(),K[q][max(s,ex-512):ex].mean(),min(ek,LIM[c])-ex))
@@ -23,4 +25,4 @@ for c in('N4','N8'):
         ok.append(h<1.10)
         if r==50: st.append(m<=.85 and h<1);de.append(l>1.10)
 o.append('FROZEN RULE: '+('DEAD' if any(de) else 'GOES ON TO ANSWERS'+(', STRONG' if all(st) else '') if all(ok) else 'BETWEEN: one repair of the cause'))
-print('\n'.join(o));open('../read285.txt','w').write('\n'.join(o)+'\n')
+print('\n'.join(o));open('../read285r.txt' if REF else '../read285.txt','w').write('\n'.join(o)+'\n')

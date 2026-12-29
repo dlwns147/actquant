@@ -11,7 +11,7 @@ def cost285(b,r,by):
 def unitrow(D164,WIN,held,Row,CB,wid,use):
     import joint179w;U=joint179w.unitrow(D164,WIN,held,Row,CB,wid,use);bits=[8,None,*wid];assert all(set(CB[k])=={BY[b]} for k,b in enumerate(bits) if b),'the stores of the engine hold other bytes'
     class UnitR(U):
-        def __init__(s,nb,M,p,tab,by):
+        def __init__(s,nb,M,p,tab,by='ledger'):      # no rule given: only pkv179k's count of KV pages, before the run; ledger = the fewest state bytes = the longest a row can last, so never too few pages
             assert all(set(e)<={'w','l'} for _,e in tab),'tables of (bits, key rows) only';U.__init__(s,nb,M,p,[[n,{k:v for k,v in e.items() if k=='l'}] for n,e in tab]);s.vt={int(n):e['w'] for n,e in tab if 'w' in e};s.by=by;s.hr=[128]*768;s.vp=[];s.sb+=768*(cost285(8,128,by)-BY[8])
         def act(s,n):
             U.act(s,n);e={};seen=set()

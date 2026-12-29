@@ -1,0 +1,88 @@
+QUEUED gs14 1798566547
+START 1798566558
+NVIDIA L40S
+[path] 60 rows, 50 writes, 2089 moves; heads by store at the end [444, 773, 149, 169, 188, 197]; writes and guard hits a store [(32500, 8973), (24390, 4037), (7355, 2094), (8060, 1596), (9420, 1369), (9475, 241)]; writes under the loss 46400: 0 of 18261106400 bytes differ {} (7 s)
+[k128] PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[rows] output of the write, relative error against plain torch: median 0, 99 % 2.2e-05, largest 0.0036 (30720 heads)
+[rows] matrix after a write: median 0, 99 % 0.00076, largest 1 (30720 heads)
+[rows] share of its kept values on another level: median 0, 99 % 0.0011, largest 0.21 (30720 heads)
+[rows] queue after a write: median 2.8e-08, 99 % 0.0063, largest 0.017 (30720 heads)
+[rows] matrix after a cut with a new width, convert - reference: median 0, 99 % 0, largest 0 (1442 heads)
+[rows] control, output of heads with r < 128 against a reference that keeps every row: median 0.135 (against the right one 0)
+[rows] 24 rows, 40 writes, heads cut {'rows': 720, 'width': 587, 'both': 855}, places seen 30 of 30; largest value in dropped rows 0.0; failures [] (76 s)
+[rows] PASS
+test285 unit PASS
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (17514, 7168) = 0.074 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[refill] 8 rows in 8 slots: 1099 steps, occupancy 1.000, 8800 tokens, 91 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 8792 V tokens left it one by one; 576 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 8
+[pkv179k] pools 75.4 MiB for 8 rows (9.43 a row), least free pages (code, side) [0, 0] of [17514, 7168]; held now 75.4 MiB; beside it table 0.19, exact first tokens 0.03 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 8 rows x 2048 tokens: allocated before the slice 10.02, peak from there on 11.47 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.47 GiB (weights in it) | ledger: largest row 34332768 B, the 8 largest rows together 0.20 GiB | allocated: KV pages 0.07 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[s207] 7217 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 7217]; queue entries written out at steps 0; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[j107] check attention against dense torch, rows with 2-bit blocks: 2496 times, largest relative error 1.30e-03
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 37 times, largest relative error 0.00e+00, bit for bit 37
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 42 times, largest relative error 0.00e+00, bit for bit 42
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 46 times, largest relative error 0.00e+00, bit for bit 46
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check pkv179k new K block: pages = its codes: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 88 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 bytes held, counted token by token, <= the ledger: 8792 times, largest relative error 0.00e+00, bit for bit 8792
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 72 times; ALL CHECKS PASS
+[verify207] s285v: bytes (264 B a queue entry charged) and KV widths = the table at all 8792 row-tokens, never over the cap; 7217 steps of heads over (bits, K) as in the table; 0 of 8 rows ended by full memory: PASS
+s285v complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[j285] state heads over (bits, key rows kept); bytes by page , a row by its own rule where meta.by285 names one: BOOKKEEPING, the stores hold full heads; state constants U8z (kap 0.5 ) > ['U6z', 'U4z', 'U3z', 'U2z'] , heads with an added loss 0 , prompt scale 1
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (17514, 7168) = 0.074 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[refill] 8 rows in 8 slots: 1099 steps, occupancy 1.000, 8800 tokens, 26 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 8792 V tokens left it one by one; 576 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 8
+[pkv179k] pools 75.4 MiB for 8 rows (9.43 a row), least free pages (code, side) [0, 0] of [17514, 7168]; held now 75.4 MiB; beside it table 0.19, exact first tokens 0.03 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 8 rows x 2048 tokens: allocated before the slice 10.02, peak from there on 11.47 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.47 GiB (weights in it) | ledger: largest row 34332768 B, the 8 largest rows together 0.20 GiB | allocated: KV pages 0.07 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[s285] 9720 steps of heads over (bits, key rows) = the table: True; by rows kept {128: 3448, 112: 277, 96: 1838, 80: 354, 64: 1948, 48: 1855}; {'cuts': 9720, 'row_cuts': 6015, 'tests': 5075, 'decodes': 332}, largest value found in dropped rows {'scale': 0.0, 'decoded': 0.0, 'back': 0.0}, failures 0
+[j107] check attention against dense torch, rows with 2-bit blocks: 2496 times, largest relative error 1.32e-03
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 37 times, largest relative error 0.00e+00, bit for bit 37
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 42 times, largest relative error 0.00e+00, bit for bit 42
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 46 times, largest relative error 0.00e+00, bit for bit 46
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check pkv179k new K block: pages = its codes: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 88 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 bytes held, counted token by token, <= the ledger: 8792 times, largest relative error 0.00e+00, bit for bit 8792
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 72 times; ALL CHECKS PASS
+[verify285] s285: bytes (bookkeeping: codes and rest of the kept rows) and KV widths = the table at all 8792 row-tokens, never over the cap; 9720 steps of heads over (bits, key rows) as in the table, 6272 of them with rows dropped, none came back; 0 of 8 rows ended by full memory: PASS
+s285 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+[smoke285] r = 128: 3300 tokens of 3 rows, 20736 head states by crc, step records, laws, bytes against the present path: EQUAL
+[smoke285] dropped rows: {'cuts': 9720.0, 'row_cuts': 6015.0, 'tests': 5075.0, 'decodes': 332.0, 'scale': 0.0, 'decoded': 0.0, 'back': 0.0, 'bad': 0.0}
+[smoke285] KL to the reference row, m nats a token (rows dropped | the same widths, all rows): {'X4': (10.13, 10.13), 'X8': (1.27, 1.27), 'rows': (89.27, 54.78), 'both': (64.66, 67.63), 'twice': (116.09, 78.53), 'random': (89.09, 73.84), 'prompt': (211.78, 122.29)}
+smoke285 PASS
+s285 SMOKE PASS
+part s285 rc 0
+EXIT 0 1798567124

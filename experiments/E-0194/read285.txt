@@ -1,0 +1,11 @@
+N4 .50: K / X = 1.40 [1.35, 1.44] (40 texts, K lower in 0); means 30.1 -> 41.7 nats a text
+   m nats a token by 512 after the first step: X 0.7 1.5 3.1 5.2 8.7 | K 1.6 4.4 7.0 9.6 13.3
+   K after X's end (40 texts, 589 tokens): 46.9 m nats a token; the 512 tokens before: X 26.2, K 27.4
+N4 .60: K / X = 1.79 [1.73, 1.86] (40 texts, K lower in 0); means 15.7 -> 27.9 nats a text
+   m nats a token by 512 after the first step: X 0.6 1.5 2.3 3.7 5.8 | K 1.5 4.0 6.1 7.3 10.2
+N8 .50: K / X = 2.06 [1.92, 2.22] (40 texts, K lower in 0); means 19.1 -> 32.7 nats a text
+   m nats a token by 512 after the first step: X 0.4 1.0 1.4 2.0 2.8 | K 1.1 2.5 3.3 4.8 6.3
+   K after X's end (9 texts, 253 tokens): 21.3 m nats a token; the 512 tokens before: X 27.4, K 32.0
+N8 .60: K / X = nan [nan, nan] (40 texts, K lower in 0); means 6.6 -> 13.9 nats a text
+   m nats a token by 512 after the first step: X 0.6 1.0 1.3 1.7 2.4 | K 1.3 2.6 3.2 4.0 5.5
+FROZEN RULE: DEAD
