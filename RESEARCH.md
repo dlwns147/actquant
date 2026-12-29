@@ -78,6 +78,8 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 
 ## Queue
 What the user asked for or is owed:
+- 2026-12-30 05:47 (user, DIRECTION, FIRST): "배분 전체 점수가 효과가 있나? 그럼뭐 예측기를 쓰면 되는데 actquant 처럼" -> answered with the numbers; owed: the predictor loop with refits on the plans the search picks (steps 236b, 240b fitted on random cuts and refitted once only), against X.
+- 2026-12-30 05:47 (user, DIRECTION, FIRST): "이전 score 관련 실험들과 관련 연구들을 참고해서 근본적인 gap, solution 에 대한 프로세스 밟아봐" -> score history of all investigations + literature on scores, then gap and solution judged by all models, prior, one deciding test.
 - 2026-12-30 05:45 (user, DIRECTION, FIRST): "그니까 왜 아직도 gga pw 기반 점수에서 더 나은 걸 못찾는 거지, jsd 등 다양한 걸 고려하라했는데 말야" -> answered why; round i7 out (facts292.md): prices taken from the lowered allocation, by gradient or JSD; then one test.
 - 2026-12-30 05:43 (user): "그냥 pruning으로 느껴지는데 이게 지금 우리 점수 탐색 해결책 등 중요한 부분의 기여인가?" -> answered: no; OWED: the score / search itself. Next: why X loses content over its last 1,000 tokens (right a line 51 -> 33 %, uncut 57 -> 52), by step 292.
 - 2026-12-30 05:40 (user): "진행상황이 뭐지 state head 는 왜 없애는거임" -> answered; owed: after the N8 replication (r3760, r3761), ask whether fewer key rows may join the 2 to 8 bit state menu.

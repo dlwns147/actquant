@@ -82,6 +82,11 @@ def start(why: str, s: dict) -> str:
     seats = [m for m in WHO if m != "gemini" or not gem]
     pr = "lab_review6.md"
     last = sorted(R.glob("*/findings.md"))
+    try:
+        import gpus
+        used = "\n".join(gpus.use(24)) + "\n"
+    except Exception as x:                               # noqa: BLE001  (a table never keeps a review from starting)
+        used = f"no table this time ({type(x).__name__}: {x})\n"
     tracks = "".join(f"Track {n} is worked on by a session of its own beside the lead's: {', '.join(t['exps']) or 'no investigation yet'}\n" for n, t in (lab.hook().tracks(".") if Path("process/tracks.json").is_file() else {}).items())
     for k, m in enumerate(seats):
         P = d / m
@@ -90,6 +95,7 @@ def start(why: str, s: dict) -> str:
                                      next(f for f in (Path("prompts") / pr, HERE.parent / "prompts" / pr) if f.is_file()).read_text())
         (P / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
         (P / "event.md").write_text(f"Why now: {why}.\nReviewers: {', '.join(seats)}" + (f" ({gem}: Gemini sits out)" if gem else "") + ".\n" + tracks)
+        (P / "gpu_use.txt").write_text(used)
         if last:
             ch = rows_answering().get(last[-1].parent.name)
             (P / "last.md").write_text(last[-1].read_text() + (f"\n## The researcher's choice\n{json.dumps(ch)}\n" if ch else ""))

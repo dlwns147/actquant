@@ -602,7 +602,10 @@ def check() -> int:
     part("run ends (watch.py --reconcile: the one writer of end rows)", [py, str(HERE / "watch.py"), "--reconcile"], 120)
     probe = out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
     lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
-    gpu = gpu_line(out)
+    sys.path.insert(0, str(HERE))
+    import gpus
+    import shutil as sh
+    gpu = gpu_line(out, gpus.queue_free(dict.fromkeys(re.findall(r"^(?:busy|idle) shared:(\S+)", out, re.M))) if sh.which("sinfo") else None)
     try:
         import shutil
         u = shutil.disk_usage(".")
@@ -624,10 +627,10 @@ def check() -> int:
     return maintain(lines, gpu)
 
 
-def gpu_line(probe: str) -> str:
+def gpu_line(probe: str, free: dict | None = None) -> str:
     """The GPU part of the hourly status, from the probe the check already ran (watch.py --lanes; templates/site_status.example.sh):
-    per server or queue the lanes seen busy / idle, a queue's `(k of n)` as use of our allowance (it says
-    nothing about free cards there); what the probe does not report is said, never guessed."""
+    per server or queue the lanes seen busy / idle, a queue's `(k of n)` as use of our allowance and beside it the
+    cards no job holds there now (`free`, gpus.queue_free: the allowance alone was read as free cards, 12-29); what the probe does not report is said, never guessed."""
     per, ids = {}, {}
     for ln in probe.splitlines():
         m = re.match(r"(busy|idle) (\S+)(.*)", ln.strip())
@@ -641,7 +644,8 @@ def gpu_line(probe: str) -> str:
         n = lane.rpartition(":")[2]
         if k == "idle" and not stuck and not q and n.isdigit():
             ids.setdefault(g, []).append(n)
-        per[g] = f"허용 {q.group(2)} 중 {q.group(1)} 사용" if q else (b + (k == "busy"), i + (k == "idle" and not stuck), h + stuck)
+        k_ = (free or {}).get(g[7:], "") if g.startswith("shared:") else ""
+        per[g] = (f"미할당 {'미확인' if k_ is None else f'{k_}장'} " if k_ != "" else "") + f"(우리 한도 {q.group(2)} 중 {q.group(1)} 사용)" if q else (b + (k == "busy"), i + (k == "idle" and not stuck), h + stuck)
     if not per:
         return "GPU: 측정 없음 (프로브가 빈/사용 줄을 내지 않음)"
     say = lambda v, g: v if isinstance(v, str) else f"{f'사용 {v[0]} ' if v[0] else ''}빔 {'·'.join(ids[g]) + '번' if len(ids.get(g, [])) == v[1] > 0 else v[1]}{f' 멈춤? {v[2]}' if v[2] else ''}"
@@ -760,9 +764,13 @@ def maintain(lines: list, gpu: str = "") -> int:
     n["CHECK "] = sum(1 for x in act if x.startswith("CHECK "))
     todo = [f"{t} {n[k]}" for k, t in (("REVIEW ", "답할 리뷰"), ("CHECK ", "답할 검증"), ("REVIEW FAILED", "실패한 리뷰")) if n[k]]
     todo += [f"실패 {sum(1 for x in act + out if 'FAIL' in x and not x.startswith('REVIEW'))}"] if any('FAIL' in x and not x.startswith('REVIEW') for x in act + out) else []
+    import lab
+    wait = lab.questions()                                       # questions only the user can answer: each whole, newest first
+    todo += [f"사용자님 답을 기다리는 질문 {len(wait)}"] if wait else []
     tmp = Path("process/status.txt.tmp")
     q = unheard(act)
-    tmp.write_text((q + "\n" if q else "") + f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n")
+    tmp.write_text((q + "\n" if q else "") + f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n"
+                   + "".join(f"질문 ({r['t'][5:]}부터{f', 갈래 ' + r['track'] if r.get('track') else ''}): {r['q']}\n" for r in wait))
     tmp.replace("process/status.txt")
     print("\n".join(act + out))
     return 0

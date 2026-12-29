@@ -3,7 +3,7 @@
 t=open('grade269b.py').read();exec(t[:t.index("for c in 'HK':\n    for a in NM: read")].replace("read('Z','q179t68Xz')",''))
 import os
 A={}
-for k,n in(('Z','68Xz'),('X','69XH'),('L','50WLH'),('S','50WSH'),('P','50WPH'),('M','50WMH')):
+for k,n in(('Z','68Xz'),('X','69XH'),('L','50WLH'),('S','50WSH'),('P','50WPH'),('M','50WMH'),('X-on','50WXH')):
     f=G.D+f'E-0194/b/q179t{n}.jsonl'
     if not os.path.exists(f): continue
     r={int(q['group'].split('_')[1]):q['gen'] for q in map(json.loads,open(f))};A[k]=np.array([[(G.one(*I[i],T.decode(r[i][:e]))[:,4]>0).sum() for e in(6285,6797)] for i in range(M.NI)])

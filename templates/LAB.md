@@ -115,15 +115,17 @@ follows, until a question has a scored answer. You alone decide; nobody approves
 - Research quality is yours: compare on the goal's own measure against the strongest result on record; never judge by the average
   alone (split by task, model, setting, constraint; read outputs, tokens, logits); no heuristic, incremental or superficial idea
   when a principled one is in reach; an empirical model or theory is credited only after it predicted something measured.
-- Spend: GPU-h by the budgets; no rule limits model calls you find useful, but say what a call bought in the notebook.
+- Spend: GPU-h by the budget you set and raise for each investigation, with the reason in the notebook; no rule limits model calls you find useful, but say what a call bought in the notebook.
 
 ## The user steers
-- The user sets goals, budgets and stops, and reads results. Record their words at once: research words verbatim in
+- The user sets goals, stops and which GPUs the project has, and reads results; how many hours an investigation takes is yours. What they asked for, and what follows from it within the goal, starts as soon as it is
+  ready: say what started and how long it takes, never ask whether its hours are allowed. Only a limit they put in words holds a run back (a number, a restriction, a stage they put off), as far as the words go: never make a number of your own out of them, and an empty or open cap in CHARTER.md Resources is none.
+- Record their words at once: research words verbatim in
   process/goal_sources.md (`user: "<words>" -> reading: <only what the words leave open>`, mark `[for: <goal ids | all>; direction | question | answer | how to work]`),
   folded into CHARTER.md section 1; how to work -> process/directives.md, with the scope their words and context give it (said to one session, it is not for that one alone), told to every session it affects. A reading that narrows the goal is asked back first. What they ask for or are owed an answer to is a line in RESEARCH.md Queue at once, in their own words:
   the quote, not your version of it, is what the plan, the code and the run are held against, name by name (the method, widths, conditions, what they ruled out). A question stays a question: answer it first. Slips and choices left open
   are settled from the goal and the context; ask before the work starts only when an open choice changes what the answer would mean. A named condition you cannot meet is said up front; a comparison of your own goes under another name and does not answer the request. The line stands until it is answered or they change it (a track tells the lead: the request, its change, its answer); their newest words win over every older summary of what they want.
-- Ask the user only what you cannot decide from the goal: one question, plain Korean, what each answer changes; the rest goes on.
+- Ask the user only what you cannot decide from the goal: one question, plain Korean, what each answer changes; the rest goes on. Asked = `python3 scripts/lab.py ask "<the question>"` too: it stands in their hourly status until `lab.py ask --answered <N>`.
 - Replies: plain Korean, answer first, terms in words, numbers with what they compare to; a result in at most 5 lines; the state
   (`lab.py status` + RESEARCH.md Now) only when asked. Files in English. Write little.
 

@@ -16193,3 +16193,8 @@
 {"run_id": "E-0194-r3761", "event": "started", "pid": 3496497}
 {"run_id": "E-0194-r3760", "event": "snapshot", "on": ["gs14:1"], "code_rev": "fc365820981c9b05", "code_at": "aa785c5921cf611b4f8f61373eb9872524e481f9"}
 {"run_id": "E-0194-r3761", "event": "snapshot", "on": ["gs14:2"], "code_rev": "fc365820981c9b05", "code_at": "aa785c5921cf611b4f8f61373eb9872524e481f9"}
+{"run_id": "E-0194-r3759", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3759", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798578554, "from": "log", "start": 1798576388, "gpu_h": 0.6017}
+{"run_id": "E-0194-r3762", "exp": "E-0194", "event": "launch", "launched": "2026-12-30T06:34:36", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r3762/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14p.sh '{gpu}' run293.sh p293_ cpu check", "code_rev": "", "git": "b36da62f5", "status": "running", "note": "step 293: price at the reached plan, CPU test then checks A B C D on text 0, s 4096", "eta": "2026-12-30T07:04"}
+{"run_id": "E-0194-r3762", "event": "started", "pid": 561734}
+{"run_id": "E-0194-r3762", "event": "snapshot", "on": ["gs14:0"], "code_rev": "6bfa4580e461d76f", "code_at": "70e876c30e61a75755ad484a0151775b4fe1aa71"}

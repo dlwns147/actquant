@@ -3,12 +3,14 @@
 asked its own script, its notes or its memory). No decisions.
 
   python3 scripts/gpus.py             every server of the `First GPUs:` lines of this machine's block in process/sites.md, now
+  python3 scripts/gpus.py use [hours]   how much the cards our runs held have worked, per investigation and place (runs/rK/gpu_use.json; the 6-hour reviews get it)
   python3 scripts/gpus.py pick <host> <pid>   (the wrapper of a run given `--on <host>`, never by hand) waits its turn for any card there, prints its number
 
 Free = under 1 GB used, under 5% at work and not held by a `--on` run of this user on this machine (a lock per host:gpu, shared by all projects). lab.py run looks at every launch,
 watch.py --lanes at every hourly check. A line that ends `:: paused <why>` is a server the user took away: never connected to, never named. Nothing seen is kept as a fact."""
 import concurrent.futures
 import fcntl
+import json
 import os
 import re
 import socket
@@ -76,6 +78,134 @@ def look() -> list:
         return list(ex.map(see, use))
 
 
+LOOK = float(os.environ.get("KIT_GPU_LOOK", 300))
+ASK = "nvidia-smi --query-gpu=index,utilization.gpu,power.draw,power.limit --format=csv,noheader,nounits"
+
+
+def readings(text: str) -> dict:
+    """{card: [(utilization, share of the power limit or None)]} from the lines of ASK; a card whose utilization is not told is left out."""
+    out: dict = {}
+    for i, u, a, b in re.findall(r"^\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([^,\n]*),\s*([^,\n]*))?\s*$", text, re.M):
+        try:
+            w = float(a) / float(b)
+        except (ValueError, ZeroDivisionError):
+            w = None
+        out.setdefault(int(i), []).append((int(u), w))
+    return out
+
+
+def work(host: str, after: float) -> tuple:
+    """(when, readings of every card) of the last look at one of our servers taken after `after`, else (0, {}): ten readings in one ssh every LOOK seconds a server, whichever
+    run asks first, shared by all projects. For the record of a run's own cards only: which card is free is never read from it."""
+    d = LOCKS / "work"
+    d.mkdir(parents=True, exist_ok=True)
+    f, s = d / f"{host}.json", next((x for x in servers()[0] if x["host"] == host), None)       # read again each time: the user may have paused it
+    if not s:
+        return 0, {}
+    with (d / f"{host}.lock").open("a") as h:
+        try:
+            fcntl.flock(h, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return 0, {}                                      # another run is looking: read at the next round
+        try:
+            r = json.loads(f.read_text())
+        except (OSError, ValueError):
+            r = {"t": 0, "out": ""}
+        if time.time() - r["t"] >= LOOK:
+            r = {"t": time.time(), "out": ""}
+            try:
+                r["out"] = subprocess.run(["bash", "-c", f"{s['ssh']} timeout 10 {ASK} -l 1"], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=40).stdout
+            except subprocess.TimeoutExpired:
+                pass
+            tmp = d / f"{host}.json.{os.getpid()}"
+            tmp.write_text(json.dumps(r) + "\n")
+            os.replace(tmp, f)
+    return (r["t"], readings(r["out"])) if r["t"] > after else (0, {})
+
+
+def tally(run: Path, t: float, seen: dict) -> None:
+    """Adds one look to runs/rK/gpu_use.json. seen: {place: {card: readings}}, place = the server or the Slurm job. Per place and clock hour, each card one count a look:
+    [looks, sum of utilization, looks that did nothing, looks that were slow, looks with power told, sum of its share]; slow = at work, but under 40 % and under half of the power.
+    `slow`: the spells of 15 minutes and more (card, since, until): what a notice would have said. It is a record only: nobody is told (12-30: judged from a day of it first)."""
+    f = run / "gpu_use.json"
+    try:
+        rec = json.loads(f.read_text())
+    except (OSError, ValueError):
+        rec = {}
+    hour = time.strftime("%Y-%m-%d %H", time.localtime(t))
+    for place, cards in seen.items():
+        r = rec.setdefault(place, {"hours": {}, "now": {}, "slow": []})
+        for i, v in cards.items():
+            u, w = sum(x for x, _ in v) / len(v), [x for _, x in v if x is not None]
+            w = sum(w) / len(w) if w else None
+            slow = 0 < u < 40 and w is not None and w < 0.5
+            h = r["hours"].setdefault(hour, [0, 0, 0, 0, 0, 0])
+            for k, x in enumerate((1, u, not u, slow, w is not None, w or 0)):
+                h[k] = round(h[k] + x, 2)
+            k, o = str(i), r["now"].get(str(i))
+            if not slow:
+                r["now"].pop(k, None)
+                continue
+            if not o or t - o[1] > 3.5 * LOOK:
+                o = [t, t]
+            r["now"][k] = [o[0], t]
+            if t - o[0] >= 3 * LOOK:
+                r["slow"] = [x for x in r["slow"] if x[:2] != [k, int(o[0])]] + [[k, int(o[0]), int(t)]]
+    tmp = run / f"gpu_use.json.{os.getpid()}"
+    tmp.write_text(json.dumps(rec) + "\n")
+    os.replace(tmp, f)
+
+
+def use(hours: float) -> list:
+    """The table of the project in the folder we are in, from the runs' records."""
+    import lab
+    cut, rows, slow, blind = time.time() - hours * 3600, {}, [], {}
+    first = time.strftime("%Y-%m-%d %H", time.localtime(cut))
+    for d in sorted(Path("experiments").glob("E-*")):
+        for rid, x in lab.runs(d).items():
+            if not lab.gpus(x):
+                continue
+            f = d / "runs" / rid.rsplit("-", 1)[-1] / "gpu_use.json"
+            try:
+                rec = json.loads(f.read_text())
+            except (OSError, ValueError):
+                end = x.get("end")                      # rows written by hand say "2026-12-20T01:53" or nothing
+                if isinstance(end, (int, float)) and end > cut or lab.run_state(x)[0] == "live":
+                    blind[d.name] = blind.get(d.name, 0) + 1
+                continue
+            for place, r in rec.items():
+                w = "Slurm" if place.isdigit() else place
+                for h, v in r["hours"].items():
+                    if h >= first:
+                        a = rows.setdefault((d.name, w), [0] * 6)
+                        a[:] = [p + q for p, q in zip(a, v)]
+                slow += [(s, e, f"{rid} on {w}{'' if w == 'Slurm' else f' card {i}'}") for i, s, e in r["slow"] if e > cut]
+    out = [f"GPU use, last {hours:g} h: the cards our runs held, one look every {LOOK / 60:g} min (runs of a few minutes, arrays and jobs on several nodes are not seen). "
+           "Slow = at work, but under 40 % utilization and half of the power; loading, CPU phases and latency measurements can be right as they are."]
+    for (e, w), (n, u, z, s, k, p) in sorted(rows.items(), key=lambda x: -x[1][0]):
+        out.append(f"{e} {w}: {n * LOOK / 3600:.1f} card-hours seen, mean utilization {u / n:.0f} %{f', power {100 * p / k:.0f} %' if k else ''}; did nothing {100 * z / n:.0f} %, slow {100 * s / n:.0f} % of them")
+    out += [f"slow spell {time.strftime('%m-%d %H:%M', time.localtime(s))} to {time.strftime('%m-%d %H:%M', time.localtime(e))}: {what}" for s, e, what in sorted(slow)]
+    out += ["no look on record: " + ", ".join(f"{e} {n} run(s)" for e, n in sorted(blind.items()))] if blind else []
+    return out if rows or blind else out[:1] + ["nothing on record"]
+
+
+def queue_free(names) -> dict:
+    """{partition list as the probe names it: cards no job holds now, on nodes that take jobs}; None where Slurm does not answer. Not a promise of a start: others wait too."""
+    out = {}
+    for p in names:
+        try:
+            r = subprocess.run(["sinfo", "-h", "-N", "-p", p, "-O", "NodeHost:40,Gres:80,GresUsed:120,StateLong:30"], capture_output=True, text=True, timeout=20)
+        except (OSError, subprocess.TimeoutExpired):
+            out[p] = None
+            continue
+        n, nodes = lambda x: sum(int(k) for k in re.findall(r"gpu(?::[^:,()\s]+)?:(\d+)", x)), {}
+        for ln in r.stdout.splitlines():
+            if len(w := ln.split()) >= 4:                     # a node in two partitions is one node
+                nodes[w[0]] = 0 if re.search(r"drain|down|fail|maint|reserv|unknown|not_resp|\*", w[-1]) else max(0, n(w[1]) - n(w[2]))
+        out[p] = sum(nodes.values()) if r.returncode == 0 and nodes else None
+    return out
+
+
 def lanes() -> tuple:
     """(lines for watch.py --lanes, is a lane of a project's own probe one of these servers: this look speaks for it)."""
     out = []
@@ -138,6 +268,9 @@ def main(a: list) -> int:
     if a[:1] == ["leave"] and len(a) == 3:
         for f in (LOCKS / "line" / a[1]).glob(f"*_{socket.gethostname().split('.')[0]}_{a[2]}_*"):
             f.unlink(missing_ok=True)
+        return 0
+    if a[:1] == ["use"] and len(a) < 3:
+        print("\n".join(use(float(a[1]) if len(a) == 2 else 24)))
         return 0
     if a:
         print(__doc__)

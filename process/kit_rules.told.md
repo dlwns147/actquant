@@ -271,3 +271,8 @@ follows, until a question has a scored answer. You alone decide; nobody approves
 - Codex astra is your partner on every investigation, whenever it was opened, by itself (user 12-22, 12-23; there is no command for it): after the course it reads changed
   more), and the closing sentence, each time from the raw records and before your reading of them. An `ENDED ...
   the three models that judge the course and asks you to run again after their answers (about 4 minutes; go on with independent work). No idea is needed to start measuring.
+- Spend: GPU-h by the budget you set and raise for each investigation, with the reason in the notebook; no rule limits model calls you find useful, but say what a call bought in the notebook.
+- The user sets goals, stops and which GPUs the project has, and reads results; how many hours an investigation takes is yours. What they asked for, and what follows from it within the goal, starts as soon as it is
+  ready: say what started and how long it takes, never ask whether its hours are allowed. Only a limit they put in words holds a run back (a number, a restriction, a stage they put off), as far as the words go: never make a number of your own out of them, and an empty or open cap in CHARTER.md Resources is none.
+- Record their words at once: research words verbatim in
+- Ask the user only what you cannot decide from the goal: one question, plain Korean, what each answer changes; the rest goes on. Asked = `python3 scripts/lab.py ask "<the question>"` too: it stands in their hourly status until `lab.py ask --answered <N>`.

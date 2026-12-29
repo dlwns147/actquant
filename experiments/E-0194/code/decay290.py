@@ -2,7 +2,7 @@
 t=open('grade269b.py').read();exec(t[:t.index("for c in 'HK':\n    for a in NM: read")].replace("read('Z','q179t68Xz')",''))
 nl=lambda s:s.count('\n')
 E=list(range(5005,6926,128))
-for k,n in(('Z','68Xz'),('X','69XH'),('P','50WPH'),('M','50WMH'),('L','50WLH')):
+for k,n in(('Z','68Xz'),('X','69XH'),('P','50WPH'),('M','50WMH'),('L','50WLH'),('X-on','50WXH')):
     r={int(q['group'].split('_')[1]):q['gen'] for q in map(json.loads,open(G.D+f'E-0194/b/q179t{n}.jsonl'))};C=np.zeros((M.NI,len(E)));N=np.zeros_like(C)
     for i in range(M.NI):
         for j,e in enumerate(E): s=T.decode(r[i][:e]);C[i,j]=(G.one(*I[i],s)[:,4]>0).sum();N[i,j]=nl(s)

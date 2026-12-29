@@ -40,6 +40,8 @@ checks; it decides nothing. Run from the project root.
   lab.py track take <name> "<the user's words>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
                                  its investigations (those named, and each `new` here) are this session's; again after a start that lost it.
                                  `track` lists them; `track drop <name>`: its investigations go to the lead
+  lab.py ask "<question in plain Korean>"   a question only the user can answer, when you ask it: it stands in their hourly status until
+                                 `lab.py ask --answered <N>` (process/asked.jsonl; `ask` alone lists what is open)
   lab.py tell <track | lead> "<text>"   to the project's other session, as an act line there (process/tracks_told.jsonl)
   lab.py news "<line>"           an act line to process/check_news.txt at once (the status hook gives it to the owning session)
   lab.py status [--resume]       open investigations: question, GPU-h used of budget, last entry age, runs, checks (--resume: and the
@@ -728,7 +730,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
         return die(why)
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
         return die(f"{e}: {round(used(d), 2):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
-                   f"`lab.py budget {e} <GPU-h>` (one notebook line says why) or shorten the run")
+                   f"`lab.py budget {e} <GPU-h>`: the hours are yours to set (a notebook line says why), only a limit the user put in words holds a run back")
     why, seen = first_gpus(gpus, elsewhere) if gpus and not held else ("", "")
     if why:
         return die(f"{e}: {why}")
@@ -759,7 +761,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
     wait = (f'echo "QUEUED {",".join(held)} $(date +%s)"; ' + wait) if held else ""
     do = f'L=$(< {shlex.quote(str(to / "cmd.txt"))}); bash -c "${{L//\\{{gpu\\}}/$KIT_GPU}}"' if any_ or (named and "{gpu}" in line) else f"(\n{line}\n)"
     body = f"if {me} snap {e} {rid}{f' {any_}:$KIT_GPU' if any_ else ''}; then\n{do}; rc=$?; else rc=97; fi" if held else f"(\n{line}\n); rc=$?"     # its own shell: a `cd` or `exit` in it is not the wrapper's
-    see = f"( {me} where {e} {rid} --beside $$ > /dev/null 2>&1 & ); " if shutil.which("sbatch") else ""     # not a child: a `wait` in the command never waits for it
+    shut = "".join(f" {9 + i}>&-" for i in range(1 if any_ else len(held)))                               # the cards' locks are the run's alone
+    see = f"( {me} where {e} {rid} --beside $$ > /dev/null 2>&1{shut} & ); " if held or shutil.which("sbatch") else ""     # not a child: a `wait` in the command never waits for it
     sh = (f'{wait}echo "START $(date +%s)"; {see}{body}; {me} where {e} {rid} $rc 2> /dev/null || echo "EXIT $rc $(date +%s)"; '
           f'{rec} > /dev/null 2>&1; {me} partner {e} > /dev/null 2>&1; exit $rc')   # where: the Slurm jobs it submitted are waited for; only then the EXIT stamp and the end row
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -787,13 +790,16 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
 
 def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
     """The Slurm jobs of a run, looked at once a minute from its start (watch.see_jobs writes each down while Slurm knows it). `pid`: beside
-    the command, while its wrapper lives (both also say when a job's GPUs do nothing for an hour: watch.gpu_idle); `rc`: after the command, until its last job has ended. 1 when there was none: the wrapper
+    the command, while its wrapper lives (both also say when a job's GPUs do nothing for an hour: watch.gpu_idle; how much the cards of our own servers work is
+    written down here too: watch.cards_work); `rc`: after the command, until its last job has ended. 1 when there was none: the wrapper
     stamps its own EXIT. The end row (status, GPU hours) is made from these jobs by watch.py --reconcile alone."""
     import watch
     r, gap = exp(e) / "runs" / rid.rsplit("-", 1)[1], float(os.environ.get("KIT_SLURM_POLL", 60))
     if pid:
+        seen = time.time()
         while Path(f"/proc/{pid}").exists() and not (r / "returned").exists():
             t = time.time() + gap
+            seen = watch.cards_work(r, runs(exp(e)).get(rid, {}).get("on"), seen)
             for ln in watch.gpu_idle(r, watch.see_jobs(r), rid):
                 news(ln)
             while time.time() < t and Path(f"/proc/{pid}").exists() and not (r / "returned").exists():
@@ -938,6 +944,8 @@ def status(resume: bool = False) -> int:
     import partner
     closed = closed_exps()
     shown = 0
+    if questions():
+        ask()
     for d in sorted(Path("experiments").glob("E-*")):
         if not (d / "log.md").is_file() or d.name in closed:
             continue
@@ -1100,6 +1108,28 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
     log(e, f"ideas i{n} started, {f'each judging the {len(texts)} answers of {judge}' if judge else 'blind'}, input only: {who} -> {base}/{'<model>' if asks else '<angle>'}/answer.md; "
            + (f"asked: {asks}; " if asks and not judge else "") + "note what you take, set aside and why")
     print(f"ideas i{n}: {who}; answers in {base}/*/answer.md (input only: you decide)")
+    return 0
+
+
+def questions() -> list:
+    """The questions put to the user and not answered yet, newest first: [{n, t, track, q}] (process/asked.jsonl; tcq_sens 12-29: the status said nothing to do while one waited 4 h)."""
+    rows = jsonl(Path("process/asked.jsonl"))
+    done = {r.get("answered") for r in rows}
+    return sorted((r for r in rows if r.get("q") and r["n"] not in done), key=lambda r: -r["n"])
+
+
+def ask(q: str = "", answered: str = "") -> int:
+    f = Path("process/asked.jsonl")
+    if answered:
+        if not answered.isdigit() or int(answered) not in {r["n"] for r in questions()}:
+            return die(f"lab.py ask --answered {answered}: no open question of that number (`lab.py ask` lists them)")
+        add(f, {"answered": int(answered), "t": now()})
+    elif q:
+        n = 1 + max([r["n"] for r in jsonl(f) if r.get("q")], default=0)
+        add(f, {"n": n, "t": now(), "track": ", ".join(sorted(mine())), "q": q})
+        print(f"question {n} stands in the user's status; their answer: `lab.py ask --answered {n}`, and their words into process/goal_sources.md")
+    else:
+        print("\n".join(f"question {r['n']} to the user, {r['t']}{f' [track {k}]' if (k := r.get('track')) else ''}: {r['q']}" for r in questions()) or "no question to the user is open")
     return 0
 
 
@@ -1421,6 +1451,9 @@ def main(a: list) -> int:
         w, ts = opt("--why", ""), opt("--test", "")
         if len(r) >= 2:
             return choose(r[0], " ".join(r[1:]), w or "", ts or "", bl)
+    if c == "ask":
+        a = opt("--answered", "") or ""
+        return ask(" ".join(" ".join(r).split()), a)
     if c == "brief":
         print("\n".join(brief()))
         return 0

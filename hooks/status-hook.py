@@ -434,7 +434,7 @@ def main() -> int:
         if os.path.basename(f) == "status.txt" and e.get("event") != "unlink" and os.path.isfile(f):
             t = "\n".join([*quiet(os.path.dirname(os.path.dirname(f))), open(f, errors="replace").read().strip()]).strip()
             if t:
-                print(json.dumps({"systemMessage": t[:600]}, ensure_ascii=False))
+                print(json.dumps({"systemMessage": t[:4000]}, ensure_ascii=False))
     return 0
 
 

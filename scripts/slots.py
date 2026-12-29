@@ -12,7 +12,7 @@ A call may start when all hold:
     over it, a call still starts while the CPUs are measured < 70% busy (disk wait counts as busy): Linux load also counts
     processes stuck on a network file system (12-19: load 43 of 48 at 95% idle held two calls 14 min)
   - available memory                            >= min(16 GB, 10% of total)
-  - this user's memory cgroup, when capped: unreclaimable use (anon, kernel, shmem) + 512 MB for the new call
+  - this user's memory cgroup, when capped: unreclaimable use (anon, shmem, kernel less its reclaimable slab) + 512 MB for the new call
     <= 92% of memory.high / max (12-15: 80% held calls 50 min at 12.0 of 14 GB, mostly editor windows, GPUs idle);
     when no call of this user runs on the machine, one may start up to 97% (else every project stalls behind editors)
 A call mostly waits on the network (12-12, 48 cores: ~0.8% CPU and ~280 MB each), so the load and memory checks,
@@ -112,7 +112,8 @@ def user_mem():
                     break
             if lim:
                 st = dict(ln.split() for ln in open(f"{d}/memory.stat"))
-                used = sum(int(st.get(k, 0)) for k in ("anon", "kernel", "shmem")) // 2**20
+                used = (sum(int(st.get(k, 0)) for k in ("anon", "kernel", "shmem"))
+                        - int(st.get("slab_reclaimable", 0))) // 2**20       # names of files read, dropped on demand (12-30: 4 GB held every call)
                 if best is None or 0.92 * lim - used < 0.92 * best[1] - best[0]:
                     best = used, lim
             d = os.path.dirname(d)

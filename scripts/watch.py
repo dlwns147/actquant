@@ -246,7 +246,7 @@ def see_jobs(run: Path) -> dict:
     return kids
 
 
-GPU_READ = "for i in 1 2 3 4 5 6 7 8 9 10; do nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits || exit 1; sleep 1; done"
+GPU_READ = "for i in 1 2 3 4 5 6 7 8 9 10; do nvidia-smi --query-gpu=index,utilization.gpu,power.draw,power.limit --format=csv,noheader,nounits || exit 1; sleep 1; done"
 
 
 def gpu_idle(run: Path, kids: dict, rid: str) -> list:
@@ -254,8 +254,9 @@ def gpu_idle(run: Path, kids: dict, rid: str) -> list:
     a GPU for 9.7 h; Slurm says RUNNING, and a silent log is normal for many programs). Every 5 minutes ten readings, a second apart, from a step
     inside the job, which sees the job's own GPUs only; all jobs at once, nothing locked. A reading that fails says nothing, and three missed in a row begin the count anew. Once per
     job; it ends nothing. runs/rK/gpu_idle.json keeps, per job, the present spell (since, last), the longest one in seconds (most), when it last worked (busy; `asked` alone: no reading
-    ever succeeded) and what was said (line).
+    ever succeeded) and what was said (line). How much they worked goes to runs/rK/gpu_use.json (gpus.tally).
     Jobs on one node, no arrays."""
+    import gpus
     look, need, f, now = float(os.environ.get("KIT_GPU_LOOK", 300)), float(os.environ.get("KIT_GPU_IDLE", 3600)), run / "gpu_idle.json", time.time()
     try:
         rec = json.loads(f.read_text())
@@ -272,13 +273,14 @@ def gpu_idle(run: Path, kids: dict, rid: str) -> list:
         r = rec.setdefault(j, {})
         r["asked"] = now
         try:
-            v = p.communicate(timeout=max(1, end - time.time()))[0].split()
+            v = gpus.readings(p.communicate(timeout=max(1, end - time.time()))[0])
         except subprocess.TimeoutExpired:
             p.terminate()
             continue
-        if p.returncode or len(v) != 10 * kids[j]["gpus"] or not all(x.isdigit() for x in v):
+        if p.returncode or len(v) != kids[j]["gpus"] or any(len(x) != 10 for x in v.values()):
             continue
-        if any(int(x) for x in v):
+        gpus.tally(run, now, {j: v})
+        if any(u for x in v.values() for u, _ in x):
             r.pop("since", None)
             r["busy"] = now
             continue
@@ -293,6 +295,22 @@ def gpu_idle(run: Path, kids: dict, rid: str) -> list:
     tmp.write_text(json.dumps(rec) + "\n")
     os.replace(tmp, f)
     return out
+
+
+def cards_work(run: Path, on: list, after: float) -> float:
+    """How much the cards a run holds on our own servers (`on`: host:gpu, known once it holds them) work, one look every 5 minutes (gpus.work, shared), into
+    runs/rK/gpu_use.json. `after`: the last look counted, or when it took them; returns the new one."""
+    import gpus
+    held: dict = {}
+    for h, i in (x.split(":") for x in on or [] if ":" in x):
+        held.setdefault(h, []).append(int(i))
+    new = after
+    for h, ids in held.items():
+        t, seen = gpus.work(h, after)
+        if mine := {i: seen[i] for i in ids if len(seen.get(i, [])) > 1}:
+            gpus.tally(run, t, {h: mine})
+        new = max(new, t)
+    return new
 
 
 def lab_gpus(x: dict) -> float:

@@ -58,7 +58,7 @@ runtime it must run on; rows that are smoke-only or proxies, marked. A change bu
 - Compute: <!-- e.g. SLURM partition, ssh server gs15 GPUs 6-7 -->
 - Idle lanes: fill  <!-- fill | report: report keeps idle GPU lanes as a Now line (no wake, no batch for them); for math-first projects -->
 - Cycle: 4 h  <!-- wall clock from submission to a readable result per run; a longer value needs a reason -->
-- Per-experiment cap: <!-- GPU-hours, the owner's number (e.g. 24); the researcher never invents or tightens it -->
+- Per-experiment cap: <!-- GPU-hours, only when the owner gave a number, in their words; empty = no cap, and nothing waits for one -->
 - Model budget: <!-- e.g. an agent or model call <= $10 -->
 
 ## 5. What counts as a result
