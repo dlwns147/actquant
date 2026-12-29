@@ -1,0 +1,27 @@
+B not there
+C not there
+D not there
+E not there
+F not there
+Z not there
+Y not there
+X not there
+S not there
+N not there
+arm | ended by itself % | right of required | unread | missing | slips a 100 written | first wrong step, median
+A state, KV BF16 (vLLM)              | 99 | 33.4 | 0.72 | 1.23 | 36.81 | 5 | tokens 8487
+pairs: right of required, points | slips a 100 required steps
+slips a 100 steps where the story changes a value | where all values are carried; 0.547 of steps change
+A 42.50 | 28.95
+right by position (1K tokens)
+0 K 2002 A 51.2
+1 K 1922 A 35.3
+2 K 1938 A 31.7
+3 K 1926 A 31.8
+4 K 1930 A 33.3
+5 K 1897 A 29.0
+6 K 1887 A 30.5
+7 K 1718 A 26.7
+8 K 752 A 23.3
+9 K 121 A 31.4
+rc 0

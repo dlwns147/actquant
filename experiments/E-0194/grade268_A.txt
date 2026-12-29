@@ -1,0 +1,5 @@
+arm | ended by itself % | a 100 required lines: recall slips (stale, other, else) | op | sum | missing | whole line right % | texts with no slip % | tokens
+A nothing lowered but W4           | 100 | 2.80 (2.22, 0.18, 0.40) | 0.00 | 0.00 | 1.93 | 72.08 | 2 | 7059
+recall slips a 100 written lines by lag in lines (17 tokens a line) [(1, 2), (3, 4), (5, 8), (9, 16), (17, 32), (33, 64), (65, 128), (129, 420)]
+A 0.56  0.20  0.83  3.63  6.00  7.62  7.56  8.47 | lines 4650 7440 9408 8832 5802 2994 1402 661
+pairs: recall slips a 100 lines | right % | slope of extra recall slips a doubling of lag

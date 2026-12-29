@@ -1,0 +1,11 @@
+arm | ended by itself % | a 100 required lines: recall slips (stale, other, else) | op | sum | missing | whole line right % | texts with no slip % | tokens
+A nothing lowered but W4           | 100 | 2.80 (2.22, 0.18, 0.40) | 0.00 | 0.00 | 1.93 | 72.08 | 2 | 7059
+Z 8 / 4, X's write rule            | 97 | 3.22 (2.29, 0.26, 0.67) | 0.31 | 0.00 | 2.42 | 70.64 | 0 | 7214
+D state 2, KV 4                    | 54 | 6.47 (3.50, 1.31, 1.66) | 6.09 | 0.28 | 86.32 | 4.45 | 0 | 7189
+recall slips a 100 written lines by lag in lines (17 tokens a line) [(1, 2), (3, 4), (5, 8), (9, 16), (17, 32), (33, 64), (65, 128), (129, 420)]
+A 0.56  0.20  0.83  3.63  6.00  7.62  7.56  8.47 | lines 4650 7440 9408 8832 5802 2994 1402 661
+Z 1.07  0.81  1.35  3.86  6.21  8.85  7.34  7.98 | lines 
+D 29.64  32.84  47.58  50.40  61.46  68.70  69.05  57.69 | lines 
+pairs: recall slips a 100 lines | right % | slope of extra recall slips a doubling of lag
+Z - A: +0.42 [-0.52, 1.57] | -1.44 [-4.44, 1.44] | -0.11 [-0.51, 0.32]
+D - Z: +3.25 [0.71, 6.13] | -66.19 [-69.58, -62.50] | +3.97 [2.28, 6.21]

@@ -1,0 +1,7 @@
+slurmstepd-n93: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n93: error: Setting TMPDIR to /tmp
+[ref268] 4 texts, mean 300 tokens, at the limit 4, 156 tok/s, 8 s
+[ref268] 100 texts, mean 7059 tokens, at the limit 0, 1263 tok/s, 559 s
+[ref268] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT
