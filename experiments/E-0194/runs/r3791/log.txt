@@ -1,0 +1,7 @@
+QUEUED gs14 1798585092
+START 1798586052
+Terminated
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:20,  3.02it/s]Loading weights:   3%|▎         | 14/426 [00:00<00:10, 40.73it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:08, 48.30it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:05, 72.71it/s]Loading weights:  11%|█         | 46/426 [00:00<00:05, 63.94it/s]Loading weights:  14%|█▍        | 61/426 [00:01<00:04, 77.01it/s]Loading weights:  18%|█▊        | 75/426 [00:01<00:04, 77.13it/s]Loading weights:  21%|██        | 89/426 [00:01<00:04, 79.24i
+m294_c1_8-10 FAIL
+part c1_8-10 rc 1
+EXIT 1 1798586950

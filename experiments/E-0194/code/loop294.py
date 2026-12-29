@@ -68,6 +68,14 @@ def main():
         s,k,n,y=data(F);print('windows',len(y[0]))
         for a,v in zip(n,y): print(a,f'{1e3*v.mean():.2f} m nats a token, sd over windows {1e3*v.std():.2f}')
         return
+    if m=='first':      # round 1: X at TOK, NF plans where every unit X's (re-taken) queue cuts between the block before and two after takes its earlier or later width at chance, ND queues of prices x lognormal(.6)
+        tag,NF,ND,seed=A_[1],*map(int,A_[2:5]);g=np.random.default_rng(seed);O=[]
+        def put(a,tab):
+            q,e=queue(*tab);r=[at(q,t) for t in TOK];O.extend((f'{a}@{t}',*z) for t,z in zip(TOK,r));return r
+        put('X',xtab());r=put('D',pi)
+        for i in range(NF): j=i%7;a,b=r[max(0,j-1)],r[min(6,j+2)];w=g.random(832)<g.uniform(.2,.8);O.append((f'f{i}',np.where(w[:768],a[0],b[0]),np.where(w[768:],a[1],b[1])))
+        for i in range(ND): l=lambda a:a*np.exp(.6*g.standard_normal((len(a),1))+.3*g.standard_normal(a.shape));put(f'l{i}',(l(pi[0]),l(pi[1])))
+        np.savez(f'../plans{tag}.npz',names=[o[0] for o in O],s=np.array([o[1] for o in O]),k=np.array([o[2] for o in O]));print('plans',len(O),'different',len({(o[1].tobytes(),o[2].tobytes()) for o in O}));return
     s,k,n,y=data(F)
     if m=='draw':
         tag,N,seed=A_[1],int(A_[2]),int(A_[3]);f=Fit(s,k,np.array([v.mean() for v in y]),pi);print('constants',dict(zip('s2 s3 s4 s6 K3 K2 V3 V2 b_st b_kv t1 t2 sr s0 r0'.split(),np.r_[np.exp(f.x[:8]),1+f.x[8:10],np.exp(f.x[10:])].round(5).tolist())),'plans',f.n);p=f.mean();e=f.pred(p,s,k);print('fit: measured against posterior, rms relative',np.sqrt((((e-f.y)/f.y)**2).mean()).round(3));g=np.random.default_rng(seed);O=[];kx=xtab();Q=[('X',kx)]+[(f'q{i}',f.tab(p if i==0 else f.draw(g))) for i in range(N)]

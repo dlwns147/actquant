@@ -1,2 +1,14 @@
 QUEUED gs14 1798583037
 START 1798583088
+texts 32 taken 5 there 0 | state {2: 181, 3: 110, 4: 93, 6: 152, 8: 232} KV {4: 21, 3: 35, 2: 8}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:09,  3.28it/s]Loading weights:   3%|▎         | 12/426 [00:00<00:11, 36.44it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:07, 52.11it/s]Loading weights:   9%|▊         | 37/426 [00:00<00:04, 78.06it/s]Loading weights:  11%|█         | 47/426 [00:00<00:05, 66.84it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:04, 89.06it/s]Loading weights:  19%|█▊       
+  warnings.warn(
+0 5 ['n091_E'] 326 s peak 39 GB KL [[2.86, 3.04, 2.48]] N [[-639.9, -656.9, -476.0]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.1e+00', 'dr S1 of the state by write against by read, a layer': '1.9e-03'}
+1 5 ['n093_E'] 321 s peak 39 GB KL [[2.37, 3.21, 2.05]] N [[-593.8, -763.7, -455.5]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.2e+00', 'dr S1 of the state by write against by read, a layer': '2.2e-03'}
+2 5 ['n099_E'] 321 s peak 39 GB KL [[3.67, 4.65, 2.9]] N [[-1140.4, -958.8, -1145.9]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.1e+00', 'dr S1 of the state by write against by read, a layer': '1.7e-03'}
+3 5 ['n108_E'] 320 s peak 39 GB KL [[2.38, 2.41, 2.83]] N [[-473.3, -545.1, -758.5]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.3e+00', 'dr S1 of the state by write against by read, a layer': '2.3e-03'}
+4 5 ['n109_E'] 320 s peak 39 GB KL [[2.66, 2.5, 2.47]] N [[-1053.8, -1226.8, -1012.1]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.2e+00', 'dr S1 of the state by write against by read, a layer': '4.5e-03'}
+ok
+p293_15-20 ok, 1621 s
+part 15-20 rc 0
+EXIT 0 1798584722

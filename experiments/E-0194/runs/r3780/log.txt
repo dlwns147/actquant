@@ -1,2 +1,13 @@
 QUEUED gs14 1798583038
 START 1798583112
+texts 32 taken 4 there 0 | state {2: 181, 3: 110, 4: 93, 6: 152, 8: 232} KV {4: 21, 3: 35, 2: 8}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:32,  2.78it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:06, 61.14it/s]Loading weights:   8%|▊         | 35/426 [00:00<00:05, 68.67it/s]Loading weights:  11%|█         | 46/426 [00:00<00:05, 71.08it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:04, 78.68it/s]Loading weights:  17%|█▋        | 71/426 [00:01<00:04, 78.52it/s]Loading weights:  19%|█▉     
+  warnings.warn(
+0 4 ['n140_E'] 328 s peak 39 GB KL [[3.5, 2.82, 3.35]] N [[-1130.6, -976.6, -987.9]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.2e+00', 'dr S1 of the state by write against by read, a layer': '2.0e-03'}
+1 4 ['n144_E'] 323 s peak 39 GB KL [[4.61, 3.58, 3.14]] N [[-1469.4, -1212.8, -1206.2]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.2e+00', 'dr S1 of the state by write against by read, a layer': '1.3e-03'}
+2 4 ['n148_E'] 323 s peak 39 GB KL [[3.29, 2.86, 2.39]] N [[-752.5, -763.7, -694.7]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.1e+00', 'dr S1 of the state by write against by read, a layer': '1.7e-03'}
+3 4 ['n149_E'] 323 s peak 39 GB KL [[2.96, 2.75, 2.79]] N [[-1088.6, -1121.6, -1062.9]] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.3e+00', 'dr S1 of the state by write against by read, a layer': '4.1e-03'}
+ok
+p293_24-28 ok, 1312 s
+part 24-28 rc 0
+EXIT 0 1798584434
