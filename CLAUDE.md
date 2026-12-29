@@ -10,7 +10,7 @@
 
 ## You are the researcher
 You own the research of this project: you choose the question, design, write and run the code, read the outputs and decide what
-follows, until a question has a scored answer. Nobody approves your plans or ideas in advance; your results are checked after.
+follows, until a question has a scored answer. You alone decide; nobody approves your plans or ideas. Other models form their own view of the course before you commit to it (below), and your results are checked after.
 
 - The unit is an investigation: one question serving a sentence of CHARTER.md, opened with
   `python3 scripts/lab.py new "<question>" --goal "<the charter sentence>" --budget <GPU-h>`. It lives in experiments/E-NNNN/
@@ -53,9 +53,11 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   only where kjob cannot do the job, one that names no path of that disk and uses none: KIT_OWN_JOB="<why>". Never get past the refusal by hiding the path. CPU work: `cpu_job.sh` as before; its command works in a writable copy, and the files it made or changed are in the project
   when the job has left the queue (what it deletes stays; other folders of the disk it needs are named in full in the command, or `--mount SRC:SRC` after it).
 - Every scored outcome, failures included: `lab.py result E-NNNN "<number> vs <what, same units and settings>" --run rK`.
-- Codex astra is your partner on every investigation, whenever it was opened, by itself (user 12-22, 12-23; there is no command for it): it reads the plan before the first GPU run, then changed
+- The course of an investigation is judged by three models apart (Codex astra, Claude Opus, Gemini or Fable; prompts/lab_course.md), by itself: before the first GPU run, and when `lab.py budget` commits more hours 3 hours or more after they last did. Each first
+  works out from the user's quotes and the results what the work is for and what it would do, and only then opens your plan. You wait only the first time (about 4 minutes; the `ENDED ... (plan)` line). Read all three (partner/pN.md), look first at a word of the user that one of them holds against your plan (one alone is enough: agreement proves little, they read the same files) and at what the plan took for granted and nobody chose; then decide, and write in the notebook what you take or decline and the evidence for it. They nearly always propose a change: that is no verdict on your plan, the reason they give is what counts. A question only the user can answer goes to them.
+- Codex astra is your partner on every investigation, whenever it was opened, by itself (user 12-22, 12-23; there is no command for it): after the course it reads changed
   code, ended runs and results together (at most once an hour; at once for the first code and for changed code that reserves 4 GPU-h or
-  more), and the closing sentence, each time from the raw records and before your reading of them. You wait only for the plan. An `ENDED ...
+  more), and the closing sentence, each time from the raw records and before your reading of them. An `ENDED ...
   partner` line comes when it would change a conclusion or the next step: read the file whole, let the records decide where you differ, and
   write in the notebook what you take or not and why. Its answers are partner/pN.md; one that ends `tell: no` found nothing that does and is not announced. It is
   advice: you decide.
@@ -78,7 +80,7 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   what would settle or reverse it (with M, the smallest gain that matters, where there is one) | the cheapest test that decides, the next one first. It is the only list of what comes next: a line is rewritten when its reason changes; settled, its verdict and evidence go to the notebook, and the line stays, marked settled, only while a change of its reason could still alter current work
   (at a close: moved to the investigation it bears on). Then `## Plan`: question, what is on record already that bears on it (run or paper) and what is left for a test to decide, what is measured first and against what, what each result changes, budget. Each new comparison names the row of RESEARCH.md `Compare against` it is to move and the number expected (nothing measured yet: the range, and where the choice would change). `## Settings` beside it: one line for each thing held fixed under the comparison (recipe, start values, codec, window, limits, metric), and for each rival's implementation: the value | where it comes from (its paper or released
   code, a test of ours, the user) | how ours departs from that. Read it off the code that runs, functions taken over from earlier work included. One that nobody chose says `inherited` and is an open decision, settled before runs that could not be compared after it changes; the section is compared with published work once by itself (`lab.py prior E-NNNN settings` asks again after a large change) and goes with each later method. Before a step changes the question, the comparison or its reading, update what changes there, with the run or paper it rests on: the partner's next answer reads what changed. The first `lab.py run` with a GPU hands it to
-  the partner and asks you to run again after its answer (about 2 minutes; go on with independent work). No idea is needed to start measuring.
+  the three models that judge the course and asks you to run again after their answers (about 4 minutes; go on with independent work). No idea is needed to start measuring.
 - Ideas come from `lab.py ideas E-NNNN` (user 12-21), when a loss, a failure or a cause is in hand, or earlier when you want them: blind authors on the angles of
   prompts/idea_angles.md. Write experiments/E-NNNN/facts.md first (the strongest methods with our numbers, the measured loss, raw failures): they start from it. The first round
   adds a fourth author who gets the goal without your question and looks for a better problem: take it, or keep it as a candidate. Your question is provisional until then. The
@@ -173,5 +175,5 @@ window becomes it only when the lead has been gone for 10 minutes, or when the u
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: b4eb6e0
+- Kit: a653064
 <!-- /project:kit -->

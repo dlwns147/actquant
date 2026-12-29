@@ -1,0 +1,32 @@
+QUEUED gs14 1798534344
+START 1798534716
+  warnings.warn(
+new, compile: forward 7.59 ms a token, backward and price 85.63
+new: forward 0.27 ms a token, backward and price 2.86
+old: forward 0.24 ms a token, backward and price 16.54
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  e=[float((a-b).abs().max()/b.abs().max()) for a,b in zip(o[1],o[2])];print('largest difference: output, 5 gradients, G I S1w S1r',[f'{v:.0e}' for v in e]);print('BENCH','PASS' if max(e)<1e-2 else 'FAIL')
+largest difference: output, 5 gradients, G I S1w S1r ['1e-07', '1e-07', '1e-07', '3e-07', '2e-07', '1e-07', '1e-02', '2e-01', '9e-01', '7e-01']
+BENCH FAIL
+texts 32 long enough per s {4224: 32} taken 1
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<03:11,  2.22it/s]Loading weights:   3%|▎         | 14/426 [00:00<00:13, 31.49it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:07, 55.27it/s]Loading weights:   9%|▊         | 37/426 [00:00<00:05, 65.03it/s]Loading weights:  11%|█         | 47/426 [00:00<00:05, 64.22it/s]Loading weights:  14%|█▍        | 61/426 [00:01<00:04, 73.17it/s]Loading weights:  18%|█▊        | 75/426 [00:01<00:04, 76.79it/s]Loading weights:  21%|██        | 89/426 [00:01<00:04, 83.71i
+  warnings.warn(
+0 1 rows 1 182 s peak 23 GB N [[-1665.9]] state S1 by write against by read 2.6e-06 | mean S by width [5.289029, 1.883187, 1.123558, 0.297529, 0.053265] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[63.8789, 4.1521, 35.6637, 0.0, 0.0], [25.0434, 1.0158, 31.1035, 0.0, 0.0]]
+ok
+common texts ['n011_E']
+st_G     largest difference over largest value 3.7e-02, median relative 4.2e-03
+st_I     largest difference over largest value 6.6e-02, median relative 2.4e-02
+st_S1w   largest difference over largest value 1.2e+00, median relative 3.6e-01
+st_S1r   largest difference over largest value 1.5e+00, median relative 5.0e-01
+st_S1    largest difference over largest value 1.1e+00, median relative 5.9e-01
+kv_G     largest difference over largest value 2.1e-02, median relative 8.2e-04
+kv_I     largest difference over largest value 1.9e-02, median relative 1.4e-03
+kv_IW    largest difference over largest value 4.5e-02, median relative 2.5e-03
+kv_S1w   largest difference over largest value 2.3e-01, median relative 1.2e-03
+kv_S1r   largest difference over largest value 1.7e-01, median relative 2.8e-04
+kv_S1    largest difference over largest value 1.4e-01, median relative 1.3e-02
+CMP FAIL
+tar: E-0191/logs/f_p271f_test.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part test rc 0
+EXIT 0 1798534967

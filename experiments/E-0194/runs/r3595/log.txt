@@ -1,3 +1,9 @@
 QUEUED gs14 1798532890
 START 1798532900
 GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+texts 32 long enough per s {4224: 32} taken 2
+0 2 rows 1 878 s peak 23 GB N [[-1666.4]] state S1 by write against by read 1.2e-06 | mean S by width [5.878195, 1.732472, 0.964584, 0.244167, 0.053645] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[70.2812, 5.1889, 44.5452, 0.0, 0.0], [24.7087, 1.0512, 30.1186, 0.0, 0.0]]
+1 2 rows 1 878 s peak 23 GB N [[-1522.3]] state S1 by write against by read 8.6e-07 | mean S by width [17.858243, 3.912402, 7.030839, 0.342198, 0.116428] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[102.6958, 15.1442, 102.7341, 0.0, 0.0], [23.5235, 2.481, 23.0805, 0.0, 0.0]]
+p271_need_0-2 ok, 1772 s
+part need_0-2 rc 0
+EXIT 0 1798534684

@@ -1,0 +1,11 @@
+QUEUED gs14 1798534965
+START 1798534976
+  warnings.warn(
+one write, share of stored entries that differ, 2 3 4 6 8 bit: ['1.8e-01', '1.1e-01', '1.3e-01', '2.0e-01', '2.0e-01'] | queue differs by 0.2812647819519043 | row walk alone, entries that differ in 2 writes: 0
+S1 mean relative difference by width: new against old ['1e+00', '2e+00', '1e+00', '6e-01', '3e-01'] | old against old moved by 1e-7 ['9e-07', '1e-02', '7e-02', '3e-02', '5e-02'] | sum over heads of I or G, new / old [2.1539, 2.6001, -1.7526, 3.0165, 1.5395]
+I mean relative difference by width: new against old ['1e-01', '1e-01', '9e-02', '7e-02', '4e-02'] | old against old moved by 1e-7 ['2e-07', '9e-04', '7e-03', '3e-03', '5e-03'] | sum over heads of I or G, new / old [0.9873, 0.9663, 0.9952, 1.0064, 1.0024]
+G mean relative difference by width: new against old ['4e-03', '8e-03', '5e-03', '2e-03', '1e-03'] | old against old moved by 1e-7 ['1e-08', '2e-05', '2e-04', '3e-05', '5e-05'] | sum over heads of I or G, new / old [0.9969, 0.9931, 0.9952, 0.9978, 0.9992]
+tar: E-0191/logs/f_p271c_chk.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part chk rc 0
+EXIT 0 1798535022

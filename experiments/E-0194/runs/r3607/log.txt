@@ -1,0 +1,11 @@
+QUEUED gs14 1798535260
+START 1798535271
+own rounding = casts: half True fp8 True
+one write, share of stored entries that differ, 2 3 4 6 8 bit: ['1.0e-04', '6.7e-05', '7.1e-05', '1.0e-04', '1.3e-04'] | queue differs by 6.452552042901516e-05 | row walk alone, entries that differ in 2 writes: 0
+S1 mean relative difference by width: new against old ['5e-01', '1e+00', '9e-01', '8e-01', '2e-01'] | old against old with 1e-7 noise on what it reads at every write ['6e-01', '1e+00', '9e-01', '6e-01', '2e-01'] | sum over heads of I or G, new / old [4.1183, -0.7267, -1.8897, 4.1869, 0.7924]
+I mean relative difference by width: new against old ['6e-02', '1e-01', '8e-02', '6e-02', '2e-02'] | old against old with 1e-7 noise on what it reads at every write ['8e-02', '8e-02', '8e-02', '7e-02', '2e-02'] | sum over heads of I or G, new / old [0.9973, 0.9779, 0.9969, 1.0153, 0.9962]
+G mean relative difference by width: new against old ['2e-03', '3e-03', '2e-03', '7e-04', '2e-04'] | old against old with 1e-7 noise on what it reads at every write ['2e-03', '6e-03', '3e-03', '1e-03', '3e-04'] | sum over heads of I or G, new / old [0.9996, 1.0012, 0.9986, 1.0, 0.9999]
+tar: E-0191/logs/f_p271c_chk.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part chk rc 0
+EXIT 0 1798535305

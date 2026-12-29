@@ -437,3 +437,5 @@
 {"t": "2026-12-29 17:02", "run": "r3581", "result": "STEP 269 (counters): X's cuts with shuffled state heads 43.2 / 31.1 % lines right at .64 / .55 vs X 69.2 / 67.9 (+25.9 [23.8, 28.0], +36.8 [34.3, 39.2]) and vs PM-KVQ 63.5 / 52.8"}
 {"t": "2026-12-29 17:13", "run": "r3583", "result": "STEP 270 gate (LongProc countdown 8K, 100 texts): uncompressed reference accuracy 33 % vs 70 asked, ends 76 % vs 90 asked: DROPPED"}
 {"t": "2026-12-29 17:31", "run": "r3584", "result": "STEPS 269b, 269c (counters, 100 texts, settled caps): lines right X 63.3 / 70.6 % at .50 / .60 vs best of four PM-KVQ forms (on GGA+PW mean 5 bit) 52.2 / 62.9: +11.1 [8.7, 13.4], +7.7 [5.1, 10.6]; new recall errors fewer against all four"}
+{"t": "2026-12-29 18:13", "run": "r3595", "result": "STEP 271b (8 texts): price weighted by need of old content vs all ones: shared freed bytes 90 to 93 %; two halves of texts under one weight 84 to 90 %, weight and half both changed 85 to 90 %: no repeatable change of the queue, set aside"}
+{"t": "2026-12-29 18:13", "run": "r3608", "result": "price271f.py: 185 s a text vs 870 s (4.7 x); shared freed bytes with the slow file 97 to 98 % on one text"}

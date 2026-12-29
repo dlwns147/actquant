@@ -23,8 +23,8 @@ checks; it decides nothing. Run from the project root.
                                  experiments/E-NNNN/runs/rK/, a jobs.jsonl line the wait follows, a keep.jsonl row until close; refused
                                  when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
   lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
-  (Codex astra follows every investigation by itself: its plan before the first GPU run, changed code, ended runs, results, the close:
-                                 scripts/partner.py)
+  (by themselves, scripts/partner.py: three models judge the course apart before the first GPU run and at a budget raise 3 h or more after the last time; Codex astra reads
+                                 changed code, ended runs, results and the close)
   lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon, or
                                  without it Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
                                  facts.md if you wrote one, papers on file, closed investigations), not the notebook: where gain is possible and how to
@@ -1353,8 +1353,11 @@ def main(a: list) -> int:
         log(r[0], " ".join(r[1:]))
         return 0
     if c == "budget" and len(r) == 2:
-        exp(r[0])
+        import partner
+        was = budget_of(exp(r[0]))
         log(r[0], f"budget -> {float(r[1]):g} GPU-h")
+        if float(r[1]) > was and partner.raised(exp(r[0])):
+            print(f"{r[0]}: more hours go to this course, so three models judge it again, apart (an ENDED line in about 4 minutes; no run waits)")
         return 0
     if c == "run" and r and "--" in r:
         i = r.index("--")
