@@ -1,0 +1,1 @@
+env PART=L40S,RTX6000ADA,RTXPro6000 QOS=normal EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjob194.sh ref266 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run266a.sh'

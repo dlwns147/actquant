@@ -1,0 +1,22 @@
+arm: right all | maths | puzzles || full memory %
+X    58.2 | 39.6 | 73.9 || 39.8 57.1 25.2
+XN   56.5 | 35.2 | 74.3 || 41.8 62.6 24.3
+XG   71.2 | 54.9 | 84.9 || 25.8 40.1 13.8
+XF3  72.5 | 56.0 | 86.2 || 24.8 40.1 11.9
+XP   46.2 | 52.7 | 40.8 || 48.5 41.8 54.1
+X - XP: +12.0 [6.2, 17.8] | -13.2 [-19.8, -6.6] | +33.0 [26.1, 39.9]
+XN - X: -1.8 [-5.2, 1.8] | -4.4 [-9.9, 1.1] | +0.5 [-3.7, 4.6]
+XF3 - X: +14.2 [8.5, 19.8] | +16.5 [7.7, 25.3] | +12.4 [4.6, 20.2]
+XG - XN: +14.8 [9.8, 19.8] | +19.8 [12.1, 27.5] | +10.6 [3.7, 17.0]
+XF3 - XG: +1.2 [-2.8, 5.2] | +1.1 [-4.9, 6.6] | +1.4 [-4.1, 7.3]
+closing of the thinking: arm, task, closed, of them before the first cut after the prompt, median token of closing (closed only), cut after closing
+X    maths 90 of 182, before first cut 13, median 7945, median first cut 5043
+X    puzzles 176 of 218, before first cut 5, median 7836, median first cut 4553
+XN   maths 80 of 182, before first cut 13, median 7519, median first cut 5043
+XN   puzzles 180 of 218, before first cut 5, median 8052, median first cut 4553
+XG   maths 115 of 182, before first cut 41, median 6223, median first cut 5043
+XG   puzzles 196 of 218, before first cut 17, median 7290, median first cut 4553
+XF3  maths 112 of 182, before first cut 44, median 6230, median first cut 5177
+XF3  puzzles 200 of 218, before first cut 19, median 7644, median first cut 4765
+XP   maths 120 of 182, before first cut 13, median 8035, median first cut 5043
+XP   puzzles 173 of 218, before first cut 5, median 7596, median first cut 4553

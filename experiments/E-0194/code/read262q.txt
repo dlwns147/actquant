@@ -1,0 +1,13 @@
+arm: right all | maths | puzzles || full memory %
+X    58.2 | 39.6 | 73.9 || 39.8 57.1 25.2
+XP   46.2 | 52.7 | 40.8 || 48.5 41.8 54.1
+XQ   35.5 | 36.8 | 34.4 || 56.8 57.1 56.4
+X - XP: +12.0 [6.2, 17.8] | -13.2 [-19.8, -6.6] | +33.0 [26.1, 39.9]
+X - XQ: +22.8 [17.0, 28.5] | +2.7 [-4.4, 9.9] | +39.4 [32.1, 46.8]
+closing of the thinking: arm, task, closed, of them before the first cut after the prompt, median token of closing (closed only), cut after closing
+X    maths 90 of 182, before first cut 13, median 7945, median first cut 5043
+X    puzzles 176 of 218, before first cut 5, median 7836, median first cut 4553
+XP   maths 120 of 182, before first cut 13, median 8035, median first cut 5043
+XP   puzzles 173 of 218, before first cut 5, median 7596, median first cut 4553
+XQ   maths 91 of 182, before first cut 13, median 7574, median first cut 5043
+XQ   puzzles 162 of 218, before first cut 5, median 7558, median first cut 4553
