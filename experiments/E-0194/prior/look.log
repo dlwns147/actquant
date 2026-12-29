@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2c167-9401-7e93-b4dd-3f88534dff3d
+session id: 01a2c19e-77a0-7780-902b-794e18fae3c5
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -112,7 +112,7 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - Under one memory cap, choose which recurrent-state head or KV head to lower next by the squared first-order effect of its quantization error on future log-probabilities, where each future token counts by how much its prediction NEEDS content older than the exact recent window (log p with full memory minus log p with only the last 128 tokens, measured without labels on calibration texts), instead of all tokens alike; observed: calibration texts of the uncompressed model; decided: one queue of single state heads (8 to 2 bit) and KV heads (4 to 2 bit) by weighted damage per freed byte. Loss it addresses: after cuts our present plain price makes 0.7 [0.3, 1.1] more recall errors per 100 accesses than no cut, 2.5 [1.1, 4.1] for values written over 32 lines back
 
 # New notebook text
-- 2026-12-29 18:56 PARTNER p131 READ WHOLE. (1) TAKEN as a correction: my 'nothing that repeats' was too strong. Same texts, need against ones: state's share of freed bytes at counters .50 rises in 67 of 70 four-text sets (feas272.py, reproduced), by .35 points (18.8 to 19.1 %). DECLINED: the permutation control and an arm for it: a shift of .35 points of the freed bytes, with the heads chosen agreeing no better than between texts, cannot be told apart in accuracy with 100 texts. The need weight stays set aside, for SIZE, not for absence. (2) TAKEN: the token-position ceiling was not budgeted. Under X's own state cuts at .50 (feas272.py) the bytes above all-2-bit KV keep 28 / 22 / 16 / 10 / 5 / 0 whole blocks at 4 bit at new token 2,000 / 2,750 / 3,500 / 4,250 / 5,000 / 5,750; blocks holding the live counter values: 6.3 / 7.1 / 8.0 / 8.6 / 8.1 / 8.4 (most 12). So a perfect choice of blocks fits to about 4,500 tokens and not after 5,645; of X's 135 excess errors in lines 261 to 375, 81 lie before that floor (p131), 54 after and out of reach without lowering the state further. The user deferred this stage (goal_sources 12-27 19:31): it waits for their word.
+- 2026-12-29 19:48 GPUs gs14 free since 18:46, why: nothing decided is ready. (a) The token-position ceiling waits for the user. (b) The owed PUBLISHED content task has no candidate that passes on file: LongProc 8K tier: belief tracking 33 %, countdown 33 % (both dropped), travel planning 1 of 5 right with 4 of 5 at the limit (E-0099 throughput.md, hybrid fp), path traversal and html_to_tsv have 13K to 38K tokens of input (long input deferred). Looked further: running sum over a dictionary (2509.09677): its long axis is turns of input, answers are short; LongWeave (2510.24345): Qwen3-4B 19.2 at 8K over its seven tasks; its state-machine simulation (program graded, length set by the task) is the one possible candidate, but a step needs only the state just before, so it would test ending and slips, hardly old content. Neither launched. (c) A price or seed variant to fill the cards: no (271b shows head-level re-pricing moves little).
 
 # Candidates compared before
 - At a fixed runtime memory on a hybrid recurrent and attention model, does keeping the recurrent-state heads precise while the model is solving and making the heads whose old content delays the end of thinking forget later, by narrowing them as the KV cache grows, give more correct long answers than the best static bit plan and than shortening the slowest heads from the start?
@@ -126,5 +126,5 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 codex
 none
 tokens used
-8,500
+10,438
 none
