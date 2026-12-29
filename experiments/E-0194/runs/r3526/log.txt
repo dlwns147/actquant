@@ -8,3 +8,35 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 14336 tokens, pages (1217408, 608704) = 5.225 GiB (the most the 100 hungriest rows can hold together) in place of 43.8 GiB BF16
+[w179] row 93 p4z1940135_79b50XP1: memory full, ends with 12287 cached tokens; ledger 66444640 of 66445360, the next block does not fit
+[w179] row 33 p4z1940588_79b50XP1: memory full, ends with 12287 cached tokens; ledger 66444640 of 66445360, the next block does not fit
+[s159] row 98 p4z1940444_79b50XP1: 14 state heads to 4 bit at 12032 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 94], ledger 65854816, relative squared error median 0.01018
+[s159] row 98 p4z1940444_79b50XP1: 115 state heads to 3 bit at 12032 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 94], ledger 65854816, relative squared error median 0.04627
+[s159] row 98 p4z1940444_79b50XP1: 108 state heads to 2 bit at 12032 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 94], ledger 65854816, relative squared error median 0.11102
+[j107] row 98 p4z1940444_79b50XP1: state converted at 12032 tokens, KV blocks at 4 / 3 / 2 bit [0, 0, 94], ledger 65854816, relative squared error median 0.11102 max 0.17595
+[w179] row 4 p4z1940041_79b50XP1: memory full, ends with 12287 cached tokens; ledger 66444640 of 66445360, the next block does not fit
+[w179] row 77 p4z1940073_79b50XP1: memory full, ends with 12159 cached tokens; ledger 65854816 of 65855536, the next block does not fit
+[w179] row 35 p4m305490_79b50XP1: memory full, ends with 11391 cached tokens; ledger 62315872 of 62316592, the next block does not fit
+[w179] row 15 p4m306774_79b50XP1: memory full, ends with 11519 cached tokens; ledger 62905696 of 62906416, the next block does not fit
+[w179] row 1 p4z1940174_79b50XP1: memory full, ends with 12415 cached tokens; ledger 67034464 of 67035184, the next block does not fit
+[w179] row 26 p4z1940168_79b50XP1: memory full, ends with 12415 cached tokens; ledger 67034464 of 67035184, the next block does not fit
+[w179] row 98 p4z1940444_79b50XP1: memory full, ends with 12159 cached tokens; ledger 65854816 of 65855536, the next block does not fit
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go183.py", line 16, in <module>
+    sys.argv = sys.argv[1:]; __file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[0]); exec(compile(open(__file__).read(), __file__, 'exec'), globals())
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint187.py)", line 432, in mai
+q179b50XP0 FAIL
+tar: E-0191/logs/q179b50XP0.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179b50XP0 rc 1
+EXIT 1 1798518335

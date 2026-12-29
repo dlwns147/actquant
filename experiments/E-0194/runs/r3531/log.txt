@@ -8,3 +8,35 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 26624 tokens, pages (2431744, 1198144) = 10.419 GiB (the most the 100 hungriest rows can hold together) in place of 81.2 GiB BF16
+[s159] row 88 p4m302247_79c50XF32: 2 state heads to 3 bit at 15744 tokens, KV blocks at 4 / 3 / 2 bit [123, 0, 0], ledger 115993440, relative squared error median 0.05441
+[s159] row 88 p4m302247_79c50XF32: 1 state heads to 2 bit at 15744 tokens, KV blocks at 4 / 3 / 2 bit [123, 0, 0], ledger 115993440, relative squared error median 0.11471
+[j107] row 88 p4m302247_79c50XF32: state converted at 15744 tokens, KV blocks at 4 / 3 / 2 bit [123, 0, 0], ledger 115993440, relative squared error median 0.11471 max 0.11471
+[s159] row 94 p4m302952_79c50XF32: 2 state heads to 4 bit at 13312 tokens, KV blocks at 4 / 3 / 2 bit [104, 0, 0], ledger 116383584, relative squared error median 0.01054
+[s159] row 94 p4m302952_79c50XF32: 1 state heads to 3 bit at 13312 tokens, KV blocks at 4 / 3 / 2 bit [104, 0, 0], ledger 116383584, relative squared error median 0.04226
+[j107] row 94 p4m302952_79c50XF32: state converted at 13312 tokens, KV blocks at 4 / 3 / 2 bit [104, 0, 0], ledger 116383584, relative squared error median 0.04226 max 0.04226
+[s159] row 92 p4z1940545_79c50XF32: 62 state heads to 6 bit at 11904 tokens, KV blocks at 4 / 3 / 2 bit [93, 0, 0], ledger 119919712, relative squared error median 0.00030
+[s159] row 92 p4z1940545_79c50XF32: 38 state heads to 4 bit at 11904 tokens, KV blocks at 4 / 3 / 2 bit [93, 0, 0], ledger 119919712, relative squared error median 0.00485
+[s159] row 92 p4z1940545_79c50XF32: 12 state heads to 3 bit at 11904 tokens, KV blocks at 4 / 3 / 2 bit [93, 0, 0], ledger 119919712, relative squared error median 0.02431
+[s159] row 92 p4z1940545_79c50XF32: 12 state heads to 2 bit at 11904 tokens, KV blocks at 4 / 3 / 2 bit [93, 0, 0], ledger 119919712, relative squared error median 0.09815
+[j107] row 92 p4z1940545_79c50XF32: state converted at 11904 tokens, KV blocks at 4 / 3 / 2 bit [93, 0, 0], ledger 119919712, relative squared error median 0.09815 max 69608.60156
+[s159] row 83 p4m304320_79c50XF32: 7 state heads to 6 bit at 15360 tokens, KV blocks at 4 / 3 / 2 bit [120, 0, 0], ledger 115507296, relative squared error median 0.00034
+[s159] row 83 p4m304320_79c50XF32: 1 state heads to 4 bit at 15360 tokens, KV blocks at 4 / 3 / 2 bit [120, 0, 0], ledger 115507296, relative squared error median 0.00762
+[s159] row 83 p4m304320_79c50XF32: 5 state heads to 3 bit at 15360 tokens, KV blocks at 4 / 3 / 2 bit [120, 0, 0], ledger 115507296, relative squared error median 0.03998
+[s159] row 83 p4m304320_79c50XF32: 2 state heads to 2 bit at 15360 tokens, KV blocks at 4 / 3 / 2 bit [120, 0, 0], ledger 115507296, relative squared error median 0.10023
+[j107] row 83 p4m304320_79c50XF32: state converted at 15360 tokens, KV blocks at 4 / 3 / 2 bit [120, 0, 0], ledger 115507296, relative squared error median 0.10023 max 0.11347
+[br185] 2677s steps 24382 live 91 9.22 steps/s, last minute 10.12, waiting 0
+[s159] row 64 p4z1940628_79c50XF32: 2 state heads to 4 bit at 14720 tokens, KV blocks at 4 / 3 / 2 bit [115, 0, 0], ledger 120438112, relative squared error median 0.00763
+[s159] row 64 p4z1940628_79c50XF32: 4 state heads to 3 bit at 14720 tokens, KV blocks at 4 / 3 / 2 bit [115, 0, 0], ledger 120438112, relative squared error median 0.03063
+[s159] row 64 p4z1940628_79c50XF32: 1 state heads to 2 bit at 14720 tokens, KV blocks at 4 / 3 / 2 bit [115, 0, 0], ledger 120438112, relative squared error median 0.07123
+[j107] row 64 p4z1940628_79c50XF32: state converted at 14720 tokens, KV blocks at 4 / 3 / 2 bit [115, 0, 0], ledger 120438112, relative squared error median 0.07123 max 0.07123
+[s159] row 61 p4m301354_79c50XF32: 25 state heads to 6 bit at 12288 tokens, KV blocks at 4 / 3 / 2 bit [96, 0, 0], ledger 118108256, relative squared error median 0.00040
+[s159] row 61 p4m301354_79c50XF32: 19 state heads to 4 bit at 12288 tokens, KV blocks at 4 / 3 / 2 bit [96, 0, 0], ledger 118108256, relative squared error median 0.00660
+[s159] row 61 p4m301354_79c50XF32: 16 state heads to 3 bit at 12288 tokens, KV blocks at 4 / 3 / 2 bit [96, 0, 0], ledger 118108256, relative squared error median 0.02968
+[s159] row 61 p4m301
+q179c50XF31 FAIL
+tar: E-0191/logs/q179c50XF31.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179c50XF31 rc 1
+EXIT 1 1798518337

@@ -5621,3 +5621,18 @@
 - 2026-12-29 12:40 run E-0194-r3531 started (1 GPU x 1.5 h, code taken when it starts): step 261b: 162 long-memory heads at 3 bit from the first token, c50XF31
 - 2026-12-29 12:40 run E-0194-r3532 started (1 GPU x 1.5 h, code taken when it starts): step 261b: 162 long-memory heads at 3 bit from the first token, a50XF30
 - 2026-12-29 12:40 run E-0194-r3533 started (1 GPU x 1.5 h, code taken when it starts): step 261b: 162 long-memory heads at 3 bit from the first token, a50XF31
+- 2026-12-29 13:29 r3526 to r3531 FAILED while writing their results: gs14 /SSD was full (0 B). Freed 28 GB: 300 result files of ours whose md5 equals the copy on /data-store1 removed from gs14 (lists: E-0194/clean1229.md5). r3532, r3533 (XF3 at N4 .50) done. The six are sent again, same specs.
+- 2026-12-29 13:29 run E-0194-r3534 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, b50XP0
+- 2026-12-29 13:29 run E-0194-r3535 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, b50XP1
+- 2026-12-29 13:29 run E-0194-r3536 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, b50XN0
+- 2026-12-29 13:29 run E-0194-r3537 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, b50XN1
+- 2026-12-29 13:29 run E-0194-r3538 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, c50XF30
+- 2026-12-29 13:29 run E-0194-r3539 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, c50XF31
+- 2026-12-29 13:30 run E-0194-r3540 started (1 GPU x 0.15 h, code taken when it starts): step 261b end rule e179a50XF3
+- 2026-12-29 13:33 result r3532: STEP 261b, N4 .50, 400 texts: 162 long-memory heads at 3 bit from the first token (XF3) 73.0 vs X 64.2: +8.8 [3.0, 14.5] (puzzles +9.4 [3.1, 15.7], maths +4.0 [-12, 20], 25 maths items); N16 running again
+- 2026-12-29 13:37 Partner p126 READ WHOLE, all three points TAKEN (no arm of 260 / 261 read yet). (1) XN is not a clean test of the floor against the early cut: it pushes 53 other heads to 2 bit; and at N8 .50 only 90 of the 162 reach 2 bit under X (I told the user all of them do: true at N16 .50 only). Its reading changed before output, see step 262. (2) both shuffles lower layer-0 heads 16, 17, X never does: XQ holds them. (3) at N16 149 of 200 X puzzle texts end before any of the 162 is at 2 bit: exposure told beside the N16 number.
+- 2026-12-29 13:37 STEP 262 frozen (mk262.py): XG (162 at 3 bit at once, rest on XN's table, freed bytes unused), XQ (shuffle, 16 and 17 kept).
+- 2026-12-29 13:38 run E-0194-r3541 started (1 GPU x 1.3 h, code taken when it starts): step 262 (p126): XG0, N8 .50
+- 2026-12-29 13:38 run E-0194-r3542 started (1 GPU x 1.3 h, code taken when it starts): step 262 (p126): XG1, N8 .50
+- 2026-12-29 13:38 run E-0194-r3543 started (1 GPU x 1.3 h, code taken when it starts): step 262 (p126): XQ0, N8 .50
+- 2026-12-29 13:38 run E-0194-r3544 started (1 GPU x 1.3 h, code taken when it starts): step 262 (p126): XQ1, N8 .50
