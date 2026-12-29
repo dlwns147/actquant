@@ -1,1 +1,1 @@
-move: In a hybrid language model, use predicted quantization damage at the tightest planned memory cap to select which recurrent-state heads will run at the lowest precision. Keep those heads at higher precision until the growing attention cache first fills the shared memory budget, then lower them together.
+none

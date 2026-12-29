@@ -1,0 +1,9 @@
+slurmstepd-n1: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n1: error: Setting TMPDIR to /tmp
+962 /tmp/l.txt
+8e650b4ceb1f23f2028ef26e0b6f713b  -
+8e650b4ceb1f23f2028ef26e0b6f713b  -
+962
+-rw-r--r-- 1 leesangjun usercl 2480488002 Dec 29 09:42 rows_all_1229.tgz
+PACKED
+kjob: the command ended with 0

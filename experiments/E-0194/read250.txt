@@ -1,0 +1,31 @@
+b60 no labels, rise after closed puzzles 193 {'notended': 3, 'right': 151, 'noparse': 38, 'wrong': 1}
+b60 no labels, rise before closed puzzles 193 {'notended': 4, 'right': 186, 'noparse': 2, 'wrong': 1}
+  X                                             66.5 | maths  40.1 | puzzles  88.5
+  XW                                            80.0 | maths  89.6 | puzzles  72.0
+  XF3                                           77.2 | maths  57.7 | puzzles  93.6
+  labelled, rise after                          90.0 | maths  90.7 | puzzles  89.4
+  no labels, rise after                         81.8 | maths  87.9 | puzzles  76.6
+  no labels, rise before                        88.0 | maths  89.0 | puzzles  87.2
+  choice by prompt (XW maths, XF3 puzzles)      91.8 | maths  89.6 | puzzles  93.6
+    before - X                                            +21.5 [15.8, 27.2] | puzzles -1.4 [-6.4, 3.7]
+    before - XW                                           +8.0 [3.5, 12.5] | puzzles +15.1 [7.8, 22.5]
+    before - XF3                                          +10.8 [5.5, 16.0] | puzzles -6.4 [-11.9, -1.4]
+    before - labelled, rise after                         -2.0 [-5.8, 1.5] | puzzles -2.3 [-8.3, 3.7]
+    before - no labels, rise after                        +6.2 [3.8, 9.0] | puzzles +10.6 [6.4, 15.1]
+    before - choice by prompt (XW maths, XF3 puzzles)     -3.8 [-7.0, -0.5] | puzzles -6.4 [-11.9, -1.4]
+b50 no labels, rise after closed puzzles 189 {'notended': 10, 'right': 131, 'noparse': 48}
+b50 no labels, rise before closed puzzles 189 {'notended': 9, 'noparse': 5, 'right': 173, 'wrong': 2}
+  X                                             58.2 | maths  39.6 | puzzles  73.9
+  XW                                            79.5 | maths  90.7 | puzzles  70.2
+  XF3                                           72.5 | maths  56.0 | puzzles  86.2
+  labelled, rise after                          87.5 | maths  89.6 | puzzles  85.8
+  no labels, rise after                         76.0 | maths  85.2 | puzzles  68.3
+  no labels, rise before                        83.0 | maths  84.1 | puzzles  82.1
+  choice by prompt (XW maths, XF3 puzzles)      88.2 | maths  90.7 | puzzles  86.2
+    before - X                                            +24.8 [18.8, 31.0] | puzzles +8.3 [0.9, 15.6]
+    before - XW                                           +3.5 [-1.2, 8.2] | puzzles +11.9 [4.6, 19.7]
+    before - XF3                                          +10.5 [4.8, 16.2] | puzzles -4.1 [-10.6, 2.3]
+    before - labelled, rise after                         -4.5 [-9.0, -0.2] | puzzles -3.7 [-10.6, 3.2]
+    before - no labels, rise after                        +7.0 [4.0, 10.2] | puzzles +13.8 [9.2, 19.3]
+    before - choice by prompt (XW maths, XF3 puzzles)     -5.2 [-9.5, -1.2] | puzzles -4.1 [-10.6, 2.3]
+unparsable, pooled: after 22.5 %, before 1.8 %
