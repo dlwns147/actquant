@@ -1,0 +1,7 @@
+end rule in
+X                     65.5 | maths  41.5 | puzzles  89.5 | XE + rise minus it +14.8 [9.8, 20.0]
+XW                    77.8 | maths  88.0 | puzzles  67.5 | XE + rise minus it +2.5 [-2.5, 7.5]
+N                     52.5 | maths  26.0 | puzzles  79.0 | XE + rise minus it +27.8 [22.0, 33.5]
+XR (labelled)         79.8 | maths  86.5 | puzzles  73.0 | XE + rise minus it +0.5 [-4.5, 5.5]
+choice by prompt      88.8 | maths  88.0 | puzzles  89.5 | XE + rise minus it -8.5 [-12.0, -5.2]
+XE + rise             80.2 | maths  77.0 | puzzles  83.5 | XE + rise minus it +0.0 [0.0, 0.0]

@@ -1,0 +1,9 @@
+both late (248)          n 193 unparsable 19.7 % | benchmark right 84.5 %; with 65 to 128 answer tokens before the late rise 73.6 | not ended 3 wrong grid 1
+both early (250)         n 193 unparsable 1.0 % | benchmark right 96.4 %; with 65 to 128 answer tokens before the late rise 94.5 | not ended 4 wrong grid 1
+slow late, fast early    n 193 unparsable 9.8 % | benchmark right 89.6 %; with 65 to 128 answer tokens before the late rise 84.6 | not ended 3 wrong grid 2
+fast late, slow early    n 193 unparsable 1.6 % | benchmark right 96.4 %; with 65 to 128 answer tokens before the late rise 95.6 | not ended 3 wrong grid 1
+x - g right +6.7 [2.6, 11.2]
+x - h right +0.0 [-2.1, 2.1]
+g - h right -6.7 [-10.3, -3.6]
+g - z right +5.2 [0.0, 10.5]
+h - z right +11.9 [7.4, 16.8]

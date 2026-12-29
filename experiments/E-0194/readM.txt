@@ -1,0 +1,10 @@
+b50 ours - M all +4.0 [-0.2, 8.5]
+b50 ours - M maths +11.0 [3.8, 18.1]
+b50 ours - M puzzles -1.8 [-7.3, 3.7]
+b60 ours - P all -1.8 [-6.0, 2.5]
+b60 ours - P maths +5.5 [-0.5, 11.5]
+b60 ours - P puzzles -7.8 [-13.8, -1.8]
+end-rule texts of XE outside the closed ones, right: 0.0 of 48
+c50 ours - M all -3.5 [-7.8, 0.8]
+c50 ours - M maths -5.5 [-11.0, 0.0]
+c50 ours - M puzzles -1.5 [-8.0, 5.0]

@@ -1,0 +1,10 @@
+zb60 math 174 | texts with any 2-bit head 174 median heads 573.0 max 573 | with slow ones 174 median of 162 162.0 max 162
+zb60 zebra 193 | texts with any 2-bit head 193 median heads 573.0 max 573 | with slow ones 193 median of 162 162.0 max 162
+xb60 math 174 | texts with any 2-bit head 48 median heads 0.0 max 191 | with slow ones 23 median of 162 0.0 max 2
+xb60 zebra 193 | texts with any 2-bit head 122 median heads 133.0 max 191 | with slow ones 45 median of 162 0.0 max 2
+zb50 zebra 189 | texts with any 2-bit head 189 median heads 573.0 max 573 | with slow ones 189 median of 162 162.0 max 162
+zb50 math 170 | texts with any 2-bit head 170 median heads 573.0 max 573 | with slow ones 170 median of 162 162.0 max 162
+xb50 zebra 189 | texts with any 2-bit head 179 median heads 163.0 max 768 | with slow ones 112 median of 162 1.0 max 162
+xb50 math 170 | texts with any 2-bit head 80 median heads 0.0 max 768 | with slow ones 44 median of 162 0.0 max 162
+ec50 math 180 | texts with any 2-bit head 174 median heads 152.0 max 768 | with slow ones 75 median of 162 0.0 max 162
+ec50 zebra 172 | texts with any 2-bit head 126 median heads 135.0 max 768 | with slow ones 24 median of 162 0.0 max 162

@@ -1,0 +1,14 @@
+b50 all answers at 2 bit | n 189 | right after 76.2 before 92.1 | won 32 lost 2 | not ended after, before 10 9
+b50 1-32 answers at 2 bit | n 53 | right after 96.2 before 94.3 | won 0 lost 1 | not ended after, before 2 2
+b50 33-64 answers at 2 bit | n 48 | right after 85.4 before 97.9 | won 6 lost 0 | not ended after, before 1 1
+b50 65-96 answers at 2 bit | n 36 | right after 72.2 before 91.7 | won 7 lost 0 | not ended after, before 2 2
+b50 97-128 answers at 2 bit | n 52 | right after 50.0 before 84.6 | won 19 lost 1 | not ended after, before 5 4
+b60 all answers at 2 bit | n 193 | right after 84.5 before 96.4 | won 24 lost 1 | not ended after, before 3 4
+b60 1-32 answers at 2 bit | n 60 | right after 98.3 before 98.3 | won 1 lost 1 | not ended after, before 0 1
+b60 33-64 answers at 2 bit | n 42 | right after 88.1 before 97.6 | won 4 lost 0 | not ended after, before 0 0
+b60 65-96 answers at 2 bit | n 48 | right after 75.0 before 97.9 | won 11 lost 0 | not ended after, before 0 0
+b60 97-128 answers at 2 bit | n 43 | right after 72.1 before 90.7 | won 8 lost 0 | not ended after, before 3 3
+both 1-32 answers at 2 bit | n 113 | right after 97.3 before 96.5 | won 1 lost 2 | not ended after, before 2 3
+both 33-64 answers at 2 bit | n 90 | right after 86.7 before 97.8 | won 10 lost 0 | not ended after, before 1 1
+both 65-96 answers at 2 bit | n 84 | right after 73.8 before 95.2 | won 18 lost 0 | not ended after, before 2 2
+both 97-128 answers at 2 bit | n 95 | right after 60.0 before 87.4 | won 27 lost 1 | not ended after, before 8 7
