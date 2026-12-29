@@ -27,9 +27,12 @@ checks; it decides nothing. Run from the project root.
                                  scripts/partner.py)
   lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon, or
                                  without it Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
-                                 facts.md if you wrote one, closed investigations), not the notebook: where gain is possible and how to
+                                 facts.md if you wrote one, papers on file, closed investigations), not the notebook: where gain is possible and how to
                                  take it. The first full round adds `problem`: one author with the goal but without the question looks for
                                  a better problem (prompts/lab_problem.md). Default all three angles; --angle for one. Input only: you decide and log what you take.
+  lab.py ideas E-NNNN --ask "<question>" [--facts <file>]   your question to all three, apart, on the same packet (prompts/lab_ask.md); --facts: the new measurements it is about
+  lab.py ideas E-NNNN --judge iN [--facts <file>] [--mine <file>]   each judges all the answers of round iN, unnamed, yours of --mine among them, against
+                                 what was measured since (prompts/lab_judge.md): when they disagree on what you would run, or new facts bear on them
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while the partner's closing turn is
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
@@ -997,21 +1000,10 @@ def angle_text(a: str) -> str:
     return "\n".join(part.get(k, "").strip() + "\n" for k in (a, "all"))
 
 
-def ideas(e: str, only: str = "") -> int:
-    """Blind authors, one per angle (prompts/idea_angles.md), each in its own call (user 12-21: the idea roles back in lab mode, all three
-    by default, one when the researcher picks it). Codex astra, Claude Opus and a third (Gemini Neon, or where it is off, absent or out of quota
-    Claude Fable) rotate over the angles with each full call (process/lab_ideas_turn). Each reads a frozen packet, not the notebook
-    (Codex review 12-21: the notebook anchors them on the researcher's favourite). Input only: nothing selects or votes."""
+def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "") -> None:
+    """What an author gets: frozen copies of the user's words, the charter, the facts, what was tried and the papers on file nearest to them, whole;
+    the notebook never (Codex review 12-21: it anchors them on the researcher's favourite)."""
     d = exp(e)
-    if only and only not in (*ANGLES, "problem"):
-        return die(f"--angle: one of {', '.join(ANGLES)}, problem")
-    turn_f = Path("process/lab_ideas_turn")
-    turn = int(turn_f.read_text().strip() or 0) if turn_f.is_file() else 0
-    third = "fable" if gemini_off("idea_author") else "gemini"
-    models = ("codex", "claude", third)                     # model k takes angle (turn + k) % 3
-    pick = {ANGLES[(turn + k) % 3]: m for k, m in enumerate(models)} | {"problem": "codex"}
-    n = 1 + len(list((d / "ideas").glob("i*"))) if (d / "ideas").is_dir() else 1
-    base = d / "ideas" / f"i{n}"
     q, g = asked(d)
     res = (d / "results.jsonl").read_text(errors="replace") if (d / "results.jsonl").is_file() else "(none yet)\n"
     known = []
@@ -1019,39 +1011,95 @@ def ideas(e: str, only: str = "") -> int:
         t, p_ = learned(x), pending(Path("experiments") / x) if (Path("experiments") / x).is_dir() else []
         if t:
             known.append(f"- {x}: {t}" + (f" (provisional: {', '.join(f'{c} {v}' for c, v in p_)})" if p_ else "") + "\n")
-    learned_txt = "".join(known)
-    template = (KIT / "prompts" / "lab_ideas.md").read_text()
-    full = any(len(list(i.glob("*/PROMPT.md"))) >= len(ANGLES) for i in (d / "ideas").glob("i*"))
-    problem = "problem"                                       # gets the goal without the question or the facts (user 12-23): an author of its own,
+    p.mkdir(parents=True)
+    problem = p.name == "problem"                             # gets the goal without the question or the facts (user 12-23): an author of its own,
     #                                                           since the three angles need the measured failure (E-0190 came from it)
-    started = []
-    for a in ([only] if only else ANGLES if full else (*ANGLES, problem)):
-        m, p = pick[a], base / a
-        p.mkdir(parents=True)
-        if a == problem:
-            (p / "goal.md").write_text(f"Goal sentence: {g}\n")
-        else:
-            (p / "question.md").write_text(f"# {e}\n\nQuestion: {q}\nGoal sentence: {g}\n\n## Scored results\n{res}")
-        for src, dst in (("CHARTER.md", "CHARTER.md"), ("process/goal_sources.md", "user_words.md"), (f"{d}/facts.md", "facts.md")):
-            if Path(src).is_file() and not (a == problem and dst == "facts.md"):
-                (p / dst).write_text(Path(src).read_text(errors="replace"))
-        (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
-        (p / "gap.md").write_text((KIT / "prompts" / "gap.md").read_text())
-        subprocess.run([sys.executable, str(HERE / "tried.py"), str(p)], capture_output=True, timeout=120)   # failed / rejected / untested, nearest first
-        tf = p / "tried.md"
-        tf.write_text((tf.read_text(errors="replace") if tf.is_file() else "") + "\n## Closed lab investigations (what they learned)\n" + (learned_txt or "(none)\n"))
-        (p / "PROMPT.md").write_text((KIT / "prompts" / "lab_problem.md").read_text() if a == problem else template.replace("@ANGLE@", angle_text(a)))
-        call = {"codex": f'cx "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.jsonl").resolve()}"',
-                "claude": f'CL_ROOT="$PWD" cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
-                "fable": f'CL_ROOT="$PWD" CL_MODEL=fable cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"',
-                "gemini": f'CL_ROOT="$PWD" gm "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}" idea_author || CL_ROOT="$PWD" CL_MODEL=fable cl "{p.resolve()}" "{(p / "answer.md").resolve()}" "{(p / "answer.json").resolve()}"'}[m]
-        start(["bash", "-c", f"source scripts/kit.sh; {call}"], p, "ideas", e, f"i{n}/{a}")
-        started.append(f"{a}={'Codex astra' if m == 'codex' else 'Claude Opus' if m == 'claude' else 'Claude Fable' if m == 'fable' else 'Gemini Neon'}")
-    if not only:
-        turn_f.write_text(f"{turn + 1}\n")
-    log(e, f"ideas i{n} started, blind, input only: {', '.join(started)} -> {base}/<angle>/answer.md; "
-           f"note what you take, set aside and why")
-    print(f"ideas i{n}: {', '.join(started)}; answers in {base}/<angle>/answer.md (input only: you decide)")
+    if problem:
+        (p / "goal.md").write_text(f"Goal sentence: {g}\n")
+    elif asks:
+        (p / "question.md").write_text(f"# Asked ({now()})\n\n{asks}\n\nInvestigation {e}: {q}\nGoal sentence: {g}\n")
+        (p / "results.jsonl").write_text(res)
+    else:
+        (p / "question.md").write_text(f"# {e}\n\nQuestion: {q}\nGoal sentence: {g}\n\n## Scored results\n{res}")
+    for src, dst in (("CHARTER.md", "CHARTER.md"), ("process/goal_sources.md", "user_words.md"), (f"{d}/facts.md", "facts.md")):
+        if Path(src).is_file() and not (problem and dst == "facts.md"):
+            (p / dst).write_text(Path(src).read_text(errors="replace"))
+        if facts and dst == "facts.md":
+            with (p / dst).open("a") as f:                    # what the question is about, beside the investigation's own
+                f.write(f"\n\n# Facts given with the question ({now()})\n\n{facts}\n")
+    if not problem:                                           # (12-29: two authors of a hand-written round offered a published method as new; it was on file)
+        near(f"{asks or q} {(p / 'facts.md').read_text(errors='replace') if (p / 'facts.md').is_file() else ''}", p / "near.md")
+    (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
+    (p / "gap.md").write_text((KIT / "prompts" / "gap.md").read_text())
+    subprocess.run([sys.executable, str(HERE / "tried.py"), str(p)], capture_output=True, timeout=120)   # failed / rejected / untested, nearest first
+    tf = p / "tried.md"
+    tf.write_text((tf.read_text(errors="replace") if tf.is_file() else "") + "\n## Closed lab investigations (what they learned)\n" + ("".join(known) or "(none)\n"))
+    (p / "PROMPT.md").write_text(prompt)
+
+
+NAMES = {"codex": "Codex astra", "claude": "Claude Opus", "fable": "Claude Fable", "gemini": "Gemini Neon"}
+
+
+def author(p: Path, e: str, k: str, m: str) -> None:
+    """One read-only call of model m on the packet p."""
+    d = p.resolve()
+    cl = f'cl "{d}" "{d / "answer.md"}" "{d / "answer.json"}"'
+    call = {"codex": f'cx "{d}" "{d / "answer.md"}" "{d / "answer.jsonl"}"', "claude": f'CL_ROOT="$PWD" {cl}', "fable": f'CL_ROOT="$PWD" CL_MODEL=fable {cl}',
+            "gemini": f'CL_ROOT="$PWD" gm "{d}" "{d / "answer.md"}" "{d / "answer.json"}" idea_author || CL_ROOT="$PWD" CL_MODEL=fable {cl}'}[m]
+    start(["bash", "-c", f"source scripts/kit.sh; {call}"], p, "ideas", e, k)
+
+
+def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = "", mine_: str = "") -> int:
+    """Blind authors, each in its own call on a frozen packet: Codex astra, Claude Opus and a third (Gemini Neon, or where it is off, absent or out
+    of quota Claude Fable). Three forms: one angle each (prompts/idea_angles.md; user 12-21: all three by default, one when the researcher picks it;
+    the models rotate over them with each full call, process/lab_ideas_turn); `asks`: all the same question (user 12-28: all of them propose, not
+    the researcher alone); `judge` iN: each judges all the answers of that round, unnamed. A round is a folder iN whatever its form, so one
+    end line and one reader serve all three. Input only: nothing selects or votes."""
+    d = exp(e)
+    if only and only not in (*ANGLES, "problem"):
+        return die(f"--angle: one of {', '.join(ANGLES)}, problem")
+    if bool(only) + bool(asks) + bool(judge) > 1:
+        return die("one of --angle, --ask, --judge")
+    if (facts or mine_) and not (asks or judge) or mine_ and not judge:
+        return die("--facts goes with --ask or --judge, --mine (your own answer) with --judge")
+    for f in (facts, mine_):
+        if f and not Path(f).is_file():
+            return die(f"no file {f}")
+    extra, old, texts = Path(facts).read_text(errors="replace") if facts else "", d / "ideas" / judge, []
+    if judge:
+        texts = [x.read_text(errors="replace").strip() for x in [*sorted(old.glob("*/answer.md")), *([Path(mine_)] if mine_ else [])] if x.stat().st_size > (0 if x == Path(mine_) else 200)] if re.fullmatch(r"i\d+", judge) else []
+        if len(texts) < 2:
+            return die(f"--judge {judge}: two answers or more are needed, ideas/{judge}/ has {len(texts)}")
+        texts.sort(key=lambda x: hashlib.sha256(x.encode()).hexdigest())       # an order that names nobody
+        asks = (old / "asked.md").read_text(errors="replace").strip() if (old / "asked.md").is_file() else asked(d)[0]
+    third = "fable" if gemini_off("idea_author") else "gemini"
+    models = ("codex", "claude", third)
+    n = 1 + max([int(x.name[1:]) for x in (d / "ideas").glob("i*") if x.name[1:].isdigit()] or [0])
+    base = d / "ideas" / f"i{n}"
+    if asks:
+        pick, text = {m: m for m in models}, (KIT / "prompts" / ("lab_judge.md" if judge else "lab_ask.md")).read_text()
+        prompt = lambda a: text
+        base.mkdir(parents=True)
+        (base / "asked.md").write_text(asks + "\n")
+    else:
+        turn_f = Path("process/lab_ideas_turn")
+        turn = int(turn_f.read_text().strip() or 0) if turn_f.is_file() else 0
+        pick = {ANGLES[(turn + k) % 3]: m for k, m in enumerate(models)} | {"problem": "codex"}       # model k takes angle (turn + k) % 3
+        full = any(len(list(i.glob("*/PROMPT.md"))) >= len(ANGLES) and not (i / "asked.md").is_file() for i in (d / "ideas").glob("i*"))
+        pick = {a: pick[a] for a in ([only] if only else ANGLES if full else (*ANGLES, "problem"))}
+        prompt = lambda a: (KIT / "prompts" / "lab_problem.md").read_text() if a == "problem" else (KIT / "prompts" / "lab_ideas.md").read_text().replace("@ANGLE@", angle_text(a))
+        if not only:
+            turn_f.write_text(f"{turn + 1}\n")
+    for i, a in enumerate(pick):                              # every packet before the first call: a round ends when all its folders have
+        packet(base / a, e, prompt(a), asks, extra)
+        if judge:                                             # each starts at another one: the first read weighs most
+            (base / a / "proposals.md").write_text("".join(f"# Proposal {chr(65 + (i + j) % len(texts))}\n\n{texts[(i + j) % len(texts)]}\n\n\n" for j in range(len(texts))))
+    for a, m in pick.items():
+        author(base / a, e, f"i{n}/{a}", m)
+    who = ", ".join(NAMES[m] if asks else f"{a}={NAMES[m]}" for a, m in pick.items())
+    log(e, f"ideas i{n} started, {f'each judging the {len(texts)} answers of {judge}' if judge else 'blind'}, input only: {who} -> {base}/{'<model>' if asks else '<angle>'}/answer.md; "
+           + (f"asked: {asks}; " if asks and not judge else "") + "note what you take, set aside and why")
+    print(f"ideas i{n}: {who}; answers in {base}/*/answer.md (input only: you decide)")
     return 0
 
 
@@ -1344,7 +1392,7 @@ def main(a: list) -> int:
     if c == "close" and len(r) >= 2:
         return close(r[0], " ".join(r[1:]))
     if c == "ideas" and r:
-        return ideas(r[0], opt("--angle", "") or "")
+        return ideas(r[0], opt("--angle", "") or "", " ".join((opt("--ask", "") or "").split()), opt("--judge", "") or "", opt("--facts", "") or "", opt("--mine", "") or "")
     if c == "prior" and r:
         if "--decide" in r:
             w = opt("--decide", "")

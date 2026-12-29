@@ -11,7 +11,7 @@ approval: on-request
 sandbox: read-only
 reasoning effort: low
 reasoning summaries: none
-session id: 01a2c01d-e812-73e2-9a88-2f58e8a6f248
+session id: 01a2c054-d4a2-7c71-9fd3-b0daecc4603e
 --------
 user
 You watch one thing in a research notebook: the moment the investigators settle on a method that a published paper may already have.
@@ -110,21 +110,7 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 - In a hybrid model with a quantized recurrent state and a quantized KV cache under one growing budget, the rounding error of a low-bit state head fades in the state but is written into the K and V rows computed during that time and stays in the KV cache; we measure for each state head how much lasting damage its error leaves in the KV rows and price each cut of a state head or KV unit by its damage including this lasting part, so that a state head is lowered when few later-read rows are still to be written
 
 # New notebook text
-- 2026-12-29 13:29 r3526 to r3531 FAILED while writing their results: gs14 /SSD was full (0 B). Freed 28 GB: 300 result files of ours whose md5 equals the copy on /data-store1 removed from gs14 (lists: E-0194/clean1229.md5). r3532, r3533 (XF3 at N4 .50) done. The six are sent again, same specs.
-- 2026-12-29 13:29 run E-0194-r3534 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, b50XP0
-- 2026-12-29 13:29 run E-0194-r3535 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, b50XP1
-- 2026-12-29 13:29 run E-0194-r3536 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, b50XN0
-- 2026-12-29 13:29 run E-0194-r3537 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, b50XN1
-- 2026-12-29 13:29 run E-0194-r3538 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, c50XF30
-- 2026-12-29 13:29 run E-0194-r3539 started (1 GPU x 1.3 h, code taken when it starts): again after a full disk: step 260 / 261, c50XF31
-- 2026-12-29 13:30 run E-0194-r3540 started (1 GPU x 0.15 h, code taken when it starts): step 261b end rule e179a50XF3
-- 2026-12-29 13:33 result r3532: STEP 261b, N4 .50, 400 texts: 162 long-memory heads at 3 bit from the first token (XF3) 73.0 vs X 64.2: +8.8 [3.0, 14.5] (puzzles +9.4 [3.1, 15.7], maths +4.0 [-12, 20], 25 maths items); N16 running again
-- 2026-12-29 13:37 Partner p126 READ WHOLE, all three points TAKEN (no arm of 260 / 261 read yet). (1) XN is not a clean test of the floor against the early cut: it pushes 53 other heads to 2 bit; and at N8 .50 only 90 of the 162 reach 2 bit under X (I told the user all of them do: true at N16 .50 only). Its reading changed before output, see step 262. (2) both shuffles lower layer-0 heads 16, 17, X never does: XQ holds them. (3) at N16 149 of 200 X puzzle texts end before any of the 162 is at 2 bit: exposure told beside the N16 number.
-- 2026-12-29 13:37 STEP 262 frozen (mk262.py): XG (162 at 3 bit at once, rest on XN's table, freed bytes unused), XQ (shuffle, 16 and 17 kept).
-- 2026-12-29 13:38 run E-0194-r3541 started (1 GPU x 1.3 h, code taken when it starts): step 262 (p126): XG0, N8 .50
-- 2026-12-29 13:38 run E-0194-r3542 started (1 GPU x 1.3 h, code taken when it starts): step 262 (p126): XG1, N8 .50
-- 2026-12-29 13:38 run E-0194-r3543 started (1 GPU x 1.3 h, code taken when it starts): step 262 (p126): XQ0, N8 .50
-- 2026-12-29 13:38 run E-0194-r3544 started (1 GPU x 1.3 h, code taken when it starts): step 262 (p126): XQ1, N8 .50
+- 2026-12-29 14:42 run E-0194-r3545 started (1 GPU x 0.2 h, code taken when it starts): end rule XG N8 .50
 
 # Candidates compared before
 - At a fixed runtime memory on a hybrid recurrent and attention model, does keeping the recurrent-state heads precise while the model is solving and making the heads whose old content delays the end of thinking forget later, by narrowing them as the KV cache grows, give more correct long answers than the best static bit plan and than shortening the slowest heads from the start?
@@ -138,5 +124,5 @@ Why is the best state bit plan (HX1017) best: which heads may forget and which m
 codex
 none
 tokens used
-10,918
+9,930
 none

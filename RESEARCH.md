@@ -72,6 +72,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 
 ## Queue
 What the user asked for or is owed:
+- 2026-12-29 13:4x (user, FIRST): "왜 아직도 근본적인 방법, 점수나 탐색 등이 없는거지?" -> answered why; OWED: score and search from the cause steps 260 to 262 show, proposed by all models blind, then one test.
 - 2026-12-28 21:5x (user, DIRECTION, FIRST): "그니까 정답률에 대한 근본적인 분석을 반영해서 해결책을 제안해야지 accuracy 만 보는게 아니라 토큰 로짓 등 모든 걸 고려해서" -> token and logit level analysis of the forks (W, V, C, D against nothing lowered): what changes, where, why; then the score from that mechanism.
 - 2026-12-28 16:40 (user, DIRECTION, FIRST): "그니까 근본 원인 해결책을 프로세스 밟으면서 다 같이 제안하게 해 너만 제안하지 말고" -> ideas round i4: Codex, Gemini, Claude propose cause + solution blind, then read each other; one agreed test follows.
 - 2026-12-28 15:5x (user): "GGA 2 3 4 6 8 @4 @5 @6 에 PMQKV를 적용한걸 재야 한다고 생각하나? 이건 베이스라인 추가니까 진행할거면 낮은 우선도로 진행하셈 slurm 을쓰든" -> yes; step 214, low priority.

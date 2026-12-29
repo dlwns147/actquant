@@ -83,6 +83,9 @@ follows, until a question has a scored answer. Nobody approves your plans or ide
   adds a fourth author who gets the goal without your question and looks for a better problem: take it, or keep it as a candidate. Your question is provisional until then. The
   notebook says what you take, set aside and why. When a design dies and a worthwhile loss remains, run them again with the raw failure in
   facts.md, and choose between the authors' explanations by the cheapest intervention on which their predictions differ (`--angle <one>` for one direction).
+  A question of your own to several models (the cause of a result, the method that follows) is `lab.py ideas E-NNNN --ask "<question>" --facts <file with the new measurements>`: three models answer apart. You supply the
+  question and the measurements; the kit supplies the user's words, the charter, every score and the papers on file, whole, so a limit is not restated: what a restatement leaves out is lost. Where the answers disagree on what
+  you would run, or later results bear on them: `--judge iN [--facts <file>] [--mine <your own answer>]`, each model judges them all, unnamed.
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra, Claude Fable and Gemini Neon, blind, on the
   chain problem -> cause -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
   status hook; also the Resume and process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis

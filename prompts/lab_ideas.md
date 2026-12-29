@@ -3,8 +3,8 @@
 You are one of several authors working blind: each has a different angle (below) and none sees the others. No code runs; read only.
 Files in this folder: `gap.md` (what a gap, a hypothesis and a solution are: follow it), `question.md` (the investigation's question,
 the goal sentence it serves and its scored results so far), `CHARTER.md` (the goal, its measure and limits), `user_words.md` (the
-user's words), `facts.md` when present (facts the researcher added: incumbent, deficit, raw cases), `tried.md` (closed investigations
-and what they learned). Raw records may be opened under the project root (`root.txt`) when a file here cites them; never open
+user's words), `facts.md` when present (facts the researcher added: incumbent, deficit, raw cases), `near.md` when present (papers the
+project has on file, nearest first; `near_rest.md`: the others), `tried.md` (closed investigations and what they learned). Raw records may be opened under the project root (`root.txt`) when a file here cites them; never open
 RESEARCH.md, the investigations' log.md, reviews/ or process/review/: they carry the researcher's current preferences.
 
 Work in this order; each step rests on the one before, and each claim names its source (a file and line of ours, or a verified URL with
