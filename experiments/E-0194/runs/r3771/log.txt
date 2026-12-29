@@ -1,0 +1,15 @@
+QUEUED gs14 1798581460
+START 1798581697
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<03:06,  2.28it/s]Loading weights:   3%|▎         | 12/426 [00:00<00:15, 27.36it/s]Loading weights:   6%|▌         | 25/426 [00:00<00:07, 50.51it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:06, 57.31it/s]Loading weights:  10%|█         | 44/426 [00:00<00:06, 56.19it/s]Loading weights:  12%|█▏        | 53/426 [00:01<00:06, 61.67it/s]Loading weights:  15%|█▌       
+  warnings.warn(
+  warnings.warn(
+A  no plan, against price271f (384 s): N [-698.40435791] | [-698.37817383]; KL [0.01070405]
+   st_dr_S1  largest difference over largest value 1.1e+00, median relative 5.2e-01
+   st_dr_I   largest difference over largest value 6.9e-02, median relative 3.2e-02
+   kv_dr_S1  largest difference over largest value 3.0e-02, median relative 4.6e-02
+   kv_dr_I   largest difference over largest value 1.2e-03, median relative 5.6e-03
+   largest |S1| of kl over largest of dr (0 to rounding): state 8.2e-03, KV 3.6e-03
+CHECK A FAIL (limit 1e-2; the codec does not repeat to rounding between batches: r3608)
+p293_A2 ok, 424 s
+part A2 rc 0
+EXIT 0 1798582127

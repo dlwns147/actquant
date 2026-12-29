@@ -8,8 +8,9 @@ a run's end, a result and a close, and the hourly check starts it again when som
 
 A turn is a new call every time (12-22: a resumed thread cost more at each turn and lives on one machine). When:
   plan    the course, by three models apart (user 12-29: Codex, Claude Opus, Gemini or Fable; prompts/lab_course.md: the user's words and the results before the plan), in one
-          answer file: before the first GPU run of an investigation that has none yet (the one turn the researcher waits for), and when its budget is raised COURSE s or more
-          after the last such look (nothing waits). 12-29: a plan was read once and the investigation then grew from 30 to 1,200 GPU-h
+          answer file: before the first GPU run of an investigation that has none yet (the one turn the researcher waits for), and when its question changes: the first open line of
+          `## Open decisions` is one no such turn has seen, or the Question line is another (`moved`; nothing waits, COURSE s apart at least). 12-30: until then a budget
+          raise asked for it, and an investigation with 1,200 GPU-h changed its question 23 times in two days without one
   close   at once: afresh, without the earlier answers; the conclusion is provisional and its evidence kept until it is settled
   follow  changed code, ended GPU runs and results together, at most one turn an hour; at once for the first code after the plan and
           for changed code that reserves BIG GPU-h or more
@@ -29,7 +30,7 @@ from pathlib import Path
 import lab
 
 OFF = bool(os.environ.get("KIT_NO_PARTNER"))       # tests: never a real model
-GAP, BIG, TRIES, AGAIN, COURSE = 3600, 4.0, 2, 3000, 10800       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
+GAP, BIG, TRIES, AGAIN, COURSE, MOVED_SINCE = 3600, 4.0, 2, 3000, 10800, 1798584000       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
 
 
 def turns(d: Path) -> list:
@@ -91,6 +92,45 @@ def tail(f: Path, at: int) -> tuple:
     return rows, at + len(b)
 
 
+def rows(t: str) -> list:
+    """The questions of a plan's `## Open decisions` lines that are still open, in their order; a remark in brackets is no part of a question."""
+    m, out = re.search(r"^## Open decisions[^\n]*\n(.*?)(?=^## |\Z)", t, re.S | re.M), []
+    for ln in m.group(1).splitlines() if m else []:
+        c = [x.strip() for x in ln[2:].split("|")] if ln.startswith("- ") else []
+        if c and not any(re.match(r"\W*(?:STANDING )?(?:RULE|SETTLED|DEAD|DROPPED|CLOSED)\b", x, re.I) for x in c[:2]):
+            out += [q for q in [re.sub(r"\s*\([^()]*\)", "", c[0]).strip()] if q]
+    return out
+
+
+def same(a: str, b: str) -> bool:
+    m = difflib.SequenceMatcher(None, a.lower(), b.lower())
+    return a == b or m.real_quick_ratio() >= .6 and m.quick_ratio() >= .6 and m.ratio() >= .6
+
+
+def course(d: Path) -> dict:
+    """What the investigation asks now, as a course turn records it: its Question line, and the open questions of the plan."""
+    read = lambda f: (d / f).read_text(errors="replace") if (d / f).is_file() else ""
+    m = re.search(r"^- Question: (.*)", read("log.md"), re.M)
+    return {"question": m.group(1).strip() if m else "", "open": rows(read("plan.md"))}
+
+
+def moved(d: Path, ts: list) -> str:
+    """The question the work turned to since three models last judged its course, '' when there is none. A question that stood in a plan one of them
+    read, first or not, was judged (a new order alone asks nobody); so was everything an answer read before MOVED_SINCE (12-30: not retroactive)."""
+    if (d / "plan.md").is_file() and (d / "plan.md").stat().st_mtime < MOVED_SINCE:
+        return ""
+    now, seen, last = course(d), [], ""
+    for t in ts:
+        if t["kind"] == "plan" and "open" in t:
+            seen += t["open"]
+            last = t.get("question") or last
+        elif t["t"] < MOVED_SINCE and t.get("plan") and (d / "partner" / t["plan"]).is_file():
+            seen += rows((d / "partner" / t["plan"]).read_text(errors="replace"))
+    if last and now["question"] and now["question"] != last:
+        return now["question"]
+    return next((q for q in now["open"][:1] if not any(same(q, s) for s in dict.fromkeys(seen))), "")
+
+
 def unread(d: Path) -> dict:
     """What no answer has read yet: new code that a GPU run uses, ended GPU runs, results; and the byte offsets it reaches."""
     last = (turns(d) or [{}])[-1]
@@ -132,10 +172,14 @@ def _due(d: Path) -> tuple:
         return ("close", 0) if settled(d) == "running" else ("", 0)
     if not begun(ts):
         return ("plan", 0) if (d / "partner" / "asked").is_file() else ("", 0)
-    if (d / "partner" / "again").is_file():
-        return "plan", 0
     if ts[-1].get("live"):                                    # joined with runs open, no turn yet
         return "follow", 0
+    try:
+        f = json.loads((d / "partner" / "failed").read_text())
+    except (OSError, ValueError):
+        f = {}
+    if time.time() - max([t["t"] for t in ts if t["kind"] == "plan"] + [f.get("t", 0) if f.get("kind") == "plan" else 0]) >= COURSE and moved(d, ts):
+        return "plan", 0                                      # within COURSE the rest is read as ever, and the hourly check looks again
     u = unread(d)
     if not (u["code"] or u["ended"] or u["results"]):
         return "", 0
@@ -181,7 +225,7 @@ def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p") -> str:
         k = lab.prior_done(d)
         changed = replanned(d, n, ts)
         first = not begun(ts)
-        out.append("Start with the course (above), then what you check in a plan as the partner; one answer, the course first.\n" + ("" if first else "The researcher has raised the GPU budget (last `budget ->` line of log.md): is this still what the hours should buy? ")
+        out.append("Start with the course (above), then what you check in a plan as the partner; one answer, the course first.\n" + ("" if first else turned(d, ts) + " ")
                    + f"The plan{', before the first GPU run' if first else ''}: {plan_of(d, n)}" + (f". {changed}" if changed and not first else "") + (f"; the blind authors' ideas it rests on: experiments/{e}/ideas/{r.name}/*/answer.md" if r else "") + (f"; the comparison with published work: experiments/{e}/prior/{k.parent.name}/answer.md" if k else "") +
                    (". The researcher waits for this answer." if first else "."))
     if kind == "follow" and (x := replanned(d, n, ts)):
@@ -213,7 +257,14 @@ def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p") -> str:
     return "\n\n".join(out) + "\n"
 
 
-def others(d: Path, n: str) -> dict:
+def turned(d: Path, ts: list) -> str:
+    """What a later course turn is about, said to every seat."""
+    was = next((t["open"][0] for t in reversed(ts) if t["kind"] == "plan" and t.get("open")), "")
+    return (f"The work has turned to another question since its course was last judged. Now first: \"{moved(d, ts) or (course(d)['open'] or ['?'])[0]}\"." + (f" First at that time: \"{was}\"." if was else "")
+            + " Is this what the user wants next, and what was left without an answer for it?")
+
+
+def others(d: Path, n: str, why: str = "") -> dict:
     """The other seats of a course turn, started beside Codex's: {name: (process, answer file)}. Read-only, each in its own folder partner/<n>/<model>/."""
     third = "fable" if lab.gemini_off("review", 20) else "gemini"
     out = {}
@@ -222,7 +273,7 @@ def others(d: Path, n: str) -> dict:
         f.mkdir(parents=True, exist_ok=True)
         (f / "answer.md").unlink(missing_ok=True)             # of a killed turn with this number
         (f / "PROMPT.md").write_text((lab.KIT / "prompts" / "review_principle.md").read_text() + "\n" + (lab.KIT / "prompts" / "lab_course.md").read_text()
-                                     + f"\n# This investigation ({lab.now()})\n\nProject root (read its records there): {Path.cwd().resolve()}\nInvestigation: experiments/{d.name}/ ; the plan: {plan_of(d, n)}\n")
+                                     + f"\n# This investigation ({lab.now()})\n\nProject root (read its records there): {Path.cwd().resolve()}\nInvestigation: experiments/{d.name}/ ; the plan: {plan_of(d, n)}\n{why}\n")
         cl = f'cl "{f}" "{f / "answer.md"}" "{f / "answer.json"}"'
         call = {"claude": f'CL_ROOT="$PWD" {cl}', "fable": f'CL_ROOT="$PWD" CL_MODEL=fable {cl}',
                 "gemini": f'CL_ROOT="$PWD" gm "{f}" "{f / "answer.md"}" "{f / "answer.json"}" review || {{ touch "{f / "fable"}"; CL_ROOT="$PWD" CL_MODEL=fable {cl}; }}'}[m]
@@ -266,13 +317,15 @@ def turn(d: Path, kind: str) -> bool:
     p = d / "partner"
     out, tmp = p / f"{n}.md", p / f"{n}.part"
     row = {"kind": kind, "jobs": u["jobs"], "results": u["at"], "revs": u["revs"]}   # what this call was given, not what is there when it ends
+    if kind == "plan":
+        row.update(course(d))
     (p / f"{n}.prompt").write_text(ask(d, kind, u, ts, n))
     cmd = ["codex", "exec", "-c", "web_search=\"live\"", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only", "--skip-git-repo-check", "--json",
            "--output-last-message", str(tmp.resolve()), "-"]
     if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
         cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str(tmp.resolve())]
     first, t, born = not begun(ts), "", time.time()
-    calls = others(d, n) if kind == "plan" else {}
+    calls = others(d, n, "" if first else turned(d, ts)) if kind == "plan" else {}
     for _ in range(TRIES):
         tmp.unlink(missing_ok=True)
         with (p / f"{n}.prompt").open() as i, (p / f"{n}.log").open("w") as lf:
@@ -290,9 +343,8 @@ def turn(d: Path, kind: str) -> bool:
         tmp.write_text("\n\n".join(f"# {k}\n\n{v or 'No answer: the call failed.'}" for k, v in body.items()) + "\n")
         t = tmp.read_text()
     if kind == "plan":
-        (p / "again").unlink(missing_ok=True)                 # answered, a raise meanwhile included; all three failed: the next raise asks, what is unread is read without it
         if t and not own and not first:                       # only Codex reads code and results: without its answer nothing of them is marked as read
-            row = {"kind": kind, **{k: ts[-1][k] for k in ("jobs", "results", "revs", "live") if k in ts[-1]}}
+            row = {"kind": kind, "question": row["question"], "open": row["open"], **{k: ts[-1][k] for k in ("jobs", "results", "revs", "live") if k in ts[-1]}}
     at = time.strftime("%m-%d %H:%M")
     if not t and not (kind == "plan" and first):
         (p / "failed").write_text(json.dumps({"kind": kind, "t": time.time()}))
@@ -377,20 +429,6 @@ def gate(d: Path) -> str:
     (d / "partner" / "asked").touch()
     wake(e)
     return f"{e}: three models (Codex, Claude, Gemini or Fable) are judging the course apart, about 4 minutes; an ENDED line tells you when. Read the answers, then run this again"
-
-
-def raised(d: Path) -> bool:
-    """The budget went up: more is committed to this course, so the three models look at it again, unless they did within COURSE s
-    (the 6-hour review does not count: in the replay of 12-29 it missed what this turn found, 4 times of 4).
-    True when a turn was asked for; nothing waits for it."""
-    ts = turns(d)
-    if OFF or not begun(ts) or d.name in lab.closed_exps():
-        return False
-    if time.time() - max([t["t"] for t in ts if t["kind"] == "plan" and not t.get("failed")], default=0) < COURSE:
-        return False
-    (d / "partner" / "again").touch()
-    wake(d.name)
-    return True
 
 
 if __name__ == "__main__":

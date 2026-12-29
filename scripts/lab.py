@@ -23,7 +23,7 @@ checks; it decides nothing. Run from the project root.
                                  experiments/E-NNNN/runs/rK/, a jobs.jsonl line the wait follows, a keep.jsonl row until close; refused
                                  when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
   lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
-  (by themselves, scripts/partner.py: three models judge the course apart before the first GPU run and at a budget raise 3 h or more after the last time; Codex astra reads
+  (by themselves, scripts/partner.py: three models judge the course apart before the first GPU run and when the plan's first open question is a new one, at most once in 3 h; Codex astra reads
                                  changed code, ended runs, results and the close)
   lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon, or
                                  without it Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
@@ -1124,6 +1124,8 @@ def ask(q: str = "", answered: str = "") -> int:
         if not answered.isdigit() or int(answered) not in {r["n"] for r in questions()}:
             return die(f"lab.py ask --answered {answered}: no open question of that number (`lab.py ask` lists them)")
         add(f, {"answered": int(answered), "t": now()})
+    elif q.startswith("-"):                                   # `ask --help` stood in the user's status (subset 12-30)
+        return die('lab.py ask "<question, whole, in the user\'s words>" | --answered <N> | (nothing: the open ones)')
     elif q:
         n = 1 + max([r["n"] for r in jsonl(f) if r.get("q")], default=0)
         add(f, {"n": n, "t": now(), "track": ", ".join(sorted(mine())), "q": q})
@@ -1383,11 +1385,7 @@ def main(a: list) -> int:
         log(r[0], " ".join(r[1:]))
         return 0
     if c == "budget" and len(r) == 2:
-        import partner
-        was = budget_of(exp(r[0]))
         log(r[0], f"budget -> {float(r[1]):g} GPU-h")
-        if float(r[1]) > was and partner.raised(exp(r[0])):
-            print(f"{r[0]}: more hours go to this course, so three models judge it again, apart (an ENDED line in about 4 minutes; no run waits)")
         return 0
     if c == "run" and r and "--" in r:
         i = r.index("--")

@@ -1,0 +1,10 @@
+QUEUED gs14 1798583193
+START 1798583806
+Terminated
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:34,  2.76it/s]Loading weights:   2%|▏         | 8/426 [00:00<00:19, 21.57it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:08, 49.18it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:05, 71.30it/s]Loading weights:  11%|█         | 46/426 [00:00<00:06, 60.24it/s]Loading weights:  14%|█▍        | 61/426 [00:01<00:05, 70.14it/s]Loading weights:  18%|█▊        | 75/426 [00:01<00:04, 84.38it/s]Loading weights:  20%|█▉        | 85/426 [00:01<00:04, 83.57it
+/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+n011_E 434 s peak 25 GB [[1.498, 1.704, 3.512, 6.491, 9.633, 13.228], [1.559, 1.802, 3.139, 5.538, 8.223, 11.691], [1.63, 1.841, 3.44, 5.962, 9.086, 12.455]]
+m294_294a_0-6 FAIL
+part 294a_0-6 rc 1
+EXIT 1 1798584373

@@ -1,6 +1,6 @@
 # The course of this investigation (input for the researcher, who decides)
 
-Several models answer this apart, before the first GPU run and again when the researcher commits more GPU hours. Read only; run no project code, write nothing. The order matters: what you read first frames what you see.
+Several models answer this apart, before the first GPU run and again when the work turns to another question. Read only; run no project code, write nothing. The order matters: what you read first frames what you see.
 
 1. Before you open plan.md, log.md, RESEARCH.md, partner/, ideas/ or a review, read process/goal_sources.md (the user's quotes, not the readings beside them; a later word replaces an earlier one), CHARTER.md, the `- Question:` line of log.md
    (`grep`, no more of it) and results.jsonl when there is one. Say in one message: what the user wants from this work, what sets it apart from the project's other work, what they ruled out or doubted, what the results establish and

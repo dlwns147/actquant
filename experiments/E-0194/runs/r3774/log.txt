@@ -1,0 +1,43 @@
+QUEUED gs14 1798583035
+START 1798583045
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:02, 147.41it/s]Loading weights:   9%|▊         | 37/426 [00:00<00:03, 110.61it/s]Loading weights:  12%|█▏        | 49/426 [00:00<00:04, 90.11it/s] Loading weights:  14%|█▍        | 61/426 [00:00<00:03, 97.12it/s]Loading weights:  18%|█▊        | 75/426 [00:00<00:03, 102.33it/s]Loading weights:  20%|██        | 86/426 [00:00<00:03, 95.37it/s] Loading weights:  23%
+text n011_E s [4096]
+  warnings.warn(
+at the plan, 1 window: 294 s, peak 23 GB, KL [3.21170022] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.4e+00', 'dr S1 of the state by write against by read, a layer': '2.4e-03'}
+   layer 1 head 0 2 bit: stored total against the plain loop, median | largest over the window: free 4.9e-08 | 1.5e-06  restarted every 64 2.9e-09 | 1.5e-06  plain loop with 1e-7 noise against itself 9.0e-08 | 4.4e-07
+   layer 1 head 2 2 bit: stored total against the plain loop, median | largest over the window: free 1.7e-11 | 2.3e-03  restarted every 64 1.7e-11 | 2.3e-03  plain loop with 1e-7 noise against itself 8.1e-08 | 2.3e-07
+   layer 1 head 6 3 bit: stored total against the plain loop, median | largest over the window: free 2.5e-03 | 1.4e-01  restarted every 64 4.1e-08 | 1.4e-01  plain loop with 1e-7 noise against itself 2.9e-03 | 1.4e-01
+   layer 1 head 16 3 bit: stored total against the plain loop, median | largest over the window: free 1.2e-02 | 2.1e-02  restarted every 64 5.9e-05 | 2.2e-03  plain loop with 1e-7 noise against itself 5.8e-09 | 3.2e-08
+   layer 1 head 7 4 bit: stored total against the plain loop, median | largest over the window: free 1.4e-01 | 2.4e-01  restarted every 64 7.8e-08 | 2.4e-01  plain loop with 1e-7 noise against itself 1.4e-01 | 2.5e-01
+   layer 1 head 20 4 bit: stored total against the plain loop, median | largest over the window: free 2.6e-02 | 1.8e-01  restarted every 64 7.4e-03 | 1.3e-01  plain loop with 1e-7 noise against itself 3.0e-02 | 1.7e-01
+   layer 1 head 1 6 bit: stored total against the plain loop, median | largest over the window: free 6.2e-02 | 9.0e-02  restarted every 64 4.6e-02 | 8.2e-02  plain loop with 1e-7 noise against itself 6.2e-02 | 8.2e-02
+   layer 1 head 3 8 bit: stored total against the plain loop, median | largest over the window: free 1.0e-01 | 1.1e-01  restarted every 64 2.4e-02 | 3.1e-02  plain loop with 1e-7 noise against itself 1.0e-01 | 1.2e-01
+CHECK B FAIL (restarted < 1e-3 and free < 1e-3 or 3 x the noise run, medians)
+   state layer 1 head 4 after token 512: adjoint +7.36761e+00, central differences of the KL at (0.01, 0.03, 0.1): ['+7.42477e+00', '+6.40314e+00', '+4.99984e+00'] best relative error 7.8e-03
+   KV layer 3 K head 0 token 0: adjoint +2.34481e+00, central differences of the KL at (0.003, 0.01, 0.03): ['+2.34432e+00', '+2.31988e+00', '+2.12085e+00'] best relative error 2.1e-04
+   KL of the frozen run 3.211668
+CHECK C PASS (< 5 %)
+   94 s
+D  KL of the plan 3.1869 nats (pricing run 3.2117); the same plan started 1e-6 away: +0.0000, -0.0629 = noise of every measured change
+   cut                            width   measured      kl_S1     dr_I/2 max(I,S2)/2   S1+max/2
+   s515                             8>6    +0.0223    +0.0065     0.0013      0.0013    +0.0078
+   s429                             3>2    +0.0891    +0.0053     0.0064      0.0064    +0.0117
+   s755                             8>6    -0.0414    -0.0857     0.0156      0.0156    -0.0701
+   s266                             8>4    -0.1467    -0.0350     0.0439      0.0439    +0.0089
+   s327                             8>4    +0.0211    +0.0085     0.1289      0.1289    +0.1374
+   s217                             8>3    +0.4261    +0.1114     0.1684      0.4035    +0.5148
+   s394                             8>2    +0.4581    +0.0758     1.5905      1.5905    +1.6664
+   s501                             8>2    +3.3867    -0.1923   135.7498    135.7498  +135.5575
+   k26                              4>3    +0.1044    -0.0039     0.0405      0.0637    +0.0598
+   k29                              3>2    +0.1886    -0.0090     0.1408      0.1408    +0.1318
+   k4                               4>2    +0.2883    -0.0836     0.3024      0.3024    +0.2188
+   k5                               4>2    +0.7923    +0.1339     1.6039      3.2671    +3.4010
+   40 heads, cheapest third        next    +0.0235    -0.0099     0.1265      0.1265    +0.1166   S1 + sum of single max/2 +0.1291
+   40 heads, middle third          next    +0.3226    -0.0364     0.3490      0.3490    +0.3126   S1 + sum of single max/2 +0.3921
+   40 heads, dearest third         next    +0.8327    +0.0483     1.3634      1.3634    +1.4117   S1 + sum of single max/2 +2.6266
+CHECK D written out/f/p293_checkB.npz
+   173 s
+ok
+p293_checkB ok, 700 s
+part checkB rc 0
+EXIT 0 1798583761

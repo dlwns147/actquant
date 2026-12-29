@@ -1,2 +1,29 @@
 QUEUED gs14 1798580076
 START 1798580086
+encode of mixed widths = price102.enc, 5 widths PASS
+p293_cpu FAIL
+Terminated
+part cpu rc 1
+   kv_dr_S1  largest difference over largest value 3.4e-01, median relative 3.3e-01
+   kv_dr_I   largest difference over largest value 9.3e-02, median relative 5.3e-02
+   largest |S1| of kl over largest of dr (0 to rounding): state 5.2e-03, KV 7.4e-03
+CHECK A FAIL (limit 1e-2; the codec does not repeat to rounding between batches: r3608)
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+at the plan, 1 window: 291 s, peak 23 GB, KL [3.21170022] {'state replayed for the adjoint against the forward run': '0.0e+00', 'plan width inside the five-width loop against the forward run': '1.4e+00', 'dr S1 of the state by write against by read, a layer': '2.4e-03'}
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price293.py", line 335, in <module>
+    B.HOR,B.PB=256,(0,64,128,256);D,N=256,384;li=1;C.Sx=N;C.first=torch.zeros(2,dtype=torch.long);C.frz=False;kv=R_(2,1,4,N,D)*R_(2,1,4,1,D).exp();q,k,v=R_(1,8,256,D),R_(1,4,256,D),R_(1,4,256,D);tw=lambda y:torch.cat([y,y]).requires_grad_();uu=R_(2,8,256,D);kv2=kv.repeat(1,2,1,1,1);z=lambda *s:zz(2,8,2,4,5,*s);C.kv=dict(G=z(2),I=z(2),IW=z(2),S1w=z(1+B.np_()),S1r=z(B.np_()));C.past={li:[kv2,B.offs(kv2,C.first)]}
+                                           ^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price293.py", line 295, in check
+    def check():
+            ^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price293.py", line 243, in checkB
+    """8 heads through price102.write, one width at a time. Beside the free run: started again from the run's stored state every 64 tokens; and the plain loop against itself with 1e-7 noise on its first state = what 'the same' can mean here"""
+      ^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+p293_check FAIL
+part check rc 1
+EXIT 1 1798581600

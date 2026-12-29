@@ -1,4 +1,4 @@
-"""mk293.py PRICES.npz [d] (host): STEP 293, specs. N4 .50, 40 texts of step 285 (no price text), given tokens, real gradual queue. Every arm = X's own queue to a_mid (half of the state's freeable bytes, new token 2,260 at prompt 300), then ITS order under the SAME cap:
+"""mk293.py [PRICES.npz] [run] (host; without run nothing is written; without prices: X, N, R): STEP 293, specs. N4 .50, 40 texts of step 285 (no price text), given tokens, real gradual queue. Every arm = X's own queue to a_mid (half of the state's freeable bytes, new token 2,260 at prompt 300), then ITS order under the SAME cap:
  X  X's prices | G  retaken at a_mid: signed first order of KL to the teacher + max(I, S^2) / 2 | D  the second part alone | F  |first order| alone (ScaleBITS's form: rival owed by k89) | W  G's prices shuffled over units inside a memory and width | N  no further cut (over the cap on purpose)
 Read (read293.py) from a_mid to X's three-quarter point (about token 4,052), the reference's own cut and the common end. FROZEN in log.md 12-30 06:00; the cell was N8 there: N4 instead, written before any price exists, because all 40 texts cover its block (N8's block ends past most texts) and the state plan is the same in 97 % of heads"""
 import sys,json,os,numpy as np
@@ -61,7 +61,7 @@ def tab(E,last):
         if d['k']: o[n]['l']=[['KV'[u//32],u%32//4,u%4,w] for u,w in sorted(d['k'].items())]
     return o
 if __name__=='__main__':
-    f=A_[0] if A_ and A_[0]!='d' else None;dry=not f or 'd' in A_[1:];A=arms(f);TX={}
+    f=A_[0] if A_ and A_[0] not in('d','run') else None;dry='run' not in A_;A=arms(f);TG='g' if f else 'n';TX={}
     for b in range(1,9):
         J=json.load(open(SP+f'h285_p{b}.json'))
         for y in J['rows']:
@@ -80,10 +80,10 @@ if __name__=='__main__':
         O=[]
         for n,z in enumerate(g[b::8]):
             y=TX[z];p=len(y['prompt_ids']);n1=Z.at(CL,R_,p,.75)[0];end=min(y['n_end'],(n1//128+5)*128);T,n0=tables(p,end,A);last=(p+end-1)//128*128
-            for a,(E,e) in [('R',([],p+end))]+list(T.items()):
+            for a,(E,e) in ([('R',([],p+end))]+[q_ for q_ in T.items() if not f or q_[0] not in 'XN']):      # X, N, R: first run (tag n), no price needed
                 t=tab(E,last)
                 if not any('l' in v for v in t.values()): t.setdefault(last,{})['l']=[['K',0,0,3]]
                 rid=f'{z}_293{a}#1';info[rid]=[int(min(e-p,end)),int(n0),int(n1)];O.append(dict(y,rid=rid,hist=y['hist'][:end],t_b=end,n_end=end,meta=dict(y['meta'],tab=[[k,t[k]] for k in sorted(t)],last=p+end,arm='s293'+a,by='step 293',by285='ledger',ref=int(a=='R'),len0=end+n/1000)))
-        print('h285_g%d'%(b+1),len(O),[(r['n_end'],info[r['rid']]) for r in O[:2]],flush=True)
-        if not dry: json.dump(dict(h,by='ledger',mf=len(O),rows=O),open(SP+f'h285_g{b+1}.json','x'))
-    if not dry: json.dump(info,open('../info293.json','x'))
+        print('h285_%s%d'%(TG,b+1),len(O),[(r['n_end'],info[r['rid']]) for r in O[:2]],flush=True)
+        if not dry: json.dump(dict(h,by='ledger',mf=len(O),rows=O),open(SP+f'h285_{TG}{b+1}.json','x'))
+    if not dry: json.dump(info,open(f'../info293{TG}.json','x'))

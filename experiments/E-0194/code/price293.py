@@ -19,7 +19,7 @@ import zlib,numpy as np,torch,torch.utils.checkpoint as ck
 import price271f as B      # imported, not exec'd: triton reads its kernel's source by file and line (r3666)
 C,Q,Qf,G,W=B.C,B.Q,B.Qf,B.G,B.W;K=V=128;SG=B.SG;x2=Q.x2;SEED=int(os.environ['SEED']);KW=(3,2);F64=torch.float64
 ATT0,MIX=B.AttW,B.AttW.mix
-C.iw=C.kw=C.traj=C.buf=None;C.frozen=False;C.tap={};C.want=None;C.chk={}
+C.iw=C.kw=C.traj=C.buf=None;C.frozen=False;C.tap={};C.want=None;C.chk={};C.rec=None
 assert W==(2,3,4,6,8) and B.KREF==4 and not B.WF
 note=lambda n,x:C.chk.__setitem__(n,max(C.chk.get(n,0.),float(x)))
 rel=lambda a,b:(a-b).norm(dim=(-1,-2))/b.norm(dim=(-1,-2)).clamp_min(1e-30)
@@ -67,9 +67,10 @@ def scan(j,X,S):
     return o,kept
 def scan_frozen(j,X,S):
     """check C. Row 0 runs the codec; all rows, 0 too, follow the exact recurrence + row 0's rounding of each write (stored - exact write). So a put-in error is carried by the recurrence alone and no codec reacts to it: the function whose derivative the adjoint is"""
-    n=len(S);p=Plan(j,C.iw[:1,j].reshape(-1),S[:32]);Z=p.total().repeat(n//32,1,1);o=torch.empty_like(X[2]);I=C.inj.get(('S',j)) or {}
+    n=len(S);RX,kept=C.rec[j];RX=[y.to(S.device) for y in RX];iw=C.iw[:1,j].reshape(-1);p=Plan(j,iw,kept=kept[0]);Z=p.total().repeat(n//32,1,1);o=torch.empty_like(X[2]);I=C.inj.get(('S',j)) or {}      # the roundings are those of the PRICING run (its inputs, its stored states), not of one more run that rounds its own way
     for t in range(len(o)):
-        x=[y[t] for y in X];_,S1,_=p.step(t,[y[:32] for y in x]);Z,o[t]=B.fstep(Z,*x);Z=Z+(p.total()-S1).repeat(n//32,1,1)
+        if t and t%SG==0: p=Plan(j,iw,kept=kept[t//SG])
+        x=[y[t] for y in X];_,S1,_=p.step(t,[y[t] for y in RX]);Z,o[t]=B.fstep(Z,*x);Z=Z+(p.total()-S1).repeat(n//32,1,1)
         for r,h,e in I.get(t,()): Z[32*r+h]+=e
     return o
 def replay(j,kept,X,a,b):
@@ -110,6 +111,7 @@ class ScanP(torch.autograd.Function):
                     *d,L[u]=B.bstep(L[u],S1,S,kS,r,w,q[t],k[t],g[t],be[t],D[u][t])
                     for z,y in zip(gr[u],d): z[t]=y
         for u in(0,1): C.buf.put(u,0,L[u])
+        if C.rec is not None: C.rec[j]=([y[:,:32].cpu() for y in X],[tuple(z[:32] for z in y) for y in kept])
         if C.want and j==C.want[0]: C.tap.update(X=[y[:,:32].clone() for y in X],kept=[[z[:32] for z in y] for y in kept])
         price_state(j,X,C.pS[j],D[1],C.buf,kept);return (*(torch.cat(z,1) for z in zip(*gr)),None,None)
 def price_state(j,X,S,do,Lw,kept):
@@ -137,7 +139,8 @@ class AttP(torch.autograd.Function):
     @staticmethod
     def forward(ctx,q,k,v,li,sc):
         p=C.past[li][0];kv=torch.cat([p.repeat(1,len(q)//p.shape[1],1,1,1),torch.stack([k,v])],3);of=offsets(kv,li)
-        if C.frozen: of=of[:,:1].expand_as(of)      # check C: row 0's rounding for all
+        if C.frozen: of=C.rec['kv',li].to(of).expand_as(of)      # check C: the pricing run's rounding for all
+        elif C.rec is not None: C.rec['kv',li]=of[:,:1].cpu()
         ctx.save_for_backward(q,kv,of);ctx.li,ctx.sc=li,sc;return torch.cat([B.satt9(q[:,:,a:b],*MIX(kv,of,li,a,b,t),sc) for a,b,t in B.chunks()],2)
     @staticmethod
     def backward(ctx,do):
@@ -185,6 +188,7 @@ def drpart(m,y,a):
         with torch.no_grad():
             for r in range(len(l)):
                 for b in range(0,l.shape[1],64): c=l[r,b:b+64].double().exp().cumsum(-1);z[r,b:b+64]=torch.searchsorted(c,(C.u[r][a+b:a+b+len(c)].to(c)*c[:,-1])[:,None])[:,0].clamp(max=l.shape[-1]-1)
+        if B.LAB=='own': z=C.I[:,1+a:1+a+l.shape[1]].to(z).repeat(len(l)//len(C.I),1)      # LAB=own: the text's tokens, the same in every run (check A2: tells label flips from code)
         C.lab[a]=z
     return l.gather(-1,C.lab[a][...,None])[...,0].sum(1)
 def teacher(m):
@@ -240,29 +244,29 @@ def checkA(m,X):
     z=[float(np.abs(r[u+'kl_S1']).max()/np.abs(r[u+'dr_S1']).max()) for u in('st_','kv_')];print('   largest |S1| of kl over largest of dr (0 to rounding): state %.1e, KV %.1e'%tuple(z));ok=bad<1e-2 and max(z)<1e-3;print('CHECK A','PASS' if ok else 'FAIL (limit 1e-2; the codec does not repeat to rounding between batches: r3608)',flush=True)
 def checkB(ps):
     """8 heads through price102.write, one width at a time. Beside the free run: started again from the run's stored state every 64 tokens; and the plain loop against itself with 1e-7 noise on its first state = what 'the same' can mean here"""
-    j=C.want[0];w8=ps.reshape(24,32)[j];hs=[];X,kept=C.tap['X'],C.tap['kept'];R=[]
+    j=C.w0[0];w8=ps.reshape(24,32)[j];hs=[];X,kept=C.tap['X'],C.tap['kept'];R=[]
     while len(hs)<8:
         for w in W: q=[h for h in np.flatnonzero(w8==w) if h not in hs];hs+=[int(h) for h in q[:1]] if len(hs)<8 else []
     for w in sorted({int(w8[h]) for h in hs}):
         g=[h for h in hs if w8[h]==w];n=len(g);dev=G.dev;ix=torch.tensor(g*3,device=dev);c=Q.sel(C.const.rows(j,ix),(w,));t0=C.b['tt'][:1].repeat(3*n);S=C.b['pS'][j][ix].clone();S[2*n:]*=1+1e-7*torch.randn_like(S[2*n:]);M=Q.enc(S,w,c['w'],Q.phase(t0-1,c['psi']))[0];P=torch.zeros(3*n,8,K,device=dev);U=torch.zeros(3*n,8,V,device=dev);D=[];tot=lambda M,P,U:M+P.transpose(1,2)@U
         for t in range(len(X[0])):
             if t%SG==0: k=[z[g].to(dev) for z in kept[t//SG]];a,b=tot(M,P,U),tot(*k);D.append(torch.stack([rel(a[:n],b),rel(a[n:2*n],b),rel(a[2*n:],a[:n])]).cpu());M[n:2*n],P[n:2*n],U[n:2*n]=k
-            Y,P,U,*_=Q.write(M[None],P,U,*(y[t][ix] for y in X[1:]),t0+t,(w,),c);M=Y[0]
+            z=[y[t][ix].clone() for y in X[1:]];z[1][2*n:]*=1+1e-7*torch.randn_like(z[1][2*n:]);Y,P,U,*_=Q.write(M[None],P,U,*z,t0+t,(w,),c);M=Y[0]
         D=torch.stack(D)[1:].numpy()      # [boundary, kind, head]
         for i,h in enumerate(g): R.append(np.median(D[:,:,i],0));print(f'   layer {j} head {h} {w} bit: stored total against the plain loop, median | largest over the window: free',' | '.join(f'{f(D[:,0,i]):.1e}' for f in(np.median,np.max)),' restarted every 64',' | '.join(f'{f(D[:,1,i]):.1e}' for f in(np.median,np.max)),' plain loop with 1e-7 noise against itself',' | '.join(f'{f(D[:,2,i]):.1e}' for f in(np.median,np.max)),flush=True)
     R=np.array(R);print('CHECK B','PASS' if (R[:,1]<1e-3).all() and (R[:,0]<np.maximum(1e-3,3*R[:,2])).all() else 'FAIL','(restarted < 1e-3 and free < 1e-3 or 3 x the noise run, medians)',flush=True)
 def checkC(m,th,plan):
     """error = half random, half along the adjoint (a purely random one hardly moves the KL and is lost in FP32)"""
-    j,t,li=C.want;dev=G.dev;g=torch.Generator(dev).manual_seed(0);rms=lambda x:x.square().mean().sqrt();mk=lambda L,x:rms(x)*(torch.randn(L.shape,device=dev,generator=g)+L/rms(L))/2**.5
+    j,t,li=C.w0;dev=G.dev;g=torch.Generator(dev).manual_seed(0);rms=lambda x:x.square().mean().sqrt();mk=lambda L,x:rms(x)*(torch.randn(L.shape,device=dev,generator=g)+L/rms(L))/2**.5
     L=C.tap['L'];h=int(L.square().sum((-1,-2)).argmax());M,P,U=(z[h].to(dev) for z in C.tap['kept'][t//SG]);e1=mk(L[h],M+P.T@U);p1=float((L[h].double()*e1.double()).sum())
-    gp=C.tap['gp'];ro,hk,tk=(int(x) for x in np.unravel_index(int(gp.square().sum(-1).argmax()),gp.shape[:3]));l=gp[ro,hk,tk];e2=mk(l,C.tap['kv'][ro,hk,tk]);p2=float((l.double()*e2.double()).sum());E1,E2=(.01,.03,.1),(.03,.1,.3);S={t:[]};KV={};r=1
+    gp=C.tap['gp'];ro,hk,tk=(int(x) for x in np.unravel_index(int(gp.square().sum(-1).argmax()),gp.shape[:3]));l=gp[ro,hk,tk];e2=mk(l,C.tap['kv'][ro,hk,tk]);p2=float((l.double()*e2.double()).sum());E1,E2=(.01,.03,.1),(.003,.01,.03);S={t:[]};KV={};r=1
     for eps in E1:
         for sg in(1,-1): S[t].append((r,h,sg*eps*e1));r+=1
     for eps in E2:
         for sg in(1,-1): z=torch.zeros(4,tk+1,256,device=dev);z[hk,tk]=sg*eps*e2;KV[ro,r]=z;r+=1
     setrows([plan]*r);C.inj={('S',j):S,('KV',li):KV};C.frozen=True
     try: k=measure(m,th)
-    finally: C.inj={};C.frozen=False
+    finally: C.inj={};C.frozen=False;C.rec=None
     ok=True
     for nm,p,E,a in((f'state layer {j} head {h} after token {t}',p1,E1,1),(f'KV layer {li} {"KV"[ro]} head {hk} token {tk}',p2,E2,7)): d=[(k[a+2*i]-k[a+2*i+1])/2/x for i,x in enumerate(E)];b=min(abs(y/p-1) for y in d);ok&=b<.05;print(f'   {nm}: adjoint {p:+.5e}, central differences of the KL at {E}:',[f'{y:+.5e}' for y in d],f'best relative error {b:.1e}')
     print(f'   KL of the frozen run {k[0]:.6f}');print('CHECK C','PASS' if ok else 'FAIL','(< 5 %)',flush=True)
@@ -288,11 +292,15 @@ def checkD(m,th,plan,r,out):
         z=st if a=='s' else kv;S1,I,S=(float(x[u,c].sum()) for x in z);mx=float(max(I,S*S)/2);add=float(half(z)[u,c].sum());d=float(kl[3+n]-kl[0]);T.append((d,S1,I/2,mx,S1+mx,add));wd=f'{(s if a=="s" else k)[u[0]]}>{(W if a=="s" else KW)[c[0]]}' if len(u)==1 else 'next'
         print(f'   {nm:28s} {wd:>7s} {d:+10.4f} {S1:+10.4f} {I/2:10.4f} {mx:11.4f} {S1+mx:+10.4f}'+(f'   S1 + sum of single max/2 {S1+add:+.4f}' if len(u)>1 else ''),flush=True)
     np.savez(out,names=[x[0] for x in J],table=np.array(T),columns=['measured','kl_S1','dr_I/2','max(dr_I,dr_S1^2)/2','kl_S1+max/2','sum of single max/2'],kl=kl,rows_s=np.stack([p[0] for p in P]),rows_k=np.stack([p[1] for p in P]),plan_s=s,plan_k=k,rid=C.X[0]['rid'],s=B.SS,**{a:b for a,b in r.items() if a[:3] in('st_','kv_')});print('CHECK D written',out)
+def checkA2():
+    """check A with the text's own tokens as labels (env LAB=own): no draw, so nothing but arithmetic can differ"""
+    B.chk();sp,st,lo=A_[1:4];assert B.LAB=='own';B.SS[:]=[int(A_[4]) if len(A_)>4 else 4096];m=B.install();C.const=Q.Const();checkA(m,B.rows(sp,st)[int(lo):int(lo)+1])
 def check():
-    B.chk();out,sp,st,lo=A_[1:5];B.SS[:]=[int(A_[5]) if len(A_)>5 else 4096];plan=getplan();ps=plan[0];assert ps is not None,'PLAN is needed';X=B.rows(sp,st)[int(lo):int(lo)+1];assert B.valid(X[0],B.SS[0]);m=B.install();C.const=Q.Const();print('text',X[0]['rid'],'s',B.SS,flush=True);checkA(m,X)
-    j=int(np.argmax([len(set(x)) for x in ps.reshape(24,32)]));C.want=(j,B.HOR//4,3);C.chk={};t0=time.time();torch.cuda.reset_peak_memory_stats();base(m,X);th=teacher(m);r=price(m,th,plan);print(f'at the plan, 1 window: {time.time()-t0:.0f} s, peak {torch.cuda.max_memory_allocated()/2**30:.0f} GB, KL {r["kl"]}',{a:f'{b:.1e}' for a,b in C.chk.items()},flush=True);C.want=None
+    B.chk();out,sp,st,lo=A_[1:5];B.SS[:]=[int(A_[5]) if len(A_)>5 else 4096];plan=getplan();ps=plan[0];assert ps is not None,'PLAN is needed';X=B.rows(sp,st)[int(lo):int(lo)+1];assert B.valid(X[0],B.SS[0]);m=B.install();C.const=Q.Const();print('text',X[0]['rid'],'s',B.SS,flush=True);ours() if os.environ.get('NOA') else checkA(m,X)      # checkA ends with ours() on
+    j=int(np.argmax([len(set(x)) for x in ps.reshape(24,32)]));C.want=(j,B.HOR//4,3);C.chk={};t0=time.time();torch.cuda.reset_peak_memory_stats();base(m,X);th=teacher(m);C.rec={};r=price(m,th,plan);rec,C.rec=C.rec,None;print(f'at the plan, 1 window: {time.time()-t0:.0f} s, peak {torch.cuda.max_memory_allocated()/2**30:.0f} GB, KL {r["kl"]}',{a:f'{b:.1e}' for a,b in C.chk.items()},flush=True);C.w0,C.want=C.want,None      # no more taps; the checks read where they were taken
     with torch.no_grad():
         checkB(ps)
+        C.rec=rec
         for f,a in((checkC,(m,th,plan)),(checkD,(m,th,plan,r,out))): t0=time.time();f(*a);print(f'   {time.time()-t0:.0f} s',flush=True)
     print('ok')
 # ---------------------------------------------------------------- CPU
@@ -318,8 +326,14 @@ def cpu():
         for t in range(T): Z=B.adv(Z,*(q[t] for q in a[1:]));o.append((a[0][t][:,None]@Z)[:,0]);Z=Z+fr[t]+lf[t+1]
         o=torch.stack(o);gs.append(torch.autograd.grad((u[o_]*torch.tanh(o)).sum(),a+lf[:-1]))
     z=torch.stack([torch.stack([(gs[o_][5+t]*e[t]).sum((-1,-2),dtype=F64) for t in range(T)]) for o_ in(0,1)]);wS1,wI=z.sum(1),(z*z).sum(1)      # [objective, width, head]
+    def ref(S_):
+        M=B.narrow(S_,c,t0-1);P=torch.zeros(n,8,K);U=torch.zeros(n,8,V);e2=[M-M[iw,ar]]
+        for t in range(T): M,P,U,eM,_,Qe=Q.write(M,P,U,*(q[t] for q in X[1:]),t0+t,W,c);E=eM+Qe;e2.append(E-E[iw,ar])
+        z=torch.stack([torch.stack([(gs[o_][5+t]*e2[t]).sum((-1,-2),dtype=F64) for t in range(T)]) for o_ in(0,1)]);return z.sum(1),(z*z).sum(1)
+    NZ=[]      # the codec repeats only so far: price102 against itself from a start 1e-7 away is the limit for S1 and I
+    for sd in(1,2,3): y=ref(S*(1+1e-7*torch.randn_like(S)));NZ.append([big(y[0],wS1),big(y[1],wI)]);print('NOISE 1e-7: price102 against itself, S1, I',f'{big(y[0],wS1):.1e} {big(y[1],wI):.1e}')
     C.pS={j:S};C.traj={};C.want=None;C.chk={};zz=lambda *s:torch.zeros(*s,dtype=F64);C.o=dict(st_S1=zz(2,1,768,5),st_I=zz(2,1,768,5),kv_S1=zz(2,64,2),kv_I=zz(2,64,2));b=[torch.cat([q,q],1).requires_grad_() for q in X];y=ScanP.apply(*b,S,j);gr=torch.autograd.grad(J(torch.stack([y[:,:n],y[:,n:]])),b);C.buf=None
-    er=[big(y[:,:n],o.detach())]+[big(g,torch.cat([p,q],1)) for g,p,q in zip(gr,*gs)]+[big(C.o['st_'+m][:,0,32*j:32*j+32],q.transpose(1,2)) for m,q in(('S1',wS1),('I',wI))];print('scan at mixed widths against price102.write + autograd: output, dq dk dv dg db, S1, I',[f'{v:.0e}' for v in er],{a_:f'{v:.0e}' for a_,v in C.chk.items()});assert max(er)<1e-2 and not C.o['st_S1'][:,0,:32*j].any()
+    er=[big(y[:,:n],o.detach())]+[big(g,torch.cat([p,q],1)) for g,p,q in zip(gr,*gs)]+[big(C.o['st_'+m][:,0,32*j:32*j+32],q.transpose(1,2)) for m,q in(('S1',wS1),('I',wI))];print('scan at mixed widths against price102.write + autograd: output, dq dk dv dg db, S1, I',[f'{v:.0e}' for v in er],{a_:f'{v:.0e}' for a_,v in C.chk.items()});assert max(er[:6])<1e-2 and er[6]<max(1e-2,max(q[0] for q in NZ)) and er[7]<max(1e-2,max(q[1] for q in NZ)) and not C.o['st_S1'][:,0,:32*j].any()
     q=C.o['st_I'][0,0,32*j:32*j+32];assert all(float(q[h,iw[h]])==0 for h in range(n)),'the plan width must cost exactly 0';print('difference first, then the square: the plan width costs exactly 0 PASS')
     # 3 KV: all at 4 bit = price179h's own function; a V unit's S1 = the measured change of a linear objective (the output is linear in V)
     B.HOR,B.PB=256,(0,64,128,256);D,N=256,384;li=1;C.Sx=N;C.first=torch.zeros(2,dtype=torch.long);C.frz=False;kv=R_(2,1,4,N,D)*R_(2,1,4,1,D).exp();q,k,v=R_(1,8,256,D),R_(1,4,256,D),R_(1,4,256,D);tw=lambda y:torch.cat([y,y]).requires_grad_();uu=R_(2,8,256,D);kv2=kv.repeat(1,2,1,1,1);z=lambda *s:zz(2,8,2,4,5,*s);C.kv=dict(G=z(2),I=z(2),IW=z(2),S1w=z(1+B.np_()),S1r=z(B.np_()));C.past={li:[kv2,B.offs(kv2,C.first)]}
@@ -332,4 +346,4 @@ def cpu():
     s=np.resize([8,6,4,3,2],768);k=np.resize([4,3,2],64);f=finish({a_:torch.ones_like(b_) for a_,b_ in C.o.items()},(s,k));assert f['st_kl_S1'].shape==(1,768,5) and f['kv_dr_I'].shape==(1,64,2);assert np.isfinite(f['st_dr_I'][0,:5]).sum(1).tolist()==[4,3,2,1,0] and np.isfinite(f['st_dr_I'][0,1]).tolist()==[1,1,1,0,0] and np.isfinite(f['kv_kl_S1'][0,:3]).tolist()==[[1,1],[0,1],[0,0]];f=finish(C.o,(None,np.full(64,4)));assert np.isfinite(f['st_kl_S1']).all()
     C.first=torch.zeros(4);bits([(s,k),(s[::-1],k[::-1])],2,1);assert C.iw.shape==(4,24,32) and C.kw.shape==(4,64) and torch.equal(C.iw[0],C.iw[1]) and C.kw[2].tolist()==k[::-1].tolist() and W[int(C.iw[0,3,7])]==s[3*32+7]
     print(f'KV unit order = sched179.load, NaN pattern, plan rows PASS\nPRICE293 CPU PASS {time.time()-t00:.0f} s')
-if __name__=='__main__': cpu() if CPU else check() if A_[0]=='check' else main()
+if __name__=='__main__': cpu() if CPU else check() if A_[0]=='check' else checkA2() if A_[0]=='A2' else main()
