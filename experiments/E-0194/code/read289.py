@@ -4,13 +4,15 @@ import os,sys,json,numpy as np
 if sys.argv[1]!='read':
     H=os.path.dirname(os.path.abspath(__file__));t=open(H+'/read179a.py').read()
     for a,b in(("p=[sys.executable,HERE+'/verify179.py'","p=[sys.executable,HERE+'/verify285.py',n,E+n+'.jsonl'] if spec(n)['driver']=='joint285' else [sys.executable,HERE+'/verify179.py'"),): assert t.count(a)==1;t=t.replace(a,b)
-    t=t[:t.index("if __name__==")];exec(compile(t,H+'/read179a.py','exec'));dict(end=end,grade=grade)[sys.argv[1]]('50','a',sys.argv[2]);sys.exit()
-B='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/';rd=lambda a:json.load(open(B+f'results/side_q179a50{a}.json'))['rows'];Y={a:rd(a) for a in('X','WL','WP') if os.path.exists(B+f'results/side_q179a50{a}.json')};X=Y['X'];K=sorted(X);it=sorted({k.split('#')[0] for k in K});assert len(it)==200;W=np.random.default_rng(0).multinomial(200,[1/200]*200,10000)
+    t=t[:t.index("if __name__==")];exec(compile(t,H+'/read179a.py','exec'));
+    if sys.argv[1:3]==['grade','WL']: inside=lambda V:set()      # one of 400 texts of the withdrawn arm L stopped inside the thinking; the end rule is not run for it: graded as it stands (at most 1 text)
+    dict(end=end,grade=grade)[sys.argv[1]]('50',sys.argv[3] if len(sys.argv)>3 else 'a',sys.argv[2]);sys.exit()
+CC=sys.argv[2] if len(sys.argv)>2 else 'a';B='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/';rd=lambda a:json.load(open(B+f'results/side_q179{CC}50{a}.json'))['rows'];Y={a:rd(a) for a in('X','WL','WP','WM') if os.path.exists(B+f'results/side_q179{CC}50{a}.json')};X=Y['X'];K=sorted(X);it=sorted({k.split('#')[0] for k in K});assert len(it)==200;W=np.random.default_rng(0).multinomial(200,[1/200]*200,10000)
 def ci(d): return f'{100*d.mean():+.1f} [{100*np.percentile(W@d/200,2.5):.1f}, {100*np.percentile(W@d/200,97.5):.1f}]'
 def gen(a):
     o={}
     for s in '01':
-        for l in open(B+f'q179a50{a}{s}.jsonl'): r=json.loads(l);o[r['group'],r['seed']]=(r['gen'],r['stopped'])
+        for l in open(B+f'q179{CC}50{a}{s}.jsonl'): r=json.loads(l);o[r['group'],r['seed']]=(r['gen'],r['stopped'])
     return o
 gx=gen('X')
 for a in Y:
@@ -24,3 +26,5 @@ for a in Y:
     print(f"   X's text is the start of {a}'s in {same} of 400"+(f', first difference at token {np.median(df):.0f} (median)' if df else ''))
 if 'WL' in Y and 'WP' in Y:
     a,b=Y['WP'],Y['WL'];d=np.array([sum(a[i+s]['right']-b[i+s]['right'] for s in('#1','#2'))/2 for i in it]);print('P minus L',ci(d),'(interval across 0: L goes on)')
+if 'WM' in Y and 'WP' in Y:
+    a,b=Y['WP'],Y['WM'];d=np.array([sum(a[i+s]['right']-b[i+s]['right'] for s in('#1','#2'))/2 for i in it]);print('P minus M',ci(d),'(interval across 0: M goes on)')

@@ -16161,3 +16161,35 @@
 {"run_id": "E-0194-r3749", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798573414, "from": "log", "start": 1798570826, "gpu_h": 0.7189}
 {"run_id": "E-0194-r3750", "event": "where", "where": "local"}
 {"run_id": "E-0194-r3750", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798573568, "from": "log", "start": 1798570952, "gpu_h": 0.7267}
+{"run_id": "E-0194-r3754", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3754", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798573800, "from": "log", "start": 1798571042, "gpu_h": 0.7661}
+{"run_id": "E-0194-r3751", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3751", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798573911, "from": "log", "start": 1798570962, "gpu_h": 0.8192}
+{"run_id": "E-0194-r3752", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3752", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798573955, "from": "log", "start": 1798570973, "gpu_h": 0.8283}
+{"run_id": "E-0194-r3756", "exp": "E-0194", "event": "launch", "launched": "2026-12-30T04:52:57", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14"], "log": "experiments/E-0194/runs/r3756/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh '{gpu}' k285.sh q179t50WMH", "code_rev": "", "git": "b8b43275a", "status": "running", "note": "step 290 arm M: counters .50, X to its end then one queue over widths and rows", "eta": "2026-12-30T05:34"}
+{"run_id": "E-0194-r3756", "event": "started", "pid": 3400214}
+{"run_id": "E-0194-r3756", "event": "snapshot", "on": ["gs14:0"], "code_rev": "9da76bac2a39ada6", "code_at": "8fbccbfe1c9b80c1ef56be6494d2838c45dd2831"}
+{"run_id": "E-0194-r3757", "exp": "E-0194", "event": "launch", "launched": "2026-12-30T04:54:08", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "on": ["gs14"], "log": "experiments/E-0194/runs/r3757/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh '{gpu}' k285.sh q179a50WM0", "code_rev": "", "git": "b8b43275a", "status": "running", "note": "step 289 arm M seed 0: X to its end, then one queue over widths and rows; N4 .50, 200 rows; frozen in mk289.py", "eta": "2026-12-30T05:42"}
+{"run_id": "E-0194-r3757", "event": "started", "pid": 3404009}
+{"run_id": "E-0194-r3758", "exp": "E-0194", "event": "launch", "launched": "2026-12-30T04:54:09", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "on": ["gs14"], "log": "experiments/E-0194/runs/r3758/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh '{gpu}' k285.sh q179a50WM1", "code_rev": "", "git": "b8b43275a", "status": "running", "note": "step 289 arm M seed 1: X to its end, then one queue over widths and rows; N4 .50, 200 rows; frozen in mk289.py", "eta": "2026-12-30T05:42"}
+{"run_id": "E-0194-r3758", "event": "started", "pid": 3404041}
+{"run_id": "E-0194-r3757", "event": "snapshot", "on": ["gs14:1"], "code_rev": "3fb715553321c41a", "code_at": "e41245dc2793d71e07671c594ff46f1f3f334a13"}
+{"run_id": "E-0194-r3758", "event": "snapshot", "on": ["gs14:2"], "code_rev": "3fb715553321c41a", "code_at": "e41245dc2793d71e07671c594ff46f1f3f334a13"}
+{"run_id": "E-0194-r3755", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3755", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798574111, "from": "log", "start": 1798571807, "gpu_h": 0.64}
+{"run_id": "E-0194-r3756", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3756", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798576272, "from": "log", "start": 1798573987, "gpu_h": 0.6347}
+{"run_id": "E-0194-r3759", "exp": "E-0194", "event": "launch", "launched": "2026-12-30T05:32:58", "host": "gsai-login-2", "gpus": 1, "hours": 0.7, "on": ["gs14"], "log": "experiments/E-0194/runs/r3759/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh '{gpu}' k285.sh q179t50WXH", "code_rev": "", "git": "b8b43275a", "status": "running", "note": "step 292 diagnosis: X on the counters going on past its cap with its own last places; do the rows or X's own last cuts break the text; frozen in mk292.py", "eta": "2026-12-30T06:14"}
+{"run_id": "E-0194-r3759", "event": "started", "pid": 3477854}
+{"run_id": "E-0194-r3759", "event": "snapshot", "on": ["gs14:0"], "code_rev": "3e05defad6da1025", "code_at": "ed74c7d124034d0f7f850fff96408ec1ee5d05d2"}
+{"run_id": "E-0194-r3757", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3757", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798576602, "from": "log", "start": 1798574059, "gpu_h": 0.7064}
+{"run_id": "E-0194-r3758", "event": "where", "where": "local"}
+{"run_id": "E-0194-r3758", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798576673, "from": "log", "start": 1798574069, "gpu_h": 0.7233}
+{"run_id": "E-0194-r3760", "exp": "E-0194", "event": "launch", "launched": "2026-12-30T05:40:30", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r3760/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh '{gpu}' k285.sh q179b50WM0", "code_rev": "", "git": "b8b43275a", "status": "running", "note": "step 289 arm M seed 0 at N8 .50: the one replication, bar 12 more right of 400, frozen in the notebook 12-30 05:4x", "eta": "2026-12-30T07:10"}
+{"run_id": "E-0194-r3760", "event": "started", "pid": 3496473}
+{"run_id": "E-0194-r3761", "exp": "E-0194", "event": "launch", "launched": "2026-12-30T05:40:31", "host": "gsai-login-2", "gpus": 1, "hours": 1.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r3761/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14b.sh '{gpu}' k285.sh q179b50WM1", "code_rev": "", "git": "b8b43275a", "status": "running", "note": "step 289 arm M seed 1 at N8 .50: the one replication, bar 12 more right of 400, frozen in the notebook 12-30 05:4x", "eta": "2026-12-30T07:10"}
+{"run_id": "E-0194-r3761", "event": "started", "pid": 3496497}
+{"run_id": "E-0194-r3760", "event": "snapshot", "on": ["gs14:1"], "code_rev": "fc365820981c9b05", "code_at": "aa785c5921cf611b4f8f61373eb9872524e481f9"}
+{"run_id": "E-0194-r3761", "event": "snapshot", "on": ["gs14:2"], "code_rev": "fc365820981c9b05", "code_at": "aa785c5921cf611b4f8f61373eb9872524e481f9"}

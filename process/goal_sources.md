@@ -449,3 +449,6 @@
 - 2026-12-29 23:41 user: "토큰위치별 상한이 뭔데 토큰 단위는 지금 규려할게 아니라니까" -> reading: NO work on token positions / KV blocks now, no ceiling test either, and it is not to be asked again; units stay one state head, one KV head's K or V. The next score or search is looked for there. [for: D1; direction, first]
 - 2026-12-29 17:47 user: "GPU utilization 이 왤케 낮지" [for: D1; question, answered: price code walked rows in Python]
 - 2026-12-29 17:49 user: "커널이나 뭐 코드로 개선못하나?" [for: D1; direction, done: price271f.py 4.7 x]
+- 2026-12-30 05:40 user: "진행상황이 뭐지 state head 는 왜 없애는거임" -> reading: a question; answered: no head is removed, key rows inside a head are (arm M), tested only because X runs out of widths at .50; whether the menu may be widened stays theirs [for: D1; question]
+- 2026-12-30 05:43 user: "그냥 pruning으로 느껴지는데 이게 지금 우리 점수 탐색 해결책 등 중요한 부분의 기여인가?" -> reading: doubt that key-row pruning is a contribution; answered no: at most one more entry of the menu; the main line stays the score and the search [for: D1; question]
+- 2026-12-30 05:45 user: "그니까 왜 아직도 gga pw 기반 점수에서 더 나은 걸 못찾는 거지, jsd 등 다양한 걸 고려하라했는데 말야" -> reading: asks why; and stands as the direction: a score better than the gradient family, JSD and others open [for: D1; question, direction]

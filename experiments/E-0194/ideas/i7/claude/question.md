@@ -1,0 +1,6 @@
+# Asked (2026-12-30 05:45)
+
+The user asks: why have you still not found anything better than a gradient score of the GGA+PW kind, although JSD and others were to be considered? From the facts: (1) name the ONE reason why every non-gradient score so far lost to it, and which fact would refute your reason; (2) propose one score and one search for lowering state heads and KV heads together while tokens grow, that removes the loss X still has, written as formulas (what is measured, from which allocation, at which horizon, how noise is handled, how the queue uses it), with its cost in GPU hours; it may use JSD, KL, a gradient taken at the lowered allocation, a second-order or error-propagation model, or something from another field; (3) the cheapest test, under 3 GPU hours, that would show it lowers held-out damage against X, and the result that kills it; (4) the nearest published work and what is left beyond it. No pruning, no token positions, no labels.
+
+Investigation E-0194: Why is the best state bit plan (HX1017) best: which heads may forget and which must remember, does forgetting help solving or only finishing, and can that be told from a head without any accuracy?
+Goal sentence: find novel, theory-grounded methods that allocate the runtime memory
