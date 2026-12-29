@@ -1,0 +1,75 @@
+QUEUED gs14 1798565948
+START 1798565959
+NVIDIA L40S
+[path] 60 rows, 50 writes, 2089 moves; heads by store at the end [444, 773, 149, 169, 188, 197]; writes and guard hits a store [(32500, 8973), (24390, 4037), (7355, 2094), (8060, 1596), (9420, 1369), (9475, 241)]; writes under the loss 46400: 0 of 18261106400 bytes differ {} (7 s)
+[k128] PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[rows] output of the write, relative error against plain torch: median 0, 99 % 2.2e-05, largest 0.0036 (30720 heads)
+[rows] matrix after a write: median 0, 99 % 0.00076, largest 1 (30720 heads)
+[rows] share of its kept values on another level: median 0, 99 % 0.0011, largest 0.21 (30720 heads)
+[rows] queue after a write: median 2.8e-08, 99 % 0.0063, largest 0.017 (30720 heads)
+[rows] matrix after a cut with a new width, convert - reference: median 0, 99 % 0, largest 0 (1442 heads)
+[rows] control, output of heads with r < 128 against a reference that keeps every row: median 0.135 (against the right one 0)
+[rows] 24 rows, 40 writes, heads cut {'rows': 720, 'width': 587, 'both': 855}, places seen 30 of 30; largest value in dropped rows 0.0; failures [] (65 s)
+[rows] PASS
+test285 unit PASS
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (17514, 7168) = 0.074 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[refill] 8 rows in 8 slots: 1099 steps, occupancy 1.000, 8800 tokens, 93 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 8792 V tokens left it one by one; 576 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 8
+[pkv179k] pools 75.4 MiB for 8 rows (9.43 a row), least free pages (code, side) [0, 0] of [17514, 7168]; held now 75.4 MiB; beside it table 0.19, exact first tokens 0.03 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 8 rows x 2048 tokens: allocated before the slice 10.02, peak from there on 11.47 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.47 GiB (weights in it) | ledger: largest row 34332768 B, the 8 largest rows together 0.20 GiB | allocated: KV pages 0.07 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[s207] 7217 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 7217]; queue entries written out at steps 0; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[j107] check attention against dense torch, rows with 2-bit blocks: 2496 times, largest relative error 1.30e-03
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 37 times, largest relative error 0.00e+00, bit for bit 37
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 42 times, largest relative error 0.00e+00, bit for bit 42
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 46 times, largest relative error 0.00e+00, bit for bit 46
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check pkv179k new K block: pages = its codes: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 88 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 bytes held, counted token by token, <= the ledger: 8792 times, largest relative error 0.00e+00, bit for bit 8792
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 88 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 bytes held, counted token by token, <= the ledger: 8792 times, largest relative error 0.00e+00, bit for bit 8792
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 72 times; FAIL (output written), 2: [('the prompt does not fit', 7), ('over M', 'y1960104_s285prompt#1', np.int64(24363104), np.int64(22626400))]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go207.py", line 5, in <module>
+    exec(compile(_q,os.path.join(_h,'go183.py'),'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go183.py", line 16, in <module>
+    sys.argv = sys.argv[1:]; __file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[0]); exec(compile(open(__file__).read(), __file__, 'exec'), globals())
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint207.py)", line 434, in main
+  File "refill162c(joint207.py)", line 374, in finish
+AssertionError
+[d170] DM 1 joins {"rows": 8, "layers_checked": 192} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[full179k] 72 copies, 72 compared with deepcopy: same
+[k183] launched by python: {'fused': 48, 'fused_row': 0, 'old': 0, 'f32': 48, 'launches': 872, 'direct': 240, 'loss_in_kernel': 1}
+s285v FAIL
+s285 SMOKE FAIL
+tar: E-0191/logs/s285.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s285 rc 1
+EXIT 1 1798566157

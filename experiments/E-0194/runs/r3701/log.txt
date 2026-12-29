@@ -8,3 +8,45 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 6144 tokens, pages (518144, 259072) = 2.224 GiB (the most the 100 hungriest rows can hold together) in place of 18.8 GiB BF16
+[refill] 200 rows in 100 slots: 9203 steps, occupancy 0.983, 904467 tokens, 1721 tokens/s; prompts of refills 48 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 902779 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 196 of 200
+[pkv179k] pools 2277.0 MiB for 100 rows (22.77 a row), least free pages (code, side) [11648, 5824] of [518144, 259072]; held now 2192.1 MiB; beside it table 7.06, exact first tokens 0.03 MiB; BF16 arenas would be 19200 MiB
+[p163] packed store, 200 rows x 6144 tokens: allocated before the slice 11.87, peak from there on 14.45 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 14.45 GiB (weights in it) | ledger: largest row 34127968 B, the 100 largest rows together 3.15 GiB | allocated: KV pages 2.22 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.007, engine arena left 0.079
+[j107] check pkv179k new K block: pages = its codes: 70 times, largest relative error 0.00e+00, bit for bit 70
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 397 times; ALL CHECKS PASS
+[state276] fixed state: allocated 548.4 MiB for 100 texts = 5750784 B a text (its ledger less 96 B of counters); KV pool 2277.0 MiB, least free pages [11648, 5824]; no workspace, no cut; exact FP32 slab of 4800.0 MiB not allocated
+[state276] 276d: no index tensors kept (24 layouts, 0.02 MiB of start places), one step matrix SS of 200.0 MiB, no SO, copies of the KV check on the host
+[mem276] AT THE SLICE START
+[mem276]   12151.7 MiB allocated by torch, 12151.7 in 1402 live blocks, 0.0 not named (rounding of blocks; or the peak lies elsewhere)
+[mem276]    6800.0 MiB   200 x  largest     45.0 [9216, 2560] bfloat16              engine93hq.py:136 deq_w4 < engine93hq.py:171 dense
+[mem276]    3057.6 MiB  1028 x  largest   1212.5 [248320, 2560] bfloat16            model
+[mem276]    2277.0 MiB     2 x  largest   2024.0 [518144, 1024] int32               KV pool
+[mem276]      17.1 MiB   172 x  owners under 8 MiB together
+[mem276] AT THE PEAK (counter 14793.7 MiB, set taken at 14790.6, 5 looks)
+[mem276]   14790.6 MiB allocated by torch, 14790.5 in 1974 live blocks, 0.1 not named (rounding of blocks; or the peak lies elsewhere)
+[mem276]    6800.0 MiB   200 x  largest     45.0 [9216, 2560] bfloat16              engine93hq.py:136 deq_w4 < engine93hq.py:171 dense
+[mem276]    3057.6 MiB  1028 x  largest   1212.5 [248320, 2560] bfloat16            model
+[mem276]    2277.0 MiB     2 x  largest   2024.0 [518144, 1024] int32               KV pool
+[mem276]     800.0 MiB    16 x  largest     50.0 [100, 4, 256, 256] bfloat16        packed98.py:49 __init__ < pkv179k.py:115 init
+[mem276]     548.4 MiB   168 x  largest     12.5 [100, 131072] uint8                state store
+[mem276]     200.0 MiB     1 x  largest    200.0 [100, 32, 128, 128] float32        step matrix SS
+[mem276]     192.4 MiB   144 x  largest      2.0 [1, 32, 128, 128] float32          state of the last prompt
+[mem276]     189.5 MiB     2 x  largest     94.7 gone when printed                  engine98t.py:214 __call__ < refill162c.py:200 serve
+[mem276]     150.0 MiB    24 x  largest      6.2 [100, 8192, 4] bfloat16            conv state
+[mem276]      94.8 MiB    17 x  largest     94.7 [100, 248320] float32              refill162c.py:200 serve < refill162c.py:230 main185
+[mem276]      94.7 MiB     2 x  largest     94.7 [100, 248320] float32              refill162c.py:199 serve < refill162c.py:230 main185
+[mem276]      94.7 MiB     1 x  largest     94.7 [100, 248320] float32              engine98i.py:325 _graph_step < engine98t.py:239 _step_t
+[mem276]      94.7 MiB     1 x  largest     94.7 [100, 248320] float32              engine98i.py:293 _forward < engine98f.py:297 _fwd
+[mem276]      81.2 MiB    16 x  largest      5.1 [100, 53248] uint8                 packed98.py:48 __init__ < pkv179k.py:115 init
+[mem276]      64.0 MiB     2 x  largest     32.0 gone when printed                  engine98i.py:47 _w4_forward < engine98i.py:292 _forward
+[mem276]      32.0 MiB     1 x  largest     32.0 gone when printed                  engine98i.py:47 _w4_forward < hyb93hp.py:93 prefill
+[mem276]      19.3 MiB   349 x  owners under 8 MiB together
+[mk179] q179a50G0_276d.jsonl: bytes and widths = the formula at all 904267 row-tokens, never over the cap; 196 of 200 rows ended by full memory, each at the last token that fits: PASS
+q179a50G0_276d complete
+part q179a50G0_276d rc 0
+EXIT 0 1798563228

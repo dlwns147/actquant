@@ -1,0 +1,17 @@
+step 284 texts 8
+             R        W     K63x     J63x     K49x     J49x     K42x     J42x
+    0      0.0     50.8     11.2     10.8     22.1     14.8     35.1     20.5
+    1      0.0     29.4     12.4      8.7     24.9     16.0     36.3     22.6
+    2      0.0     24.7     10.6      7.3     22.5     14.1     32.8     20.6
+    3      0.0     71.6     12.4      8.0     25.2     23.9     36.7     29.9
+    4      0.0     25.5     11.7      7.9     25.1     13.2     36.9     19.8
+    5      0.0     30.9     12.4      8.7     26.1     15.8     41.9     23.7
+    6      0.0     40.7     16.7     11.2     33.1     18.6     47.8     26.3
+    7      0.0     28.0     12.3      8.0     24.8     12.8     36.1     19.9
+W      6.28 MB  mean    37.7 median    30.2 | over W   1.00 [1.00, 1.00] | over b2 - | by quarter 25 42 40 45
+K63x   6.28 MB  mean    12.5 median    12.4 | over W   0.33 [0.25, 0.43] | over b2 - | by quarter 11 12 12 14
+J63x   6.28 MB  mean     8.8 median     8.3 | over W   0.23 [0.18, 0.29] | over b2 - | by quarter 7 8 9 10
+K49x   4.90 MB  mean    25.5 median    25.0 | over W   0.68 [0.51, 0.89] | over b2 - | by quarter 23 24 27 28
+J49x   4.90 MB  mean    16.2 median    15.3 | over W   0.43 [0.36, 0.52] | over b2 - | by quarter 13 15 16 20
+K42x   4.21 MB  mean    38.0 median    36.5 | over W   1.01 [0.76, 1.32] | over b2 - | by quarter 33 37 40 42
+J42x   4.20 MB  mean    22.9 median    21.6 | over W   0.61 [0.49, 0.76] | over b2 - | by quarter 20 21 23 27

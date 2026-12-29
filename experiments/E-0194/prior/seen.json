@@ -1,1 +1,1 @@
-{"at": 1681072, "last": "r, N4 .50, arm H, seed 0\n- 2026-12-30 01:43 run E-0194-r3704 started (1 GPU x 0.6 h, code taken when it starts): step 276d: measured peak at equal ledger with the memory repair, N4 .50, arm I, seed 0\n"}
+{"at": 1691531, "last": "0 02:42 r3718: unit test PASS (the -0 hypothesis held); stopped at a wrong cap in the smoke spec's row 'prompt' (8-bit state before the cut not counted): cap raised in mks285.py, smoke again (r3719).\n"}

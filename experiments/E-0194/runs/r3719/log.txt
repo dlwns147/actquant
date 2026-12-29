@@ -1,0 +1,24 @@
+QUEUED gs14 1798566177
+START 1798566188
+NVIDIA L40S
+[path] 60 rows, 50 writes, 2089 moves; heads by store at the end [444, 773, 149, 169, 188, 197]; writes and guard hits a store [(32500, 8973), (24390, 4037), (7355, 2094), (8060, 1596), (9420, 1369), (9475, 241)]; writes under the loss 46400: 0 of 18261106400 bytes differ {} (9 s)
+[k128] PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[rows] output of the write, relative error against plain torch: median 0, 99 % 2.2e-05, largest 0.0036 (30720 heads)
+[rows] matrix after a write: median 0, 99 % 0.00076, largest 1 (30720 heads)
+[rows] share of its kept values on another level: median 0, 99 % 0.0011, largest 0.21 (30720 heads)
+[rows] queue after a write: median 2.8e-08, 99 % 0.0063, largest 0.017 (30720 heads)
+[rows] matrix after a cut with a new width, convert - reference: median 0, 99 % 0, largest 0 (1442 heads)
+[rows] control, output of heads with r < 128 against a reference that keeps every row: median 0.135 (against the right one 0)
+[rows] 24 rows, 40 writes, heads cut {'rows': 720, 'width': 587, 'both': 855}, places seen 30 of 30; largest value in dropped rows 0.0; failures [] (65 s)
+[rows] PASS
+test285 unit PASS
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
