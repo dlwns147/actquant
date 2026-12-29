@@ -1,1 +1,1 @@
-none
+move: In a hybrid language model, store recurrent state and the attention cache in one paged memory pool. When generation lowers a state head’s precision, keep its narrower representation at the start of its allocation and release the freed space for attention-cache pages.

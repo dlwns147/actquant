@@ -1,0 +1,13 @@
+X ends at token 4551 state heads at 2 3 4 6 8 bit [433, 301, 27, 6, 1] | rate by max(I, S2): state 19.21 KV 10.60 m nats a token; by S2: state 15.80 KV 10.20
+removal: sum 151.8 m nats; top 5 heads 17.0, top 50 61.3, cheapest 384 together 10.212, cheapest 600 45.578
+dearest to remove (layer, head): [(1, 5, np.float64(6.67)), (2, 11, np.float64(3.01)), (23, 0, np.float64(2.61)), (4, 30, np.float64(2.47)), (11, 4, np.float64(2.23)), (1, 4, np.float64(2.13)), (2, 26, np.float64(1.99)), (14, 2, np.float64(1.76))]
+kq 64 sum 8.71, top 20 heads 3.48, cheapest 700 2.883 m nats
+kq 32 sum 26.83, top 20 heads 10.40, cheapest 700 9.096 m nats
+st 64 sum 10.20, top 20 heads 3.53, cheapest 700 3.893 m nats
+st 32 sum 26.04, top 20 heads 9.67, cheapest 700 9.420 m nats
+co 64 sum 17.32, top 20 heads 4.98, cheapest 700 7.634 m nats
+co 32 sum 46.01, top 20 heads 13.26, cheapest 700 20.390 m nats
+kq + removal           +10 %: 3.05 MB = 661 tokens [least split 624], removed heads 140 | +25 %: 3.80 MB = 825 tokens [least split 808], removed heads 208 | +50 %: 4.33 MB = 940 tokens [least split 916], removed heads 278 | +100 %: 4.87 MB = 1056 tokens [least split 1039], removed heads 382 ALIVE
+st + removal           +10 %: 2.87 MB = 623 tokens [least split 581], removed heads 141 | +25 %: 3.68 MB = 799 tokens [least split 779], removed heads 204 | +50 %: 4.28 MB = 928 tokens [least split 898], removed heads 272 | +100 %: 4.87 MB = 1056 tokens [least split 1039], removed heads 378 ALIVE
+coordinates + removal  +10 %: 2.42 MB = 525 tokens [least split 502], removed heads 154 | +25 %: 3.16 MB = 685 tokens [least split 652], removed heads 209 | +50 %: 3.78 MB = 820 tokens [least split 796], removed heads 268 | +100 %: 4.48 MB = 972 tokens [least split 951], removed heads 362 ALIVE
+removal only           +10 %: 1.79 MB = 388 tokens [least split 371], removed heads 220 | +25 %: 2.36 MB = 512 tokens [least split 478], removed heads 292 | +50 %: 2.94 MB = 638 tokens [least split 614], removed heads 364 | +100 %: 3.67 MB = 797 tokens [least split 772], removed heads 454 ALIVE

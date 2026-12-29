@@ -1,0 +1,15 @@
+X with all at 2 bit: 471.011 m nats a token = state 460.413 + KV 10.598
+kq r 96: price sum over heads 2.430 m nats a token; median read energy lost 0.001; heads whose price < half of their 2-bit price 581
+kq r 64: price sum over heads 8.709 m nats a token; median read energy lost 0.004; heads whose price < half of their 2-bit price 528
+kq r 32: price sum over heads 26.834 m nats a token; median read energy lost 0.015; heads whose price < half of their 2-bit price 453
+st r 96: price sum over heads 3.217 m nats a token; median read energy lost 0.002; heads whose price < half of their 2-bit price 548
+st r 64: price sum over heads 10.200 m nats a token; median read energy lost 0.005; heads whose price < half of their 2-bit price 504
+st r 32: price sum over heads 26.040 m nats a token; median read energy lost 0.010; heads whose price < half of their 2-bit price 444
+co r 96: price sum over heads 5.111 m nats a token; median read energy lost 0.007; heads whose price < half of their 2-bit price 525
+co r 64: price sum over heads 17.317 m nats a token; median read energy lost 0.026; heads whose price < half of their 2-bit price 452
+co r 32: price sum over heads 46.008 m nats a token; median read energy lost 0.079; heads whose price < half of their 2-bit price 392
+removal: sum 151.83; heads cheaper removed than at 2 bit 319
+kq + removal           +10 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +25 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +50 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +100 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) ALIVE
+st + removal           +10 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +25 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +50 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +100 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) ALIVE
+coordinates + removal  +10 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +25 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +50 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +100 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) ALIVE
+removal only           +10 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +25 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +50 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) | +100 % damage: 5.75 MB = 1248 tokens (last crossing; as planned 1248) ALIVE

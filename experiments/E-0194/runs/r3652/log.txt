@@ -1,0 +1,9 @@
+QUEUED gs14 1798558601
+START 1798558632
+0 2 rows 1 128 s peak 23 GB N [[-938.8]] state S1 by write against by read nan | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[2.3492, 0.4084, 3.1895, 
+1 2 rows 1 125 s peak 23 GB N [[-1324.9]] state S1 by write against by read nan | mean S by width [0.0, 0.0, 0.0, 0.0, 0.0] | KV ((3, 2), (4, 3), (4, 2), (3, 3), (4, 4)) K, V [[3.8045, 0.9353, 8.1359,
+ok
+ok277
+p277_B_20-22 ok, 274 s
+part B_20-22 rc 0
+EXIT 0 1798558909
