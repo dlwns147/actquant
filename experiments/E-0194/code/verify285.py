@@ -5,10 +5,10 @@ import json,sys,mk179 as K9
 WIN=K9.WIN
 def codes(b,r): return r*128*b//8
 def rest(b,r): return r*(2*(4 if b==2 else 1)+8)+128*2+8*128+8*2*4
-def cost(b,r,by): c,q=codes(b,r),rest(b,r);return c+q if by=='ledger' else sum((x+255)//256*260 for x in(c,q))
+def cost(b,r,by): c,q=codes(b,r),rest(b,r);return c+q if by=='ledger' or (by=='mix' and r==128) else sum((x+255)//256*260 for x in(c,q))
 def walk(tab,p,end,M,by,all_=True):
     """{n: (bytes, state bytes, KV widths)}"""
-    assert by in('page','ledger');T=dict((n,e) for n,e in tab);s=[(8,128)]*768;u=[4]*64;o={}
+    assert by in('page','ledger','mix');T=dict((n,e) for n,e in tab);s=[(8,128)]*768;u=[4]*64;o={}
     for n in range(p,end+1):
         e=T.pop(n,{});assert set(e)<={'w','l'};seen=set()
         for w,k,g in e.get('w',[]):

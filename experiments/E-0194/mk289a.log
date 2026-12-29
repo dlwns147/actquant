@@ -1,0 +1,6 @@
+slurmstepd-n8: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n8: error: Setting TMPDIR to /tmp
+137 plans
+N4 0 200 rows, longer tables 200 X end 4552.0 L end 5120.0 5120
+N4 1 200 rows, longer tables 200 X end 4552.0 L end 5120.0 5120
+kjob: the command ended with 0

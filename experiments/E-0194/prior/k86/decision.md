@@ -1,0 +1,1 @@
+2026-12-30 04:04 go on for the loss that remains: X's 143 of 400 N4 .50 texts cut by full memory; row removal itself credited to 2612.12939 and drop-or-quantise to RDKV; their combination with GGA+PW + PM-KVQ is the rival owed before any lead is claimed

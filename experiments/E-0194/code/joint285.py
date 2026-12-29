@@ -1,10 +1,11 @@
 """joint285.py (step 285): joint207.py's text (arm V; read at run time, not edited) in which a state head's place is (bits 8 6 4 3 2, key rows kept r), every queue of full length. KV code, window, caps, items, seeds, quad phase, RSR, write constants of a width: arm X's code
-SPEC head  X's + "by": "page" | "ledger"; a row's meta.by285 wins. A "k0" must be 8 everywhere
+SPEC head  X's + "by": "page" | "ledger" | "mix" (whole heads by ledger as arm X, heads with fewer rows by page); a row's meta.by285 wins. A "k0" must be 8 everywhere
 TABLE      {"w": [[bits, r, [heads]], ..], "l": [KV units as before]}; "v", "m", "s" are refused. A head moves at most once a token: fewer bits, fewer rows or both, never more of either, and its bytes fall
 BYTES      cost285: codes 16 b r; ledger bytes 1344 + (B_b - 1344) r / 128 (scales and queue values of a key go with its row, those of a value column stay); page = codes and rest in pages of 256 B of their own, + 4 B a page. State = 96 + all 768 heads. ledger at r = 128 = X's bytes (checked against the stores' layout). BOOKKEEPING: the engine stores full heads
 Runs through go285.py refill285.py | refill285p.py --driver joint285"""
 BY={8:19008,6:14912,4:10816,3:8768,2:7488};ROWS=(128,112,96,80,64,48)
 def cost285(b,r,by):
+    if by=='mix': by='ledger' if r==128 else 'page'
     assert by in('page','ledger') and r in ROWS and (BY[b]-1344)*r%128==0,(b,r,by);led=1344+(BY[b]-1344)*r//128;c=16*b*r
     if by=='ledger': return led
     n=-(-c//256)-(-(led-c)//256);return 260*n
