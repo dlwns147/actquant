@@ -1360,6 +1360,10 @@ def main(a: list) -> int:
         print(__doc__)
         return 1
     c, r = a[0], a[1:]
+    if {"-h", "--help"} & set(a[:a.index("--")] if "--" in a else a):       # before anything starts: `ideas E-NNNN --help` was a paid round of three models (actquant 12-30)
+        own = re.findall(rf"^  lab\.py {re.escape(c)}\b.*(?:\n {{4,}}.*)*", __doc__, re.M)
+        print("\n".join(own) or __doc__)
+        return 0
     def opt(name, default=None):
         if name in r:
             i = r.index(name)
@@ -1423,7 +1427,10 @@ def main(a: list) -> int:
     if c == "close" and len(r) >= 2:
         return close(r[0], " ".join(r[1:]))
     if c == "ideas" and r:
-        return ideas(r[0], opt("--angle", "") or "", " ".join((opt("--ask", "") or "").split()), opt("--judge", "") or "", opt("--facts", "") or "", opt("--mine", "") or "")
+        o = [opt(k, "") or "" for k in ("--angle", "--ask", "--judge", "--facts", "--mine")]
+        if len(r) > 1:                                  # a word nobody reads starts no paid round
+            return die(f"lab.py ideas: not understood: {' '.join(r[1:])} (`lab.py ideas --help`)")
+        return ideas(r[0], o[0], " ".join(o[1].split()), *o[2:])
     if c == "prior" and r:
         if "--decide" in r:
             w = opt("--decide", "")

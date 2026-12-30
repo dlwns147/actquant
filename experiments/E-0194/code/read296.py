@@ -1,0 +1,9 @@
+"""read296.py: step 296, X's last plan taken apart (plansc2.npz): KL a token (m nats) of each held plan, share of the last plan's KL a lifted part removes, a MB; ratio of sums over 8 texts, 95 % over texts"""
+import glob,numpy as np;import sys;sys.argv=['x','d'];import loop294 as L
+z=[np.load(f) for f in sorted(glob.glob('/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/out/f/m294_c2_*.npz'))];n=[str(a) for a in z[0]['names']];k=np.concatenate([q['kl'][:,0] for q in z])/2048*1e3;s,kv=z[0]['s'],z[0]['k'];b=np.array([(L.B[[L.IW[int(w)] for w in a]].sum()+4096*37*(c-2).sum())/1e6 for a,c in zip(s,kv)]);b-=b[0];W=np.random.default_rng(0).integers(0,len(k),(10000,len(k)));print('texts',len(k))
+for i,a in enumerate(n): r=1-k[W][:,:,i].sum(1)/k[W][:,:,0].sum(1);print(f'{a:28s} {k[:,i].mean():6.2f} m nats | removes {100*(1-k[:,i].sum()/k[:,0].sum()):5.1f} % [{100*np.quantile(r,.025):.0f}, {100*np.quantile(r,.975):.0f}] | {b[i]:+6.2f} MB | {100*(1-k[:,i].sum()/k[:,0].sum())/b[i] if i else 0:5.1f} % a MB')
+# X's own forecast beside the measured value
+print('\nforecast by X (first order, units added), retaken prices (step 293) | measured above the uncut model');T={'X':L.xtab(),'retaken':L.retaken('../prices293.npz')};iw=lambda a:np.array([L.IW[int(w)] for w in a])
+def fc(t,a,c,m=None): st,kk=t;q=np.r_[st[np.arange(768),iw(a)],np.where(c<4,kk[np.arange(64),np.clip(3-c,0,1)],0)];return 1e3*(q if m is None else q[m]).sum()
+for i,a in enumerate(n): print(f'{a:28s} '+' '.join(f'{fc(t,s[i],kv[i]):7.2f}' for t in T.values())+f' | {k[:,i].mean():6.2f}')
+g=s[0];print('\nX forecast in the last plan by group:',{f'state {w} bit ({(g==w).sum()})':round(1e3*T['X'][0][np.arange(768),iw(g)][g==w].sum(),2) for w in(6,4,3,2)},'KV',round(fc(T['X'],np.full(768,8),kv[0]),2));p3=np.sort(T['X'][0][np.arange(768),iw(g)][g==3])[::-1]*1e3;print('3-bit heads: share of their forecast in the dearest 16 / 64 / 150:',[(p3[:c].sum()/p3.sum()).round(2) for c in(16,64,150)])

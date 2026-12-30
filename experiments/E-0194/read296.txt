@@ -1,0 +1,47 @@
+texts 8
+last                          37.70 m nats | removes   0.0 % [0, 0] |  +0.00 MB |   0.0 % a MB
+state only                    26.92 m nats | removes  28.6 % [24, 33] | +19.40 MB |   1.5 % a MB
+KV only                       10.24 m nats | removes  72.8 % [70, 75] |  +8.32 MB |   8.8 % a MB
+mid                            5.72 m nats | removes  84.8 % [84, 86] |  +6.17 MB |  13.7 % a MB
+state last, KV mid            30.98 m nats | removes  17.8 % [15, 21] |  +3.64 MB |   4.9 % a MB
+state mid, KV last            11.52 m nats | removes  69.4 % [67, 72] |  +2.53 MB |  27.4 % a MB
+2 bit -> 3                    29.50 m nats | removes  21.8 % [17, 26] |  +0.55 MB |  39.2 % a MB
+2 bit -> 4                    27.97 m nats | removes  25.8 % [22, 30] |  +1.44 MB |  17.9 % a MB
+2 bit -> 8                    26.92 m nats | removes  28.6 % [25, 32] |  +4.99 MB |   5.7 % a MB
+slow162 -> 8                  27.55 m nats | removes  26.9 % [23, 30] |  +1.75 MB |  15.3 % a MB
+fast 2 bit -> 8               35.80 m nats | removes   5.0 % [2, 9] |  +4.11 MB |   1.2 % a MB
+layers 0-7 -> 8               29.04 m nats | removes  23.0 % [18, 28] |  +2.73 MB |   8.4 % a MB
+layers 8-15 -> 8              23.58 m nats | removes  37.4 % [35, 40] |  +2.70 MB |  13.9 % a MB
+layers 16-23 -> 8             30.80 m nats | removes  18.3 % [16, 20] |  +2.88 MB |   6.4 % a MB
+16 dearest of the 2 bit -> 8  34.04 m nats | removes   9.7 % [7, 13] |  +0.18 MB |  52.7 % a MB
+64 dearest of the 2 bit -> 8  30.00 m nats | removes  20.4 % [17, 24] |  +0.74 MB |  27.7 % a MB
+160 dearest of the 2 bit -> 8  27.22 m nats | removes  27.8 % [24, 31] |  +1.84 MB |  15.1 % a MB
+K -> 4                        30.28 m nats | removes  19.7 % [16, 25] |  +9.70 MB |   2.0 % a MB
+V -> 4                        33.82 m nats | removes  10.3 % [6, 15] |  +9.70 MB |   1.1 % a MB
+KV -> 3                       28.27 m nats | removes  25.0 % [22, 28] |  +9.70 MB |   2.6 % a MB
+KV -> 3                       28.27 m nats | removes  25.0 % [22, 28] |  +9.70 MB |   2.6 % a MB
+
+forecast by X (first order, units added), retaken prices (step 293) | measured above the uncut model
+last                           29.81   30.06 |  37.70
+state only                     19.21   19.92 |  26.92
+KV only                        10.60   10.13 |  10.24
+mid                             5.36    5.63 |   5.72
+state last, KV mid             23.42   24.06 |  30.98
+state mid, KV last             11.76   11.62 |  11.52
+2 bit -> 3                     26.93   27.09 |  29.50
+2 bit -> 4                     26.09   26.21 |  27.97
+2 bit -> 8                     25.20   25.22 |  26.92
+slow162 -> 8                   25.53   25.52 |  27.55
+fast 2 bit -> 8                27.83   27.96 |  35.80
+layers 0-7 -> 8                23.34   23.42 |  29.04
+layers 8-15 -> 8               20.30   20.27 |  23.58
+layers 16-23 -> 8              26.58   26.56 |  30.80
+16 dearest of the 2 bit -> 8   28.54   28.84 |  34.04
+64 dearest of the 2 bit -> 8   26.74   26.97 |  30.00
+160 dearest of the 2 bit -> 8   25.42   25.50 |  27.22
+K -> 4                         22.75   23.16 |  30.28
+V -> 4                         26.28   26.82 |  33.82
+KV -> 3                        20.88   21.59 |  28.27
+
+X forecast in the last plan by group: {'state 6 bit (6)': np.float64(0.16), 'state 4 bit (27)': np.float64(2.47), 'state 3 bit (301)': np.float64(11.97), 'state 2 bit (433)': np.float64(4.61)} KV 10.6
+3-bit heads: share of their forecast in the dearest 16 / 64 / 150: [np.float64(0.19), np.float64(0.52), np.float64(0.82)]

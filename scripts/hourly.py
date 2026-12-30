@@ -117,8 +117,11 @@ def temporary() -> set:
     return {f.parent.name for f in Path("experiments").glob("E-*/log.md") if f"\n{TEMPORARY}" in f.read_text(errors="replace").split("## Notebook", 1)[0]}
 
 
+ASSETS = re.compile(r"^\s*-\s*Assets:\s*`?(/[^\s<>`,;]*[^\s<>`,;/])(?:/<E>|/?(?=[\s`,;]|$))")
+
+
 def places() -> list:
-    """[(route, [folder/E-*], the line)] of this machine's storage for investigations: the `Run scratch:` lines and the folder of `Assets:` (`<folder>/<E>`), which needs no line.
+    """[(route, [folder/E-*], the line)] of this machine's storage for investigations: the `Run scratch:` lines and the folder of `Assets:` (with or without `/<E>` behind it), which needs no line.
     A folder that another project of this user names too is left out: numbers repeat between projects, so whose E-NNNN lies there is not known."""
     import sites
     _, block = sites.mine()
@@ -129,10 +132,11 @@ def places() -> list:
             if len(x) > 1 and x[0] and x[1]:
                 out.append((x[0], [g.rstrip(",") for g in x[1].split()], m.group(1)))
     for ln in block or []:
-        if (m := re.match(r"^\s*-\s*Assets:\s*`?(/[^\s<>`]+)/<E>", ln)) and not any(rt == "bash -c" and f"{m.group(1)}/E-*" in g for rt, g, _ in out):
+        if (m := ASSETS.match(ln)) and not any(rt == "bash -c" and f"{m.group(1)}/E-*" in g for rt, g, _ in out):
             out.append(("bash -c", [f"{m.group(1)}/E-*"], f"bash -c :: {m.group(1)}/E-* :: (Assets)"))
     others = "\n".join(f.read_text(errors="replace") for root in roots()[1:] if (f := Path(root, "process/sites.md")).is_file())
-    mine = lambda g: not re.search(re.escape(g.rsplit("/", 1)[0]) + r"/(E-|<E>)", others)
+    theirs = {m.group(1) for ln in others.splitlines() if (m := ASSETS.match(ln))}
+    mine = lambda g: g.rsplit("/", 1)[0] not in theirs and not re.search(re.escape(g.rsplit("/", 1)[0]) + r"/(E-|<E>)", others)
     return [(rt, gs, ln) for rt, g, ln in out if (gs := [x for x in g if mine(x)])]
 
 

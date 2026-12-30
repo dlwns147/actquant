@@ -1,0 +1,7 @@
+texts 16 queues 38
+(a) best for all together: ld:K3m 0.972 [0.914, 1.019]
+(b) best a text, same tokens: 0.920 [0.865, 0.964] ['ld:sslowp', 'X', 'ld:s6m', 'X', 'ld:V3p', 'ld:kexpp', 'ld:V2m', 'ld:slatep', 'ld:V3p', 'ld:V2m', 'ld:retakenm', 'ld:klatep', 'ld:s6m', 'ld:retakenp', 'ld:K3m', 'ld:smidp']
+(c) best a text, read on its other blocks: 1.011 [0.964, 1.050]
+(d) constant queue from the other texts: 0.972 [0.914, 1.019]
+a queue relative to X, one half of the blocks against the other, correlation inside a text: median 0.16
+between texts sd of log(queue / X): median over queues 0.076

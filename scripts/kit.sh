@@ -112,7 +112,9 @@ bg() { local o=$1 n=$2 h=$3 pid; shift 3; mkdir -p process/helpers
 
 # Read-only calls: cx (Codex astra medium) / cxs (Codex sol low, live search) / cl (Claude; CL_MODEL, default opus) / gm (Gemini)
 # <packet> <out.md> <log|receipt>: the packet is a folder with PROMPT.md and what it needs; the answer goes to <out.md>.
-cx() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
+# Said in every call: the files are full of the user's Korean, and half of the answers of one model came back in it, which also names its author to the judges of a round (12-30).
+ENGLISH="Write the answer in plain English, whatever language the files are in; the user's words are quoted as they stand."
+cx() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.3-astra -c model_reasoning_effort=medium --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. $ENGLISH" < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
 # cxok <out.md>: exit 1 (and say so) when a Codex answer has no fenced result block (every read-only kit prompt ends
 # with one; a prose-only call, e.g. a diff review, checks its own answer instead): a sandbox or start failure
 # ("sandbox failed", "paste PROMPT.md") must never pass as an answer. A long answer without a block passes with a note (261219-1529).
@@ -151,7 +153,7 @@ cxok1() { grep -q '^```' "$1" 2>/dev/null && return 0
   if [ "$(wc -c < "$1" 2>/dev/null || echo 0)" -ge 1500 ] && ! head -c 800 "$1" | grep -qiE 'sandbox|bwrap|paste .*PROMPT\.md'; then
     echo "Codex answer complete, without a fenced block: $1 (fine for prose; a reader that needs the block resumes the same thread for it)" >&2; return 0; fi
   echo "Codex call failed (no result block): $1: $(head -c 200 "$1" 2>/dev/null)" >&2; return 1; }
-cxs() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it." < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
+cxs() { cxprev "$2"; slot && $LOW codex exec -c web_search=\"live\" -m gpt-6.2-sol -c model_reasoning_effort=low --sandbox read-only --skip-git-repo-check --json -C "$1" --output-last-message "$2" "Read PROMPT.md and follow it. $ENGLISH" < /dev/null > "$3"; cxend $? "${FUNCNAME[0]}" "$@"; }
 RO="--setting-sources user --tools Read,Grep,Glob,WebSearch,WebFetch --allowedTools Read,Grep,Glob,WebSearch,WebFetch --output-format stream-json --verbose --include-partial-messages"
 # cstamp <receipt> <start>: add the call's own times, model and folder to a Claude receipt (12-18: receipts had no time,
 # so cost.py windowed them by file mtime, which a copy or mass touch resets; $37-$120 a day were counted as untimed).
@@ -252,12 +254,12 @@ gm() { local role=${4:-idea_author} rnd=${5:-round1} m s r;
   [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "gm: agy binary not found (install Antigravity CLI)" >&2; return 7; }
   m=$(gcap "$role" reserve 1 "$rnd") || return $?
   s=$(date -u +%FT%T); slot
-  local prompt="Read PROMPT.md and follow it. Read each file once; read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}."
+  local prompt="Read PROMPT.md and follow it. Read each file once; read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}. $ENGLISH"
   local T=600; case "$role" in idea_author|review) T=1500;; esac     # an author or reviewer that reads the records ran out at 9m30s (261220-0628): the quota was spent, no answer
   GEMINI="$GEMINI" CL_ROOT="${CL_ROOT:-}" timeout $T $LOW bash -c 'source "$0"; d=$1; shift; agyro "$d" "$@"' "$KITSH" "$1" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} \
     --model "$m" --sandbox --disable-slash-commands --print-timeout $((T - 30))s --output-format stream-json < /dev/null > "$3.stream"; r=$?
   sfin agy "$3.stream" "$3" "$2"; CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gresult "$3" "$2"; }
-cl() { local s CL_ROOT=${CL_ROOT:-}; s=$(date -u +%FT%T); [ -z "$CL_ROOT" ] && [ -s "$1/root.txt" ] && grep -qs "Records beyond this folder" "$1/PROMPT.md" && CL_ROOT=$(cat "$1/root.txt"); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read only files in this folder${CL_ROOT:+, the records under $CL_ROOT that PROMPT.md allows, and the raw outputs those records name, wherever they are on this machine}." \
+cl() { local s CL_ROOT=${CL_ROOT:-}; s=$(date -u +%FT%T); [ -z "$CL_ROOT" ] && [ -s "$1/root.txt" ] && grep -qs "Records beyond this folder" "$1/PROMPT.md" && CL_ROOT=$(cat "$1/root.txt"); slot; (cd "$1" && FORCE_PROMPT_CACHING_5M=1 $LOW "$CLAUDE" -p "Read PROMPT.md and follow it. Read only files in this folder${CL_ROOT:+, the records under $CL_ROOT that PROMPT.md allows, and the raw outputs those records name, wherever they are on this machine}. $ENGLISH" \
   ${CL_ROOT:+--add-dir "$CL_ROOT"} \
   --model "${CL_MODEL:-opus}" --effort medium --max-budget-usd "${CL_BUDGET:-5}" $RO < /dev/null > "$3.stream"); local r=$?; sfin claude "$3.stream" "$3" "$2"; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 KITSH="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/kit.sh"

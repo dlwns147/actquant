@@ -1,0 +1,6 @@
+.50 X right 63.3 by quarter of the lines [np.float64(89.5), np.float64(78.7), np.float64(61.6), np.float64(23.5)] ends 0 % tokens 6285
+.50 F right 7.1 by quarter of the lines [np.float64(28.5), np.float64(0.1), np.float64(0.0), np.float64(0.0)] ends 48 % tokens 4637
+.50 X - F right +56.2 [53.1, 58.9] by quarter ['+61.0 [58.0, 64.1]', '+78.6 [74.6, 82.3]', '+61.6 [57.3, 65.5]', '+23.5 [20.9, 26.0]']
+.60 X right 70.6 by quarter of the lines [np.float64(89.4), np.float64(78.7), np.float64(65.1), np.float64(49.2)] ends 95 % tokens 7140
+.60 F right 48.1 by quarter of the lines [np.float64(84.8), np.float64(57.0), np.float64(32.8), np.float64(17.8)] ends 88 % tokens 7083
+.60 X - F right +22.5 [18.9, 26.2] by quarter ['+4.6 [1.7, 7.3]', '+21.8 [16.8, 26.8]', '+32.3 [27.2, 37.6]', '+31.5 [27.3, 35.7]']

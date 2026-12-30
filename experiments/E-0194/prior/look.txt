@@ -1,1 +1,1 @@
-move: In a hybrid language model, perturb groups of recurrent-state and attention-cache quantization prices up and down, then replay the resulting schedules to measure how each change affects next-token predictions. Combine the price changes that reliably reduce divergence and validate the combined schedule on held-out texts before using it to choose precision cuts as the shared memory fills.
+none

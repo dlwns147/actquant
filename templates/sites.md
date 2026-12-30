@@ -29,7 +29,7 @@ memory or directives. -->
   a `kjob` job may write there. Without this line the user's folder on the disk of `Assets:`)
 - Job defaults: --image name=/data/user/images/name.tar --mount /data/user/assets:/assets (put before the options of every `kjob`; may be left out)
 - Shared queue: p1 at most 4 jobs queued or running per user, p2 at most 2 (the cluster's limits; keep them filled)
-- Assets: /data/user/proj-assets (never > 1 GB under the project root)
+- Assets: /data/user/proj-assets/<E> (never > 1 GB under the project root)
 - Run scratch: ssh server-b docker exec -i box :: /ssd/user/proj/E-*
 - Run scratch: bash -c :: /data/user/proj-assets/E-* :: model-*.safetensors
 - Download: models and datasets never on this login node (shared; each user's memory is capped): a CPU Slurm job,
@@ -48,7 +48,7 @@ memory or directives. -->
 - Claude binary: auto
 - Compute: local GPUs 4-7 (CUDA_VISIBLE_DEVICES); no Slurm here
 - Container: docker run --init --security-opt seccomp=unconfined --security-opt apparmor=unconfined -e IS_SANDBOX=1 ... (create line; exec into it with -e IS_SANDBOX=1 when it lacks it)
-- Assets: /ssd/user/proj-assets
+- Assets: /ssd/user/proj-assets/<E>
 - Download: here, inside the container (local GPU server, no per-user cap)
 - Template clone: /shared/user/ai-research-loop-template
 - Site notes: process/site_notes.md "## server-b-ctr"
