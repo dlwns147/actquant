@@ -185,7 +185,7 @@ def merge(rid: str) -> int:
     if bad:
         (d / "failed.txt").write_text(" ".join(bad) + "\n")
     ask = (f'Choose on the wake that shows it: `python3 scripts/lab.py choose {rid} <{" | ".join(f"D{k}" for k in range(1, len(dirs) + 1))}{" | both" if len(dirs) == 2 else " | several: " + chr(34) + "D1 D3" + chr(34) if len(dirs) > 2 else ""} | "own: ..."> --why "..." '
-           f'--test "<the next decisive test>"' + "".join(f' --blocker B{k}="<how it is resolved>"' for k in range(1, len(blocks) + 1)) +
+           f'--test "<the next decisive test>" [--for <the investigation that owes it>]' + "".join(f' --blocker B{k}="<done: how it was resolved | what will be done: it is owed until then>"' for k in range(1, len(blocks) + 1)) +
            '` (one answer per review, the root decisions.jsonl). Read each whole analysis first; then tell the user '
            "each reviewer's account of the progress and its root cause, each direction, and what you do.")
     out = [f"# Research review {rid} ({len(got) - sum(1 for m in got if got[m].get('unreadable'))} of {len(seats)} reviewers answered; authors hidden until the decisions row)", "",

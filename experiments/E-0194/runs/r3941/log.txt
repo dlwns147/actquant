@@ -1,1 +1,12 @@
 QUEUED gs14 1798623944
+START 1798624011
+[ref306] prompt ends with 'ition.\n\n### Answer:<|im_end|>\n<|im_start|>assistant\n<think>\n' 949
+[ref306] prompt ends with 'wer]].\n\n### Answer:<|im_end|>\n<|im_start|>assistant\n<think>\n' 233
+[ref306] prompt ends with '[[A]].\n\n### Answer:<|im_end|>\n<|im_start|>assistant\n<think>\n' 805
+[ref306] prompt ends with 'ckticks)<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' 448
+[ref306] prompt ends with ' Answer:<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' 794
+[ref306] 4 texts, mean 162 tokens, at the limit 2, 76 tok/s, 9 s
+[ref306] 133 texts, mean 5046 tokens, at the limit 3, 1005 tok/s, 668 s
+[ref306] DONE
+part 5 rc 0
+EXIT 0 1798624946

@@ -1,0 +1,1 @@
+env PART=L40S,RTXPro6000,RTX6000ADA QOS=normal EXCL=n95,n88,n91 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjob194.sh judge307U 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/run307j.sh U ref307_U.jsonl'

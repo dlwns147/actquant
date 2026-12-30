@@ -1,0 +1,9 @@
+U 208 right 57.7 ended 100.0 right among ended 57.7 tokens 6437
+X 208 right 51.9 ended 89.4 right among ended 58.1 tokens 6243
+G 208 right 54.8 ended 87.5 right among ended 62.6 tokens 6719
+U - X all (208): +5.8 [-0.5, 11.5], one alone right 27 / 15
+U - X both ended (186): -1.1 [-7.0, 4.3], one alone right 13 / 15
+U - G all (208): +2.9 [-3.4, 9.1], one alone right 24 / 18
+U - G both ended (182): -4.9 [-11.0, 0.5], one alone right 9 / 18
+G - X all (208): +2.9 [-2.4, 8.7], one alone right 21 / 15
+G - X both ended (170): +4.7 [0.0, 10.0], one alone right 14 / 6

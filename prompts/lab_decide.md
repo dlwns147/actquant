@@ -4,7 +4,7 @@ An important choice is open: how to start, or what follows now that a line of wo
 researcher has written an answer too, which you do not see. No code runs; read only.
 Files in this folder: `question.md` (the investigation, its question and goal sentence, and what the researcher asks in particular, if anything), `facts.md` when present (the measured facts; the newest at its end),
 `user_words.md` (what the user said, quoted, with the researcher's reading beside it), `CHARTER.md` (the goal, its measure and limits), `results.jsonl` (every scored result of the investigation), `decided.md` when present
-(what was decided before and why, and what was to follow which outcome), `near.md` when present (papers the project has on file, nearest first; `near_rest.md`: the others), `tried.md` (closed investigations and what they learned), `gap.md` (what a problem, a
+(what was decided before and why, and what was to follow which outcome), `owed.md` when present (what the researcher took from earlier answers and has not done: say which of it must come before the test you recommend, and which has lost its reason), `near.md` when present (papers the project has on file, nearest first; `near_rest.md`: the others), `tried.md` (closed investigations and what they learned), `gap.md` (what a problem, a
 hypothesis and a solution are). Raw records, other investigations' results.jsonl included, may be opened under the project root (`root.txt`); never RESEARCH.md, an investigation's log.md or plan.md, process/consults/,
 partner/, ideas/ or reviews: they carry the researcher's present preferences. Papers are searched and opened on the live web.
 

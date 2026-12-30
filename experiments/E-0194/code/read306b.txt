@@ -1,0 +1,22 @@
+..........scored 653 errors 0
+== think 0
+bbeh                               n 120 ends  84.2 right  30.0 wrong among ended  64.4 ended without a readable answer  0.0 tokens median   3510 [336, 13776] fails ends,right,length
+bbeh / mini                        n 120 ends  84.2 right  30.0 wrong among ended  64.4 ended without a readable answer  0.0 tokens median   3510 [336, 13776] fails ends,right,length
+gpqa                               n 198 ends  97.5 right  47.5 wrong among ended  51.3 ended without a readable answer  0.0 tokens median      6 [4, 4899] fails right,length
+gpqa / Biology                     n  19 ends 100.0 right  36.8 wrong among ended  63.2 ended without a readable answer  0.0 tokens median      6 [4, 6] fails right,length
+gpqa / Chemistry                   n  93 ends  94.6 right  41.9 wrong among ended  55.7 ended without a readable answer  0.0 tokens median   1678 [6, 11044] fails right,length
+gpqa / Physics                     n  86 ends 100.0 right  55.8 wrong among ended  44.2 ended without a readable answer  0.0 tokens median      6 [4, 921] fails length
+kor                                n 120 ends  90.8 right  40.8 wrong among ended  55.0 ended without a readable answer  7.5 tokens median   1908 [424, 12297] fails right,length
+kor / cipher                       n  40 ends 100.0 right  55.0 wrong among ended  45.0 ended without a readable answer  0.0 tokens median   1668 [576, 10786] fails length
+kor / logic                        n  40 ends 100.0 right  45.0 wrong among ended  55.0 ended without a readable answer 22.5 tokens median    340 [5, 584] fails right,length
+kor / puzzle                       n  40 ends  72.5 right  22.5 wrong among ended  69.0 ended without a readable answer  0.0 tokens median  13290 [8203, 17004] fails ends,right
+lcb                                n  95 ends  84.2 right  54.7 wrong among ended  35.0 ended without a readable answer  1.1 tokens median   1670 [310, 11590] fails ends,length
+lcb / easy                         n  43 ends 100.0 right  79.1 wrong among ended  20.9 ended without a readable answer  2.3 tokens median    283 [172, 778] fails length
+lcb / medium                       n  52 ends  71.2 right  34.6 wrong among ended  51.4 ended without a readable answer  0.0 tokens median   9292 [1860, 22050] fails ends,right
+rg                                 n 120 ends  93.3 right  12.5 wrong among ended  86.6 ended without a readable answer  3.3 tokens median     80 [17, 7053] fails right,length
+scored 410 errors 0
+== think 1
+kor                                n 410 ends  97.6 right  72.7 wrong among ended  25.5 ended without a readable answer 10.2 tokens median   3880 [1572, 7031] fails length
+kor / counterfactual               n 100 ends 100.0 right  92.0 wrong among ended   8.0 ended without a readable answer  0.0 tokens median   1280 [844, 2449] fails right,wrong,length
+kor / logic                        n 210 ends  96.7 right  56.7 wrong among ended  41.4 ended without a readable answer 20.0 tokens median   6186 [3318, 8767] PASS
+kor / operation                    n 100 ends  97.0 right  87.0 wrong among ended  10.3 ended without a readable answer  0.0 tokens median   3126 [1768, 5870] fails right,wrong,length

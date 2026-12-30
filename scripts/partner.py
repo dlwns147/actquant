@@ -229,6 +229,8 @@ def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p") -> str:
                    "runs rest on, whatever its age, and the last day's results: is each compared method what it is said to be (its code and settings against its source), and can this comparison answer the question?")
         if row := (lab.jsonl(d / "decided.jsonl") or [None])[-1]:
             out.append(f"What the work does now was decided before it began (experiments/{e}/decided.jsonl, last row{'; their answers: experiments/' + e + '/ideas/' + row['round'] + '/' if row.get('round') else '; the user chose it' if row.get('user') else '; it was under way before that'}). Say it when the runs do something else than was decided.")
+        if o := lab.owed(d):
+            out.append("Taken from earlier answers and reviews and not done yet:\n" + "\n".join(o) + "\nSay it when what now runs, or a result, rests on one of them.")
         new = elsewhere(d, ts[-1]["t"])
         if new:
             out.append("Results of other investigations since then:\n" + "\n".join(new))
@@ -284,7 +286,9 @@ def turn(d: Path, kind: str) -> bool:
     if kind == "close" and tell:
         lab.news(act(e, n))
     elif tell:
-        lab.news(f"ENDED {at} partner {e} {n}: it would change a conclusion or the next step: read {f} whole, decide, and write in the notebook what you take or not and why")
+        lab.news(f"ENDED {at} partner {e} {n}: it would change a conclusion or the next step: read {f} whole, decide, and write in the notebook what you take or not and why; what you take and do not do at once: `lab.py owe {e} \"<what, and before what>\" --from {n}`")
+    if kind != "close" and (m := re.findall(r"^\W*method:\s*(\S.*)", t, re.M | re.I)) and lab.said_method(m[-1]) not in ("", "none"):
+        lab.compare(e, lab.said_method(m[-1]))                # one that is built and no comparison covers: its next run waits for it
     # recorded after it is told: a worker killed between the two tells twice, never leaves the researcher waiting
     (p / f"{n}.json").write_text(json.dumps({**row, "t": time.time(), "tell": tell}) + "\n")
     if kind == "close" and not tell:

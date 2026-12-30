@@ -56,13 +56,14 @@ follows, until a question has a scored answer. You decide, after the other model
 - What an investigation does next is decided with the other models, not by you alone and not reviewed after (user 12-29, 12-30): at its start, and whenever the first open line of the plan's `## Open decisions` or the Question line becomes another than the last decision covers: a line of work ended or failed its test, the
   comparison changes, a thing put off earlier is taken up. Before you choose: (1) write your own answer in experiments/E-NNNN/ideas/own.md, which the others never open (the cause, what follows, the first test and what kills it, what is not to be done, the past decision you doubt); (2) `lab.py decide E-NNNN --mine <file> --facts <the newest measurements, those against you included, without your reading of them>`: Codex astra, Claude Opus and Gemini
   Neon answer the same open question apart, from the user's words and the results, without seeing yours (5 to 9 minutes; go on with other work); (3) read all three beside yours. Where one differs, a word of the user or its evidence decides, one alone is enough; agreement proves little, they read the same files; where predictions part, the cheapest test that
-  separates them comes first; (4) put the choice first in plan.md and `lab.py decide E-NNNN iN --take "<what is done now; for each answer that differs, what you took or declined and on what evidence>"`. You have the last word. A round decides once. Say what follows each outcome in it: `--then "<outcome, with its number> -> <the question that comes first then>"` for each that the
-  answers weighed, and that step starts without a new round. GPU runs of the investigation wait for the decision; repairs, more of the same test and the steps already decided do not. What the user chose themselves needs no round: `--user "<their words>" --take ...`. A question only the user can answer goes to them.
+  separates them comes first; (4) put the choice first in plan.md and `lab.py decide E-NNNN iN --take "<what is done now; for each answer that differs, what you took or declined and on what evidence>" --method "<...>"|none`. You have the last word. A round decides once. Say what follows each outcome in it: `--then "<outcome, with its number> -> <the question that comes first then>"` for each that the
+  answers weighed, and that step starts without a new round (say then `lab.py decide E-NNNN --method "<...>"|none`: a design often becomes definite only by the result). GPU runs of the investigation wait for the decision; repairs, more of the same test and the steps already decided do not. What the user chose themselves needs no round: `--user "<their words>" --take ... --method ...`. A question only the user can answer goes to them.
 - Codex astra is your partner on every investigation, whenever it was opened, by itself (user 12-22, 12-23; there is no command for it): it reads the plan, changed
   code, ended runs and results together (at most once an hour; at once for the first code and for changed code that reserves 4 GPU-h or
   more), and the closing sentence, each time from the raw records and before your reading of them. An `ENDED ...
   partner` line comes when it would change a conclusion or the next step: read the file whole, let the records decide where you differ, and
-  write in the notebook what you take or not and why. Its answers are partner/pN.md; one that ends `tell: no` found nothing that does and is not announced. It is
+  write in the notebook what you take or not and why.
+  What you take from any answer, review or word of the user and do not do at once is owed: `lab.py owe E-NNNN "<what, and before what>" --from pN`. It stands before you at every GPU run, before the models at every `lab.py decide`, before the partner and in the Resume, until `--done N "<result>"` or `--drop N "<the evidence that it is not needed>"` (`--move N E-MMMM`: to the investigation it bears on); "taken" in the notebook alone is lost. `lab.py choose` writes its test and blockers there itself. Its answers are partner/pN.md; one that ends `tell: no` found nothing that does and is not announced. It is
   advice: you decide.
 - `lab.py close` closes at once; the sentence stays provisional, and its evidence kept, until the partner has drawn its own conclusion
   from the records, without seeing yours first, and compared the two.
@@ -71,11 +72,10 @@ follows, until a question has a scored answer. You decide, after the other model
   where you still differ (one checked with the retired `lab.py check` keeps its verdict).
 - What work rests on is compared with published work by Codex and Claude apart, papers on file first, each `STOP` (the core is published, what is left would change nobody's
   decision) or `GO` (what is still lost with the best of it, and how much) (2 to 5 minutes; `ENDED ... prior`, whatever
-  the verdicts). What an answer finds published you claim to nobody as new, and the rival it names is owed, after a `GO` too. Two moments:
+  the verdicts). What an answer finds published you claim to nobody as new, and the rival it names is owed, after a `GO` too (`lab.py owe ... --from kN`). Two moments:
   - a candidate, before you recommend it to the user or open it: `lab.py prior new "<the question>"` (`lab.py new` with the same words takes the answer over);
-  - the question and method of an open investigation, by itself: at `lab.py new`, after a rewrite of the Question line, and when the notebook settles on a method (found at the
-    next hourly check, or when a run reserves 4 GPU-h or more; at once with `lab.py prior E-NNNN "<method>"`: do that before you build it). So write a chosen method as one plain sentence (what it observes, what it
-    decides from that), and rewrite the Question line when the claim changes. GPU runs of the investigation wait until it has ended.
+  - the question and method of an open investigation, by itself: at `lab.py new`, after a rewrite of the Question line, and when a decision takes a method: `lab.py decide ... --take "..." --method "<one plain sentence: what it observes, what it decides or
+    changes from that>"` (a measurement, a control, a cause to find or a published method rebuilt: `--method none`). One you settle on between two decisions: `lab.py prior E-NNNN "<method>"` before you build it. Nothing guesses it from your notebook; the partner names one it finds built and not compared. Rewrite the Question line when the claim changes. GPU runs of the investigation wait until it has ended.
   Where the two are not both `GO` you weigh both and decide: `lab.py prior E-NNNN kN --decide "<take the published one / change the claim / set it aside / go on for the loss that
   remains, and why>"`; a difference from the published work is not a reason, the loss that remains is. Ask the user only what is theirs: a change of the goal, the scope or a
   direction they gave. What you recommend to the user names the loss with its source ("size unknown" when unmeasured), the closest work, and both verdicts; when nothing holds, say so.
@@ -95,7 +95,7 @@ follows, until a question has a scored answer. You decide, after the other model
   status hook; also the Resume and process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
   (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
   blocker (B id) only when the running step cannot answer its question.
-  Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | "D1 D3" | "own: ..."> --why "..." --test "..." [--blocker B1="how resolved"]`
+  Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | "D1 D3" | "own: ..."> --why "..." --test "..." [--for E-NNNN] [--blocker B1="done: how | what will be done"]`
   (one answer per review; a second is refused). Advice, not a vote:
   you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
@@ -180,5 +180,5 @@ window becomes it only when the lead has been gone for 10 minutes, or when the u
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: e60db16
+- Kit: 6750e85
 <!-- /project:kit -->

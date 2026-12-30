@@ -5,7 +5,7 @@ AMENDED 12-30 17:5x before any output existed or was read (p153): STAGE 2 = our 
 import json,re,numpy as np,collections,sys
 PAT=dict(gpqa=r'answer\W{0,8}[ABCD]\b|\b[ABCD]\b',bbeh=r'answer is',kor=r'\[\[.*?\]\]',rg=r'<answer>.*?</answer>',lcb=r'```')
 def given(x): t=x['text'];return '</think>' in t and bool(re.search(PAT[x['task']],t.split('</think>')[-1],re.S|re.I))
-D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/ref306_U';X=[json.loads(l) for l in open(D+'.jsonl')];V={q['id']:q for q in json.load(open(D+'.score.json'))};G=collections.defaultdict(list)
+D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/'+(sys.argv[1] if len(sys.argv)>1 else 'ref306_U');X=[json.loads(l) for l in open(D+'.jsonl')];V={q['id']:q for q in json.load(open(D+'.score.json'))};G=collections.defaultdict(list)
 for x in X: G[x['task']].append(x);G[x['task']+' / '+x['level']].append(x)
 for k in sorted(G):
     L=G[k];n=np.array([len(x['gen']) for x in L]);e=np.array([x['stopped'] for x in L])&(n<=16384);r=np.array([V[x['id']]['value']>0 for x in L])&e;m=np.median(n);w=100*(1-r[e].mean()) if e.any() else float('nan');ok=[100*e.mean()>=85,50<=100*r.mean()<=85,w>=15,4096<=m<=16384]

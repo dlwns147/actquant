@@ -1,0 +1,1 @@
+What should be done next in this investigation, and why: the cause of what stands in the way, what follows from it, the one test to run first, what is not to be done now, and which earlier decision was wrong? In particular: What is done next so that the score that decides state against KV can be judged and improved on content rather than on ending?

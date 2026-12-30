@@ -26,10 +26,13 @@ checks; it decides nothing. Run from the project root.
   (by itself, scripts/partner.py: Codex astra reads changed code, ended runs, results and the close)
   lab.py decide E-NNNN --mine <file> [--facts <file>] ["<question>"]   what to do next, asked of Codex astra, Claude Opus and Gemini Neon (without it Claude Fable) apart, on a frozen packet with the user's
                                  words, the charter and every result (prompts/lab_decide.md); <file>: your own answer, written first (they are told not to open it); a question of your own is asked beside it
-  lab.py decide E-NNNN iN --take "<what is done now, what you took and declined, with the evidence>" [--then "<outcome> -> <question>" ...]   your decision after reading round iN; the first open line of plan.md is what it
+  lab.py decide E-NNNN iN --take "<what is done now, what you took and declined, with the evidence>" --method "<sentence>"|none [--then "<outcome> -> <question>" ...]   your decision after reading round iN; the first open line of plan.md is what it
                                  is about; --then "<outcome> -> <question>": what comes first after that outcome, weighed in the same round. GPU runs wait for a decision at the start of an investigation and
-                                 whenever that first line, or the Question line, is another than the last decision covers, one put off earlier included
-  lab.py decide E-NNNN --user "<their words, as in process/goal_sources.md>" --take "<...>"   the same where the user chose it themselves
+                                 whenever that first line, or the Question line, is another than the last decision covers, one put off earlier included. --method: what you chose is a method of your own, said in one plain sentence: it is compared with published work now (`prior`), and GPU runs wait for that too
+  lab.py owe E-NNNN "<what will be done, and before what>" --from "<pN | iN | user>"   a thing you take from an answer and do not do at once: it stands before you at every GPU run, before the models at every
+                                 `decide`, before the partner and in the Resume until `--done N "<result>"` or `--drop N "<the evidence that it is not needed>"` or `--move N E-MMMM`; alone: the open ones
+  lab.py decide E-NNNN --user "<their words, as in process/goal_sources.md>" --take "<...>"   the same where the user chose it themselves (--method here too)
+  lab.py decide E-NNNN --method "<sentence>"|none   when a step decided for an outcome (--then) is taken up, or the design became definite since: whether it is a method of your own
   lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon, or
                                  without it Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
                                  facts.md if you wrote one, papers on file, closed investigations), not the notebook: where gain is possible and how to
@@ -40,7 +43,7 @@ checks; it decides nothing. Run from the project root.
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while the partner's closing turn is
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
-  lab.py choose <review id> <D1|D2|both|"D1 D3"|"own: ..."> --why ".." --test ".." [--blocker B1=".."]   the one answer to a 6-hour review
+  lab.py choose <review id> <D1|D2|both|"D1 D3"|"own: ..."> --why ".." --test ".." [--for E-NNNN] [--blocker B1=".."]   the one answer to a 6-hour review
   lab.py track take <name> "<the user's words>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
                                  its investigations (those named, and each `new` here) are this session's; again after a start that lost it.
                                  `track` lists them; `track drop <name>`: its investigations go to the lead
@@ -129,7 +132,6 @@ def new(q: str, goal: str, budget: float) -> int:
             ts[t]["exps"].append(e)
     for s in ("code", "runs", "prior"):
         (d / s).mkdir(parents=True, exist_ok=True)
-    (d / "prior" / "seen.json").write_text('{"at": 0}\n')      # look() reads the notebook from its first line
     (d / "log.md").write_text(f"# {e} (lab investigation)\n- Question: {q.strip()}\n- Goal line: {goal.strip()}\n"
                               f"- Budget: {budget:g} GPU-h\n- Opened: {now()}\n"
                               f"- Storage: <any storage>/{e}/ (and {e}_<name>/) is temporary, whatever lies in it: it goes a day after the close. What must outlive it (answers and per-item scores a claim rests on, "
@@ -491,14 +493,9 @@ def prior(e: str, what: str = "") -> int:
     return 0
 
 
-LOOK = 24000                                              # characters of notebook one look reads; the rest at the next
-
-
 def look(e: str) -> int:
-    """What the investigation now rests on, checked against published work when it changes: the question rewritten, or a method the notebook has
-    settled on since the last look (one small Codex call on the new text, prompts/lab_move.md). Started by the hourly check; the comparison it starts
-    holds the next GPU run (prior_gate).
-    prior/seen.json: how far the notebook was read; one under way before this began is read from its present end."""
+    """The comparisons an investigation owes by its records: the question rewritten since, and once the plan's settings. Started by the hourly check. A method is compared when it is
+    chosen (`decide --take ... --method`): until 12-30 a small model guessed it hourly from the notebook, and 26 comparisons of 12 hours, most of them of plain measurements, changed no run."""
     import fcntl
     d = exp(e)
     (d / "prior").mkdir(exist_ok=True)
@@ -507,20 +504,8 @@ def look(e: str) -> int:
             fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             return 0
-        nb = (d / "log.md").read_text(errors="replace").partition("## Notebook\n")[2]
-        seen = d / "prior" / "seen.json"
-        mark = lambda n: seen.write_text(json.dumps({"at": n, "last": nb[max(0, n - 200):n]}) + "\n")
-        try:
-            s = json.loads(seen.read_text())
-            at, last = min(int(s["at"]), len(nb)), s.get("last") or ""
-            if last and nb[:at][-len(last):] != last and last in nb:      # an earlier line was edited: found again by the last words read
-                at = nb.rfind(last) + len(last)
-        except (OSError, ValueError, KeyError, TypeError):
-            at = len(nb)
-            mark(at)
-        heads = [f.read_text(errors="replace").partition("\n")[0] for f in sorted((d / "prior").glob("k*/question.md"), key=lambda f: int(f.parent.name[1:]))]
-        q = f"Question: {asked(d)[0]}"
-        if q not in heads and any(h.startswith("Question: ") for h in heads):     # one never asked about its question is not asked now
+        heads = [head_of(k) for k in (d / "prior").glob("k*")]
+        if f"Question: {asked(d)[0]}" not in heads and any(h.startswith("Question: ") for h in heads):     # one never asked about its question is not asked now
             prior(e)
         if settings(d):                                       # once, when the plan first has them (each later method is asked with them as they are then); again when a reader did not answer
             ks = [k for k in prior_dirs(d / "prior") if head_of(k).startswith("Settings: ")]
@@ -528,34 +513,6 @@ def look(e: str) -> int:
                 prior_end(ks[-1])
             if not ks or len(ks) < 2 and (ks[-1] / "ended").is_file() and len(verdicts(ks[-1])) < len(SEATS):
                 prior(e, "settings")
-        new_ = nb[at:at + LOOK]
-        if len(nb) > at + LOOK and "\n" in new_.strip():
-            new_ = new_[:new_.rstrip("\n").rfind("\n") + 1]
-        if not new_.strip():
-            return 0
-        # candidates compared before (`prior new`), once both answered and nothing is left to decide, are not bought twice (12-28: k6, k61); after the text, so they do not hide a new method
-        had = [head_of(k) for k in prior_dirs(PRIOR_NEW) if (k / "ended").is_file() and len(v := verdicts(k)) == len(SEATS) and (set(v.values()) == {"GO"} or (k / "decision.md").is_file())]
-        ask = ((KIT / "prompts" / "lab_move.md").read_text() + f"\n# Question\n{q[10:]}\n\n# Methods already checked\n"
-               + ("".join(f"- {h.partition(': ')[2]}\n" for h in heads if h.startswith("Method: ")) or "(none)\n") + f"\n# New notebook text\n{new_}"
-               + (f"\n# Candidates compared before\n" + "".join(f"- {h.partition(': ')[2]}\n" for h in had) if had else ""))
-        out = d / "prior" / "look.txt"
-        out.unlink(missing_ok=True)
-        cmd = ["codex", "exec", "-m", "gpt-6.2-sol", "-c", "model_reasoning_effort=low", "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(d / "prior"),
-               "--output-last-message", str(out.resolve()), "-"]
-        if os.environ.get("LAB_LOOK_CMD"):                    # tests: never a real model
-            cmd = ["bash", "-c", os.environ["LAB_LOOK_CMD"], "x", str(out.resolve())]
-        with (d / "prior" / "look.log").open("w") as lf:
-            try:
-                subprocess.run(cmd, input=ask, text=True, stdout=lf, stderr=lf, timeout=300)
-            except subprocess.TimeoutExpired:
-                pass
-        t = out.read_text(errors="replace").strip() if out.is_file() else ""
-        m = re.search(r"^\W*move: *(.+)", t, re.M | re.S)
-        if not m and not re.match(r"\W*(none|covered)\b", t, re.I):
-            return 1                                          # no answer: the same text again at the next hourly check
-        if m:
-            prior(e, m.group(1))
-        mark(at + len(new_))
     return 0
 
 
@@ -728,12 +685,12 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
         if left < need:
             return die(f"{e}: {left:.0f} GB of your quota is left on {m}, under the {need:g} GB a run must find (`quota -s`): the outputs of the runs already open would "
                        f"fill it and all would be lost. Free some first: builds no running or planned step reads, of this and other investigations, after scripts/unused.py; that is yours to decide, not the user's")
-    if gpus * hours >= partner.BIG and not os.environ.get("KIT_NO_PRIOR"):
-        look(e)                                               # a method chosen since the last hourly look is compared before a large run rests on it
     if gpus and (why := prior_gate(d) or decide_gate(d)):
         return die(why)
     if gpus:
         partner.begin(d)
+        if o := owed(d):
+            print(f"{e} still owes (is one of these to come before this run? `lab.py owe {e} --done N \"<result>\"` | `--drop N \"<evidence>\"`):\n" + "\n".join(o), file=sys.stderr)
     if gpus and used(d) + gpus * hours > budget_of(d) + 1e-9:
         return die(f"{e}: {round(used(d), 2):g} GPU-h reserved of {budget_of(d):g}; this run adds {gpus * hours:g}. Raise it with "
                    f"`lab.py budget {e} <GPU-h>`: the hours are yours to set (a notebook line says why), only a limit the user put in words holds a run back")
@@ -931,6 +888,8 @@ def close(e: str, text: str) -> int:
             news(drop=f"CHECK {e} ")
             release(d, e)
         return 0
+    if e not in closed_exps() and (o := owed(d)):
+        return die(f"{e} still owes; each is done, dropped with the evidence, or moved to the investigation it bears on before it closes: `lab.py owe {e} --done N \"<result>\"` | `--drop N \"<evidence>\"` | `--move N E-MMMM`\n" + "\n".join(o))
     if e not in closed_exps() and not partner.turns(d):
         partner.join(d)                                  # never followed (no GPU run, or idle since before the partner): its close still is
     add(Path("knowledge/outcomes.jsonl"), {"exp": e, "date": now(), "kind": "lab", "learned": text.strip()})
@@ -939,7 +898,6 @@ def close(e: str, text: str) -> int:
         release(d, e)
     log(e, f"closed: {text}" + (f" (provisional until answered: {', '.join(f'{c} {v}' for c, v in p)})" if p else ""))
     tell_partner(e)
-    look_soon(e)                                         # what was written since the last hourly check
     import hourly
     if g := hourly.going(e):
         print(f"{e} closed. Its storage is temporary and goes in a day{'' if e in hourly.temporary() else ' (of this one, opened before that rule, only files of 50 MB and more)'}; move what a claim or a later test needs into its keep/ (or experiments/{e}/) now:\n" + "\n".join(g))
@@ -968,6 +926,8 @@ def status(resume: bool = False) -> int:
         if resume:                                     # after a compaction: what is undecided, and where the researcher stood, from the plan and the notebook themselves
             o = re.search(r"^## Open decisions[^\n]*\n(.*?)(?=^## |^# |\Z)", (d / "plan.md").read_text(errors="replace") if (d / "plan.md").is_file() else "", re.M | re.S)
             print("  Open decisions (plan.md):" + ("\n" + "\n".join(f"  {ln}" for ln in o.group(1).splitlines() if ln.strip()) if o else " no such section yet"))
+            if o := owed(d):
+                print("  Owed: taken and not done yet (`lab.py owe`):\n" + "\n".join(f"  {x}" for x in o))
             for ln in [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")][-4:]:
                 print(f"  {ln}")
             if res := jsonl(d / "results.jsonl")[-5:]:
@@ -1043,6 +1003,8 @@ def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "") -> Non
                 f.write(f"\n\n# Facts given with the question ({now()})\n\n{facts}\n")
     if asks and (rows := jsonl(d / "decided.jsonl")):
         (p / "decided.md").write_text("".join(f"- {x.get('t')} {x['covers'][0]} -> {x.get('take')}" + "".join(f" | after: {c}" for c in x.get("then", [])) + "\n" for x in rows))
+    if asks and (o := owed(d)):
+        (p / "owed.md").write_text("# Taken before and not done yet (number, when, from whom)\n" + "\n".join(o) + "\n")
     if not problem:                                           # (12-29: two authors of a hand-written round offered a published method as new; it was on file)
         near(f"{q} {asks.replace(DECIDE, '')} {(p / 'facts.md').read_text(errors='replace') if (p / 'facts.md').is_file() else ''}", p / "near.md")
     (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
@@ -1118,7 +1080,7 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
     who = ", ".join(NAMES[m] if asks else f"{a}={NAMES[m]}" for a, m in pick.items())
     log(e, f"ideas i{n} started, {f'each judging the {len(texts)} answers of {judge}' if judge else 'blind'}, input only: {who} -> {base}/{'<model>' if asks else '<angle>'}/answer.md; "
            + (f"asked: {asks}; " if asks and not judge else "") + "note what you take, set aside and why")
-    print(f"ideas i{n}: {who}; answers in {base}/*/answer.md (input only: you decide)" + (f"; 5 to 9 minutes, an ENDED line tells you; read them all beside yours, then `lab.py decide {e} i{n} --take ...`" if asks and not judge else ""))
+    print(f"ideas i{n}: {who}; answers in {base}/*/answer.md (input only: you decide)" + (f"; 5 to 9 minutes, an ENDED line tells you; read them all beside yours, then `lab.py decide {e} i{n} --take ... --method ...`" if asks and not judge else ""))
     return 0
 
 
@@ -1131,6 +1093,47 @@ def ask_all(e: str, own: str, facts: str = "", question: str = "") -> int:
     if not own or not Path(own).is_file() or len(Path(own).read_text(errors="replace").split()) < 20:
         return die(f"lab.py decide {e} --mine <file>: write your own answer first (the cause, what follows, the first test and what kills it, what is not to be done), then ask; the others do not see it")
     return ideas(e, asks=DECIDE + (f" In particular: {question}" if question else ""), facts=facts, mine_=own)
+
+
+def owed(d: Path) -> list:
+    """What was taken from a review, a partner's answer, a round or the user and is neither done nor dropped (owed.jsonl), oldest first, one line each."""
+    rows = jsonl(d / "owed.jsonl")
+    over_ = {n for r in rows for n in r.get("over", [])}
+    return [f"- {r['n']} ({r['t']}, from {r['from']}): {r['what']}" for r in rows if r.get("what") and r["n"] not in over_]
+
+
+def owe(e: str, what: str = "", source: str = "", over_: str = "", how: str = "", done: str = "done") -> int:
+    """`lab.py owe`: a thing taken is a row until its result or the evidence against it is written (12-30: a control taken from the partner on 12-29 was never run; 5.9 GPU-h later the review
+    asked for it again. "TAKEN" stood in the notebook, which the other models do not read, and the partner does not repeat what was taken)."""
+    d = exp(e)
+    f, rows = d / "owed.jsonl", jsonl(d / "owed.jsonl")
+    if over_:
+        ns = [int(x) for x in re.findall(r"\d+", over_)]
+        bad = set(ns) - {int(x.split()[1]) for x in owed(d)}
+        to = how.strip()
+        if done == "moved" and ns and not bad:
+            if not re.fullmatch(r"E-\d+", to) or to == e or not (Path("experiments") / to / "log.md").is_file() or to in closed_exps():
+                return die(f"lab.py owe {e} --move N[,N] <an open investigation>")
+            for r in rows:
+                if r.get("n") in ns:
+                    owe(to, r["what"], f"{e} {r['from']}")
+            how = f"to {to}"
+        elif bad or not ns or len(how.split()) < 3:
+            return die(f"lab.py owe {e} --done N[,N] \"<the result, with its number or run>\" | --drop N[,N] \"<the evidence that it is not needed>\"" + (f"; not open: {', '.join(map(str, sorted(bad)))}" if bad else ""))
+        add(f, {"t": now(), "over": ns, done: " ".join(how.split())})
+        log(e, f"owed {', '.join(map(str, ns))} {done}: {how}")
+    elif what:
+        if not source:
+            return die(f'lab.py owe {e} "<what will be done, and before what>" --from "<pN | iN | review id D1 | the user, date>"')
+        import fcntl
+        with (d / "owed.lock").open("a") as lk:              # the number and its row as one
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            n = 1 + max([r["n"] for r in jsonl(f) if r.get("n")], default=0)
+            add(f, {"n": n, "t": now(), "from": source, "what": " ".join(what.split())})
+        log(e, f"owed {n} (from {source}): {what}")
+    else:
+        print("\n".join(owed(d)) or f"{e} owes nothing")
+    return 0
 
 
 def round_state(r: Path) -> str:
@@ -1152,13 +1155,55 @@ def answers(r: Path) -> list:
     return sorted(x.parent.name for x in r.glob("*/answer.md") if x.stat().st_size > 200)
 
 
-def take(e: str, r: str, what: str, then: list, user: str = "") -> int:
-    """The researcher's decision after a round, or on the user's own choice: a row of decided.jsonl with the questions it covers."""
+def compare(e: str, m: str) -> None:
+    """A method of the investigation's own is compared with published work, once: not when it was already here, or as a candidate whose comparison is over and decided."""
+    if os.environ.get("KIT_NO_PRIOR"):
+        return
+    is_ = lambda k: " ".join(head_of(k).partition(": ")[2].split()).lower() == " ".join(m.split()).lower()
+    over_ = lambda k: (k / "ended").is_file() and len(v := verdicts(k)) == len(SEATS) and (set(v.values()) == {"GO"} or (k / "decision.md").is_file())
+    if not any(is_(k) for k in prior_dirs(exp(e) / "prior")) and not any(is_(k) and over_(k) for k in prior_dirs(PRIOR_NEW)):
+        prior(e, m)
+
+
+METHOD = ("--method: is what you chose a remedy, design or procedure of your own that others would use if it worked, new or changed since the last comparison? Then \"<one plain sentence: what it observes, "
+          "what it decides or changes from that, in which kind of system; no project names or numbers>\". A measurement, a control, a cause to find, a published method rebuilt: --method none")
+
+
+def said_method(m: str) -> str:
+    """The --method as one line; '' when it says neither `none` nor a sentence."""
+    m = " ".join((m or "").split())
+    return "none" if m.lower() == "none" else m if len(m.split()) >= 6 else ""
+
+
+def branch(e: str, method: str) -> int:
+    """`lab.py decide E --method ...` alone: what is first now was weighed as a branch of the last decision (or its design became definite since): whether it is a method is said when it is known."""
+    import partner
+    d, m = exp(e), said_method(method)
+    rows, first = jsonl(d / "decided.jsonl"), (partner.course(d)["open"] or [""])[0]
+    if not m:
+        return die(METHOD)
+    k = next((k for k, c in enumerate(rows[-1]["covers"]) if first and partner.same(first, c)), None) if rows else None
+    if k is None:
+        return die(f"{e}: what plan.md has first is not covered by the last decision: a round first (`lab.py decide {e} --mine <file>`)")
+    x = rows[-1]
+    add(d / "decided.jsonl", {**x, "t": now(), "said": sorted({*x.get("said", [0]), k}), "method": m})
+    log(e, f"method of \"{first}\": {m}")
+    if m != "none":
+        compare(e, m)
+    return 0
+
+
+def take(e: str, r: str, what: str, then: list, user: str = "", method: str | None = None) -> int:
+    """The researcher's decision after a round, or on the user's own choice: a row of decided.jsonl with the questions it covers. It says whether what is chosen is a method of its own: that one is
+    compared with published work now, and its runs wait for it (prior_gate)."""
     import partner
     d, one = exp(e), lambda x: " ".join(x.split())
     now_ = partner.course(d)
     if len(what.split()) < 5:
         return die("--take \"<what is done now, what you took and declined, with the evidence>\"")
+    m = said_method(method)
+    if not m:
+        return die(METHOD)
     then = [one(x) for x in then if one(x)]
     if bad := next((x for x in then if not re.match(r"\S.*\s->\s+\S", x)), None):
         return die(f"--then \"{bad}\": \"<the outcome of what is done now, with its number> -> <the question that comes first then>\"; without an outcome it is a thing put off, and taking it up is a new decision")
@@ -1175,7 +1220,7 @@ def take(e: str, r: str, what: str, then: list, user: str = "") -> int:
     last = (jsonl(d / "decided.jsonl") or [{}])[-1]
     if user and last.get("then") and partner.same(now_["question"], last["question"]) and partner.same(now_["open"][0], last["covers"][0]):
         then += [x for x in last["then"] if x not in then]    # the user added something beside it: what was weighed before still stands
-    row = {"t": now(), **({"user": one(user)} if user else {"round": r}), "question": now_["question"], "covers": [now_["open"][0], *[x.split(" -> ", 1)[1].strip() for x in then]], "then": then, "take": one(what)}
+    row = {"t": now(), **({"user": one(user)} if user else {"round": r}), "question": now_["question"], "covers": [now_["open"][0], *[x.split(" -> ", 1)[1].strip() for x in then]], "then": then, "take": one(what), "method": m}
     if r and not user:
         end = max([f.stat().st_mtime for f in (d / "ideas" / r).glob("*/ended")] or [0])
         row["answers"] = answers(d / "ideas" / r)
@@ -1183,6 +1228,9 @@ def take(e: str, r: str, what: str, then: list, user: str = "") -> int:
             print(f"{len(new)} result(s) came after the answers: where one of them bears on this choice, say in the notebook why it does not change it, or ask again", file=sys.stderr)
     add(d / "decided.jsonl", row)
     log(e, f"DECIDED ({'the user: ' + one(user) if user else r}): {now_['open'][0]} -> {one(what)}" + (f" | then: {'; '.join(then)}" if then else ""))
+    if m != "none":
+        compare(e, m)
+    print((f"{e} still owes:\n" + "\n".join(o) + "\n" if (o := owed(d)) else "") + f"what you took from this round for later: `lab.py owe {e} \"<what, and before what>\" --from {r or 'user'}`", file=sys.stderr)
     return 0
 
 
@@ -1203,11 +1251,14 @@ def decide_gate(d: Path) -> str:
         add(d / "decided.jsonl", {"t": now(), "round": None, "question": now_["question"], "covers": [first], "take": "under way before `lab.py decide`"})
         return ""
     how = (f"write your own answer in a file, `lab.py decide {e} --mine <file> --facts <file with the newest measurements>`, read the three answers (5 to 9 minutes; go on with other work), put what you choose first in plan.md, "
-           f"`lab.py decide {e} iN --take \"...\"`, then run this again. What the user chose themselves: `lab.py decide {e} --user \"<their words>\" --take \"...\"`")
+           f"`lab.py decide {e} iN --take \"...\"`, then run this again. What the user chose themselves: `lab.py decide {e} --user \"<their words>\" --take \"...\"`; both with `--method`")
     if not rows:
         return f"{e}: how it starts is decided with the other models before its first GPU run: {how}"
     if partner.same(now_["question"], rows[-1]["question"]):
-        if k := next((k for k, c in enumerate(rows[-1]["covers"]) if partner.same(first, c)), None):
+        if (k := next((k for k, c in enumerate(rows[-1]["covers"]) if partner.same(first, c)), None)) and "method" in rows[-1] and k not in rows[-1].get("said", [0]):
+            return (f"{e}: this step was decided for an outcome ({rows[-1]['then'][k - 1]}); it needs no new round. Now that it is taken up: `lab.py decide {e} --method \"<sentence>\"|none`, and in the notebook the "
+                    f"result that showed the outcome; then run this again. {METHOD}")
+        if k:
             print(f"{e}: decided for this outcome: {rows[-1]['then'][k - 1]} | the notebook says which result showed it", file=sys.stderr)
         if k is not None:
             return ""
@@ -1404,7 +1455,7 @@ def ended(kind: str, e: str, k: str) -> None:
         (d / "ideas" / r / a / "ended").write_text(now() + "\n")
         if all((x / "ended").is_file() for x in (d / "ideas" / r).iterdir() if x.is_dir()):
             got = sum(1 for x in (d / "ideas" / r).glob("*/answer.md") if x.stat().st_size > 200)
-            news(f"ENDED {at} ideas {e} {r} ({got} answers): read ideas/{r}/*/answer.md" + (f" whole, beside your own (mine.md): where one differs from you, its evidence or a word of the user decides, one alone is enough; put the choice first in plan.md, then `lab.py decide {e} {r} --take \"...\"` (GPU runs of a new question wait for it)"
+            news(f"ENDED {at} ideas {e} {r} ({got} answers): read ideas/{r}/*/answer.md" + (f" whole, beside your own (mine.md): where one differs from you, its evidence or a word of the user decides, one alone is enough; put the choice first in plan.md, then `lab.py decide {e} {r} --take \"...\" --method \"<sentence>\"|none` (GPU runs of a new question wait for it)"
                  if (d / "ideas" / r / "mine.md").is_file() else "; the notebook says what you take, set aside and why"))
     elif kind == "prior":
         p = (PRIOR_NEW if e == "new" else d / "prior") / k
@@ -1417,7 +1468,7 @@ def ended(kind: str, e: str, k: str) -> None:
             news(f"ENDED {at} prior {e} {k} FAILED ({way}/call.log): `lab.py prior {e} {p.name}` asks again")
         else:
             news(f"ENDED {at} prior {e} {k} ({said(p)}): {head_of(p)}: read {way}/answer.md whole; "
-                 + ("one notebook line names what is already published (never claimed as new) and the rival still owed" if go else f'weigh both and decide before it is recommended or opened: `lab.py prior new {p.name} --decide "<what you do and why>"`' if e == "new" else
+                 + ("one notebook line names what is already published (never claimed as new) and the rival still owed (`lab.py owe`, --from " + p.name + ")" if go else f'weigh both and decide before it is recommended or opened: `lab.py prior new {p.name} --decide "<what you do and why>"`' if e == "new" else
                     f'weigh both and decide: `lab.py prior {e} {p.name} --decide "<what you do and why>"` ({waits})'))
     else:                                                # a read or check that was still out when those commands were retired (12-23)
         news(f"ENDED {at} {kind} {e} {k}: read its answer ({kind}s/{k}/)")
@@ -1430,9 +1481,10 @@ def wrap(cmd: list, kind: str, e: str, k: str) -> list:
             "x", *cmd]
 
 
-def choose(rid: str, pick: str, why: str, test: str, blockers: dict) -> int:
+def choose(rid: str, pick: str, why: str, test: str, blockers: dict, where_: str = "") -> int:
     """The researcher's one answer to a project review (user 12-21: two sessions of one project chose D1 and D2 for the same review, one
-    of them in a file no reader opens): one row in the root decisions.jsonl; a second choice for the same review is refused."""
+    of them in a file no reader opens): one row in the root decisions.jsonl; a second choice for the same review is refused. The test, and each blocker whose answer does not begin with
+    "done", become rows of what the investigation owes (`owe`)."""
     f = Path("process/review") / rid / "findings.md"
     if not f.is_file():
         return die(f"no review {rid} (process/review/{rid}/findings.md)")
@@ -1448,6 +1500,11 @@ def choose(rid: str, pick: str, why: str, test: str, blockers: dict) -> int:
     if ids - set(blockers) or set(blockers) - ids:
         miss = " ".join(f'--blocker {b}="..."' for b in sorted(ids - set(blockers)))
         return die(f"resolve every blocker and only those ({', '.join(sorted(ids)) or 'none'}): {miss}")
+    open_ = [x.parent.name for x in Path("experiments").glob("E-*/log.md") if x.parent.name not in closed_exps()]
+    names = lambda t: {x for x in re.findall(r"E-\d+", t) if x in open_}
+    e = where_ or (next(iter(names(test))) if len(names(test)) == 1 else "") or (open_[0] if len(open_) == 1 else "")
+    if open_ and e not in open_:
+        return die(f"--for E-NNNN: the open investigation that owes this test ({', '.join(sorted(open_))})")
     with open("process/decisions.lock", "a") as lk:     # read, check and append as one (two sessions at once)
         fcntl.flock(lk, fcntl.LOCK_EX)
         if why_not := not_answerer():                    # a lead that opened while this one waited
@@ -1455,8 +1512,13 @@ def choose(rid: str, pick: str, why: str, test: str, blockers: dict) -> int:
         had = review.rows_answering().get(rid)
         if had:
             return die(f"review {rid} already answered: {json.dumps(had)[:400]}")
+        for to, x, src in [(e, test, f"review {rid} {pick[:40]}")] + [(next(iter(names(x))) if len(names(x)) == 1 else e, f"{b}: {x}", f"review {rid} {b}")
+                                                                      for b, x in sorted(blockers.items()) if not re.match(r"done\b", x, re.I)]:
+            if to and not any(y.partition("): ")[2] == " ".join(x.split()) for y in owed(exp(to))):
+                owe(to, x, src)                          # before the answer's row: one cut off here is answered again, and nothing is owed twice
         add(Path("decisions.jsonl"), {"review": f"process/review/{rid}", "time": now(), "chosen": pick, "why": why, "test": test,
                                       **({"blockers": blockers} if blockers else {})})
+    print(f"owed now (`lab.py owe {e}`); what is already done: `--done N \"<result>\"`" if e else "no investigation is open to owe the test: after `lab.py new`, `lab.py owe E-NNNN \"<the test>\" --from \"review " + rid + "\"`")
     print(f"review {rid}: {pick} chosen; now tell the user each direction and what you do")
     return 0
 
@@ -1482,7 +1544,7 @@ def main(a: list) -> int:
     if c == "tell" and len(r) >= 2:
         return tell(r[0], " ".join(r[1:]))
     e = next((x for x in (r[:r.index("--")] if "--" in r else r) if re.fullmatch(r"E-\d+", x)), "")
-    if e and c in ("log", "budget", "run", "result", "close", "ideas", "prior", "decide") and (why := not_yours(c, e)):
+    if e and c in ("log", "budget", "run", "result", "close", "ideas", "prior", "decide", "owe") and (why := not_yours(c, e)):
         return die(why)
     if c == "choose" and (why := not_answerer()):
         return die(why)
@@ -1543,14 +1605,23 @@ def main(a: list) -> int:
         then = []
         while "--then" in r:
             then.append(opt("--then", "") or "")
-        what, user, own, facts = (opt(k) for k in ("--take", "--user", "--mine", "--facts"))
+        what, user, own, facts, method = (opt(k) for k in ("--take", "--user", "--mine", "--facts", "--method"))
+        if method is not None and what is None and user is None and not (own or facts or then or len(r) > 1):
+            return branch(r[0], method)
         if what is not None or user is not None:
             if own or facts or len(r) > (1 if user else 2):
-                return die("lab.py decide E-NNNN iN --take \"...\" [--then \"...\"] | --user \"...\" --take \"...\"")
-            return take(r[0], r[1] if len(r) > 1 else "", what or "", then, user or "")
-        if then or len(r) > 2:
+                return die("lab.py decide E-NNNN iN --take \"...\" --method \"...\"|none [--then \"...\"] | --user \"...\" --take \"...\" --method \"...\"|none")
+            return take(r[0], r[1] if len(r) > 1 else "", what or "", then, user or "", method)
+        if then or method is not None or len(r) > 2:
             return die(f"lab.py decide: not understood: {' '.join(r[1:])} (`lab.py decide --help`)")
         return ask_all(r[0], own or "", facts or "", " ".join(" ".join(r[1:]).split()))
+    if c == "owe" and r:
+        src = opt("--from")
+        for flag, word in (("--done", "done"), ("--drop", "dropped"), ("--move", "moved")):
+            if flag in r:
+                ns = opt(flag) or "?"
+                return owe(r[0], over_=ns, how=" ".join(r[1:]), done=word)
+        return owe(r[0], " ".join(r[1:]), src or "")
     if c == "prior" and r:
         if "--decide" in r:
             w = opt("--decide", "")
@@ -1573,9 +1644,9 @@ def main(a: list) -> int:
         while "--blocker" in r:
             k, _, v = (opt("--blocker", "") or "").partition("=")
             bl[k.strip()] = v.strip()
-        w, ts = opt("--why", ""), opt("--test", "")
+        w, ts, fo = opt("--why", ""), opt("--test", ""), opt("--for", "")
         if len(r) >= 2:
-            return choose(r[0], " ".join(r[1:]), w or "", ts or "", bl)
+            return choose(r[0], " ".join(r[1:]), w or "", ts or "", bl, fo or "")
     if c == "ask":
         a = opt("--answered", "") or ""
         return ask(" ".join(" ".join(r).split()), a)
