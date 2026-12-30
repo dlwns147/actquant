@@ -1,0 +1,1 @@
+{"t": "2026-12-30 15:49", "round": null, "question": "From an identical prefix, does recurrent-state quantization error change long reasoning by shifting the probability of closing the thinking (h) or by changing what is written instead (r), and is the effect signed (reverses with the error's sign)?", "covers": [""], "take": "under way before `lab.py decide`"}

@@ -1,0 +1,8 @@
+N4 P / X whole span 1.199 [1.173, 1.228] texts 40 | past the reference's cut: 0 tokens dropped, with them 1.199
+N4 P / X last half 1.216 [1.186, 1.249] texts 40 | past the reference's cut: 0 tokens dropped, with them 1.216
+N4 Q / X whole span 1.097 [1.070, 1.125] texts 40 | past the reference's cut: 0 tokens dropped, with them 1.097
+N4 Q / X last half 1.106 [1.075, 1.139] texts 40 | past the reference's cut: 0 tokens dropped, with them 1.106
+N8 P / X whole span 1.280 [1.254, 1.310] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.281
+N8 P / X last half 1.320 [1.287, 1.363] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.322
+N8 Q / X whole span 1.022 [0.999, 1.044] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.021
+N8 Q / X last half 1.022 [0.995, 1.051] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.022

@@ -1,0 +1,8 @@
+XZ right 51.1 quarters [np.float64(89.8), np.float64(64.7), np.float64(37.2), np.float64(12.7)] ends 93 % tokens 12297 last line 636 fresh a 100 lines up to it {'recall': np.float64(3.92), 'op': np.float64(1.07), 'sum': np.float64(0.0), 'missing': np.float64(1.87)}
+XL right 47.4 quarters [np.float64(89.8), np.float64(63.1), np.float64(31.5), np.float64(5.3)] ends 4 % tokens 10868 last line 580 fresh a 100 lines up to it {'recall': np.float64(4.39), 'op': np.float64(2.01), 'sum': np.float64(0.01), 'missing': np.float64(1.72)}
+FL right 50.5 quarters [np.float64(89.2), np.float64(64.0), np.float64(37.1), np.float64(12.0)] ends 0 % tokens 10881 last line 630 fresh a 100 lines up to it {'recall': np.float64(4.37), 'op': np.float64(1.1), 'sum': np.float64(0.01), 'missing': np.float64(0.0)}
+GATE XZ ends >= 90, right >= 55: False
+ROOM XZ - XL over lines both write +2.3 [0.9, 3.6] | >= 8 shows, 4 to 8 weak, < 4 ceiling
+FILL FL - XL of all lines +3.1 [1.3, 4.9] | gain: True
+FL - XL all lines +3.1 [1.3, 4.9] quarters ['-0.6 [-2.3, 0.8]', '+0.8 [-1.7, 3.2]', '+5.5 [2.0, 9.1]', '+6.8 [4.8, 8.8]'] | both write: right +1.7 [0.1, 3.2] fresh errors -3.3 [-4.7, -2.0] last third fresh -9.3 [-13.3, -5.5]
+XZ - XL all lines +3.7 [2.1, 5.3] quarters ['-0.0 [-0.5, 0.3]', '+1.6 [-1.0, 4.0]', '+5.7 [2.6, 8.9]', '+7.5 [5.0, 10.1]'] | both write: right +2.3 [0.9, 3.6] fresh errors -1.5 [-2.5, -0.5] last third fresh -4.3 [-7.1, -1.7]

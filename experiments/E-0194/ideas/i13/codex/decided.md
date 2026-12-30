@@ -1,0 +1,1 @@
+- 2026-12-30 15:49 DOES rounding a lowered state ONCE in 9 writes instead of at every write remove the damage that no order of cuts could remove, inside our method X? -> under way before `lab.py decide`

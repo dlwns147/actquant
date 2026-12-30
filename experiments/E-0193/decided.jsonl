@@ -1,0 +1,1 @@
+{"t": "2026-12-30 15:49", "round": null, "question": "At a fixed memory cap, does narrowing the KV cache and the recurrent state during generation, only when memory fills and in the right order, beat the best static plan that fits at the last token and progressive KV narrowing alone?", "covers": [""], "take": "under way before `lab.py decide`"}

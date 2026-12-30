@@ -1,0 +1,14 @@
+N4 F / X whole span 0.983 [0.962, 1.004] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.983
+N4 F / X last half 0.917 [0.893, 0.941] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.917
+N4 G / X whole span 0.922 [0.900, 0.945] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.922
+N4 G / X last half 0.861 [0.837, 0.886] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.861
+N4 G / F whole span 0.938 [0.919, 0.957] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.938
+N4 G / F last half 0.940 [0.916, 0.963] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.940
+N8 F / X whole span 1.291 [1.228, 1.389] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.290
+N8 F / X last half 1.119 [1.070, 1.190] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.116
+N8 G / X whole span 1.257 [1.197, 1.350] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.256
+N8 G / X last half 1.080 [1.036, 1.146] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.077
+N8 G / F whole span 0.973 [0.960, 0.987] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.973
+N8 G / F last half 0.965 [0.948, 0.984] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.965
+N4 KL a token before X's first cut, m nats: {'X': np.float32(0.0), 'F': np.float32(1.14), 'G': np.float32(1.14)}
+N8 KL a token before X's first cut, m nats: {'X': np.float32(0.0), 'F': np.float32(2.1), 'G': np.float32(2.1)}

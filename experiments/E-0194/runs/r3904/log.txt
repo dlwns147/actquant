@@ -1,0 +1,82 @@
+QUEUED gs14 1798614070
+START 1798614081
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 6 slots x 2048 tokens, pages (16100, 5376) = 0.067 GiB (the most the 6 hungriest rows can hold together) in place of 0.4 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 6 rows in 6 slots: 1099 steps, occupancy 1.000, 6600 tokens, 52 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 6594 V tokens left it one by one; 564 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 6
+[pkv179k] pools 68.1 MiB for 6 rows (11.36 a row), least free pages (code, side) [0, 0] of [16100, 5376]; held now 68.1 MiB; beside it table 0.14, exact first tokens 0.03 MiB; BF16 arenas would be 384 MiB
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.96, peak from there on 11.26 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.26 GiB (weights in it) | ledger: largest row 34390112 B, the 6 largest rows together 0.16 GiB | allocated: KV pages 0.07 GiB, two rings of 256 0.05 (ledger 0.02), tables 0.000, engine arena left 0.005
+[s207] 6055 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 6055]; queue entries written out at steps 13207; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 3 / 3; folds of single heads in the graph 279148; pending writes folded at width steps 13207; heads looked at between folds 187272, codes moved 0; heads that folded and moved 23213
+[j107] check attention against dense torch, rows with 2-bit blocks: 1872 times, largest relative error 6.32e-04
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 19 times, largest relative error 0.00e+00, bit for bit 19
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 20 times, largest relative error 0.00e+00, bit for bit 20
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 12 times, largest relative error 0.00e+00, bit for bit 12
+[j107] check pkv179k new K block: pages = its codes: 54 times, largest relative error 0.00e+00, bit for bit 54
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 48 times, largest relative error 0.00e+00, bit for bit 48
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 48 times, largest relative error 0.00e+00, bit for bit 48
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 282 times, largest relative error 0.00e+00, bit for bit 282
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 66 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 282 times, largest relative error 0.00e+00, bit for bit 282
+[j107] check w179 bytes held, counted token by token, <= the ledger: 6594 times, largest relative error 0.00e+00, bit for bit 6594
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 54 times; ALL CHECKS PASS
+[verify207] s300ev: bytes (264 B a queue entry charged) and KV widths = the table at all 6594 row-tokens, never over the cap; 6055 steps of heads over (bits, K) as in the table; 0 of 6 rows ended by full memory: PASS
+[verify300] s300ev: rows each / fill 3 / 3 as the spec says, 279148 folds: PASS
+s300ev complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[s300e] 1 of 6 rows keep the exact state (FP32, never coded after the prompt)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 6 slots x 2048 tokens, pages (16100, 5376) = 0.067 GiB (the most the 6 hungriest rows can hold together) in place of 0.4 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 6 rows in 6 slots: 1099 steps, occupancy 1.000, 6600 tokens, 51 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 6594 V tokens left it one by one; 564 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 6
+[pkv179k] pools 68.1 MiB for 6 rows (11.36 a row), least free pages (code, side) [0, 0] of [16100, 5376]; held now 68.1 MiB; beside it table 0.14, exact first tokens 0.03 MiB; BF16 arenas would be 384 MiB
+[p163] packed store, 6 rows x 2048 tokens: allocated before the slice 9.96, peak from there on 11.28 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.28 GiB (weights in it) | ledger: largest row 34390112 B, the 6 largest rows together 0.16 GiB | allocated: KV pages 0.07 GiB, two rings of 256 0.05 (ledger 0.02), tables 0.000, engine arena left 0.005
+[s207] 6055 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 6055]; queue entries written out at steps 13207; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 3 / 3; folds of single heads in the graph 279148; pending writes folded at width steps 13207; heads looked at between folds 187272, codes moved 0; heads that folded and moved 23213
+[s300e] exact rows 1: encodes after the prompt 0 (writes counted by the graph, all layers and heads); looked at 1099 row-steps, not mode 0 0, codes moved 0; torch recurrence on layers (0, 7) of y1960325_s300eE#1: 400 steps, largest |difference| / rms of the state 6.18e-04
+[j107] check attention against dense torch, rows with 2-bit blocks: 1872 times, largest relative error 6.54e-04
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 19 times, largest relative error 0.00e+00, bit for bit 19
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 20 times, largest relative error 0.00e+00, bit for bit 20
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 12 times, largest relative error 0.00e+00, bit for bit 12
+[j107] check pkv179k new K block: pages = its codes: 54 times, largest relative error 0.00e+00, bit for bit 54
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 48 times, largest relative error 0.00e+00, bit for bit 48
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 48 times, largest relative error 0.00e+00, bit for bit 48
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 282 times, largest relative error 0.00e+00, bit for bit 282
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 66 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 282 times, largest relative error 0.00e+00, bit for bit 282
+[j107] check w179 bytes held, counted token by token, <= the ledger: 6594 times, largest relative error 0.00e+00, bit for bit 6594
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 54 times; ALL CHECKS PASS
+[verify207] s300e: bytes (264 B a queue entry charged) and KV widths = the table at all 6594 row-tokens, never over the cap; 6055 steps of heads over (bits, K) as in the table; 0 of 6 rows ended by full memory: PASS
+[verify300] s300e: rows each / fill 3 / 3 as the spec says, 279148 folds: PASS
+s300e complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+[smoke300e] exact row: encodes 0, row-steps 1099, not mode 0 0, codes moved 0; torch recurrence 400 steps, largest difference / rms 6.18e-04
+[smoke300e] KL(exact || row), m nats a token over the first 1042 tokens (R: rounded at every write, U: the same uncut under fill; X, F, G cut): {'R': 0.948, 'X': 5.445, 'F': 4.167, 'G': 4.886, 'U': 0.602}
+smoke300e PASS
+s300e SMOKE PASS
+part s300e rc 0
+EXIT 0 1798614379

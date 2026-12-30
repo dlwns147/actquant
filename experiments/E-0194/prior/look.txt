@@ -1,1 +1,1 @@
-move: In a hybrid language model, buffer each recurrent head’s writes and quantize them together when the buffer fills. Estimate how rounding under that write rule affects later token predictions, then use the resulting damage per byte freed to choose the next recurrent-state or attention-cache precision cut when shared memory fills.
+none
