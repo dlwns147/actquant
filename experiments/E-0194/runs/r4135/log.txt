@@ -1,2 +1,30 @@
 QUEUED gs14 1798655768
 START 1798655779
+    if g.mode=='step': return step_att(z,q,k[:,:,-1:],v[:,:,-1:],sc),None
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322c.py", line 107, in step_att
+    o=sdpa(q.float(),g.X[z][0][:,:,:n+1],g.X[z][1][:,:,:n+1],None,sc).to(q.dtype);m=n+1;W=g.kbits[z]          # [role, arms, Hk]; after this token m are cached
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322c.py", line 67, in sdpa
+    return a.float().softmax(-1).to(q.dtype)@rep(v,r)
+                                             ^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322c.py", line 63, in rep
+    def rep(x,r): return x.repeat_interleave(r,1)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.06 GiB. GPU 0 has a total capacity of 44.44 GiB of which 6.05 GiB is free. Including non-PyTorch memory, this process has 38.39 GiB memory in use. Of the allocated memory 37.42 GiB is allocated by PyTorch, and 451.61 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+part rs322_nemo4b_0a rc 1
+Terminated
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:34,  7.69it/s]Loading weights:   7%|▋         | 19/263 [00:00<00:02, 84.25it/s]Loading weights:  13%|█▎        | 35/263 [00:00<00:02, 107.71it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:01, 126.24it/s]Loading weights:  25%|██▌       | 66/263 [00:00<00:01, 126.12it/s]Loading weights:  31%|███       | 81/263 [00:00<00:01, 129.79it/s]Loading weights:  36%|███▌      | 95/263 [00:00<00:01, 129.47it/s]Loading weights:  41%|████▏     | 109/263 [00:00<00:01, 129.36it/s]Loading weights:  47%|████▋     | 124/263 [00:01<00:01, 132.12it/s]Loading weights:  52%|█████▏    | 138/263 [00:01<00:01, 119.15it/s]Loading weights:  59%|█████▉    | 156/263 [00:01<00:00, 128.56it/s]Loading weights:  67%|██�
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+part rs322_nemo4b_0b rc 1
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing

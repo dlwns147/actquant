@@ -29,3 +29,5 @@
 {"n": 19, "t": "2026-12-31 01:18", "from": "p160", "what": "--then of i18 'KV share >= .70 -> KV timing next' needs a new decide round first (step 308: KV price x 16, no answers)"}
 {"t": "2026-12-31 02:26", "over": [17], "done": "r4088 to r4100: law as good up to G's end, 5 % worse in the added span at 4K; no saving of pricing passes claimed for the extension"}
 {"t": "2026-12-31 03:05", "over": [16], "done": "counters on 100 new texts read (r4070 to r4072): no content gain of (bits, slots), common reach -0.22 [-1.27, 0.86]"}
+{"n": 20, "t": "2026-12-31 03:51", "from": "review 1231-0345 own: First the running transfer test of ", "what": "corrected rr322 on 8 texts: J / PF <= .90 and G2 / J; rs322 rank >= .60; then rotated / finer codec cuts whole-state KL at 3 or 2 bit by >= 25 % on Nemotron's 8 texts without loss on Qwen"}
+{"n": 21, "t": "2026-12-31 04:26", "from": "p163", "what": "error-size (scaled codec error on failing heads) and horizon test of the price on Nemotron, partition of single cuts by J's last width, before any price correction"}

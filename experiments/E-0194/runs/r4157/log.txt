@@ -1,0 +1,35 @@
+QUEUED gs14 1798657065
+START 1798658389
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:35,  7.36it/s]Loading weights:   7%|▋         | 18/263 [00:00<00:02, 84.62it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:02, 106.27it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:01, 122.08it/s]Loading weights:  25%|██▍       | 65/263 [00:00<00:01, 120.11it/s]Loading weights:  31%|███       | 81/263 [00:00<00:01, 128.34it/s]Loading weights:  36%|███▌      | 95/263 [00:00<00:01, 127.80it/s]Loading weights:  41%|████      | 108/
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h loaded 6 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|4 3072 tokens 372 s ref 0.0000 mean KL {'16/1/rc': 0.0, '4/9/rc': 0.03720000013709068, '4/9/cm': 0.398499995470047, '4/9/rcH': 0.0203000009059906, '4/9/cmH': 0.01850000023841858, '4/9/rcHH': 0.11180000007152557, '3/9/rc': 0.19920000433921814, '3/9/cm': 0.8274000287055969, '3/9/rcH': 0.0731000006198883, '3/9/cmH': 0.08190000057220459, '3/9/rcHH': 1.0029000043869019, '2/9/rc': 0.5284000039100647, '2/9/cm': 2.864500045776367, '2/9/rcH': 0.12960000336170197, '2/9/cmH': 0.6104000210762024, '2/9/rcHH': 5.7118000984191895} peak GB 15.1
+zebra|zebra|e140-5x4-158 3072 tokens 318 s ref 0.0005 mean KL {'16/1/rc': 0.0, '4/9/rc': 0.15649999678134918, '4/9/cm': 0.48030000925064087, '4/9/rcH': 0.07569999992847443, '4/9/cmH': 0.125900000333786, '4/9/rcHH': 0.7649999856948853, '3/9/rc': 0.6317999958992004, '3/9/cm': 1.9667999744415283, '3/9/rcH': 0.42739999294281006, '3/9/cmH': 0.36320000886917114, '3/9/rcHH': 4.492599964141846, '2/9/rc': 0.8337000012397766, '2/9/cm': 3.853100061416626, '2/9/rcH': 0.6391000151634216, '2/9/cmH': 1.3131999969482422, '2/9/rcHH': 8.025699615478516} peak GB 15.1
+[hyb322] DONE
+part hy322e_nemo4b_2 rc 0
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:32,  7.97it/s]Loading weights:   6%|▋         | 17/263 [00:00<00:03, 80.97it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:02, 111.57it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:01, 128.82it/s]Loading weights:  25%|██▌       | 66/263 [00:00<00:01, 130.76it/s]Loading weights:  30%|███       | 80/263 [00:00<00:01, 133.02it/s]Loading weights:  36%|███▌      | 95/263 [00:00<00:01, 137.53it/s]Loading weights:  41%|████▏     | 10
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h loaded 6 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|47 3072 tokens 372 s ref 0.0000 mean KL {'16/1/rc': 0.0, '4/9/rc': 0.030899999663233757, '4/9/cm': 0.3901999890804291, '4/9/rcH': 0.020400000736117363, '4/9/cmH': 0.027699999511241913, '4/9/rcHH': 0.24120000004768372, '3/9/rc': 0.47870001196861267, '3/9/cm': 0.9114999771118164, '3/9/rcH': 0.06340000033378601, '3/9/cmH': 0.08079999685287476, '3/9/rcHH': 1.7079999446868896, '2/9/rc': 0.5918999910354614, '2/9/cm': 1.551300048828125, '2/9/rcH': 0.12449999898672104, '2/9/cmH': 0.5885999798774719, '2/9/rcHH': 4.348100185394287} peak GB 15.1
+zebra|zebra|e140-5x3-25 3072 tokens 318 s ref 0.0003 mean KL {'16/1/rc': 0.0, '4/9/rc': 0.15620000660419464, '4/9/cm': 0.44369998574256897, '4/9/rcH': 0.07050000131130219, '4/9/cmH': 0.12559999525547028, '4/9/rcHH': 0.8108999729156494, '3/9/rc': 0.7781000137329102, '3/9/cm': 2.1572000980377197, '3/9/rcH': 0.2718999981880188, '3/9/cmH': 0.3587999939918518, '3/9/rcHH': 3.95740008354187, '2/9/rc': 0.8733000159263611, '2/9/cm': 3.8313000202178955, '2/9/rcH': 0.6338000297546387, '2/9/cmH': 1.5025999546051025, '2/9/rcHH': 6.81820011138916} peak GB 15.1
+[hyb322] DONE
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+part hy322e_nemo4b_3 rc 0
+EXIT 0 1798659094

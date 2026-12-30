@@ -1,0 +1,199 @@
+"""hy322g.py = hy322c.py + WHY the price is off (p163), an arm may carry al and open (replay only, state heads):
+             al a: a fold stores S + a (codec(S) - S), a = 0 leaves the FP8 queue's error alone, a = 1 the codec; first order holds where KL / a^2 is flat
+             open 1: a fold stores S + (codec(R) - R) with R the state of row 0 (exact row): the error is made on the exact state, as the price assumes; closed / open = what re-encoding an already wrong state adds
+hy322c.py = hy322b.py with the price pass in pieces of the text (scan 2 chunks, attention 256 queries), since a 3,072-token text after a 6,600-token prompt did not fit (r4119)
+hy322b.py = hy322.py + the published GGA cost beside ours: gg [state layer, head, width] = sum over folds of sum (dJ/dS)^2 (codec(S) - S)^2 by coordinate (2610.39931 Eq. 8), for the rivals' fixed states
+hy322.py (container aqrl_e187): step 322 b, c: one engine for hybrids whose recurrent layer is Mamba-2 (nemotron_h, falcon_h1, granitemoehybrid), transformers code, one text at a time.
+UNITS  state head (layer, head); KV unit (attention layer, K | V, KV head). WIDTHS state 8 6 4 3 2, KV 4 3 2
+STATE  codec, FP8 queue and fold once in 9 writes = hyb322c.py (codec, fp8 imported), a width a head and arm, changed at the next fold (the matrix is coded once anyway)
+KV     KIVI min / max groups along 128 tokens (K) or along the head dim (V), rotated by D H (random signs, Hadamard), n % 128 newest K and 128 newest V exact, codes 4 > 3 > 2 from what is stored (two neighbouring levels to their middle) = ref179.py
+price NAME   for every text: fixed text, prompt read exact, then J = sum of log p of labels drawn from the model itself, one backward pass -> inner products (loss of J, first order)
+             st [state layer, head, width, fold] = <dJ/dS after the write by later reads, codec(S) - S>   (exact S at each fold)
+             kv [att layer, role, head, width, query segment of 128, block of 128] = <dJ/dK of the block by the queries of the segment, code - exact>
+             half of the squared sum over what one action touches = its forecast of KL summed over the later tokens
+replay NAME  every arm of SPEC.arms (events by generated token) reads the same tokens; row 0 exact; KL a token
+test         CPU: KV codes against ref179.py's on D = 128, widths a head against codec(), adjoint and inner products against autograd on a small random layer"""
+import json,math,os,sys,time,zlib,importlib,numpy as np,torch
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from hyb322c import codec,fp8,widen
+A_='/SSD/actquant_rloop/';SW=(8,6,4,3,2);KW=(4,3,2);P9=9;SEG=128
+# ---------------------------------------------------------------- KV code
+def had(D):
+    H=torch.ones(1,1)
+    while H.shape[0]<D: H=torch.cat([torch.cat([H,H],1),torch.cat([H,-H],1)],0)
+    assert H.shape[0]==D;return H/math.sqrt(D)
+def sign(g,z,role,D): return torch.randint(0,2,(D,),generator=torch.Generator().manual_seed(zlib.crc32(repr(('KVSIGN',str(g),int(z),role)).encode())))*2.-1
+def mm(t,w):
+    """groups = last axis; w int or a tensor that broadcasts against [.., 1]"""
+    L=2.**w-1;lo,hi=t.amin(-1,keepdim=True),t.amax(-1,keepdim=True);d=((hi-lo)/L).clamp_min(1e-10);return (torch.minimum(((t-lo)/d).round(),torch.as_tensor(L,device=t.device,dtype=t.dtype)).clamp_min(0)*d+lo).bfloat16().float()
+def shift(t,w):
+    n=2.**(w+1)-1;lo,hi=t.amin(-1,keepdim=True),t.amax(-1,keepdim=True);d=((hi-lo)/n).clamp_min(1e-10);c=torch.minimum(((t-lo)/d).round(),torch.as_tensor(n,device=t.device,dtype=t.dtype)).clamp_min(0);return mm(((torch.div(c,2,rounding_mode='floor')*2+.5)*d+lo).bfloat16().float(),w)
+def grp(x,role): return x.unflatten(-2,(-1,SEG)).transpose(-1,-2) if role=='K' else x     # [.., n, D] -> groups last
+def ung(t,role): return t.transpose(-1,-2).flatten(-3,-2) if role=='K' else t
+def kcode(x,role,w): return ung(mm(grp(x,role),w),role)
+def klower(x,role,w): return ung(shift(grp(x,role),w),role)
+class Rot:
+    def __init__(s,g,z,D,dev): s.M=[(sign(g,z,r,D)[:,None]*had(D)).to(dev) for r in 'KV']          # x -> x D H
+    def f(s,x,r): return x@s.M[r]
+    def b(s,x,r): return x@s.M[r].T
+# ---------------------------------------------------------------- state, a width a head
+def codech(S,bits):
+    """S [arms, H, N, V], bits [arms, H] (16 = exact)"""
+    O=S.clone()
+    for b in SW:
+        i=bits==b
+        if i.any(): O[i]=codec(S[i],b)
+    return O
+def fold(S,bits):
+    if g.al is None: return codech(S,bits)
+    a=g.al[:,None,None,None];o=g.op[:,None,None,None];Z=torch.where(o,S[:1].expand_as(S),S);E=codech(Z,bits)-Z          # row 0 = exact row, bits 16: codech leaves it as it is
+    return S+torch.where((bits<16)[...,None,None],a*E,torch.zeros_like(E))
+class G: pass
+g=G();g.mode=None;g.al=None
+def step_scan(m,x,B,C,dt):
+    b=x.shape[0];H,V,N,Gr=m.num_heads,m.head_dim,m.ssm_state_size,m.n_groups;j=m.layer_idx;ex=lambda z:z.view(b,Gr,N).float().repeat_interleave(H//Gr,1);x=x.view(b,H,V).float();d=torch.nn.functional.softplus(dt[:,0].float()+m.dt_bias.float());la=-d*torch.exp(m.A_log.float());u,Bf=d[...,None]*x,ex(B);bits=g.bits[g.sl[j]];q=(bits<16)[...,None,None]
+    D=g.S[j]*la.exp()[...,None,None];R=D+Bf[...,:,None]*u[...,None,:];g.S[j]=torch.where(q,D+fp8(Bf)[...,:,None]*fp8(u)[...,None,:],R)
+    if g.fold: g.S[j]=fold(g.S[j],bits)
+    return ((ex(C)[...,:,None]*R).sum(-2)+x*m.D.float()[:,None]).to(dt.dtype).view(b,1,-1)
+def split(m,x,B,C,dt):
+    T=x.shape[1];H,V,N,Gr=m.num_heads,m.head_dim,m.ssm_state_size,m.n_groups;ex=lambda z:z.detach().view(T,Gr,N).float().repeat_interleave(H//Gr,1);d=torch.nn.functional.softplus(dt.detach()[0].float()+m.dt_bias.float());return -d*torch.exp(m.A_log.float()),d[...,None]*x.detach().view(T,H,V).float(),ex(B),ex(C)
+def state_price(S,la,u,B,C,gy):
+    """S [H, N, V] after the prompt; la [T, H], u [T, H, V], B, C [T, H, N], gy [T, H, V] = dJ / d(sum_n C S) -> [H, widths, folds]"""
+    T=la.shape[0];F=[t for t in range(T) if (t+1)%P9==0];o=torch.zeros(S.shape[0],len(SW),len(F),device=S.device);g2=torch.zeros_like(o);K={};s=S.clone()
+    for t in range(T):
+        s=s*la[t].exp()[:,None,None]+B[t][:,:,None]*u[t][:,None,:]
+        if (t+1)%P9==0: K[t]=torch.stack([codec(s,b)-s for b in SW],1).bfloat16()
+    L=torch.zeros_like(S)
+    for t in range(T-1,-1,-1):                 # L = dJ / dS_t by the reads after t
+        if t in K: e=L[:,None]*K.pop(t).float();o[:,:,t//P9]=e.sum((-1,-2));g2[:,:,t//P9]=(e*e).sum((-1,-2))
+        L=(L+C[t][:,:,None]*gy[t][:,None,:])*la[t].exp()[:,None,None]
+    g.g2=g2;return o
+def rep(x,r): return x.repeat_interleave(r,1)
+def sdpa(q,k,v,mask,sc):
+    r=q.shape[1]//k.shape[1];a=(q@rep(k,r).transpose(-1,-2)*sc)
+    if mask is not None: a=a.masked_fill(~mask,-torch.inf)
+    return a.float().softmax(-1).to(q.dtype)@rep(v,r)
+def kv_price(q,k,v,go,sc,P,rot):
+    """q [1, Hq, T, D], k, v [1, Hk, P + T, D] exact, go = dJ / d out [1, Hq, T, D] -> [role, Hk, widths, T // SEG, (P + T) // SEG]. A query at place p (p tokens before it) reads K coded below p // 128 * 128, V below p - 128"""
+    Hk,N,D=k.shape[1:];T=q.shape[2];nb=(N+SEG-1)//SEG;o=torch.zeros(2,Hk,len(KW),(T+SEG-1)//SEG,nb,device=q.device);E=[]
+    for r,x in enumerate((k,v)):
+        X=rot.f(x[0].float(),r);n=N//SEG*SEG if r==0 else N;c=None;e=[]
+        for w in KW:
+            c=kcode(X[:,:n],'KV'[r],w) if c is None else klower(c,'KV'[r],w);z=torch.zeros_like(X);z[:,:n]=rot.b(c,r)-x[0,:,:n].float();e.append(z)
+        E.append(torch.stack(e))                                  # [widths, Hk, N, D]
+    pl=torch.arange(P,P+T,device=q.device);kk,vv=k.float(),v.float();qq,gg=q.float(),go.float();j=torch.arange(N,device=q.device);ratio=q.shape[1]//Hk
+    for a in range(0,T,SEG):
+        b=min(T,a+SEG);M=j[None]<=pl[a:b,None];A=(qq[:,:,a:b]@rep(kk,ratio).transpose(-1,-2)*sc).masked_fill(~M,-torch.inf).softmax(-1)[0];g_=gg[0,:,a:b]                       # [Hq, t, N]
+        Mv=M&(j[None]<(pl[a:b]-SEG)[:,None]);GV=((A*Mv).transpose(-1,-2)@g_).view(Hk,ratio,N,D).sum(1)
+        s=g_@rep(vv,ratio)[0].transpose(-1,-2);W=A*(s-(A*s).sum(-1,keepdim=True))*sc;Mk=j[None]<(pl[a:b]//SEG*SEG)[:,None];GK=((W*Mk).transpose(-1,-2)@qq[0,:,a:b]).view(Hk,ratio,N,D).sum(1)
+        for r,Y in enumerate((GK,GV)):
+            z=(Y[None]*E[r]).sum(-1);z=torch.nn.functional.pad(z,(0,nb*SEG-N)).unflatten(-1,(nb,SEG)).sum(-1);o[r,:,:,a//SEG]=z.transpose(0,1)
+    return o
+def patch(mod):
+    orig=mod.mamba2_scan_forward;chunk=mod.mamba2_chunk_scan;eager=mod.eager_attention_forward
+    def scan(m,x,B,C,dt,cache,**kw):
+        if g.mode is None: return orig(m,x,B,C,dt,cache,**kw)
+        if g.mode=='step': return step_scan(m,x,B,C,dt)
+        T=x.shape[1];j=m.layer_idx;S0=g.S[j];f=lambda x,B,C,dt,S:chunk(x.view(1,x.shape[1],m.num_heads,m.head_dim),dt,-torch.exp(m.A_log.float()),B.view(1,x.shape[1],m.n_groups,m.ssm_state_size),C.view(1,x.shape[1],m.n_groups,m.ssm_state_size),chunk_size=m.chunk_size,D=None,z=None,return_final_states=True,dt_bias=m.dt_bias,dt_softplus=True,initial_states=S,dt_limit=m.time_step_limit)
+        Y=[];S=S0;q=2*m.chunk_size
+        for i in range(0,T,q): y,S=torch.utils.checkpoint.checkpoint(f,x[:,i:i+q],B[:,i:i+q],C[:,i:i+q],dt[:,i:i+q],S,use_reentrant=False);Y.append(y)
+        y=torch.cat(Y,1);W=split(m,x,B,C,dt)
+        def hook(gy): g.st[g.sl[j]]=state_price(S0[0].float().transpose(-1,-2),*W,gy[0].float()).cpu();g.gg[g.sl[j]]=g.g2.sum(-1).cpu()
+        y.register_hook(hook);return (y+x.view(1,T,m.num_heads,m.head_dim).float()*m.D.float()[:,None]).to(dt.dtype).view(1,T,-1)
+    def att(m,q,k,v,mask,scaling=None,dropout=0.,**kw):
+        if g.mode is None: return eager(m,q,k,v,mask,scaling=scaling,dropout=dropout,**kw)
+        z=g.al[m.layer_idx];sc=scaling if scaling is not None else m.scaling
+        if g.mode=='step': return step_att(z,q,k[:,:,-1:],v[:,:,-1:],sc),None
+        n=k.shape[2];T=q.shape[2];j=torch.arange(n,device=q.device);M=j[None]<=torch.arange(n-T,n,device=q.device)[:,None];o=torch.cat([torch.utils.checkpoint.checkpoint(sdpa,q[:,:,i:i+256],k,v,M[i:i+256],sc,use_reentrant=False) for i in range(0,T,256)],2);a=[t.detach() for t in(q,k,v)]
+        def hook(go): g.kv[z]=kv_price(*a,go,sc,n-T,Rot(g.group,z,q.shape[-1],q.device)).cpu()
+        o.register_hook(hook);return o.transpose(1,2),None
+    mod.mamba2_scan_forward=scan;mod.eager_attention_forward=att
+def step_att(z,q,k,v,sc):
+    """n = tokens before this one. g.X[z][r] [arms, Hk, Nmax, D] = what a query reads, plain basis; g.R[z][r] = the same rotated, kept for lowering"""
+    n=g.n;b=q.shape[0]
+    for r,x in enumerate((k,v)): g.X[z][r][:,:,n]=x[:,:,0].float();g.E[z][r][:,:,n%(2*SEG)]=g.rot[z].f(x[:,:,0].float(),r)
+    o=sdpa(q.float(),g.X[z][0][:,:,:n+1],g.X[z][1][:,:,:n+1],None,sc).to(q.dtype);m=n+1;W=g.kbits[z]          # [role, arms, Hk]; after this token m are cached
+    if m%SEG==0: put(z,0,m-SEG,m,W[0])
+    if m>SEG: put(z,1,m-SEG-1,m-SEG,W[1])
+    return o.transpose(1,2)
+def put(z,r,a,b,w):
+    i=torch.arange(a,b,device=w.device)%(2*SEG);x=g.E[z][r][:,:,i];q=(w<16)[...,None,None];wt=w.clamp_max(8).float()[...,None,None];y=kcode_t(x,r,wt);y=torch.where(q,y,x);g.R[z][r][:,:,a:b]=y;t=g.rot[z].b(y,r);g.X[z][r][:,:,a:b]=torch.where(q,t,g.X[z][r][:,:,a:b])
+def kcode_t(x,r,w): return ung(mm(grp(x,'K'),w[...,None]),'K') if r==0 else mm(x,w)
+def setkv(z,r,arm,h,w):
+    """unit of one arm to width w, from what is stored (exact: coded fresh at 4, then down)"""
+    c=int(g.kbits[z][r,arm,h]);n=g.n;e=n//SEG*SEG if r==0 else max(0,n-SEG)
+    if e:
+        y=g.R[z][r][arm,h,:e]
+        for u in range((5 if c>=16 else c)-1,w-1,-1): y=kcode(y,'KV'[r],u) if c>=16 and u==4 else klower(y,'KV'[r],u)
+        g.R[z][r][arm,h,:e]=y;g.X[z][r][arm,h,:e]=g.rot[z].b(y,r)
+    g.kbits[z][r,arm,h]=w
+def load(path):
+    from transformers import AutoModelForCausalLM,AutoConfig
+    mt=AutoConfig.from_pretrained(path).model_type;model=AutoModelForCausalLM.from_pretrained(path,dtype=torch.bfloat16,device_map='cuda',use_kernels=False,attn_implementation='eager').eval().requires_grad_(False);mod=importlib.import_module(f'transformers.models.{mt}.modeling_{mt}');patch(mod);M=[m for m in model.modules() if hasattr(m,'A_log') and hasattr(m,'dt_bias')];A=[m for m in model.modules() if hasattr(m,'k_proj') and hasattr(m,'layer_idx')];g.sl={m.layer_idx:i for i,m in enumerate(M)};g.al={m.layer_idx:i for i,m in enumerate(A)};g.M,g.A=M,A
+    print(mt,len(M),'recurrent layers x',M[0].num_heads,'heads',M[0].ssm_state_size,'x',M[0].head_dim,'|',len(A),'attention layers',flush=True);return model
+def prompt(model,x):
+    g.mode=None;p=torch.tensor([x['prompt_ids']],device='cuda')
+    with torch.no_grad(): o=model(input_ids=p,use_cache=True,logits_to_keep=1)
+    c=o.past_key_values;g.S={m.layer_idx:c.get_recurrent_state(m.layer_idx,state_idx=0) for m in g.M};g.group=x['rid'];return o.logits[:,-1].float(),c,p.shape[1]
+def price(n):
+    J=json.load(open(A_+f'E-0191/specs/{n}.json'));model=load(J['model']);T=J['T'];emb=model.get_input_embeddings();out={}
+    for i,x in enumerate(J['rows']):
+        for dr in range(J.get('draws',1)):
+            t0=time.time();lg,c,P=prompt(model,x);gen=torch.tensor(x['gen'][:T],device='cuda');t_=len(gen);g.S={j:s.float() for j,s in g.S.items()};g.st={};g.kv={};g.gg={};g.mode='price';e=emb(gen[None]).detach().requires_grad_(True);o=model(inputs_embeds=e,past_key_values=c,use_cache=True).logits[0]
+            lp=torch.log_softmax(o[:-1].float(),-1);y=torch.multinomial(lp.detach().exp(),1,generator=torch.Generator('cuda').manual_seed(1000*i+dr));J_=lp.gather(-1,y).sum();J_.backward();g.mode=None
+            out[f'st_{i}_{dr}']=torch.stack([g.st[k] for k in range(len(g.M))]).numpy();out[f'kv_{i}_{dr}']=torch.stack([g.kv[k] for k in range(len(g.A))]).numpy();out[f'gg_{i}_{dr}']=torch.stack([g.gg[k] for k in range(len(g.M))]).numpy();out[f'P_{i}']=P;s=.5*(out[f'st_{i}_{dr}'].astype(float)**2).sum((0,1,3))/t_;k=.5*(out[f'kv_{i}_{dr}'].astype(float).sum(4)**2).sum((0,2,4))/t_
+            print(x['rid'],dr,'prompt',P,'tokens',t_,round(time.time()-t0),'s; forecast KL a token, whole state at',dict(zip(SW,s.round(5))),'K',dict(zip(KW,k[0].round(5))),'V',dict(zip(KW,k[1].round(5))),'peak GB',round(torch.cuda.max_memory_allocated()/2**30,1),flush=True);del o,lp,J_,e,c;torch.cuda.empty_cache()
+    np.savez_compressed(A_+f'E-0194/b/{n}.jsonl.price.npz',rids=[x['rid'] for x in J['rows']],**out);print('[hy322] DONE',flush=True)
+@torch.no_grad()
+def replay(n):
+    """arms: {name, state: 16 | width | [[layer, head, width], ..] at token 0, kv: the same with [att layer, role, head, width], ev: [[token, 's' | 'k', ...unit, width], ..]}"""
+    J=json.load(open(A_+f'E-0191/specs/{n}.json'));model=load(J['model']);T=J['T'];AR=J['arms'];kl=np.full((len(J['rows']),max(len(a) for a in ([AR] if isinstance(AR,list) else AR.values())),T),np.nan,np.float32);nm=[]
+    for i,x in enumerate(J['rows']):
+        ar=AR if isinstance(AR,list) else AR[x['rid']];na=len(ar);t0=time.time();lg,c,P=prompt(model,x);gen=torch.tensor(x['gen'][:T],device='cuda');Hk=c.layers[g.A[0].layer_idx].keys.shape[1];D=c.layers[g.A[0].layer_idx].keys.shape[3];N=P+len(gen)+1;g.bits=[torch.full((na,m.num_heads),16,device='cuda') for m in g.M];g.kbits=[torch.full((2,na,Hk),16,device='cuda') for _ in g.A];g.rot=[Rot(g.group,z,D,'cuda') for z in range(len(g.A))];g.X=[];g.R=[];g.E=[]
+        for z,m in enumerate(g.A):
+            l=c.layers[m.layer_idx];X=[];R=[];E=[]
+            for r,y in enumerate((l.keys,l.values)):
+                y=y.float().expand(na,-1,-1,-1);q=torch.zeros(na,Hk,N,D,device='cuda');q[:,:,:P]=y;w=torch.zeros_like(q);w[:,:,:P]=g.rot[z].f(y,r);e=torch.zeros(na,Hk,2*SEG,D,device='cuda');j=torch.arange(max(0,P-2*SEG),P,device='cuda');e[:,:,j%(2*SEG)]=w[:,:,j];X.append(q);R.append(w);E.append(e)
+            g.X.append(X);g.R.append(R);g.E.append(E)
+        g.n=P;g.S={j:s.float().transpose(-1,-2).expand(na,-1,-1,-1).clone() for j,s in g.S.items()};widen(c,na);ev={}
+        for a,q in enumerate(ar):
+            for w in ([q['state']] if isinstance(q.get('state'),int) else []): [b[a].fill_(w) for b in g.bits]
+            for l,h,w in (q['state'] if isinstance(q.get('state'),list) else []): g.bits[l][a,h]=w
+            for z,r,h,w in ([(z,r,h,q['kv']) for z in range(len(g.A)) for r in(0,1) for h in range(Hk)] if isinstance(q.get('kv'),int) else q.get('kv') or []): setkv(z,r,a,h,w)
+            for e in q.get('ev') or []: ev.setdefault(e[0],[]).append((a,*e[1:]))
+        g.al=torch.tensor([float(q.get('al',1)) for q in ar],device='cuda') if any('al' in q or 'open' in q for q in ar) else None;g.op=torch.tensor([bool(q.get('open')) for q in ar],device='cuda');assert g.al is None or ar[0]['name']=='exact'
+        for j in g.S: g.S[j]=fold(g.S[j],g.bits[g.sl[j]])
+        lg=lg.expand(na,-1);g.mode='step'
+        for t in range(len(gen)):
+            for a,k,*u in ev.get(t,[]):
+                if k=='s': g.bits[u[0]][a,u[1]]=u[2]
+                else: setkv(u[0],u[1],a,u[2],u[3])
+            l=lg.log_softmax(-1);q=l[:1];kl[i,:na,t]=(q.exp()*(q-l)).sum(-1).cpu();g.fold=(t+1)%P9==0
+            if t+1<len(gen): lg=model(input_ids=gen[t].expand(na,1),past_key_values=c,use_cache=True,logits_to_keep=1).logits[:,-1].float();g.n+=1
+        g.mode=None;nm.append([q['name'] for q in ar]);s=np.nansum(kl[i,:na],-1);print(x['rid'],'prompt',P,'tokens',len(gen),round(time.time()-t0),'s KL sum',dict(zip(nm[-1],s.round(2).tolist())) if na<20 else s.round(2)[:8].tolist(),'peak GB',round(torch.cuda.max_memory_allocated()/2**30,1),flush=True);del c;g.X=g.R=g.E=None;torch.cuda.empty_cache()
+    np.savez_compressed(A_+f'E-0194/b/{n}.jsonl.kl.npz',kl=kl,rids=[x['rid'] for x in J['rows']],names=np.array([json.dumps(q) for q in nm]));print('[hy322] DONE',flush=True)
+def test():
+    torch.manual_seed(0);R=torch.randn
+    S=R(5,3,128,80);b=torch.tensor([[16]*3]+[[2,3,16]]*4);g.al=torch.tensor([1.,1.,0.,.5,1.]);g.op=torch.tensor([False,False,False,False,True]);O=fold(S,b);g.al,al=None,g.al;C=codech(S,b)
+    assert torch.equal(O[0],S[0]) and torch.allclose(O[1],C[1],atol=2e-6) and torch.equal(O[2],S[2]) and torch.allclose(O[3],(S[3]+C[3])/2,atol=2e-6) and torch.allclose(O[4,0],S[4,0]+codec(S[0,0],2)-S[0,0],atol=2e-6) and torch.equal(O[4,2],S[4,2]) and torch.equal(fold(S,b),C);print('fold with al, open: ok')
+    import ref179
+    x=R(4,256,128).bfloat16()
+    for w in KW:
+        a=torch.stack([ref179.mm(b.transpose(-1,-2),w).transpose(-1,-2) for b in x.unflatten(1,(2,128)).flatten(0,1)]).view(4,256,128);assert torch.equal(kcode(x.float(),'K',w),a.float()) and torch.equal(kcode(x.float(),'V',w),ref179.mm(x,w).float()),w
+        if w<4:
+            y=kcode(x.float(),'V',w+1);assert torch.equal(klower(y,'V',w),ref179.shift(y.bfloat16(),w).float())
+    y=kcode(x.float()[None],'K',3)[0];assert torch.equal(kcode_t(x.float()[None],0,torch.full((1,4,1,1),3.))[0],y);S=R(2,3,128,80);b=torch.tensor([[2,3,16],[8,6,4]]);O=codech(S,b);assert torch.equal(O[0,0],codec(S[0,0],2)) and torch.equal(O[1,1],codec(S[1,1],6)) and torch.equal(O[0,2],S[0,2])
+    T,H,N,V=30,2,16,32;la=-R(T,H).abs()*.2;u,B,C,W=R(T,H,V),R(T,H,N),R(T,H,N),R(T,H,V);S0=R(H,N,V);o=state_price(S0,la,u,B,C,W);s=S0.clone();E=[];y=0
+    for t in range(T):
+        s=s*la[t].exp()[:,None,None]+B[t][:,:,None]*u[t][:,None,:];y=y+((C[t][:,:,None]*s).sum(1)*W[t]).sum()
+        if (t+1)%P9==0: e=torch.zeros_like(s,requires_grad=True);E.append((t,e,s.detach().clone()));s=s+e
+    G_=torch.autograd.grad(y,[e for _,e,_ in E]);k=max(float((torch.stack([(d*(codec(z,b)-z)).sum((-1,-2)) for b in SW],1)-o[:,:,t//P9]).abs().max()) for (t,_,z),d in zip(E,G_));print("state inner product, largest difference",k);assert k<3e-3*float(o.abs().max()),k
+    D,P,T,Hk,Hq=16,300,200,2,4;q,k_,v=R(1,Hq,T,D),R(1,Hk,P+T,D),R(1,Hk,P+T,D);go=R(1,Hq,T,D);rot=Rot('a',0,D,'cpu');o=kv_price(q,k_,v,go,.25,P,rot);pl=torch.arange(P,P+T);nb=(P+T+127)//128
+    for r in(0,1):
+        X=rot.f((k_,v)[r][0],r);n=(P+T)//128*128 if r==0 else P+T;c=kcode(X[:,:n],'KV'[r],4);e=torch.zeros_like(X);e[:,:n]=rot.b(c,r)-(k_,v)[r][0,:,:n]
+        for a,h,bl in((0,1,0),(1,0,1),(1,1,2)):
+            al=torch.zeros((),requires_grad=True);z=torch.zeros_like(e);z[h,bl*128:(bl+1)*128]=e[h,bl*128:(bl+1)*128];tot=0
+            for t in range(a*128,min(T,a*128+128)):
+                p=P+t;lim=p//128*128 if r==0 else p-128;m=(torch.arange(P+T)<lim)[None,:,None];Y=[k_,v];Y[r]=Y[r]+al*(z*m)[None];tot=tot+(sdpa(q[:,:,t:t+1],Y[0][:,:,:p+1],Y[1][:,:,:p+1],None,.25)*go[:,:,t:t+1]).sum()
+            d=float(torch.autograd.grad(tot,al)[0]) if tot.requires_grad else 0.;assert abs(d-float(o[r,h,0,a,bl]))<1e-2*max(1,abs(d)),(r,a,h,bl,d,float(o[r,h,0,a,bl]))
+    print('TEST PASS')
+if __name__=='__main__': dict(test=test,price=lambda:price(sys.argv[2]),replay=lambda:replay(sys.argv[2]))[sys.argv[1]]()

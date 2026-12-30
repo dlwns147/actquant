@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14p.sh '{gpu}' 'k322r.sh rs322_tinyr_5a' 'k322r.sh rs322_tinyr_5b' 'k322r.sh rr322c60_tinyr_5'

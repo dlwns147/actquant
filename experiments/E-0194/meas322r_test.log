@@ -1,0 +1,13 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+width index 0 distance from exact, period 1 2 4 9 17 [0.7992, 0.7542, 0.6463, 0.3904, 0.2979] gain ls / norm at 9 [0.3467, 0.4176]
+width index 1 distance from exact, period 1 2 4 9 17 [0.5023, 0.4531, 0.3821, 0.2289, 0.173] gain ls / norm at 9 [0.2154, 0.2302]
+width index 2 distance from exact, period 1 2 4 9 17 [0.2679, 0.2279, 0.1827, 0.1096, 0.0812] gain ls / norm at 9 [0.1078, 0.1095]
+width index 3 distance from exact, period 1 2 4 9 17 [0.0678, 0.0545, 0.044, 0.033, 0.0303] gain ls / norm at 9 [0.033, 0.033]
+width index 4 distance from exact, period 1 2 4 9 17 [0.018, 0.0221, 0.0234, 0.0246, 0.0244] gain ls / norm at 9 [0.0246, 0.0246]
+code 3 distance from exact by width index [0.355, 0.2071, 0.1001, 0.0316, 0.0244]
+code 4 distance from exact by width index [0.3669, 0.2071, 0.1001, 0.0316, 0.0244]
+code 5 distance from exact by width index [0.3995, 0.2289, 0.1096, 0.033, 0.0246]
+code 6 distance from exact by width index [0.3653, 0.2076, 0.0998, 0.0316, 0.0245]
+CPU OK
+rc 0
