@@ -1,0 +1,9 @@
+QUEUED gs14 1798595559
+START 1798595570
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:42,  2.61it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:06, 65.60it/s]Loading weights:   9%|▉         | 39/426 [00:00<00:05, 69.57it/s]Loading weights:  12%|█▏        | 49/
+n011_E 297 s peak 29 GB [[75.028, 63.793, 65.46, 73.97, 70.779, 1.402]]
+n018_E 293 s peak 29 GB [[47.348, 34.502, 42.326, 42.278, 47.633, 0.859]]
+ok
+m294_c3_0-2 ok
+part c3_0-2 rc 0
+EXIT 0 1798596180
