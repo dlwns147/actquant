@@ -39,3 +39,5 @@
 {"n": 25, "t": "2026-12-31 06:31", "from": "p165", "what": "marginal cuts measured from the same already lowered prefix (KV and state bytes of J held), heads that SP and J order differently, before 'no room at head level' is said"}
 {"n": 26, "t": "2026-12-31 06:31", "from": "p165", "what": "answers reader: U cut at 12,288 tokens on both seeds; KOR logic answers on Nemotron"}
 {"n": 27, "t": "2026-12-31 06:31", "from": "p165", "what": "queue arm with stored-path error, folds squared apart, if SP wins (B), before summing is credited"}
+{"t": "2026-12-31 07:11", "over": [24], "done": "r4252: W / G 1.323 at 4K, 1.109 at 8K, 8 of 8 texts each"}
+{"t": "2026-12-31 07:11", "over": [23], "done": "FQ / J 1.734 at .50, 1.162 at .60; 8K arm not in set"}

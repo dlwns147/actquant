@@ -1,2 +1,15 @@
 QUEUED gs14 1798666246
 START 1798666774
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:34,  7.70it/s]Loading weights:   8%|▊         | 21/263 [00:00<00:02, 104.93it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:02, 108.07it/s]Loading weights:  19%|█▉        | 50/263 [00:00<00:01, 128.16it/s]Loading weights:  24%|██▍       | 64/263 [00:00<00:01, 127.77it/s]Loading weights:  31%|███       | 81/263 [00:00<00:01, 138.20it/s]Loading weights:  36%|███▌      | 95/263 [00:00<00:01, 126.90it/s]Loading weights:  43%|████▎     | 114/263 [00:00<00:01, 138.06it/s]Loading weights:  49%|████▊     | 128/263 [00:01<00:01, 131.94it/s]Loading weights:  56%|█████▌    | 146/263 [00:01<00:00, 134.66it/s]Loading weights:  62%|██████▏   | 163/263 [00:01<00:00, 132.72it/s]Loading weights:  68%|█�
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-6x2-449 prompt 770 tokens 8192 542 s KL sum {'exact': 0.0, 'J': 196.85000610351562, 'G2': 215.17999267578125, 'SP': 189.4199981689453, 'S2': 189.77999877929688, 'SB': 126.72000122070312, 'SR': 133.39999389648438, 'FQ': 264.29998779296875} peak GB 15.7
+[hy322] DONE
+part rr322p8k_0 rc 0
+EXIT 0 1798667330

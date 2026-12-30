@@ -1,0 +1,3 @@
+#!/bin/bash
+# k323eng.sh SPEC (container, called like k322engd.sh): SPEC = eng323t_KEY (KEY h1r7 | tinyr; spec from mk323eng.py) -> kernel, parity, memory and speed test (eng323t.py gpu KEY); else eng323.py SPEC = free generation of specs/SPEC.json
+L=/SSD/actquant_rloop/E-0191/logs/$1.log; D=$(dirname $0); export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; case $1 in eng323t_*) python3 -u $D/eng323t.py gpu ${1#eng323t_} > $L 2>&1;; *) python3 -u $D/eng323.py $1 >> $L 2>&1;; esac; grep -a "COMPILED\|PARITY\|SPEED\|PASS\|FAIL\|eng32[23]\|Error" $L | tail -n 90 | cut -c1-900; tail -n 1 $L | grep -q "DONE"

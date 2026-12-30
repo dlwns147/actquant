@@ -1,0 +1,17 @@
+QUEUED gs14 1798668400
+START 1798668905
+Terminated
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+cnt|79 0 prompt 7476 tokens 3072 260 s; forecast KL a token, whole state at {8: np.float64(0.0256), 6: np.float64(0.52819), 4: np.float64(10.28556), 3: np.float64(36.74709), 2: np.float64(234.75101)} K {4: np.float64(0.00529), 3: np.float64(0.03042), 2: np.float64(0.14113)} V {4: np.float64(0.00316), 3: np.float64(0.01344), 2: np.float64(0.05)} peak GB 28.1
+cnt|79 1 prompt 7476 tokens 3072 226 s; forecast KL a token, whole state at {8: np.float64(0.01546), 6: np.float64(0.28019), 4: np.float64(7.71171), 3: np.float64(29.96735), 2: np.float64(147.94852)} K {4: np.float64(0.00535), 3: np.float64(0.02894), 2: np.float64(0.17146)} V {4: np.float64(0.00226), 3: np.float64(0.0102), 2: np.float64(0.03499)} peak GB 28.1
+cnt|79 2 prompt 7476 tokens 3072 230 s; forecast KL a token, whole state at {8: np.float64(0.023), 6: np.float64(0.39739), 4: np.float64(8.22174), 3: np.float64(35.21074), 2: np.float64(172.76793)} K {4: np.float64(0.00743), 3: np.float64(0.03133), 2: np.float64(0.18637)} V {4: np.float64(0.00244), 3: np.float64(0.01078), 2: np.float64(0.04708)} peak GB 28.1
+cnt|79 3 prompt 7476 tokens 3072 232 s; forecast KL a token, whole state at {8: np.float64(0.02063), 6: np.float64(0.31936), 4: np.float64(8.9156), 3: np.float64(28.41203), 2: np.float64(159.34041)} K {4: np.float64(0.00524), 3: np.float64(0.02536), 2: np.float64(0.14693)} V {4: np.float64(0.00251), 3: np.float64(0.00817), 2: np.float64(0.04832)} peak GB 28.1
+cnt|79 4 prompt 7476 tokens 3072 231 s; forecast KL a token, whole state at {8: np.float64(0.01943), 6: np.float64(0.3535), 4: np.float64(8.77517), 3: np.float64(32.55862), 2: np.float64(190.59042)} K {4: np.float64(0.00518), 3: np.float64(0.02674), 2: np.float64(0.14956)} V {4: np.float64(0.00219), 3: np.float64(0.01019), 2: np.float64(0.0414)} peak GB 28.1
+cnt|79 5 prompt 7476 tokens 3072 230 s; forecast KL a token, whole state at {8: np.float64(0.01741), 6: np.float64(0.34342), 4: np.float64(7.17735), 3: np.float64(24.77622), 2: np.float64(133.61328)} K {4: np.float64(0.00752), 3: np.float64(0.03543), 2: np.float64(0.16061)} V {4: np.float64(0.00209), 3: np.float64(0.00863), 2: np.float64(0.04107)} peak GB 28.1
+part pr322l_h1r7_2 rc 1
+EXIT 1 1798670574

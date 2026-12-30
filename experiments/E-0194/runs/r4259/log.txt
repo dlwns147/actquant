@@ -1,0 +1,17 @@
+QUEUED gs14 1798668399
+START 1798668893
+Terminated
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+cnt|70 0 prompt 7476 tokens 3072 270 s; forecast KL a token, whole state at {8: np.float64(0.01982), 6: np.float64(0.3121), 4: np.float64(7.23636), 3: np.float64(33.77754), 2: np.float64(196.51718)} K {4: np.float64(0.00564), 3: np.float64(0.01975), 2: np.float64(0.16259)} V {4: np.float64(0.00223), 3: np.float64(0.01338), 2: np.float64(0.03341)} peak GB 28.1
+cnt|70 1 prompt 7476 tokens 3072 227 s; forecast KL a token, whole state at {8: np.float64(0.08398), 6: np.float64(1.59395), 4: np.float64(31.68358), 3: np.float64(118.81745), 2: np.float64(789.82771)} K {4: np.float64(0.01164), 3: np.float64(0.06972), 2: np.float64(0.54786)} V {4: np.float64(0.00592), 3: np.float64(0.01866), 2: np.float64(0.10556)} peak GB 28.1
+cnt|70 2 prompt 7476 tokens 3072 230 s; forecast KL a token, whole state at {8: np.float64(0.35781), 6: np.float64(6.94779), 4: np.float64(130.62353), 3: np.float64(438.99739), 2: np.float64(3184.12886)} K {4: np.float64(0.03073), 3: np.float64(0.3939), 2: np.float64(3.659)} V {4: np.float64(0.02448), 3: np.float64(0.074), 2: np.float64(0.45727)} peak GB 28.1
+cnt|70 3 prompt 7476 tokens 3072 219 s; forecast KL a token, whole state at {8: np.float64(0.12428), 6: np.float64(2.28629), 4: np.float64(40.41752), 3: np.float64(159.52066), 2: np.float64(1235.55316)} K {4: np.float64(0.00944), 3: np.float64(0.12673), 2: np.float64(1.27602)} V {4: np.float64(0.00737), 3: np.float64(0.02846), 2: np.float64(0.19936)} peak GB 28.1
+cnt|70 4 prompt 7476 tokens 3072 219 s; forecast KL a token, whole state at {8: np.float64(0.02547), 6: np.float64(0.41334), 4: np.float64(10.44145), 3: np.float64(39.87019), 2: np.float64(266.40642)} K {4: np.float64(0.00494), 3: np.float64(0.02587), 2: np.float64(0.23691)} V {4: np.float64(0.00325), 3: np.float64(0.01123), 2: np.float64(0.04608)} peak GB 28.1
+cnt|70 5 prompt 7476 tokens 3072 215 s; forecast KL a token, whole state at {8: np.float64(0.02845), 6: np.float64(0.50758), 4: np.float64(13.02212), 3: np.float64(42.29054), 2: np.float64(287.50457)} K {4: np.float64(0.00835), 3: np.float64(0.06484), 2: np.float64(0.3599)} V {4: np.float64(0.00293), 3: np.float64(0.01286), 2: np.float64(0.05909)} peak GB 28.1
+cnt|70 6 prompt 7476 tokens 3072 225 s; forecast KL a token, whole state at {8: np.float64(0.22992), 6: np.float64(4.23213), 4: np.float64(79.63805), 3: np.float64(273.57019), 2: np.float64(1943.9743)} K {4: np.float64(0.02108), 3: np.float64(0.25372), 2: np.float64(2.24199)} V {4: np.float64(0.01541), 3: np.float64(0.04182), 2: np.float64(0.27687)} peak GB 28.1
+part pr322l_h1r7_1 rc 1
+EXIT 1 1798670577

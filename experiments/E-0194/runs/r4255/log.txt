@@ -1,0 +1,15 @@
+QUEUED gs14 1798667222
+START 1798668058
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:38,  6.86it/s]Loading weights:   7%|▋         | 19/263 [00:00<00:02, 81.76it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:02, 100.35it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:01, 118.19it/s]Loading weights:  25%|██▌       | 66/263 [00:00<00:01, 120.16it/s]Loading weights:  30%|███       | 80/263 [00:00<00:01, 125.98it/s]Loading weights:  35%|███▌      | 93/263 [00:00<00:01, 125.40it/s]Loading weights:  40%|████      | 106/263 [00:00<00:01, 122.63it/s]Loading weights:  46%|████▋     | 122/263 [00:01<00:01, 125.77it/s]Loading weights:  52%|█████▏    | 138/263 [00:01<00:00, 127.77it/s]Loading weights:  59%|█████▉    | 155/263 [00:01<00:00, 131.82it/s]Loading weights:  64%|███�
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|0 prompt 6656 tokens 8192 765 s KL sum {'exact': 0.0, 'J': 220.67999267578125, 'G2': 243.27000427246094, 'SP': 225.27999877929688, 'S2': 225.57000732421875, 'SB': 167.36000061035156, 'SR': 175.94000244140625, 'FQ': 345.1300048828125} peak GB 24.5
+[hy322] DONE
+part rr322p8k_4 rc 0
+EXIT 0 1798668836

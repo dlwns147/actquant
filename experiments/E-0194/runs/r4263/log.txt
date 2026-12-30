@@ -1,0 +1,13 @@
+QUEUED gs14 1798668916
+START 1798669484
+[gate322] an323_U: 152 answers, 62 at the limit, 967 s, 1672 tok/s
+[gate322] DONE
+(MainProcess pid=7) INFO 12-30 22:44:34 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=278) INFO 12-30 22:44:34 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=278) INFO 12-30 22:44:34 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=278) INFO 12-30 22:44:34 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=278) INFO 12-30 22:44:34 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=7) WARNING 12-30 22:44:39 [utils.py:761] [shutdown] Process manager: force killing remaining processes count=1
+(MainProcess pid=7) WARNING 12-30 22:44:39 [utils.py:766] [shutdown] Process manager: force killing remaining process EngineCore pid 278
+part an323_U rc 0
+EXIT 0 1798670690

@@ -1,0 +1,12 @@
+U   right  39.2 | ended  90.2 | right among ended  43.5 | cut by full memory   0.0, by 12,288   9.8 | tokens median 7210
+J   right  37.3 | ended  87.3 | right among ended  42.7 | cut by full memory   0.0, by 12,288  12.7 | tokens median 6982
+G2  right  34.8 | ended  95.1 | right among ended  36.6 | cut by full memory   0.0, by 12,288   4.9 | tokens median 7024
+PF  right   4.4 | ended  44.1 | right among ended  10.0 | cut by full memory   0.0, by 12,288  55.9 | tokens median 12288
+P4  right  37.7 | ended  78.9 | right among ended  47.8 | cut by full memory  21.1, by 12,288   0.0 | tokens median 7151
+GS  right   3.9 | ended  50.5 | right among ended   7.8 | cut by full memory   0.0, by 12,288  49.5 | tokens median 12148
+J - U: -2.0 [-12.7, 8.8] | at the length U reached itself (J wrong if longer than U got, texts of U cut by memory): -2.0 [-12.7, 8.8]
+J - G2: +2.5 [-3.9, 8.8] | at the length G2 reached itself (J wrong if longer than G2 got, texts of G2 cut by memory): +2.5 [-3.9, 8.8]
+J - PF: +32.8 [25.5, 40.7] | at the length PF reached itself (J wrong if longer than PF got, texts of PF cut by memory): +32.8 [25.5, 40.7]
+J - P4: -0.5 [-9.3, 7.8] | at the length P4 reached itself (J wrong if longer than P4 got, texts of P4 cut by memory): -2.5 [-10.8, 5.9]
+J - GS: +33.3 [26.0, 41.2] | at the length GS reached itself (J wrong if longer than GS got, texts of GS cut by memory): +33.3 [26.0, 41.2]
+FROZEN: best rival P4 -0.5 [-9.3, 7.8] | lead over all three: {'PF': '+32.8 [25.5, 40.7]', 'P4': '-0.5 [-9.3, 7.8]', 'GS': '+33.3 [26.0, 41.2]'}

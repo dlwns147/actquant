@@ -1,0 +1,21 @@
+texts 8; exact row against itself, largest KL of a token: 0.00e+00
+CHECK N4: repeated G / G on file, 4 texts: 0.97238, a text [0.90763, 1.03153], largest 128-token difference 8.67e-03 nats a token; W / repeated G of the same run on these texts 1.289 (against G on file 1.253)
+CHECK N8: repeated G / G on file, 4 texts: 0.99922, a text [0.96644, 1.02089], largest 128-token difference 7.45e-03 nats a token; W / repeated G of the same run on these texts 1.094 (against G on file 1.093)
+
+4K (N4) cap .50: W / G = 1.323 [1.259, 1.403], texts above 1: 8 of 8 -> OUR PRICE BEATS GGA'S (repeat check off by more than .01, see CHECK)
+  by text: y1960046 1.388 y1960074 1.259 y1960107 1.223 y1960113 1.296 y1960225 1.226 y1960267 1.575 y1960272 1.259 y1960281 1.350
+  KL a token, mean over texts: G 0.0081, W 0.0108
+  task zebra: 1.323 [1.259, 1.403], 8 texts
+  quarter 1: 0.982 [0.937, 1.033], above 1: 3 of 8
+  quarter 2: 1.194 [1.128, 1.261], above 1: 8 of 8
+  quarter 3: 1.243 [1.149, 1.354], above 1: 8 of 8
+  quarter 4: 1.402 [1.327, 1.498], above 1: 8 of 8
+
+8K (N8) cap .50: W / G = 1.109 [1.081, 1.146], texts above 1: 8 of 8 -> OUR PRICE BEATS GGA'S (repeat check off by more than .01, see CHECK)
+  by text: y1960046 1.080 y1960074 1.117 y1960107 1.075 y1960113 1.230 y1960225 1.101 y1960267 1.138 y1960272 1.103 y1960281 1.046
+  KL a token, mean over texts: G 0.0066, W 0.0074
+  task zebra: 1.109 [1.081, 1.146], 8 texts
+  quarter 1: 1.013 [0.963, 1.088], above 1: 4 of 8
+  quarter 2: 1.023 [0.996, 1.048], above 1: 6 of 8
+  quarter 3: 1.104 [1.066, 1.133], above 1: 8 of 8
+  quarter 4: 1.133 [1.098, 1.187], above 1: 8 of 8

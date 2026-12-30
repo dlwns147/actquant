@@ -1,0 +1,6 @@
+"""mk323d.py (host): WHY is the stored-path price 1,000 x too high on Falcon-H1R-7B counters (first sight cnt|97)? Whole state at one width, the coding error scaled by al (a fold stores S + al (codec(S) - S)), FP32, texts of set B whose own price is known: dx323_h1r7_0 = kor|96, dx323_h1r7_1 = cnt|79, T 3,072
+READING, written 12-31 07:50 before output: KL / al^2 (less the al = 0 row, the FP8 queue's own error) as al falls. (i) it rises towards the forecast = the first order holds for small errors and the real ones are far past it (saturation: another rule for size is needed, order may still hold); (ii) it stays near the measured KL at al = 1 = the gradient or the replay behind the forecast is wrong on this model: repair it before anything else"""
+import json
+D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/';R={r['rid']:r for i in range(4) for r in json.load(open(D+f'pr322l_h1r7_{i}.json'))['rows']}
+a=lambda b,x:dict(name=f's{b}|{x}',state=b,al=x)
+for i,(t,A) in enumerate((('kor|kor|logic|96',[a(4,1),a(4,.3),a(4,.1),a(4,.03),a(4,0),a(8,1),a(8,.1)]),('cnt|79',[a(4,1),a(4,.1),a(4,.03),a(4,0)]))): json.dump(dict(model='/dev/shm/aqrl_hyb/h1r7',dtype='fp32',T=3072,arms=[dict(name='exact')]+A,rows=[R[t]]),open(D+f'dx323_h1r7_{i}.json','x'))
