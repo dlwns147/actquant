@@ -287,4 +287,65 @@ ROUND 1 all9 True mixed True addresses given again [1, 1]
 [all9] 6 rows, 2 layers, 40 writes, folds of single heads 1120 / 1120: 1453009920 bytes, kern317 against kern300, differing: none
 [k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
 [replay187] codec fit = fitref168(ref163.fit_parts)
-[mixed] output of the write against plain torch: med
+[mixed] output of the write against plain torch: median 0, 99 % 1.1e-05, largest 0.0013 (12288 heads)
+[mixed] stored total = matrix + pending, every write: median 0, 99 % 5.3e-08, largest 6.5e-08 (12288 heads)
+[mixed] matrix after a fold, kernel - reference codec: median 0, 99 % 0.0025, largest 0.049 (5414 heads)
+[mixed] share of its values on another level: median 0, 99 % 0.0015, largest 0.048 (5414 heads)
+[mixed] matrix after a width step, convert - reference: median 0, 99 % 0, largest 0.00093 (896 heads)
+[mixed] control, reads against a twin that forgets the pending writes: median 0.325 (against the right one 0)
+[mixed] 4 rows, 2 layers, 48 writes: folds of single heads 5414, width steps of heads 896, slots-only steps 504 (with more pending than the new period holds 162), heads whose slots went up 274; (width, period) that never wrote: none; failures [] (45 s)
+ROUND 2 all9 True mixed True addresses given again [1, 1]
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[all9] 6 rows, 2 layers, 40 writes, folds of single heads 1120 / 1120: 1453009920 bytes, kern317 against kern300, differing: none
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[mixed] output of the write against plain torch: median 0, 99 % 1.1e-05, largest 0.0013 (12288 heads)
+[mixed] stored total = matrix + pending, every write: median 0, 99 % 5.3e-08, largest 6.5e-08 (12288 heads)
+[mixed] matrix after a fold, kernel - reference codec: median 0, 99 % 0.0025, largest 0.049 (5414 heads)
+[mixed] share of its values on another level: median 0, 99 % 0.0015, largest 0.048 (5414 heads)
+[mixed] matrix after a width step, convert - reference: median 0, 99 % 0, largest 0.00093 (896 heads)
+[mixed] control, reads against a twin that forgets the pending writes: median 0.325 (against the right one 0)
+[mixed] 4 rows, 2 layers, 48 writes: folds of single heads 5414, width steps of heads 896, slots-only steps 504 (with more pending than the new period holds 162), heads whose slots went up 274; (width, period) that never wrote: none; failures [] (45 s)
+ROUND 3 all9 True mixed True addresses given again [1, 1]
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[all9] 6 rows, 2 layers, 40 writes, folds of single heads 1120 / 1120: 1453009920 bytes, kern317 against kern300, differing: none
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+STALE index tensors of another layout at 0x7fd1142a2870 -> put right
+STALE index tensors of another layout at 0x7fd1142a2e10 -> put right
+STALE index tensors of another layout at 0x7fd114285130 -> put right
+[mixed] output of the write against plain torch: median 0, 99 % 1.1e-05, largest 0.0013 (12288 heads)
+[mixed] stored total = matrix + pending, every write: median 0, 99 % 5.3e-08, largest 6.5e-08 (12288 heads)
+[mixed] matrix after a fold, kernel - reference codec: median 0, 99 % 0.0025, largest 0.049 (5414 heads)
+[mixed] share of its values on another level: median 0, 99 % 0.0015, largest 0.048 (5414 heads)
+[mixed] matrix after a width step, convert - reference: median 0, 99 % 0, largest 0.00093 (896 heads)
+[mixed] control, reads against a twin that forgets the pending writes: median 0.325 (against the right one 0)
+[mixed] 4 rows, 2 layers, 48 writes: folds of single heads 5414, width steps of heads 896, slots-only steps 504 (with more pending than the new period holds 162), heads whose slots went up 274; (width, period) that never wrote: none; failures [] (46 s)
+ROUND 4 all9 True mixed True addresses given again [4, 4]
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+STALE index tensors of another layout at 0x7fd1142a2900 -> put right
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+STALE index tensors of another layout at 0x7fd114b94d70 -> put right
+[all9] 6 rows, 2 layers, 40 writes, folds of single heads 1120 / 1120: 1453009920 bytes, kern317 against kern300, differing: none
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[mixed] output of the write against plain torch: median 0, 99 % 1.1e-05, largest 0.0013 (12288 heads)
+[mixed] stored total = matrix + pending, every write: median 0, 99 % 5.3e-08, largest 6.5e-08 (12288 heads)
+[mixed] matrix after a fold, kernel - reference codec: median 0, 99 % 0.0025, largest 0.049 (5414 heads)
+[mixed] share of its values on another level: median 0, 99 % 0.0015, largest 0.048 (5414 heads)
+[mixed] matrix after a width step, convert - reference: median 0, 99 % 0, largest 0.00093 (896 heads)
+[mixed] control, reads against a twin that forgets the pending writes: median 0.325 (against the right one 0)
+[mixed] 4 rows, 2 layers, 48 writes: folds of single heads 5414, width steps of heads 896, slots-only steps 504 (with more pending than the new period holds 162), heads whose slots went up 274; (width, period) that never wrote: none; failures [] (46 s)
+ROUND 5 all9 True mixed True addresses given again [6, 6]
+RESULT stress: rounds 6 failed 0
+u317v UNIT PASS
+part u317v rc 0
+EXIT 0 1798642386

@@ -1,2 +1,16 @@
 QUEUED gs14 1798639903
 START 1798641006
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:53,  2.45it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:07, 54.57it/s]Loading weights:   8%|▊         | 35/426 [00:00<00:05, 71.32it/s]Loading weights:  11%|█         | 47/42
+  warnings.warn(
+n093_E [13.24, 15.45] 18 GB
+n099_E [20.3, 19.91] 18 GB
+n108_E [13.86, 14.7] 18 GB
+n109_E [13.13, 13.14] 18 GB
+n126_E [17.72, 18.6] 18 GB
+n130_E [20.38, 22.02] 18 GB
+n131_E [13.47, 12.47] 18 GB
+n139_E [18.21, 15.43] 18 GB
+ok
+m294_c22_16-24 ok
+part c22_16-24 rc 0
+EXIT 0 1798642519

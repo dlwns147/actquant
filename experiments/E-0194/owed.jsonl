@@ -15,3 +15,11 @@
 {"n": 14, "t": "2026-12-30 22:12", "from": "p157", "what": "C's (width, period) ratios from the cheap whole-state runs alone, against those from all pricing runs, before a calibration saving is claimed"}
 {"t": "2026-12-30 22:13", "over": [14], "done": "ratio317.txt, CPU: whole-state runs give the ratios of the pricing runs within 12 to 17 % at 3 and 4 bit (3 bit P2 differs most, 2.08 against 1.56); a queue from them differs from C2 in 95 to 165 of 768 formats at the end and costs 1 to 2 % less by the head prices; one entry (2 bit, period 2) was not run whole and is taken from the pricing runs, 8 bit periods 2 and 4 by interpolation. So C2 does not need the period pricing, if its KL holds"}
 {"n": 15, "t": "2026-12-30 23:11", "from": "p158", "what": "KL of a plan whose (width, period) ratios come from whole-state runs alone (2 bit period 2 run whole too), with the exception head if the test of head 720 passes, before any calibration saving is claimed"}
+{"t": "2026-12-30 23:53", "over": [11], "done": "r4064: stale index cache of rebuilt layouts in the unit test only; the engine builds its layouts once a process (state98f.py:250); r4021 clean in all layers"}
+{"t": "2026-12-30 23:55", "over": [3], "done": "step 320: no content loss of 4 points on the same text (U - X -1.2 [-3.6, 1.2])"}
+{"t": "2026-12-30 23:55", "over": [6], "done": "step 320 b: string valid on U first, U / X / G paired over 208; rivals not run: with no loss under X there is nothing to separate on this reading"}
+{"n": 16, "t": "2026-12-31 00:17", "from": "p159", "what": "counters for the (bits, slots) arm on NEW texts (not step 305 b's), right lines up to the common reach told apart from added lines, before any content claim of Q"}
+{"n": 17, "t": "2026-12-31 00:17", "from": "p159", "what": "gradual queue check of the cheap ratios (Cw / Cl) against Q before they replace head prices"}
+{"t": "2026-12-31 00:20", "over": [9], "done": "317 e on real queues: Q / S .921 [.903, .940] N4, .963 [.952, .976] N8"}
+{"t": "2026-12-31 00:20", "over": [10], "done": "r4017, r4042, r4053 to r4060 read"}
+{"t": "2026-12-31 00:20", "over": [4], "dropped": "step 308 showed no arm above G (flat over a factor 16)"}

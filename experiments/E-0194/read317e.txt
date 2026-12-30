@@ -1,0 +1,28 @@
+texts 40 arms ['CN4_50', 'CN8_50', 'GN4_50', 'GN8_50', 'QN4_50', 'QN8_50', 'SN4_50', 'SN8_50']
+N4 Q / G whole span 0.902 [0.884, 0.920] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.902
+N4 Q / G last half 0.893 [0.872, 0.914] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.893
+N4 S / G whole span 0.979 [0.959, 0.999] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.979
+N4 S / G last half 0.976 [0.953, 1.000] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.976
+N4 C / G whole span 0.906 [0.884, 0.929] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.906
+N4 C / G last half 0.898 [0.872, 0.925] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.898
+N4 Q / S whole span 0.921 [0.903, 0.940] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.921
+N4 Q / S last half 0.914 [0.894, 0.936] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.914
+N4 C / Q whole span 1.024 [1.001, 1.049] texts 40 | past the reference's cut: 0 tokens dropped, with them 1.024
+N4 C / Q last half 1.029 [1.003, 1.057] texts 40 | past the reference's cut: 0 tokens dropped, with them 1.029
+N4 C / S whole span 0.926 [0.908, 0.944] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.926
+N4 C / S last half 0.920 [0.899, 0.941] texts 40 | past the reference's cut: 0 tokens dropped, with them 0.920
+N8 Q / G whole span 0.979 [0.970, 0.990] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.981
+N8 Q / G last half 0.978 [0.968, 0.990] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.980
+N8 S / G whole span 1.016 [1.007, 1.025] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.017
+N8 S / G last half 1.018 [1.005, 1.031] texts 40 | past the reference's cut: 2272 tokens dropped, with them 1.019
+N8 C / G whole span 0.976 [0.964, 0.990] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.978
+N8 C / G last half 0.973 [0.959, 0.989] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.976
+N8 Q / S whole span 0.963 [0.952, 0.976] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.964
+N8 Q / S last half 0.961 [0.948, 0.976] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.962
+N8 C / Q whole span 1.003 [0.990, 1.013] texts 40 | past the reference's cut: 2765 tokens dropped, with them 1.002
+N8 C / Q last half 1.002 [0.986, 1.015] texts 40 | past the reference's cut: 2765 tokens dropped, with them 1.001
+N8 C / S whole span 0.961 [0.948, 0.976] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.962
+N8 C / S last half 0.956 [0.940, 0.974] texts 40 | past the reference's cut: 2272 tokens dropped, with them 0.957
+NO ANSWERS RUN
+SEARCH CREDITED
+PRICE: HEAD PRICES STAY

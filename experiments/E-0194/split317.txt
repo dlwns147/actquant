@@ -1,0 +1,4 @@
+N4 0.5 reach {'G': 4591, 'Q': 4975} sum to G's end, nats: G state 3.9 KV 10.9 | Q state 3.0 KV 9.6 | last 512: G state 4.4 KV 9.7 | Q state 2.7 KV 8.8
+N8 0.5 reach {'G': 11375, 'Q': 11759} sum to G's end, nats: G state 4.3 KV 22.6 | Q state 3.1 KV 21.5 | last 512: G state 4.5 KV 10.6 | Q state 2.1 KV 10.3
+N4 0.6 reach {'G': 5120, 'Q': 5120} sum to G's end, nats: G state 1.3 KV 5.8 | Q state 1.3 KV 5.2 | last 512: G state 1.0 KV 5.3 | Q state 1.1 KV 4.8
+N8 0.6 reach {'G': 12288, 'Q': 12288} sum to G's end, nats: G state 1.1 KV 11.3 | Q state 1.1 KV 10.9 | last 512: G state 0.5 KV 5.5 | Q state 0.5 KV 5.3

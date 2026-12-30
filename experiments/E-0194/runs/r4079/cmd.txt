@@ -1,0 +1,1 @@
+env PART=L40S,RTXPro6000 QOS=normal EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjob194.sh sp318_4 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k318s.sh q179c50V_fT4'

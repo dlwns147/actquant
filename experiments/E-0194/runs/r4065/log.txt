@@ -1,0 +1,12 @@
+QUEUED gs14 1798642183
+START 1798642194
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:35,  2.73it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:07, 56.06it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:05, 73.54it/s]Loading weights:  11%|█         | 47/42
+  warnings.warn(
+n011_E [290.68, 111.95, 0.4, 0.21] 18 GB
+n018_E [180.63, 91.0, 0.17, 0.11] 18 GB
+n026_E [336.91, 156.45, 0.26, 0.17] 18 GB
+n028_E [386.3, 172.53, 0.29, 0.19] 18 GB
+ok
+m294_c23_0-4 ok
+part c23_0-4 rc 0
+EXIT 0 1798642994

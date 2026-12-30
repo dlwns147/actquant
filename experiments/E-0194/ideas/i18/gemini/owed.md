@@ -1,0 +1,11 @@
+# Taken before and not done yet (number, when, from whom)
+- 1 (2026-12-30 19:47, from i14): rivals N, A, H, I under the fill write rule on the counters .50 (question 4 to the user), before any gain of G is credited to the choice
+- 2 (2026-12-30 19:47, from i14): equal MEASURED peak: engine must free the old write queue beside the fill ring, before G is called better at equal memory
+- 4 (2026-12-30 19:47, from i15): paired state / KV exchange at single decisions, if step 308 shows an arm above G
+- 5 (2026-12-30 19:47, from i16): content prices tested on NEW counter texts, not the 100 of step 305 b, before a new price is credited
+- 8 (2026-12-30 20:52, from k97): rival: static split with PACE's write periods + GGA head costs + progressive KV at the same cap, and our allocator with the period fixed at 9, before (bits, slots) is credited
+- 9 (2026-12-30 21:06, from p156): the plain swap (both heads 2 bit -> 3 bit + 3 slots) as comparator on REAL gradual queues, and fidelity / ends / right told apart, before the (bits, slots) search is credited
+- 10 (2026-12-30 21:59, from review 1230-2145 D2 D3): 317 d with arms G, S, C, P1+ on 16 texts; then real queues; beside it the forced answer on KOR logic .50, first its short answer prompt on the uncompressed model
+- 12 (2026-12-30 21:59, from review 1230-2145 B3): B3: replays are told as provisional; physical reuse of freed slots, pending writes in transitions and measured peak are owed before any equal-memory claim
+- 13 (2026-12-30 21:59, from review-1230-2145): physical reuse of freed queue slots (ring shrinks, transitional writes and metadata charged), measured peak and tok/s beside G, before any equal-memory claim of (bits, slots)
+- 15 (2026-12-30 23:11, from p158): KL of a plan whose (width, period) ratios come from whole-state runs alone (2 bit period 2 run whole too), with the exception head if the test of head 720 passes, before any calibration saving is claimed
