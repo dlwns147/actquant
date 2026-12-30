@@ -1,0 +1,18 @@
+QUEUED gs14 1798652600
+START 1798652611
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hyb322b.py", line 56, in scan
+    if j not in CTX['st']: CTX['st'][j]=Store(cache.get_recurrent_state(j,state_idx=0).float().transpose(-1,-2),CTX['arms'])
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hyb322b.py", line 27, in __init__
+    s.S[i]=codec(S[i],b)
+           ^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hyb322b.py", line 16, in codec
+    two=b==2;N,V=x.shape[-2:];qm=3. if two else float(2**(b-1)-1);y=x.unflatten(-1,(-1,32)) if two else x[...,None,:];r=hf(y.abs().mean(-1).clamp_min(1e-20).sqrt());r=r.repeat_interleave(32,-1) if two else r;y0=dv(x,r)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_tensor.py", line 1460, in unflatten
+    return super().unflatten(dim, sizes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: unflatten: Provided sizes [-1, 32] don't multiply up to the size of dim 3 (80) in the input tensor
+part hyb322_smoke rc 1
+EXIT 1 1798652627

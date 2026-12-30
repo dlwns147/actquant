@@ -1,0 +1,16 @@
+QUEUED gs14 1798652640
+START 1798652650
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:34,  7.61it/s]Loading weights:   6%|▋         | 17/263 [00:00<00:02, 84.24it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:02, 93.04it/s]Loading weights:  21%|██▏       | 56/263 [00:00<00:01, 128.48it/s]Loading weights:  27%|██▋       | 70/263 [00:00<00:01, 124.50it/s]Loading weights:  33%|███▎      | 86/263 [00:00<00:01, 128.10it/s]Loading weights:  39%|███▉      | 103/263 [00:00<00:01, 128.64it/s]Loading weights:  46%|████▌     
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h loaded 5 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|0 300 tokens 35 s ref 0.0000 mean KL {'16/1': 0.0, '8/1': 9.999999747378752e-05, '6/1': 0.0003000000142492354, '4/1': 0.011800000444054604, '3/1': 0.05180000141263008, '2/1': 0.14949999749660492, '8/9': 9.999999747378752e-05, '6/9': 9.999999747378752e-05, '4/9': 0.0032999999821186066, '3/9': 0.0754999965429306, '2/9': 0.11630000174045563} peak GB 14.2
+kor|kor|logic|1 300 tokens 32 s ref 0.0004 mean KL {'16/1': 0.0, '8/1': 0.0019000000320374966, '6/1': 0.006899999920278788, '4/1': 0.07039999961853027, '3/1': 0.32190001010894775, '2/1': 0.3538999855518341, '8/9': 0.001500000013038516, '6/9': 0.0052999998442828655, '4/9': 0.03920000046491623, '3/9': 0.17489999532699585, '2/9': 0.32749998569488525} peak GB 14.2
+[hyb322] DONE
+part hyb322_smoke rc 0
+EXIT 0 1798652731

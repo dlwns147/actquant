@@ -1,0 +1,10 @@
+N4_50 G again / G 1.0022, largest text 0.226
+   total PASS, per text FAIL (gate not met: read below only as a comparison across runs); repeat noise a text: mean log +0.005, sd 0.065; total ratio 95 % [0.983, 1.023]
+N8_50 G again / G 1.0039, largest text 0.177
+   total PASS, per text FAIL (gate not met: read below only as a comparison across runs); repeat noise a text: mean log +0.010, sd 0.054; total ratio 95 % [0.994, 1.014]
+N / Q to G's end (FROZEN) 0.988 [0.967, 1.010] texts 40 1.007 [0.990, 1.021] texts 40
+N / Q added span only 1.052 [1.008, 1.100] texts 40 1.043 [0.597, 1.132] texts 40
+N / Q whole common reach 1.013 [0.992, 1.035] texts 40 1.009 [0.990, 1.027] texts 40
+N / G, to G 0.889 [0.873, 0.905] texts 40 0.981 [0.967, 0.996] texts 40
+FROZEN RULE: TAKE THE LAW
+ADDED SPAN (p161, beside): NOT shown as good: direct prices stay for the extension

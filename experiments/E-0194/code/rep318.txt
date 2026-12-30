@@ -1,0 +1,160 @@
+1 y1960095_300gE#1 6810 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+1 y1960095_300gGN4_50#1 6810 first differing token 0 sum ratio 1.0168 by quarter [0.94  0.972 0.978 1.049] max |diff| 0.743 at 6386
+1 y1960095_300gGN8_50#1 6810 first differing token 0 sum ratio 0.9946 by quarter [0.943 0.917 0.993 1.083] max |diff| 0.057 at 3102
+1 y1960095_300gR#1 6810 first differing token 0 sum ratio 1.0230 by quarter [1.005 0.876 1.055 1.137] max |diff| 0.217 at 1608
+1 y1960113_300gE#1 11975 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+1 y1960113_300gGN4_50#1 11975 first differing token 0 sum ratio 0.9324 by quarter [1.048 0.968 0.953 0.886] max |diff| 2.534 at 11378
+1 y1960113_300gGN8_50#1 11975 first differing token 0 sum ratio 1.0287 by quarter [1.067 0.967 1.034 1.03 ] max |diff| 0.725 at 11816
+1 y1960113_300gR#1 11975 first differing token 0 sum ratio 1.0309 by quarter [1.093 0.983 1.038 1.037] max |diff| 0.210 at 8137
+1 y1960325_300gE#1 8113 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+1 y1960325_300gGN4_50#1 8113 first differing token 0 sum ratio 1.0535 by quarter [1.013 0.928 0.957 1.137] max |diff| 2.685 at 7330
+1 y1960325_300gGN8_50#1 8113 first differing token 0 sum ratio 0.9620 by quarter [0.948 1.039 0.878 0.965] max |diff| 0.095 at 8106
+1 y1960325_300gR#1 8113 first differing token 0 sum ratio 1.0649 by quarter [0.919 1.112 1.236 0.989] max |diff| 0.141 at 4603
+1 y1960328_300gE#1 11346 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+1 y1960328_300gGN4_50#1 11346 first differing token 0 sum ratio 0.9787 by quarter [0.979 0.987 0.952 1.005] max |diff| 2.310 at 6739
+1 y1960328_300gGN8_50#1 11346 first differing token 0 sum ratio 0.9973 by quarter [1.035 0.943 0.989 1.002] max |diff| 0.408 at 10933
+1 y1960328_300gR#1 11346 first differing token 0 sum ratio 0.9582 by quarter [0.902 0.933 1.096 0.895] max |diff| 0.167 at 2735
+1 y1960339_300gE#1 9391 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+1 y1960339_300gGN4_50#1 9391 first differing token 0 sum ratio 0.9547 by quarter [0.989 0.926 0.974 0.945] max |diff| 0.819 at 6515
+1 y1960339_300gGN8_50#1 9391 first differing token 0 sum ratio 0.9851 by quarter [1.031 0.917 0.903 1.034] max |diff| 0.207 at 8888
+1 y1960339_300gR#1 9391 first differing token 0 sum ratio 1.0277 by quarter [1.066 1.069 0.882 1.139] max |diff| 0.627 at 6515
+2 y1960003_300gE#1 8053 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+2 y1960003_300gGN4_50#1 8053 first differing token 0 sum ratio 0.9732 by quarter [1.047 1.048 1.022 0.934] max |diff| 0.736 at 4646
+2 y1960003_300gGN8_50#1 8053 first differing token 0 sum ratio 1.0779 by quarter [1.041 1.008 1.043 1.123] max |diff| 0.147 at 6498
+2 y1960003_300gR#1 8053 first differing token 0 sum ratio 0.9922 by quarter [0.903 0.96  1.047 1.046] max |diff| 0.154 at 1285
+2 y1960100_300gE#1 6655 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+2 y1960100_300gGN4_50#1 6655 first differing token 0 sum ratio 1.0115 by quarter [0.963 0.965 1.11  0.977] max |diff| 0.616 at 6176
+2 y1960100_300gGN8_50#1 6655 first differing token 0 sum ratio 1.0154 by quarter [0.964 0.912 1.036 1.13 ] max |diff| 0.031 at 4029
+2 y1960100_300gR#1 6655 first differing token 0 sum ratio 1.0136 by quarter [1.041 1.067 1.041 0.948] max |diff| 0.175 at 6188
+2 y1960101_300gE#1 9075 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+2 y1960101_300gGN4_50#1 9075 first differing token 0 sum ratio 1.0096 by quarter [1.017 1.019 1.072 0.975] max |diff| 1.523 at 7658
+2 y1960101_300gGN8_50#1 9075 first differing token 0 sum ratio 1.0081 by quarter [1.061 0.995 0.965 1.012] max |diff| 0.126 at 9042
+2 y1960101_300gR#1 9075 first differing token 0 sum ratio 0.9951 by quarter [0.974 0.999 1.093 0.937] max |diff| 0.159 at 6792
+2 y1960267_300gE#1 11912 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+2 y1960267_300gGN4_50#1 11912 first differing token 0 sum ratio 0.9460 by quarter [0.952 0.949 0.895 0.987] max |diff| 1.387 at 11780
+2 y1960267_300gGN8_50#1 11912 first differing token 0 sum ratio 1.0596 by quarter [1.031 1.166 1.028 1.061] max |diff| 1.117 at 11780
+2 y1960267_300gR#1 11912 first differing token 0 sum ratio 1.0426 by quarter [1.055 1.059 0.981 1.079] max |diff| 0.189 at 6099
+2 y1960407_300gE#1 10492 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+2 y1960407_300gGN4_50#1 10492 first differing token 0 sum ratio 1.0466 by quarter [1.181 1.023 1.043 1.052] max |diff| 2.187 at 6955
+2 y1960407_300gGN8_50#1 10492 first differing token 0 sum ratio 1.0349 by quarter [1.151 0.947 0.972 1.046] max |diff| 0.355 at 10423
+2 y1960407_300gR#1 10492 first differing token 0 sum ratio 0.9951 by quarter [1.087 0.915 0.973 1.025] max |diff| 0.073 at 3981
+3 y1960029_300gE#1 7887 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+3 y1960029_300gGN4_50#1 7887 first differing token 0 sum ratio 0.9736 by quarter [0.954 0.975 0.882 1.064] max |diff| 4.610 at 6344
+3 y1960029_300gGN8_50#1 7887 first differing token 0 sum ratio 0.9841 by quarter [1.008 0.902 1.026 0.985] max |diff| 0.078 at 7676
+3 y1960029_300gR#1 7887 first differing token 0 sum ratio 0.9843 by quarter [0.971 0.868 0.963 1.13 ] max |diff| 0.274 at 6176
+3 y1960040_300gE#1 8883 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+3 y1960040_300gGN4_50#1 8883 first differing token 0 sum ratio 0.9673 by quarter [0.93  1.027 0.908 0.999] max |diff| 0.776 at 6092
+3 y1960040_300gGN8_50#1 8883 first differing token 0 sum ratio 0.9808 by quarter [0.9   0.933 0.94  1.032] max |diff| 0.129 at 7923
+3 y1960040_300gR#1 8883 first differing token 0 sum ratio 1.0228 by quarter [1.03  1.159 0.991 0.954] max |diff| 0.091 at 2530
+3 y1960128_300gE#1 10430 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+3 y1960128_300gGN4_50#1 10430 first differing token 0 sum ratio 0.9368 by quarter [1.012 0.912 0.996 0.898] max |diff| 5.540 at 10039
+3 y1960128_300gGN8_50#1 10430 first differing token 0 sum ratio 0.9979 by quarter [1.088 1.064 1.005 0.968] max |diff| 0.327 at 1975
+3 y1960128_300gR#1 10430 first differing token 0 sum ratio 0.9341 by quarter [0.846 1.072 0.986 0.825] max |diff| 0.608 at 1975
+3 y1960130_300gE#1 6592 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+3 y1960130_300gGN4_50#1 6592 first differing token 0 sum ratio 1.0404 by quarter [0.926 0.998 1.023 1.054] max |diff| 1.017 at 6478
+3 y1960130_300gGN8_50#1 6592 first differing token 0 sum ratio 1.0094 by quarter [0.972 1.022 1.046 1.001] max |diff| 0.087 at 2817
+3 y1960130_300gR#1 6592 first differing token 0 sum ratio 1.0342 by quarter [0.982 1.075 1.016 1.045] max |diff| 0.110 at 1007
+3 y1960225_300gE#1 11648 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+3 y1960225_300gGN4_50#1 11648 first differing token 0 sum ratio 1.0237 by quarter [1.109 1.022 0.954 1.084] max |diff| 1.566 at 10000
+3 y1960225_300gGN8_50#1 11648 first differing token 0 sum ratio 0.9910 by quarter [1.106 0.989 0.981 0.982] max |diff| 0.540 at 11264
+3 y1960225_300gR#1 11648 first differing token 0 sum ratio 0.9379 by quarter [1.031 0.928 0.926 0.897] max |diff| 0.200 at 9070
+4 y1960014_300gE#1 10370 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+4 y1960014_300gGN4_50#1 10370 first differing token 0 sum ratio 0.9684 by quarter [0.981 0.935 0.996 0.962] max |diff| 1.544 at 5201
+4 y1960014_300gGN8_50#1 10370 first differing token 0 sum ratio 1.0167 by quarter [0.963 0.988 1.169 0.998] max |diff| 0.118 at 8659
+4 y1960014_300gR#1 10370 first differing token 0 sum ratio 0.9618 by quarter [0.942 0.922 0.968 1.006] max |diff| 0.243 at 2695
+4 y1960060_300gE#1 6409 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+4 y1960060_300gGN4_50#1 6409 first differing token 0 sum ratio 1.0343 by quarter [0.944 0.994 1.089 1.02 ] max |diff| 1.097 at 6251
+4 y1960060_300gGN8_50#1 6409 first differing token 0 sum ratio 1.0111 by quarter [0.976 1.095 1.003 0.982] max |diff| 0.061 at 6143
+4 y1960060_300gR#1 6409 first differing token 0 sum ratio 1.0440 by quarter [0.953 1.092 1.032 1.07 ] max |diff| 0.128 at 6006
+4 y1960088_300gE#1 7824 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+4 y1960088_300gGN4_50#1 7824 first differing token 0 sum ratio 1.0135 by quarter [0.961 0.969 1.039 1.002] max |diff| 1.892 at 5380
+4 y1960088_300gGN8_50#1 7824 first differing token 0 sum ratio 1.0083 by quarter [1.007 0.987 0.879 1.097] max |diff| 0.079 at 7095
+4 y1960088_300gR#1 7824 first differing token 0 sum ratio 0.9930 by quarter [0.93  1.045 0.96  1.028] max |diff| 0.108 at 2464
+4 y1960272_300gE#1 11511 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+4 y1960272_300gGN4_50#1 11511 first differing token 0 sum ratio 1.1262 by quarter [0.965 1.035 1.137 1.17 ] max |diff| 1.691 at 11145
+4 y1960272_300gGN8_50#1 11511 first differing token 0 sum ratio 1.0154 by quarter [0.989 1.095 1.026 1.015] max |diff| 0.454 at 9941
+4 y1960272_300gR#1 11511 first differing token 0 sum ratio 0.9771 by quarter [0.969 1.021 0.996 0.934] max |diff| 0.377 at 11140
+4 y1960280_300gE#1 8813 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+4 y1960280_300gGN4_50#1 8813 first differing token 0 sum ratio 0.9441 by quarter [1.029 1.038 0.967 0.912] max |diff| 1.359 at 6375
+4 y1960280_300gGN8_50#1 8813 first differing token 0 sum ratio 1.0407 by quarter [1.002 1.13  1.067 1.018] max |diff| 0.099 at 8523
+4 y1960280_300gR#1 8813 first differing token 0 sum ratio 1.0586 by quarter [1.048 0.977 1.14  1.055] max |diff| 0.186 at 3829
+5 y1960044_300gE#1 5999 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+5 y1960044_300gGN4_50#1 5999 first differing token 0 sum ratio 1.0385 by quarter [0.836 0.976 0.937 1.083] max |diff| 0.893 at 5772
+5 y1960044_300gGN8_50#1 5999 first differing token 0 sum ratio 0.9168 by quarter [0.907 0.984 0.886 0.881] max |diff| 0.062 at 5772
+5 y1960044_300gR#1 5999 first differing token 0 sum ratio 0.9372 by quarter [0.82  0.941 0.917 1.035] max |diff| 0.080 at 5626
+5 y1960072_300gE#1 7822 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+5 y1960072_300gGN4_50#1 7822 first differing token 0 sum ratio 1.1102 by quarter [1.131 1.101 1.053 1.158] max |diff| 0.750 at 5990
+5 y1960072_300gGN8_50#1 7822 first differing token 0 sum ratio 1.0552 by quarter [1.064 1.028 1.108 1.034] max |diff| 0.070 at 7446
+5 y1960072_300gR#1 7822 first differing token 0 sum ratio 0.9893 by quarter [0.957 1.006 0.982 1.007] max |diff| 0.150 at 721
+5 y1960074_300gE#1 11483 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+5 y1960074_300gGN4_50#1 11483 first differing token 0 sum ratio 1.0068 by quarter [1.06  1.004 1.064 0.972] max |diff| 2.403 at 6413
+5 y1960074_300gGN8_50#1 11483 first differing token 0 sum ratio 1.0133 by quarter [0.984 0.994 0.995 1.023] max |diff| 0.512 at 10898
+5 y1960074_300gR#1 11483 first differing token 0 sum ratio 1.0327 by quarter [0.932 1.057 1.073 1.03 ] max |diff| 0.168 at 8339
+5 y1960172_300gE#1 8746 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+5 y1960172_300gGN4_50#1 8746 first differing token 0 sum ratio 1.0184 by quarter [0.974 1.108 1.006 1.011] max |diff| 0.746 at 8103
+5 y1960172_300gGN8_50#1 8746 first differing token 0 sum ratio 0.9826 by quarter [1.001 1.022 0.978 0.968] max |diff| 0.087 at 8294
+5 y1960172_300gR#1 8746 first differing token 0 sum ratio 1.0380 by quarter [1.026 0.981 1.156 1.003] max |diff| 0.124 at 5960
+5 y1960289_300gE#1 10095 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+5 y1960289_300gGN4_50#1 10095 first differing token 0 sum ratio 0.9788 by quarter [0.99  1.088 0.934 0.988] max |diff| 2.240 at 7374
+5 y1960289_300gGN8_50#1 10095 first differing token 0 sum ratio 0.9710 by quarter [0.971 0.993 0.958 0.973] max |diff| 0.213 at 8513
+5 y1960289_300gR#1 10095 first differing token 0 sum ratio 0.9530 by quarter [0.866 0.957 0.933 1.023] max |diff| 0.365 at 7548
+6 y1960026_300gE#1 8701 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+6 y1960026_300gGN4_50#1 8701 first differing token 0 sum ratio 0.9832 by quarter [0.99  1.029 0.908 1.035] max |diff| 1.989 at 6336
+6 y1960026_300gGN8_50#1 8701 first differing token 0 sum ratio 1.0261 by quarter [0.973 1.044 0.938 1.07 ] max |diff| 0.208 at 7171
+6 y1960026_300gR#1 8701 first differing token 0 sum ratio 0.9984 by quarter [0.91  0.967 1.098 1.002] max |diff| 0.213 at 3380
+6 y1960030_300gE#1 5839 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+6 y1960030_300gGN4_50#1 5839 first differing token 0 sum ratio 1.0857 by quarter [0.951 0.92  1.038 1.12 ] max |diff| 0.571 at 5458
+6 y1960030_300gGN8_50#1 5839 first differing token 0 sum ratio 0.9098 by quarter [0.982 0.871 0.882 0.918] max |diff| 0.033 at 3876
+6 y1960030_300gR#1 5839 first differing token 0 sum ratio 0.9046 by quarter [1.144 0.853 0.97  0.775] max |diff| 0.174 at 5230
+6 y1960166_300gE#1 7505 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+6 y1960166_300gGN4_50#1 7505 first differing token 0 sum ratio 1.0332 by quarter [0.89  1.044 0.982 1.065] max |diff| 1.452 at 6173
+6 y1960166_300gGN8_50#1 7505 first differing token 0 sum ratio 0.9628 by quarter [0.928 0.871 1.01  1.024] max |diff| 0.106 at 1688
+6 y1960166_300gR#1 7505 first differing token 0 sum ratio 1.0431 by quarter [1.039 1.016 0.998 1.116] max |diff| 0.093 at 2264
+6 y1960281_300gE#1 11445 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+6 y1960281_300gGN4_50#1 11445 first differing token 0 sum ratio 1.0938 by quarter [0.985 1.082 1.147 1.05 ] max |diff| 1.482 at 8680
+6 y1960281_300gGN8_50#1 11445 first differing token 0 sum ratio 0.9966 by quarter [0.975 1.    0.909 1.021] max |diff| 0.871 at 11148
+6 y1960281_300gR#1 11445 first differing token 0 sum ratio 0.9616 by quarter [0.96  0.969 0.918 1.001] max |diff| 0.231 at 7636
+6 y1960292_300gE#1 9796 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+6 y1960292_300gGN4_50#1 9796 first differing token 0 sum ratio 0.9748 by quarter [1.069 0.987 0.903 1.041] max |diff| 1.071 at 4559
+6 y1960292_300gGN8_50#1 9796 first differing token 0 sum ratio 1.0245 by quarter [1.03  0.879 1.086 1.046] max |diff| 0.191 at 9421
+6 y1960292_300gR#1 9796 first differing token 0 sum ratio 1.0363 by quarter [1.075 0.973 1.043 1.07 ] max |diff| 0.203 at 7362
+7 y1960007_300gE#1 7486 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+7 y1960007_300gGN4_50#1 7486 first differing token 0 sum ratio 1.0385 by quarter [0.947 0.927 1.003 1.077] max |diff| 0.534 at 6875
+7 y1960007_300gGN8_50#1 7486 first differing token 0 sum ratio 0.9761 by quarter [0.991 1.007 0.969 0.956] max |diff| 0.045 at 7270
+7 y1960007_300gR#1 7486 first differing token 0 sum ratio 1.0503 by quarter [1.013 1.168 1.09  0.963] max |diff| 0.054 at 2139
+7 y1960107_300gE#1 11427 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+7 y1960107_300gGN4_50#1 11427 first differing token 0 sum ratio 1.0321 by quarter [0.93  0.954 1.034 1.075] max |diff| 2.061 at 9341
+7 y1960107_300gGN8_50#1 11427 first differing token 0 sum ratio 0.9951 by quarter [0.983 0.916 1.018 0.993] max |diff| 0.454 at 11289
+7 y1960107_300gR#1 11427 first differing token 0 sum ratio 0.9870 by quarter [0.866 1.008 0.999 1.024] max |diff| 0.133 at 3512
+7 y1960286_300gE#1 5744 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+7 y1960286_300gGN4_50#1 5744 first differing token 0 sum ratio 0.9749 by quarter [1.088 1.045 1.02  0.95 ] max |diff| 0.641 at 5584
+7 y1960286_300gGN8_50#1 5744 first differing token 0 sum ratio 1.0212 by quarter [1.086 0.969 0.982 1.057] max |diff| 0.033 at 1167
+7 y1960286_300gR#1 5744 first differing token 0 sum ratio 1.0375 by quarter [1.051 1.197 0.962 0.971] max |diff| 0.058 at 4991
+7 y1960308_300gE#1 8317 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+7 y1960308_300gGN4_50#1 8317 first differing token 0 sum ratio 0.9776 by quarter [1.051 1.021 0.98  0.98 ] max |diff| 1.337 at 7463
+7 y1960308_300gGN8_50#1 8317 first differing token 0 sum ratio 1.0237 by quarter [1.025 1.05  0.945 1.042] max |diff| 0.164 at 7166
+7 y1960308_300gR#1 8317 first differing token 0 sum ratio 1.0523 by quarter [0.96  1.121 1.001 1.092] max |diff| 0.194 at 6972
+7 y1960364_300gE#1 9559 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+7 y1960364_300gGN4_50#1 9559 first differing token 0 sum ratio 0.9349 by quarter [1.07  0.963 0.936 0.916] max |diff| 0.927 at 7764
+7 y1960364_300gGN8_50#1 9559 first differing token 0 sum ratio 1.0717 by quarter [1.033 1.008 1.147 1.075] max |diff| 0.192 at 8845
+7 y1960364_300gR#1 9559 first differing token 0 sum ratio 0.9812 by quarter [0.987 1.028 1.011 0.896] max |diff| 0.105 at 6634
+8 y1960046_300gE#1 11373 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+8 y1960046_300gGN4_50#1 11373 first differing token 0 sum ratio 1.0130 by quarter [1.11  1.096 1.08  0.936] max |diff| 1.224 at 7339
+8 y1960046_300gGN8_50#1 11373 first differing token 0 sum ratio 0.9757 by quarter [1.159 0.949 0.936 0.97 ] max |diff| 0.491 at 11189
+8 y1960046_300gR#1 11373 first differing token 0 sum ratio 1.0498 by quarter [1.036 1.019 1.015 1.114] max |diff| 0.688 at 10254
+8 y1960104_300gE#1 7259 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+8 y1960104_300gGN4_50#1 7259 first differing token 0 sum ratio 0.9829 by quarter [0.97  1.015 0.937 1.014] max |diff| 0.593 at 5683
+8 y1960104_300gGN8_50#1 7259 first differing token 0 sum ratio 0.9979 by quarter [1.038 0.947 1.04  0.978] max |diff| 0.053 at 6723
+8 y1960104_300gR#1 7259 first differing token 0 sum ratio 0.9628 by quarter [1.067 0.952 0.962 0.903] max |diff| 0.102 at 1827
+8 y1960122_300gE#1 9479 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+8 y1960122_300gGN4_50#1 9479 first differing token 0 sum ratio 1.0141 by quarter [1.052 1.028 0.97  1.043] max |diff| 0.791 at 5224
+8 y1960122_300gGN8_50#1 9479 first differing token 0 sum ratio 1.0145 by quarter [0.94  0.981 1.008 1.04 ] max |diff| 0.185 at 8393
+8 y1960122_300gR#1 9479 first differing token 0 sum ratio 0.9781 by quarter [0.883 0.944 1.139 0.939] max |diff| 0.111 at 2770
+8 y1960127_300gE#1 5633 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+8 y1960127_300gGN4_50#1 5633 first differing token 0 sum ratio 0.9693 by quarter [1.075 0.994 1.029 0.956] max |diff| 0.856 at 5267
+8 y1960127_300gGN8_50#1 5633 first differing token 0 sum ratio 1.0956 by quarter [1.083 1.036 1.135 1.148] max |diff| 0.029 at 2430
+8 y1960127_300gR#1 5633 first differing token 0 sum ratio 1.0784 by quarter [1.06  0.99  1.111 1.155] max |diff| 0.082 at 5267
+8 y1960297_300gE#1 8316 first differing token None sum ratio 0.0000 by quarter [0. 0. 0. 0.] max |diff| 0.000 at 0
+8 y1960297_300gGN4_50#1 8316 first differing token 0 sum ratio 0.9479 by quarter [1.03  0.944 1.077 0.859] max |diff| 3.568 at 7981
+8 y1960297_300gGN8_50#1 8316 first differing token 0 sum ratio 1.0298 by quarter [1.025 1.164 0.947 1.028] max |diff| 0.059 at 5954
+8 y1960297_300gR#1 8316 first differing token 0 sum ratio 0.9310 by quarter [1.077 0.907 0.934 0.869] max |diff| 0.105 at 3530

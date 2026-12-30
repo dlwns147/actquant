@@ -81,6 +81,7 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 
 ## Queue
 What the user asked for or is owed:
+- 2026-12-31 02:27 (user, DIRECTION, FIRST): "다른 하이브리드 아키텍쳐 작은 모델도 가쟈와서 테스트해 하이브리드 모델들에 일반적으로 통용되는 방법을 제안하는기 목표임" -> owed: at least one small hybrid of another recurrent family fetched, gated (does it do the tasks uncompressed), then the same price + one queue against the settled rivals there; what of the method is particular to GatedDeltaNet named.
 - 2026-12-30 20:29 (user, DIRECTION, FIRST): "일단 우리가 예상, 목표하는 기여는 1. kv, state dynamic optimal mixed precision 을 위한 효과적, 효율적인 score 및 탐색 방법 2. state dynamic optimal mixed precision 을 위한 효과적인 양자화 방법 3.  다른 연구와 구별되는 우리 목표에 대한 기타 중요한 점 정도로 보니까 이걸 목표해서 진행" -> owed: each of the three with its present evidence, the nearest published work, the gap, and the next deciding test; round i17 opens (2), step 308 serves (1).
 - 2026-12-30 17:08 (user, DIRECTION): "여러가지 테스트 해서 뭘로 사용할지 제안해" -> owed: gates of several published long-output tasks (uncompressed), then how much each loses under compression, then ONE recommendation with numbers.
 - 2026-12-30 16:51 (user): "뭘하고 잇지? 왜 수학에만 집중하지? 망각이 일반적으로 긴 출력에 중요한지 분석하지 않았나?" -> answered: analysed (step 268), not general; owed: the new write rule judged on long outputs beyond maths, not on maths first; a published long-output task the uncompressed model can do.
