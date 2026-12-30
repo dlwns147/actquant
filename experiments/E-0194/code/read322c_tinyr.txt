@@ -1,0 +1,4 @@
+state: 40 units, rank 0.86 [0.84, 0.87]; by quarter of forecast: forecast [3.4e-07, 3.9e-06, 2.6e-05, 0.25] measured [6e-05, 0.0001, 0.0012, 0.027]; sum measured / forecast 0.11
+KV: 24 units, rank 0.94 [0.93, 0.95]; by quarter of forecast: forecast [1.8e-05, 8e-05, 0.00028, 0.001] measured [0.00012, 0.00018, 0.00053, 0.0014]; sum measured / forecast 1.61
+all: 64 units, rank 0.87 [0.86, 0.89]; by quarter of forecast: forecast [9.3e-07, 1.4e-05, 0.0001, 0.16] measured [7.7e-05, 0.00018, 0.00094, 0.018]; sum measured / forecast 0.12
+(b, rank) PASS

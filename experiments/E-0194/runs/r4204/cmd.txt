@@ -1,0 +1,1 @@
+env PART=A100-80GB QOS=add_hpgpu EXCL=n119,n95 bash experiments/E-0194/code/kjobhyb.sh fp322j3 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k322j.sh fp322_nemo4b_3a; bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k322j.sh fp322_nemo4b_3b'

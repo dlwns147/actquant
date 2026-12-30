@@ -1,0 +1,8 @@
+1|7    squares 12.2 coherent 2.36e+03 open .25 129 closed 0.204 | open/coherent by text [0.16, 0.04, 0.14, 0.03]
+7|51   squares 0.0101 coherent 0.0576 open .25 0.0696 closed 0.00741 | open/coherent by text [0.93, 1.14, 3.76, 0.85]
+4|74   squares 0.00591 coherent 0.0887 open .25 0.0481 closed 0.0026 | open/coherent by text [0.43, 1.2, 0.78, 0.38]
+9|87   squares 0.00144 coherent 0.0045 open .25 0.00444 closed 0.00199 | open/coherent by text [0.93, 0.59, 1.42, 1.45]
+7|49   squares 0.000861 coherent 0.00134 open .25 0.00168 closed 0.00111 | open/coherent by text [0.69, 1.8, 2.99, 1.05]
+12|36  squares 0.0448 coherent 3.89 open .25 0.551 closed 0.000553 | open/coherent by text [0.17, 0.27, 0.08, 0.15]
+5|71   squares 0.00037 coherent 0.0533 open .25 0.0361 closed 1.37e-05 | open/coherent by text [0.56, 1.46, 0.52, 1.26]
+3|36   squares 0.000829 coherent 0.0332 open .25 0.0238 closed 0.000136 | open/coherent by text [1.67, 0.57, 0.39, 1.45]

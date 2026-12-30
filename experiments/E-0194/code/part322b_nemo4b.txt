@@ -1,0 +1,26 @@
+order of I[A] in rates assumed as listed: ['cnt|54', 'kor|kor|logic|38', 'math|mathtrain|algebra|422', 'zebra|zebra|e140-6x4-687', 'cnt|4', 'zebra|zebra|e140-5x4-158', 'cnt|47', 'zebra|zebra|e140-5x3-25']
+J ends at 8 bit: 2 heads, measured sum 0.1947 own-text forecast 6.6203 set B forecast 6.4246; ratio measured / own 0.03; rank ours 1.00 GGA 1.00
+J ends at 6 bit: 2 heads, measured sum 0.0043 own-text forecast 0.0088 set B forecast 0.0107; ratio measured / own 0.49; rank ours 1.00 GGA 1.00
+J ends at 4 bit: 4 heads, measured sum 0.0031 own-text forecast 0.0044 set B forecast 0.0046; ratio measured / own 0.69; rank ours 1.00 GGA 0.40
+J ends at 3 bit: 3 heads, measured sum 0.0021 own-text forecast 0.0010 set B forecast 0.0012; ratio measured / own 2.01; rank ours 0.50 GGA 1.00
+J ends at 2 bit: 29 heads, measured sum 0.0059 own-text forecast 0.0002 set B forecast 0.0003; ratio measured / own 24.21; rank ours 0.32 GGA 0.27
+rank, all heads: ours 0.729 GGA 0.698 between halves of the texts (ceiling) 0.979
+(1, 7) J last 8 measured 0.19415 own forecast 6.59631 set B 6.38841 by text / own [0.25, 0.02, 0.02, 0.01, 0.1, 0.05, 0.28, 0.01]
+(7, 51) J last 6 measured 0.00398 own forecast 0.00738 set B 0.00908 by text / own [0.16, 0.89, 0.39, 0.61, 0.14, 0.65, 0.21, 0.71]
+(4, 74) J last 4 measured 0.00159 own forecast 0.00326 set B 0.00352 by text / own [0.39, 0.33, 0.49, 0.62, 0.35, 0.69, 0.33, 0.45]
+(9, 87) J last 3 measured 0.00127 own forecast 0.00080 set B 0.00095 by text / own [1.43, 1.63, 1.33, 1.54, 1.14, 1.55, 1.35, 1.78]
+(7, 49) J last 4 measured 0.00087 own forecast 0.00050 set B 0.00055 by text / own [0.94, 1.53, 1.92, 1.83, 1.06, 1.89, 1.6, 1.87]
+(12, 36) J last 8 measured 0.00055 own forecast 0.02397 set B 0.03618 by text / own [0.3, 0.03, 0.04, 0.02, 0.3, 0.01, 0.2, 0.03]
+(3, 40) J last 3 measured 0.00039 own forecast 0.00010 set B 0.00008 by text / own [1.44, 2.32, 4.12, 7.32, 1.17, 6.02, 1.59, 6.42]
+(7, 20) J last 3 measured 0.00039 own forecast 0.00011 set B 0.00012 by text / own [2.68, 3.39, 4.35, 3.06, 3.28, 3.33, 2.84, 4.0]
+(3, 36) J last 6 measured 0.00037 own forecast 0.00146 set B 0.00159 by text / own [0.08, 0.87, 0.72, 1.09, 0.01, 0.5, 0.03, 0.83]
+(0, 52) J last 4 measured 0.00032 own forecast 0.00039 set B 0.00033 by text / own [0.82, 2.12, 1.73, 0.63, 0.13, 0.98, 0.61, 0.86]
+(9, 45) J last 2 measured 0.00030 own forecast 0.00003 set B 0.00003 by text / own [12.3, 6.48, 9.16, 10.81, 10.85, 9.05, 10.83, 8.7]
+(7, 56) J last 2 measured 0.00028 own forecast 0.00002 set B 0.00003 by text / own [5.04, 15.56, 30.01, 12.57, 4.29, 16.43, 4.96, 13.89]
+(0, 92) J last 2 measured 0.00028 own forecast 0.00000 set B 0.00000 by text / own [76.11, 3134.97, 44.89, 2328.31, 35.7, 2093.39, 52.22, 1101.84]
+(5, 71) J last 4 measured 0.00028 own forecast 0.00027 set B 0.00021 by text / own [0.11, 0.71, 1.72, 1.59, 0.38, 1.55, 0.15, 1.86]
+(1, 46) J last 2 measured 0.00028 own forecast 0.00000 set B 0.00000 by text / own [72.12, 240.5, 39.71, 285.32, 42.78, 488.17, 130.24, 398.28]
+(3, 20) J last 2 measured 0.00027 own forecast 0.00001 set B 0.00001 by text / own [19.98, 30.19, 65.7, 26.89, 8.99, 33.87, 8.36, 36.18]
+2-bit heads: measured sorted [0.0, 3e-05, 7e-05, 9e-05, 0.0001, 0.00014, 0.00015, 0.00016, 0.00017, 0.00017, 0.00017, 0.00018, 0.00021, 0.00022, 0.00024, 0.00024, 0.00025, 0.00026, 0.00026, 0.00027, 0.00027, 0.00027, 0.00027, 0.00027, 0.00027, 0.00028, 0.00028, 0.00028, 0.0003] halves rank 0.96
+smallest single cut of each text [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] median [3e-05, 0.0004, 0.00018, 0.00049, 4e-05, 0.00048, 4e-05, 0.00046]
+after taking the text's smallest cut off: 2-bit heads measured sum 0.00589 own forecast 0.00024 set B 0.00026

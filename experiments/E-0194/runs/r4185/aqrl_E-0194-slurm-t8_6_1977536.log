@@ -1,0 +1,26 @@
+slurmstepd-n109: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n109: error: Setting TMPDIR to /tmp
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:08<37:54,  8.68s/it]Loading weights:   2%|▏         | 6/263 [00:08<04:38,  1.09s/it]Loading weights:   3%|▎         | 9/263 [00:10<03:24,  1.24it/s]Loading weights:   4%|▍         | 11/263 [00:10<02:44,  1.53it/s]Loading weights:   5%|▍         | 13/263 [00:11<02:30,  1.66it/s]Loading weights:   7%|▋         | 18/263 [00:12<01:44,  2.34it/s]Loading weights:   9%|▊         | 23/263 [00:13<01:13,  3.28it/s]Loading weights:  11%|█         | 29/263 [00:14<00:57,  4.10it/s]Loading weights:  11%|█▏        | 30/263 [00:14<00:54,  4.26it/s]Loading weights:  13%|█▎        | 33/263 [00:14<00:43,  5.26it/s]Loading weights:  13%|█▎        | 35/263 [00:15<00:50,  4.50it/s]Loading weights:  14%|█▎        | 36/263 [00:15<00:54,  4.13it/s]Loading weights:  16%|�
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|3 prompt 6656 tokens 8192 624 s KL sum {'exact': 0.0, 'J': 151.00999450683594, 'S': 79.27999877929688, 'K': 62.31999969482422, 'H': 3619.840087890625, 'J4': 160.64999389648438, 'Jq': 146.1699981689453, 'JX': 224.6699981689453, 'G2': 167.02000427246094, 'PF': 3090.5, 'GS': 3213.820068359375, 'P4': 220.6300048828125} peak GB 26.5
+[hy322] DONE
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   5%|▍         | 12/263 [00:00<00:02, 115.27it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:00, 270.40it/s]Loading weights:  33%|███▎      | 86/263 [00:00<00:00, 298.01it/s]Loading weights:  48%|████▊     | 126/263 [00:00<00:00, 331.95it/s]Loading weights:  61%|██████    | 161/263 [00:00<00:00, 337.39it/s]Loading weights:  76%|███████▌  | 200/263 [00:00<00:00, 354.16it/s]Loading weights:  92%|█████████▏| 243/263 [00:00<00:00, 368.64it/s]Loading weights: 100%|██████████| 263/263 [00:00<00:00, 301.06it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|5 prompt 6656 tokens 8192 624 s KL sum {'exact': 0.0, 'J': 117.81999969482422, 'S': 53.45000076293945, 'K': 51.400001525878906, 'H': 3459.830078125, 'J4': 211.19000244140625, 'Jq': 202.16000366210938, 'JX': 225.82000732421875, 'G2': 216.22999572753906, 'PF': 2607.219970703125, 'GS': 3474.31005859375, 'P4': 266.1300048828125} peak GB 26.5
+[hy322] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

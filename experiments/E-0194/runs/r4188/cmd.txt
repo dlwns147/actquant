@@ -1,0 +1,1 @@
+env PART=RTXPro6000 QOS=normal EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjobhyb.sh h1pr0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k322r.sh pr322b_h1r7_0'

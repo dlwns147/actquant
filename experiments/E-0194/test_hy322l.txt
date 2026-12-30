@@ -1,0 +1,5 @@
+fold with al, open: ok
+state inner product, largest difference 0.0723876953125
+stored-path price: ok 7.62939453125e-06
+TEST PASS
+rc 0

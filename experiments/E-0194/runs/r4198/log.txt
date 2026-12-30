@@ -1,0 +1,29 @@
+QUEUED gs14 1798662307
+START 1798662414
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/nemotron_h/modeling_nemotron_h.py", line 1010, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322i.py", line 105, in att
+    z=g.al[m.layer_idx];sc=scaling if scaling is not None else m.scaling
+      ^^^^
+AttributeError: 'G' object has no attribute 'al'. Did you mean: 'sl'?
+part fp322_nemo4b_1a rc 1
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/nemotron_h/modeling_nemotron_h.py", line 1010, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322i.py", line 105, in att
+    z=g.al[m.layer_idx];sc=scaling if scaling is not None else m.scaling
+      ^^^^
+AttributeError: 'G' object has no attribute 'al'. Did you mean: 'sl'?
+part fp322_nemo4b_1b rc 1
+EXIT 1 1798662448

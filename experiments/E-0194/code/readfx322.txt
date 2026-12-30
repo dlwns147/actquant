@@ -1,0 +1,9 @@
+1|7     forecast 12.2 | open KL/a^2 at .25 129 .5 36.3 1 9.93 | .25/forecast 10.61, 1/.25 0.077 | closed 0.21, closed/open 0.02 by text .25/forecast [27.0, 8.3, 22.89, 5.48]
+7|51    forecast 0.0101 | open KL/a^2 at .25 0.0696 .5 0.0486 1 0.0235 | .25/forecast 6.92, 1/.25 0.338 | closed 0.00651, closed/open 0.28 by text .25/forecast [9.19, 6.19, 6.81, 6.27]
+4|74    forecast 0.00591 | open KL/a^2 at .25 0.0481 .5 0.0318 1 0.0174 | .25/forecast 8.15, 1/.25 0.361 | closed 0.00229, closed/open 0.13 by text .25/forecast [6.84, 8.48, 9.46, 8.34]
+9|87    forecast 0.00144 | open KL/a^2 at .25 0.00444 .5 0.00409 1 0.00343 | .25/forecast 3.09, 1/.25 0.772 | closed 0.00189, closed/open 0.55 by text .25/forecast [3.13, 2.81, 3.28, 3.13]
+7|49    forecast 0.000861 | open KL/a^2 at .25 0.00168 .5 0.00163 1 0.00153 | .25/forecast 1.95, 1/.25 0.912 | closed 0.001, closed/open 0.66 by text .25/forecast [1.99, 1.92, 1.94, 1.95]
+12|36   forecast 0.0448 | open KL/a^2 at .25 0.551 .5 0.207 1 0.0694 | .25/forecast 12.30, 1/.25 0.126 | closed 0.000536, closed/open 0.01 by text .25/forecast [17.78, 12.52, 8.29, 16.73]
+5|71    forecast 0.00037 | open KL/a^2 at .25 0.0361 .5 0.0389 1 0.0414 | .25/forecast 97.34, 1/.25 1.148 | closed 1.09e-05, closed/open 0.00 by text .25/forecast [119.46, 84.15, 95.04, 68.47]
+3|36    forecast 0.000829 | open KL/a^2 at .25 0.0238 .5 0.0118 1 0.00451 | .25/forecast 28.68, 1/.25 0.190 | closed 0.000122, closed/open 0.03 by text .25/forecast [40.69, 28.71, 21.46, 30.87]
+(i) small-error forecast right for 1 of 8 (>= 6: False); (ii) curvature / saturation in 5; (iii) feedback, writes or prompt in 6

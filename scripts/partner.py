@@ -10,6 +10,8 @@ A turn is a new call every time (12-22: a resumed thread cost more at each turn 
   close   at once: afresh, without the earlier answers; the conclusion is provisional and its evidence kept until it is settled
   follow  changed code, ended GPU runs and results together, at most one turn an hour; at once for the first code and
           for changed code that reserves BIG GPU-h or more
+Where the user asked for it (12-31), kit.json {"partner": {"models": ["codex", "gemini"]}} gives each turn to Gemini Neon too, apart from Codex: its
+answer is partner/pN.gemini.md, told in the same line. The turn stays Codex's: without Codex's answer it is asked again (Gemini's is kept for it), without Gemini's it stands.
 """
 from __future__ import annotations
 
@@ -25,6 +27,8 @@ from pathlib import Path
 
 import lab
 
+WAIT = 900                                          # s from the start of a turn that Gemini's answer is waited for (Codex's takes about 3 min)
+FLOOR = 20                                          # % of Gemini's week left under which it reads no turn (as in the project review): the rest is for decisions and ideas
 OFF = bool(os.environ.get("KIT_NO_PARTNER"))       # tests: never a real model
 GAP, BIG, TRIES, AGAIN = 3600, 4.0, 2, 3000       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
 
@@ -198,8 +202,18 @@ def replanned(d: Path, n: str, ts: list) -> str:
             "which earlier result already answers it or changes how it will be read?")
 
 
-def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p") -> str:
-    """The turn's prompt: the principle, the partner's question, and what is new (paths and ids, never the researcher's reading)."""
+def second() -> bool:
+    """Gemini reads the turns too: asked for in kit.json, and it can (on, installed, quota)."""
+    try:
+        m = json.loads(Path("kit.json").read_text())["partner"]["models"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    return "gemini" in m and not lab.gemini_off("review", FLOOR)
+
+
+def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p", seat: str = "") -> str:
+    """The turn's prompt: the principle, the partner's question, and what is new (paths and ids, never the researcher's reading). `seat`: '.gemini' for the
+    second reader, whose earlier answers are its own."""
     e, runs = d.name, lab.runs(d)
     p = "".join((lab.KIT / "prompts" / f).read_text() + "\n" for f in ("review_principle.md", "lab_partner.md"))
     out = [p.replace("@ROOT@", str(Path.cwd().resolve())).replace("@EXP@", str(d.resolve())), f"# This turn ({lab.now()})"]
@@ -222,8 +236,9 @@ def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p") -> str:
                    f"one message the strongest conclusion the records support and its limits. Then open experiments/{e}/partner/closing.txt (the researcher's sentence; no other file there) and "
                    "compare. `tell: yes` if that sentence claims more, less or something different than the records support. Give the supported sentence and the decisive evidence.")
     elif ts:
-        mine = [t for t in ts if t["kind"] != "join"]
-        out.append("Your earlier answers (open them after your own reading): " + ", ".join(f"experiments/{e}/partner/{t['n']}.md" for t in mine) if mine else
+        mine = [t for t in ts if t["kind"] != "join" and (d / "partner" / f"{t['n']}{seat}.md").is_file()]
+        out.append("Your earlier answers (open them after your own reading): " + ", ".join(f"experiments/{e}/partner/{t['n']}{seat}.md" for t in mine) if mine else
+                   "Your first turn on this investigation, which another model has followed so far: start with its plan and what the runs below rest on. Is each compared method what it is said to be (its code and settings against its source), and can this comparison answer the question?" if len(ts) > 1 else
                    "Your first turn on this investigation: start with its plan, then the code of its first runs. Is each compared method what it is said to be (its code and settings against its source), and can this comparison answer the question?" if ts[-1].get("new") else
                    f"Your first turn on an investigation already under way: earlier runs are not listed. Open when you joined: {', '.join(ts[-1].get('live') or []) or 'none'}. Start with what the open and new "
                    "runs rest on, whatever its age, and the last day's results: is each compared method what it is said to be (its code and settings against its source), and can this comparison answer the question?")
@@ -234,7 +249,28 @@ def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p") -> str:
         new = elsewhere(d, ts[-1]["t"])
         if new:
             out.append("Results of other investigations since then:\n" + "\n".join(new))
+    if seat:
+        out.append(f"Another model answers this same turn apart from you: open no {n}.md, {n}.part or {n}.log under experiments/{e}/partner/, and its older answers there only after your own reading. "
+                   f"Paths are relative to {Path.cwd().resolve()}. Every number you report names its file and line.")
     return "\n\n".join(out) + "\n"
+
+
+def gemini(a: Path, text: str, name: str) -> subprocess.Popen:
+    """Starts the second reader on a turn; its answer comes to `a`, in the only folder the call can write in."""
+    g = a.parent.resolve()
+    g.mkdir(parents=True, exist_ok=True)
+    (g / "PROMPT.md").write_text(text)
+    with (g / "call.log").open("w") as lf:
+        q = subprocess.Popen(["bash", "-c", 'source "$1/kit.sh"; gm "$2" "$2/answer.md" "$2/answer.json" review', "x", str(Path(__file__).resolve().parent), str(g)],
+                             stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True, env={**os.environ, "CL_ROOT": str(Path.cwd().resolve())})
+    with Path("process/calls_running.txt").open("a") as c:
+        c.write(f"{q.pid} lab-partner-{name}-gemini {a}\n")
+    return q
+
+
+def said(t: str) -> list:
+    """The `tell:` answers of a text."""
+    return [x.lower() == "yes" for x in re.findall(r"^\W*tell:\W*(yes|no)\b", t, re.M | re.I)]
 
 
 def wait(q: subprocess.Popen, s: float) -> None:
@@ -254,12 +290,14 @@ def turn(d: Path, kind: str) -> bool:
     p = d / "partner"
     out, tmp = p / f"{n}.md", p / f"{n}.part"
     row = {"kind": kind, "jobs": u["jobs"], "results": u["at"], "revs": u["revs"]}   # what this call was given, not what is there when it ends
-    (p / f"{n}.prompt").write_text(ask(d, kind, u, ts, n))
+    two = second()
+    (p / f"{n}.prompt").write_text(ask(d, kind, u, ts, n) + (f"\nAnother model answers this same turn apart from you: open nothing under experiments/{d.name}/partner/gemini/.\n" if two else ""))
     cmd = ["codex", "exec", "-c", "web_search=\"live\"", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only", "--skip-git-repo-check", "--json",
            "--output-last-message", str(tmp.resolve()), "-"]
     if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
         cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str(tmp.resolve())]
-    t = ""
+    a, t0, t = p / "gemini" / f"{n}-{kind}" / "answer.md", time.time(), ""
+    g = None if a.is_file() or not two else gemini(a, ask(d, kind, u, ts, n, ".gemini"), f"{d.name}-{n}")     # there already: this turn's, kept when Codex gave none
     for _ in range(TRIES):
         tmp.unlink(missing_ok=True)
         with (p / f"{n}.prompt").open() as i, (p / f"{n}.log").open("w") as lf:
@@ -268,37 +306,51 @@ def turn(d: Path, kind: str) -> bool:
                 c.write(f"{q.pid} lab-partner-{d.name}-{n} {out}\n")
             wait(q, 1500)
         t = tmp.read_text(errors="replace") if tmp.is_file() else ""
-        if re.search(r"^\W*tell:\W*(yes|no)\b", t, re.M | re.I):
+        if said(t):
             break
         t = ""
+    if g:
+        wait(g, WAIT - (time.time() - t0))
+        for x in (*a.parent.glob("*.stream"), a.parent / "PROMPT.md"):       # its receipt stays (tokens); the megabytes of file reads do not go into git
+            x.unlink(missing_ok=True)
+    two = a.read_text(errors="replace") if a.is_file() else ""
+    if not said(two):
+        a.unlink(missing_ok=True)
+        two = ""
     at = time.strftime("%m-%d %H:%M")
     if not t:
         (p / "failed").write_text(json.dumps({"kind": kind, "t": time.time()}))
         return False                                          # still unread: asked again after AGAIN
     (p / "failed").unlink(missing_ok=True)
-    tell = re.findall(r"^\W*tell:\W*(yes|no)\b", t, re.M | re.I)[-1].lower() == "yes"
     os.replace(tmp, out)
+    if two:
+        os.replace(a, p / f"{n}.gemini.md")
+    yes = [f"{n}{x}.md" for x, y in (("", t), (".gemini", two)) if y and said(y)[-1]]     # the answers that would change something
+    tell = bool(yes)
     if kind != "close" and (p / f"{n}.plan").is_file():
         row["plan"] = f"{n}.plan"                             # what the next turn's plan is compared with
     lg = p / f"{n}.log"                                       # its own messages and its tokens stay (megabytes of file reads do not go into git)
     lg.write_text("".join(ln + "\n" for ln in lg.read_text(errors="replace").splitlines() if '"agent_message"' in ln or '"turn.completed"' in ln))
-    e, f = d.name, f"experiments/{d.name}/partner/{n}.md"
+    e, f = d.name, " and ".join(f"experiments/{d.name}/partner/{x}" for x in yes)
     if kind == "close" and tell:
-        lab.news(act(e, n))
+        lab.news(act(e, n, yes))
     elif tell:
         lab.news(f"ENDED {at} partner {e} {n}: it would change a conclusion or the next step: read {f} whole, decide, and write in the notebook what you take or not and why; what you take and do not do at once: `lab.py owe {e} \"<what, and before what>\" --from {n}`")
-    if kind != "close" and (m := re.findall(r"^\W*method:\s*(\S.*)", t, re.M | re.I)) and lab.said_method(m[-1]) not in ("", "none"):
-        lab.compare(e, lab.said_method(m[-1]))                # one that is built and no comparison covers: its next run waits for it
+    for x in (t, two or "") if kind != "close" else ():
+        if (m := re.findall(r"^\W*method:\s*(\S.*)", x, re.M | re.I)) and lab.said_method(m[-1]) not in ("", "none"):
+            lab.compare(e, lab.said_method(m[-1]))                # one that is built and no comparison covers: its next run waits for it
     # recorded after it is told: a worker killed between the two tells twice, never leaves the researcher waiting
-    (p / f"{n}.json").write_text(json.dumps({**row, "t": time.time(), "tell": tell}) + "\n")
+    (p / f"{n}.json").write_text(json.dumps({**row, "t": time.time(), "tell": tell, "yes": yes}) + "\n")
     if kind == "close" and not tell:
         lab.release(d, e)
         lab.log(e, f"close settled: the partner rebuilt the conclusion from the records ({n})")
     return True
 
 
-def act(e: str, n: str) -> str:
-    return (f"CHECK {e} {n} differs from the closing sentence: read experiments/{e}/partner/{n}.md whole, then `lab.py close {e} \"<the sentence, corrected, "
+def act(e: str, n: str, yes: list | None = None) -> str:
+    if yes is None:
+        yes = next((t.get("yes") for t in turns(Path("experiments") / e) if t["n"] == n), None)
+    return (f"CHECK {e} {n} differs from the closing sentence: read {' and '.join(f'experiments/{e}/partner/{x}' for x in yes or [n + '.md'])} whole, then `lab.py close {e} \"<the sentence, corrected, "
             f"or kept with why>\"` once more")
 
 

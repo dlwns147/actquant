@@ -1,0 +1,1 @@
+env PART=A100-80GB QOS=add_hpgpu EXCL=n119,n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjobhyb.sh gran 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/gate322in.sh gate322_gran /dev/shm/aqrl_hyb/gran'

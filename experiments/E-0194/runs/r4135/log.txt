@@ -28,3 +28,16 @@ mux_client_request_session: session request failed: Session open refused by peer
 ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
 mux_client_request_session: session request failed: Session open refused by peer
 ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:42,  6.19it/s]Loading weights:   5%|▍         | 12/263 [00:00<00:05, 50.03it/s]Loading weights:   9%|▊         | 23/263 [00:00<00:03, 71.96it/s]Loading weights:  13%|█▎        | 35/263 [00:00<00:02, 81.58it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:02, 96.91it/s]Loading weights:  24%|██▍       | 64/263 [00:00<00:02, 96.07it/s]Loading weights:  28%|██▊       | 74/263 [00:00<00:02, 90.56it/s]Loading weights:  33%|███▎      | 86/263 [00:01<00:01, 95.24it/s]Loading weights:  37%|███▋      | 97/263 [00:01<00:01, 93.10it/s]Loading weights:  43%|████▎     | 114/263 [00:01<00:01, 107.58it/s]Loading weights:  48%|████▊     | 125/263 [00:01<00:01, 101.28it/s]Loading weights:  52%|█████▏    | 138/263
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|13 prompt 6656 tokens 4096 465 s KL sum {'exact': 0.0, 'J': 46.060001373291016, 'S': 16.219999313354492, 'K': 23.809999465942383, 'H': 1501.199951171875, 'J4': 49.27000045776367, 'Jq': 54.2400016784668, 'PF': 321.2900085449219, 'GS': 312.4800109863281, 'P8': 7.670000076293945, 'P4': 80.4800033569336, 'P5': 72.05999755859375, 'P6': 72.08999633789062} peak GB 24.5
+[hy322] DONE
+part rq322_nemo4b_0 rc 0
+EXIT 1 1798660139

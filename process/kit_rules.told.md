@@ -300,3 +300,5 @@ follows, until a question has a scored answer. You decide, after the other model
   - the question and method of an open investigation, by itself: at `lab.py new`, after a rewrite of the Question line, and when a decision takes a method: `lab.py decide ... --take "..." --method "<one plain sentence: what it observes, what it decides or
     changes from that>"` (a measurement, a control, a cause to find or a published method rebuilt: `--method none`). One you settle on between two decisions: `lab.py prior E-NNNN "<method>"` before you build it. Nothing guesses it from your notebook; the partner names one it finds built and not compared. Rewrite the Question line when the claim changes. GPU runs of the investigation wait until it has ended.
   Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | "D1 D3" | "own: ..."> --why "..." --test "..." [--for E-NNNN] [--blocker B1="done: how | what will be done"]`
+  advice: you decide. Where the user wants Gemini to read every turn too, set kit.json `"partner": {"models": ["codex", "gemini"]}`: it answers apart (partner/pN.gemini.md, named in the same line; answer each file named), while 20 % of
+  its week is left.

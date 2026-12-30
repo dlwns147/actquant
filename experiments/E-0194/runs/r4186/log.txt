@@ -1,0 +1,30 @@
+QUEUED gs14 1798661696
+START 1798661827
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/falcon_h1/modeling_falcon_h1.py", line 928, in forward
+    scan_output = mamba2_scan_forward(self, hidden_states, B, C, dt, cache, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hyb322c.py", line 57, in scan
+    x=x.view(b,H,V).float();d=torch.nn.functional.softplus(dt[:,0].float()+m.dt_bias.float());la=-d*torch.exp(m.A_log.float());S=CTX['st'][j].write(la,d[...,None]*x,ex(B));y=(ex(C)[...,:,None]*S).sum(-2)+x*m.D.float()[:,None]
+                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hyb322c.py", line 32, in write
+    D=s.S*la.exp()[...,None,None];R=D+B[...,:,None]*u[...,None,:];U,Bq=fp8(u),fp8(B);s.S=D+Bq[...,:,None]*U[...,None,:];s.n+=1
+                                                                                         ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 34.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 29.06 MiB is free. Including non-PyTorch memory, this process has 24.34 GiB memory in use. Process 1489942 has 20.06 GiB memory in use. Of the allocated memory 22.56 GiB is allocated by PyTorch, and 1.25 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optim
+part hy322a_h1r7_0 rc 1
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<02:44,  4.57it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:09, 75.66it/s]Loading weights:   5%|▌         | 40/751 [00:00<00:06, 108.29it/s]Loading weights:   8%|▊         | 62/751 [00:00<00:04, 139.20it/s]Loading weights:  11%|█         | 83/751 [00:00<00:04, 159.40it/s]Loading weights:  14%|█▍        | 104/751 [00:00<00:03, 173.66it/s]Loading weights:  16%|█▋        | 123/751 [00:00<00:03, 169.25it/s]Loading weights:  19%|█▉        | 141/751 [00:01<00:03
+falcon_h1 loaded 10 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|mathtrain|prealgebra|373 3072 tokens 762 s ref 0.0004 mean KL {'16/1': 0.0, '8/1': 0.010700000450015068, '8/9': 0.0020000000949949026, '6/1': 0.017999999225139618, '6/9': 0.008100000210106373, '4/1': 0.040300000458955765, '4/9': 0.017100000753998756, '3/1': 0.06080000102519989, '3/9': 0.03530000150203705, '2/1': 0.3003000020980835, '2/9': 0.2533999979496002} peak GB 19.5
+zebra|zebra|e140-5x3-28 3072 tokens 749 s ref 0.0002 mean KL {'16/1': 0.0, '8/1': 0.054999999701976776, '8/9': 0.0066999997943639755, '6/1': 0.07620000094175339, '6/9': 0.04529999941587448, '4/1': 0.10939999669790268, '4/9': 0.07840000092983246, '3/1': 0.12880000472068787, '3/9': 0.09740000218153, '2/1': 0.5181999802589417, '2/9': 0.47690001130104065} peak GB 19.9
+[hyb322] DONE
+part hy322a_h1r7_1 rc 0
+EXIT 1 1798663356

@@ -1,0 +1,11 @@
+slurmstepd-n107: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n107: error: Setting TMPDIR to /tmp
+[gate322] gate322_falc3: 400 answers, 5 at the limit, 504 s, 2105 tok/s
+[gate322] DONE
+(MainProcess pid=52) INFO 12-30 20:33:58 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=98) INFO 12-30 20:33:58 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=98) INFO 12-30 20:33:58 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=98) INFO 12-30 20:33:58 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=98) INFO 12-30 20:33:58 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

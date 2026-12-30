@@ -17,3 +17,28 @@ ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e
                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 17.69 MiB is free. Including non-PyTorch memory, this process has 8.48 GiB memory in use. Process 1481658 has 17.96 GiB memory in use. Process 1481792 has 17.96 GiB memory in use. Of the allocated memory 7.76 GiB is allocated by PyTorch, and 199.04 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
 part rr322c60_tinyr_2 rc 1
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 186/707 [00:00<00:00, 1835.48it/s]Loading weights:  52%|█████▏    | 370/707 [00:00<00:00, 1722.01it/s]Loading weights:  77%|███████▋  | 543/707 [00:00<00:00, 1695.67it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 1700.94it/s]
+falcon_h1 44 recurrent layers x 24 heads 128 x 64 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-5x4-102 prompt 1119 tokens 3072 607 s KL sum [0.0, 3.2899999618530273, 0.28999999165534973, 10.40999984741211, 0.699999988079071, 4.800000190734863, 0.6200000047683716, 2.119999885559082] peak GB 18.5
+[hy322] DONE
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  21%|██        | 150/707 [00:00<00:00, 1477.03it/s]Loading weights:  44%|████▎     | 308/707 [00:00<00:00, 1522.43it/s]Loading weights:  65%|██████▌   | 461/707 [00:00<00:00, 1495.14it/s]Loading weights:  88%|████████▊ | 621/707 [00:00<00:00, 1525.03it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 1521.48it/s]
+falcon_h1 44 recurrent layers x 24 heads 128 x 64 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-5x4-102 prompt 1119 tokens 3072 608 s KL sum [0.0, 3.569999933242798, 0.800000011920929, 0.47999998927116394, 0.6700000166893005, 0.6100000143051147, 0.6600000262260437, 0.8799999952316284] peak GB 18.5
+[hy322] DONE
+part rs322_tinyr_2a rc 0
+part rs322_tinyr_2b rc 0
+EXIT 1 1798660266

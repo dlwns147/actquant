@@ -1,0 +1,5 @@
+gate322_h1r7 cnt: 100 rows, right 9.6, ended 21 %, tokens median 14336 (10 % 13583, 90 % 14336), right among ended 41.5
+gate322_h1r7 kor: 100 rows, right 53.0, ended 97 %, tokens median 2456 (10 % 866, 90 % 7030), right among ended 54.6
+gate322_h1r7 math: 91 rows, right 89.0, ended 99 %, tokens median 1696 (10 % 920, 90 % 3305), right among ended 90.0
+gate322_h1r7 zebra: 109 rows, right 70.6, ended 78 %, tokens median 9823 (10 % 4986, 90 % 16384), right among ended 90.6
+GATE FAIL

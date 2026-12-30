@@ -1,0 +1,29 @@
+QUEUED gs14 1798662218
+START 1798662320
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/nemotron_h/modeling_nemotron_h.py", line 1010, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322h.py", line 105, in att
+    z=g.al[m.layer_idx];sc=scaling if scaling is not None else m.scaling
+      ~~~~^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+part fp322_nemo4b_7a rc 1
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/nemotron_h/modeling_nemotron_h.py", line 1010, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322h.py", line 106, in att
+    if g.mode=='step': return step_att(z,q,k[:,:,-1:],v[:,:,-1:],sc),None
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322h.py", line 114, in step_att
+    for r,x in enumerate((k,v)): g.X[z][r][:,:,n]=x[:,:,0].float();g.E[z][r][:,:,n%(2*SEG)]=g.rot[z].f(x[:,:,0].float(),r)
+                                 ~~~^^^
+TypeError: only integer tensors of a single element can be converted to an index
+part fp322_nemo4b_7b rc 1
+EXIT 1 1798662354

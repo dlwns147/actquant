@@ -1,0 +1,15 @@
+slurmstepd-n109: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n109: error: Setting TMPDIR to /tmp
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:35,  7.43it/s]Loading weights:  12%|█▏        | 31/263 [00:00<00:01, 135.95it/s]Loading weights:  24%|██▍       | 64/263 [00:00<00:01, 197.56it/s]Loading weights:  33%|███▎      | 86/263 [00:00<00:00, 204.21it/s]Loading weights:  43%|████▎     | 114/263 [00:00<00:00, 220.31it/s]Loading weights:  52%|█████▏    | 138/263 [00:00<00:00, 223.04it/s]Loading weights:  62%|██████▏   | 163/263 [00:00<00:00, 229.49it/s]Loading weights:  71%|███████   | 187/263 [00:00<00:00, 224.13it/s]Loading weights:  81%|████████  | 213/263 [00:01<00:00, 232.60it/s]Loading weights:  92%|█████████▏| 243/263 [00:01<00:00, 248.13it/s]Loading weights: 100%|██████████| 263/263 [0
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-5x3-25 prompt 847 tokens 3072 225 s KL sum [0.0, 24101.33984375, 27069.630859375, 30379.970703125, 12.15999984741211, 35.7599983215332, 74.44000244140625, 11.319999694824219] peak GB 30.0
+[hy322] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

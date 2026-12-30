@@ -64,7 +64,8 @@ follows, until a question has a scored answer. You decide, after the other model
   partner` line comes when it would change a conclusion or the next step: read the file whole, let the records decide where you differ, and
   write in the notebook what you take or not and why.
   What you take from any answer, review or word of the user and do not do at once is owed: `lab.py owe E-NNNN "<what, and before what>" --from pN`. It stands before you at every GPU run, before the models at every `lab.py decide`, before the partner and in the Resume, until `--done N "<result>"` or `--drop N "<the evidence that it is not needed>"` (`--move N E-MMMM`: to the investigation it bears on); "taken" in the notebook alone is lost. `lab.py choose` writes its test and blockers there itself. Its answers are partner/pN.md; one that ends `tell: no` found nothing that does and is not announced. It is
-  advice: you decide.
+  advice: you decide. Where the user wants Gemini to read every turn too, set kit.json `"partner": {"models": ["codex", "gemini"]}`: it answers apart (partner/pN.gemini.md, named in the same line; answer each file named), while 20 % of
+  its week is left.
 - `lab.py close` closes at once; the sentence stays provisional, and its evidence kept, until the partner has drawn its own conclusion
   from the records, without seeing yours first, and compared the two.
   A `CHECK` line says it reads the records differently: `lab.py close E-NNNN "<the sentence, corrected, or kept with why>"` once more is the
@@ -180,5 +181,5 @@ window becomes it only when the lead has been gone for 10 minutes, or when the u
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 6750e85
+- Kit: d384050
 <!-- /project:kit -->

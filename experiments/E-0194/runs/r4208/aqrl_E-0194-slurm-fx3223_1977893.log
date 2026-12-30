@@ -1,0 +1,15 @@
+slurmstepd-n114: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n114: error: Setting TMPDIR to /tmp
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:49,  5.29it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:01, 140.54it/s]Loading weights:  22%|██▏       | 57/263 [00:00<00:01, 170.33it/s]Loading weights:  30%|██▉       | 78/263 [00:00<00:01, 179.65it/s]Loading weights:  39%|███▉      | 102/263 [00:00<00:00, 195.07it/s]Loading weights:  47%|████▋     | 123/263 [00:00<00:00, 186.32it/s]Loading weights:  55%|█████▍    | 144/263 [00:00<00:00, 192.07it/s]Loading weights:  62%|██████▏   | 164/263 [00:00<00:00, 177.26it/s]Loading weights:  71%|███████   | 187/263 [00:01<00:00, 185.11it/s]Loading weights:  81%|████████  | 213/263 [00:01<00:00, 204.08it/s]Loading weights:  90%|████████▉ | 236/263 [00:01<00:00, 201.
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-6x4-687 prompt 1105 tokens 3072 231 s KL sum [0.0, 23703.380859375, 26448.400390625, 29705.609375, 14.279999732971191, 41.41999816894531, 82.56999969482422, 8.199999809265137] peak GB 30.7
+[hy322] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

@@ -1,1 +1,48 @@
 QUEUED gs14 1798658520
+START 1798660041
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+mux_client_request_session: session request failed: Session open refused by peer
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+    if g.mode=='step': return step_att(z,q,k[:,:,-1:],v[:,:,-1:],sc),None
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322c.py", line 107, in step_att
+    o=sdpa(q.float(),g.X[z][0][:,:,:n+1],g.X[z][1][:,:,:n+1],None,sc).to(q.dtype);m=n+1;W=g.kbits[z]          # [role, arms, Hk]; after this token m are cached
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322c.py", line 65, in sdpa
+    r=q.shape[1]//k.shape[1];a=(q@rep(k,r).transpose(-1,-2)*sc)
+                                  ^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322c.py", line 63, in rep
+    def rep(x,r): return x.repeat_interleave(r,1)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 130.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 103.69 MiB is free. Process 1483876 has 17.90 GiB memory in use. Process 1483955 has 8.64 GiB memory in use. Including non-PyTorch memory, this process has 17.78 GiB memory in use. Of the allocated memory 16.70 GiB is allocated by PyTorch, and 561.50 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+part rs322_tinyr_5a rc 1
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 139/707 [00:00<00:00, 1385.34it/s]Loading weights:  39%|███▉      | 278/707 [00:00<00:00, 1101.66it/s]Loading weights:  56%|█████▌    | 397/707 [00:00<00:00, 1124.34it/s]Loading weights:  73%|███████▎  | 514/707 [00:00<00:00, 1125.43it/s]Loading weights:  93%|█████████▎| 657/707 [00:00<00:00, 1227.52it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 1214.22it/s]
+falcon_h1 44 recurrent layers x 24 heads 128 x 64 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-6x3-569 prompt 1122 tokens 3072 455 s KL sum [0.0, 3.430000066757202, 0.7099999785423279, 0.5099999904632568, 0.5799999833106995, 0.5600000023841858, 0.6299999952316284, 0.7400000095367432] peak GB 18.5
+[hy322] DONE
+part rs322_tinyr_5b rc 0
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 182/707 [00:00<00:00, 1816.60it/s]Loading weights:  51%|█████▏    | 364/707 [00:00<00:00, 1654.79it/s]Loading weights:  75%|███████▌  | 531/707 [00:00<00:00, 1582.62it/s]Loading weights:  98%|█████████▊| 690/707 [00:00<00:00, 1557.95it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 1595.73it/s]
+falcon_h1 44 recurrent layers x 24 heads 128 x 64 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-6x3-546 prompt 1121 tokens 4096 721 s KL sum {'exact': 0.0, 'J': 47.91999816894531, 'S': 10.1899995803833, 'K': 34.900001525878906, 'H': 8835.900390625, 'J4': 51.38999938964844, 'Jq': 44.65999984741211, 'JX': 79.69999694824219, 'G2': 45.66999816894531, 'PF': 129.30999755859375, 'GS': 555.3099975585938, 'P4': 113.05999755859375} peak GB 8.8
+[hy322] DONE
+part rr322c60_tinyr_5 rc 0
+EXIT 1 1798660775
