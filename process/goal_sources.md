@@ -454,3 +454,4 @@
 - 2026-12-30 05:45 user: "그니까 왜 아직도 gga pw 기반 점수에서 더 나은 걸 못찾는 거지, jsd 등 다양한 걸 고려하라했는데 말야" -> reading: asks why; and stands as the direction: a score better than the gradient family, JSD and others open [for: D1; question, direction]
 - 2026-12-30 05:47 user: "이전 score 관련 실험들과 관련 연구들을 참고해서 근본적인 gap, solution 에 대한 프로세스 밟아봐" -> reading: go through all earlier score experiments and the literature, name the root gap of the scores and a solution, by the process (all models, prior, cheapest deciding test) [for: D1; direction]
 - 2026-12-30 05:47 user: "배분 전체 점수가 효과가 있나? 그럼뭐 예측기를 쓰면 되는데 actquant 처럼" -> reading: if a score of a whole plan works, learn a predictor of it and search with it, as actquant does (surrogate refitted on the plans the search picks) [for: D1; question, direction]
+- 2026-12-30 13:44 (user, DIRECTION, FIRST): "gs14를 왜안쓰는데"; "아니그니까 왜안쓰는데 설명해봐"; "그리고왜 9b로 갑자기 넘어가는 거지 근본적인 해결책이나 원인을 안찾거?" -> 9B stopped, setup only; back to the root cause and its solution
