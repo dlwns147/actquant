@@ -1,0 +1,29 @@
+U 208 right 57.7 ended 100.0 right among ended 57.7 tokens 6437
+X 208 right 51.9 ended 89.4 right among ended 58.1 tokens 6243
+G 208 right 54.8 ended 87.5 right among ended 62.6 tokens 6719
+N 208 right 47.6 ended 76.4 right among ended 62.3 tokens 5972
+A 208 right 47.1 ended 77.4 right among ended 60.9 tokens 7101
+H 208 right 50.0 ended 83.7 right among ended 59.8 tokens 6084
+I 208 right 50.0 ended 79.8 right among ended 62.7 tokens 6091
+U - X all (208): +5.8 [-0.5, 11.5], one alone right 27 / 15
+U - X both ended (186): -1.1 [-7.0, 4.3], one alone right 13 / 15
+U - G all (208): +2.9 [-3.4, 9.1], one alone right 24 / 18
+U - G both ended (182): -4.9 [-11.0, 0.5], one alone right 9 / 18
+U - N all (208): +10.1 [3.4, 16.8], one alone right 37 / 16
+U - N both ended (159): -6.3 [-11.9, -0.6], one alone right 6 / 16
+U - A all (208): +10.6 [3.8, 17.3], one alone right 36 / 14
+U - A both ended (161): -2.5 [-8.7, 3.1], one alone right 10 / 14
+U - H all (208): +7.7 [1.4, 13.9], one alone right 31 / 15
+U - H both ended (174): -3.4 [-9.2, 2.3], one alone right 9 / 15
+U - I all (208): +7.7 [1.4, 13.9], one alone right 31 / 15
+U - I both ended (166): -4.2 [-9.6, 1.2], one alone right 8 / 15
+X - N all (208): +4.3 [-1.9, 10.6], one alone right 27 / 18
+X - N both ended (150): -4.0 [-10.0, 2.0], one alone right 7 / 13
+X - A all (208): +4.8 [-1.4, 11.1], one alone right 27 / 17
+X - A both ended (153): -0.7 [-6.5, 5.2], one alone right 10 / 11
+X - H all (208): +1.9 [-3.8, 7.7], one alone right 21 / 17
+X - H both ended (167): -1.2 [-6.6, 4.2], one alone right 10 / 12
+X - I all (208): +1.9 [-3.4, 7.2], one alone right 19 / 15
+X - I both ended (158): -3.2 [-8.2, 1.9], one alone right 6 / 11
+G - X all (208): +2.9 [-2.9, 8.7], one alone right 21 / 15
+G - X both ended (170): +4.7 [-0.6, 10.0], one alone right 14 / 6

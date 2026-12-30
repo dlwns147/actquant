@@ -18,5 +18,9 @@ import brk304 as B
 BR={a:B.breaks(F(a)) for a in A};print('texts that leave the form',BR);V=[]
 for a in N:
     d=right(a)-right('GL');lo,hi=np.percentile(W@d/NI,[.85,99.15]);V.append((d.mean(),lo,hi));print(a,'- G right %+.2f [%.2f, %.2f] (98.3 %%)'%V[-1])
+print('SPLIT of the gain, points of all 720 lines (p155, added 12-30 20:0x before any output of the arms was read): lines BOTH wrote (Y missing = 0 in both; remembering) | the rest (form, reach); 98.3 % intervals')
+for a in[*N,'UL']:
+    m=(A[a][0][...,3]==0)&(A['GL'][0][...,3]==0);D=(A[a][0][...,4]>0)*1.-(A['GL'][0][...,4]>0)
+    z=[(100*(D*w).mean(1)) for w in(m,~m)];print(a,'- G',*('%+.2f [%.2f, %.2f]'%(x.mean(),*np.percentile(W@x/NI,[.85,99.15])) for x in z))
 print('VERDICT','WRONG RATE' if any(m>=2 and l>0 for m,l,h in V) else 'RATE RIGHT' if all(h<2 for m,l,h in V) else 'OPEN')
 for a,c in(('K4','GL'),('KV4','GL'),('KVq','GL')): print(a,'-',c,'all lines',ci(right(a)-right(c)),'quarters',[ci(right(a,s,s+n//4)-right(c,s,s+n//4)) for s in Q],'| both write: right',ci(both(a,c,R)),'fresh errors',ci(both(a,c,fe)),'last third fresh',ci(both(a,c,fe,2/3)))

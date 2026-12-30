@@ -1,2 +1,9 @@
 QUEUED gs14 1798627226
 START 1798627358
+[ref306] prompt ends with 'ng else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' 300
+[ref306] prompt ends with 'ng else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' 304
+[ref306] 4 texts, mean 300 tokens, at the limit 4, 85 tok/s, 14 s
+[ref306] 144 texts, mean 14602 tokens, at the limit 99, 1065 tok/s, 1975 s
+[ref306] DONE
+part 0 rc 0
+EXIT 0 1798629595

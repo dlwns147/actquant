@@ -1,0 +1,4 @@
+5120 0.5 fixed 8: nats 16.24 reach 4720 | share 1.0 <=8: x0.85 reach 5120 | share 1.0 0..16: x0.85 reach 5120 | share 0.5 <=8: x0.84 reach 5120 | share 0.5 0..16: x0.84 reach 5120 | 
+5120 0.6 fixed 8: nats 6.11 reach 5120 | share 1.0 <=8: x0.93 reach 5120 | share 1.0 0..16: x0.92 reach 5120 | share 0.5 <=8: x0.92 reach 5120 | share 0.5 0..16: x0.91 reach 5120 | 
+12288 0.5 fixed 8: nats 28.76 reach 11504 | share 1.0 <=8: x0.91 reach 11888 | share 1.0 0..16: x0.90 reach 11888 | share 0.5 <=8: x0.90 reach 11888 | share 0.5 0..16: x0.90 reach 11888 | 
+12288 0.6 fixed 8: nats 11.75 reach 12288 | share 1.0 <=8: x0.97 reach 12288 | share 1.0 0..16: x0.96 reach 12288 | share 0.5 <=8: x0.97 reach 12288 | share 0.5 0..16: x0.96 reach 12288 | 

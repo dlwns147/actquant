@@ -1,0 +1,1 @@
+What should be done next in this investigation, and why: the cause of what stands in the way, what follows from it, the one test to run first, what is not to be done now, and which earlier decision was wrong? In particular: What quantization method for the recurrent state is made for widths that fall during generation, and how does the joint score and search decide it?
