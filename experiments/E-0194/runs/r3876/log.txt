@@ -1,0 +1,33 @@
+QUEUED gs14 1798608477
+START 1798608489
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9)
+NVIDIA L40S
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[each] 2 rows of the deployed rule beside 4 FILL rows, 2 layers, 24 writes: 290562048 bytes against the present path, differing: none
+[each] PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/test300.py", line 159, in <module>
+    a = each(6, 24); print('[each]', 'PASS' if a else 'FAIL', flush=True); b = fill(6, 40); print('[fill]', 'PASS' if b else 'FAIL', flush=True); speed(50)
+                                                                               ^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/test300.py", line 106, in fill
+    bad = []; S158.convert(X.eng, sl, r, (hs, (w, [8] * len(hs))), 100, chk=True, tally=lambda *a: None, bad=bad); fail.extend(bad)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fill300.py", line 30, in convert
+    e = convert_fill(eng, sl, r, g, n, chk, tally, bad)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/fill300.py", line 139, in convert_fill
+    co, au = S.encode(S0, XA, j, int(tv), ss.dev); ci, ai = idx(B[j], hw, ss.dev)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "state179(state159b.py)", line 72, in encode
+AttributeError: 'types.SimpleNamespace' object has no attribute 'stub'
+s300 SMOKE FAIL
+tar: E-0191/logs/s300.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s300 rc 1
+EXIT 1 1798608662

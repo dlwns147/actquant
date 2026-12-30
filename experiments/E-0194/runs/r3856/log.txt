@@ -1,0 +1,23 @@
+QUEUED gs14 1798606404
+START 1798606447
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:41,  2.63it/s]Loading weights:   5%|▍         | 21/426 [00:00<00:07, 54.17it/s]Loading weights:   8%|▊         | 32/426 [00:00<00:05, 66.59it/s]Loading weights:  10%|▉         | 42/426 [00:00<00:06, 57.95it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:05, 64.31it/s]Loading weights:  15%|█▌        | 64/426 [00:01<00:04, 77.96it/s]Loading weights:  18%|█▊        | 75/426 [00:01<00:04, 77.16it/s]Loading weights:  20%|█▉        | 84/426 [00:01<00:04, 71.7
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/meas299.py", line 52, in <module>
+    else: main()
+          ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/meas299.py", line 37, in main
+    assert P.base(m,[x]);th=P.teacher(m)
+                            ^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price293.py", line 195, in teacher
+    C.traj=None;setrows([(None,[4]*64)])
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price293.py", line 171, in setrows
+    n=len(plans);b=C.b;R=len(b['rows']);C.rows=b['rows']*(n*copies);C.first=b['first'].repeat(n*copies);C.ptail={j:y.repeat(n*copies,1,1) for j,y in b['ptail'].items()};C.tt=b['tt'].repeat(n);C.pS={j:y.repeat(n,1,1) for j,y in b['pS'].items()};bits(plans,R,copies)
+                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/meas299.py", line 29, in rows
+    bits([(s,k) for s,k in plans],R,copies);C.rq=torch.tensor(np.stack([RQ[id(s)] for s,_ in plans]),device=C.first.device).view(-1,1,24,32).expand(-1,R,-1,-1).reshape(-1,24,32);assert C.rq.shape==C.iw.shape
+                                                                        ~~^^^^^^^
+KeyError: 10746016
+m294_c4_6-8 FAIL
+part c4_6-8 rc 1
+EXIT 1 1798606485

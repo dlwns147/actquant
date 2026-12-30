@@ -1,0 +1,17 @@
+texts 40
+N4 P / X last half (frozen) 1.216 [1.186, 1.249]
+N4 P / X whole span 1.199 [1.173, 1.228]
+N4 P / X last tenth, told 1.103 [1.058, 1.148]
+    FAILS
+N4 Q / X last half (frozen) 1.106 [1.075, 1.139]
+N4 Q / X whole span 1.097 [1.070, 1.125]
+N4 Q / X last tenth, told 1.150 [1.096, 1.205]
+    FAILS
+N8 P / X last half (frozen) 1.322 [1.288, 1.366]
+N8 P / X whole span 1.281 [1.254, 1.312]
+N8 P / X last tenth, told 1.219 [1.129, 1.351]
+    FAILS
+N8 Q / X last half (frozen) 1.022 [0.994, 1.051]
+N8 Q / X whole span 1.021 [0.999, 1.044]
+N8 Q / X last tenth, told 1.024 [0.982, 1.073]
+    FAILS

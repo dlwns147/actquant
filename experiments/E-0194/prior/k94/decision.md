@@ -1,0 +1,1 @@
+2026-12-30 14:03 go on for the loss that remains: periodic encoding (PACE 2610.29545) and one rounding a window (LeapQuant 2609.38166) are published and not claimed; owed rival = all heads on fill, and PM-KVQ on a GGA+PW state with fill

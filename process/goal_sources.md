@@ -455,3 +455,6 @@
 - 2026-12-30 05:47 user: "이전 score 관련 실험들과 관련 연구들을 참고해서 근본적인 gap, solution 에 대한 프로세스 밟아봐" -> reading: go through all earlier score experiments and the literature, name the root gap of the scores and a solution, by the process (all models, prior, cheapest deciding test) [for: D1; direction]
 - 2026-12-30 05:47 user: "배분 전체 점수가 효과가 있나? 그럼뭐 예측기를 쓰면 되는데 actquant 처럼" -> reading: if a score of a whole plan works, learn a predictor of it and search with it, as actquant does (surrogate refitted on the plans the search picks) [for: D1; question, direction]
 - 2026-12-30 13:44 (user, DIRECTION, FIRST): "gs14를 왜안쓰는데"; "아니그니까 왜안쓰는데 설명해봐"; "그리고왜 9b로 갑자기 넘어가는 거지 근본적인 해결책이나 원인을 안찾거?" -> 9B stopped, setup only; back to the root cause and its solution
+- 2026-12-30 13:47 (user, DIRECTION, FIRST): "지금 중요한 판단을 너혼자 하나 시작 계획 판단 등 중요한 거를 왜 다른 모델들이랑 같이 안하지?" -> starts, turns, stops and plans go to Codex, Gemini and Claude blind BEFORE the decision; step 299 held until they have answered
+- 2026-12-30 13:53 user: "왜 계속 배분순서탐색에서 얻을 점수가 없다는 결론이 계속 나오는 거지? 전체 모델 점수는 어케됬는데?"; "gs14를 왜 못돌린다고 생각허지 또 파일들 정리 안해서 저장공간 부족해서?"; "계속 이상한 판단을 하니가 다른 모델둘이랑 같이 생각하라는건데 왜 그런느 거지ㅡ"
+- 2026-12-30 13:58 user: "왜 4k로만 판단하고 잇는 거고 왜 손실이 저장할때만 생기는 거지? 그걸 비트로 보상이 안되나? 저장 손실에 대한 근본적인 해결책이 뭔데?"

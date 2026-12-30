@@ -1,0 +1,27 @@
+2772 each                 3.03
+2772 fill                 2.39   /each 0.789 [0.759, 0.809]
+2772 mix                  2.39   /each 0.788 [0.757, 0.808]
+3284 each                 5.70
+3284 fill                 4.69   /each 0.823 [0.798, 0.847]
+3284 mix                  4.66   /each 0.818 [0.794, 0.842]
+3796 each                 9.83
+3796 fill                 8.24   /each 0.838 [0.821, 0.853]
+3796 mix                  8.24   /each 0.838 [0.820, 0.853]
+4436 each                37.75
+4436 fill                22.56   /each 0.598 [0.551, 0.644]
+4436 mix                 26.84   /each 0.711 [0.667, 0.757]
+4436 state only each     27.28
+4436 state only fill     13.01   /each 0.477 [0.448, 0.512]
+4436 state only mix      17.12   /each 0.627 [0.571, 0.691]
+floor each                0.62
+floor fill                0.14   /each 0.221 [0.205, 0.242]
+all 6 each                2.75
+all 6 fill                0.67   /each 0.243 [0.231, 0.257]
+all 4 each               75.13
+all 4 fill                4.66   /each 0.062 [0.052, 0.076]
+all 3 each               49.15
+all 3 fill               12.92   /each 0.263 [0.211, 0.326]
+all 2 each              236.89
+all 2 fill              158.88   /each 0.671 [0.542, 0.802]
+fill GO
+mix GO

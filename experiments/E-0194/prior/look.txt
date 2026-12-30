@@ -1,1 +1,1 @@
-none
+move: In a hybrid language model with a shared memory cap, rank recurrent-state and attention-cache precision cuts by the baseline damage estimates until half the planned memory savings are reached. Rank the remaining cuts using damage estimates learned from how whole precision plans shift next-token predictions.
