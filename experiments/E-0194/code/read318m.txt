@@ -1,0 +1,17 @@
+STEP 179, cap .50 of the memory with nothing lowered, N4, 200 items x 2 seeds
+L = G, slots last      right 61.8 | not ended 38.2 (full memory 38.2, at the target length 0.0) | right among ended 100.0 of 247 | mean tokens 3676 | maths 56.0 (not ended 44.0) | puzzles 62.6 (not ended 37.4) | seeds 65.0 / 58.5 | end rule 0
+G fill, 8 slots        right 58.0 | not ended 42.0 (full memory 42.0, at the target length 0.0) | right among ended 100.0 of 232 | mean tokens 3524 | maths 56.0 (not ended 44.0) | puzzles 58.3 (not ended 41.7) | seeds 60.0 / 56.0 | end rule 0
+Q (bits, slots) one queue right 65.8 | not ended 34.2 (full memory 34.2, at the target length 0.0) | right among ended 100.0 of 263 | mean tokens 3604 | maths 64.0 (not ended 36.0) | puzzles 66.0 (not ended 34.0) | seeds 63.5 / 68.0 | end rule 0
+X ours, all widths open, nothing added right 64.2 | not ended 35.8 (full memory 35.8, at the target length 0.0) | right among ended 100.0 of 257 | mean tokens 3481 | maths 62.0 (not ended 38.0) | puzzles 64.6 (not ended 35.4) | seeds 66.0 / 62.5 | end rule 0
+LF - G fill, 8 slots      right +3.8 [1.5, 6.0] simultaneous | not ended -3.8 [-5.8, -2.0] | full -3.8 [-5.8, -2.0] | tokens +152.4 [132.1, 172.7] | maths +0.0 [0.0, 0.0] | puzzles +4.3 [2.3, 6.4] | texts both ended 232: right 100.0 against 100.0 | right in one arm only 15 / 0
+LF - Q (bits, slots) one queue right -4.0 [-10.8, 2.8] simultaneous | not ended +4.0 [-1.5, 9.5] | full +4.0 [-1.5, 9.5] | tokens +71.9 [-54.7, 199.6] | maths -8.0 [-23.4, 5.8] | puzzles -3.4 [-9.3, 2.6] | texts both ended 189: right 100.0 against 100.0 | right in one arm only 58 / 74
+LF - X ours, all widths open, nothing added right -2.5 [-10.2, 5.2] simultaneous | not ended +2.5 [-3.8, 8.8] | full +2.5 [-3.8, 8.8] | tokens +195.6 [52.6, 344.1] | maths -6.0 [-26.0, 14.0] | puzzles -2.0 [-8.6, 4.6] | texts both ended 176: right 100.0 against 100.0 | right in one arm only 71 / 81
+one length or a pair of arms: told beside, no word
+
+LF - GF right +3.8 [2.0, 5.8] | maths +0.0 puzzles +4.3
+FROZEN MAIN BAR (L - G >= +3.0, interval above 0): MET
+QF - GF right +7.8 [2.0, 13.5] | maths +8.0 puzzles +7.7
+QF - LF right +4.0 [-1.5, 9.5] | maths +8.0 puzzles +3.4
+GF - X right -6.2 [-12.5, 0.0] | maths -6.0 puzzles -6.3
+LF - X right -2.5 [-8.5, 3.5] | maths -6.0 puzzles -2.0
+QF - X right +1.5 [-4.2, 7.2] | maths +2.0 puzzles +1.4

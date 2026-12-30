@@ -1,0 +1,16 @@
+QUEUED gs14 1798654114
+START 1798654159
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:34,  7.60it/s]Loading weights:   7%|▋         | 19/263 [00:00<00:02, 85.27it/s]Loading weights:  12%|█▏        | 32/263 [00:00<00:02, 98.82it/s]Loading weights:  19%|█▉        | 51/263 [00:00<00:01, 118.25it/s]Loading weights:  24%|██▍       | 64/263 [00:00<00:01, 117.85it/s]Loading weights:  30%|██▉       | 78/263 [00:00<00:01, 124.47it/s]Loading weights:  35%|███▌      | 93/263 [00:00<00:01, 130.86it/s]Loading weights:  41%|████      | 107/2
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h loaded 6 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|mathtrain|algebra|422 3072 tokens 331 s ref 0.0002 mean KL {'16/1': 0.0, '8/1': 0.00430000014603138, '8/9': 0.0010999999940395355, '6/1': 0.020800000056624413, '6/9': 0.004900000058114529, '4/1': 0.13760000467300415, '4/9': 0.06120000034570694, '3/1': 0.3772999942302704, '3/9': 0.31029999256134033, '2/1': 0.5669999718666077, '2/9': 0.5893999934196472} peak GB 10.4
+zebra|zebra|e140-6x4-687 3072 tokens 331 s ref 0.0003 mean KL {'16/1': 0.0, '8/1': 0.02160000056028366, '8/9': 0.007000000216066837, '6/1': 0.09399999678134918, '6/9': 0.0272000003606081, '4/1': 0.49300000071525574, '4/9': 0.19830000400543213, '3/1': 1.0300999879837036, '3/9': 0.683899998664856, '2/1': 0.9125999808311462, '2/9': 0.8981000185012817} peak GB 10.6
+[hyb322] DONE
+part hy322a_nemo4b_1 rc 0
+EXIT 0 1798654834

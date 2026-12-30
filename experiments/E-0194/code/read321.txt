@@ -1,0 +1,33 @@
+416
+scored 416 errors 0
+U 208 right 57.7 ended 100.0 right among ended 57.7 tokens 6437
+X 208 right 51.9 ended 89.4 right among ended 58.1 tokens 6243
+T 208 right 7.2 ended 10.1 right among ended 71.4 tokens 10651
+U - X all (208): +5.8 [-0.5, 11.5], one alone right 27 / 15
+U - X both ended (186): -1.1 [-7.0, 4.3], one alone right 13 / 15
+U - T all (208): +50.5 [43.8, 57.2], one alone right 105 / 0
+U - T both ended (21): +14.3 [0.0, 28.6], one alone right 3 / 0
+X - T all (208): +44.7 [38.0, 51.4], one alone right 94 / 1
+X - T both ended (21): +19.0 [0.0, 38.2], one alone right 5 / 1
+4K {'U': np.float64(94.0), 'X': np.float64(76.1), 'T': np.float64(16.4)} n 67
+8K {'U': np.float64(47.7), 'X': np.float64(48.6), 'T': np.float64(3.7)} n 109
+16K {'U': np.float64(15.6), 'X': np.float64(12.5), 'T': np.float64(0.0)} n 32
+624
+scored 624 errors 0
+U 208 right 57.7 ended 100.0 right among ended 57.7 tokens 6437
+X 208 right 59.1 ended 96.6 right among ended 61.2 tokens 6109
+T 208 right 48.1 ended 81.2 right among ended 59.2 tokens 7675
+S 208 right 37.0 ended 63.9 right among ended 57.9 tokens 8419
+U - X all (208): -1.4 [-6.7, 3.8], one alone right 14 / 17
+U - X both ended (201): -4.0 [-9.0, 1.0], one alone right 9 / 17
+U - T all (208): +9.6 [3.4, 15.9], one alone right 34 / 14
+U - T both ended (169): -1.2 [-7.1, 4.7], one alone right 12 / 14
+U - S all (208): +20.7 [13.5, 27.9], one alone right 55 / 12
+U - S both ended (133): -3.8 [-10.5, 2.3], one alone right 7 / 12
+X - T all (208): +11.1 [4.8, 17.3], one alone right 34 / 11
+X - T both ended (165): +4.8 [-1.2, 10.3], one alone right 16 / 8
+X - S all (208): +22.1 [15.9, 28.4], one alone right 51 / 5
+X - S both ended (133): +4.5 [-1.5, 10.5], one alone right 11 / 5
+4K {'U': np.float64(94.0), 'X': np.float64(88.1), 'T': np.float64(73.1), 'S': np.float64(41.8)} n 67
+8K {'U': np.float64(47.7), 'X': np.float64(53.2), 'T': np.float64(41.3), 'S': np.float64(39.4)} n 109
+16K {'U': np.float64(15.6), 'X': np.float64(18.8), 'T': np.float64(18.8), 'S': np.float64(18.8)} n 32

@@ -1,0 +1,16 @@
+QUEUED gs14 1798654114
+START 1798654171
+                                                         ^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322b.py", line 132, in price
+    lp=torch.log_softmax(o[:-1].float(),-1);y=torch.multinomial(lp.detach().exp(),1,generator=torch.Generator('cuda').manual_seed(1000*i+dr));J_=lp.gather(-1,y).sum();J_.backward();g.mode=None
+                                                                                                                                                                       ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.45 GiB. GPU 0 has a total capacity of 44.44 GiB of which 3.61 GiB is free. Including non-PyTorch memory, this process has 40.82 GiB memory in use. Of the allocated memory 39.80 GiB is allocated by PyTorch, and 475.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+part pr322_nemo4b_2 rc 1
+EXIT 1 1798654194

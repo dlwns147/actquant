@@ -1,0 +1,11 @@
+QUEUED gs14 1798653264
+START 1798653275
+[gate322] gate322_tinyr: 400 answers, 174 at the limit, 1668 s, 2231 tok/s
+[gate322] DONE
+(MainProcess pid=7) INFO 12-30 18:26:08 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=278) INFO 12-30 18:26:08 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=278) INFO 12-30 18:26:08 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=278) INFO 12-30 18:26:08 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=278) INFO 12-30 18:26:08 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+part gate322_tinyr rc 0
+EXIT 0 1798655175

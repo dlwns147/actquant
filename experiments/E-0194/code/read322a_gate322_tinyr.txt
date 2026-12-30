@@ -1,0 +1,7 @@
+/login2-home/leesangjun/.local/lib/python3.9/site-packages/numpy/_core/_methods.py:138: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+gate322_tinyr cnt: 100 rows, right 0.1, ended 0 %, tokens median 14336 (10 % 14336, 90 % 14336), right among ended nan
+gate322_tinyr kor: 100 rows, right 16.0, ended 96 %, tokens median 3531 (10 % 1245, 90 % 12594), right among ended 16.7
+gate322_tinyr math: 91 rows, right 85.7, ended 99 %, tokens median 1671 (10 % 840, 90 % 3207), right among ended 86.7
+gate322_tinyr zebra: 109 rows, right 1.8, ended 37 %, tokens median 16384 (10 % 10021, 90 % 16384), right among ended 5.0
+GATE FAIL

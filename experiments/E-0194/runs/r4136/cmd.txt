@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14c.sh '{gpu}' k322r.sh rs322_nemo4b_1a rs322_nemo4b_1b rq322_nemo4b_1

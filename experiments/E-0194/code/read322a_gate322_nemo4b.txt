@@ -1,0 +1,5 @@
+gate322_nemo4b cnt: 100 rows, right 16.0, ended 99 %, tokens median 12698 (10 % 15, 90 % 12819), right among ended 15.9
+gate322_nemo4b kor: 100 rows, right 36.0, ended 100 %, tokens median 568 (10 % 237, 90 % 1321), right among ended 36.0
+gate322_nemo4b math: 91 rows, right 86.8, ended 100 %, tokens median 782 (10 % 416, 90 % 1360), right among ended 86.8
+gate322_nemo4b zebra: 109 rows, right 40.4, ended 99 %, tokens median 7058 (10 % 3335, 90 % 11995), right among ended 40.7
+GATE PASS on zebra

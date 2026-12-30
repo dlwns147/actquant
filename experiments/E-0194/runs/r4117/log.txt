@@ -1,0 +1,16 @@
+QUEUED gs14 1798653274
+START 1798653287
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+cnt|0 0 prompt 6656 tokens 300 6 s; forecast KL a token, whole state at {8: np.float64(1e-05), 6: np.float64(6e-05), 4: np.float64(0.00098), 3: np.float64(0.00479), 2: np.float64(0.01593)} K {4: np.float64(0.0003), 3: np.float64(0.0003), 2: np.float64(0.00152)} V {4: np.float64(4e-05), 3: np.float64(0.00012), 2: np.float64(0.00066)} peak GB 24.5
+cnt|0 1 prompt 6656 tokens 300 4 s; forecast KL a token, whole state at {8: np.float64(2e-05), 6: np.float64(0.0002), 4: np.float64(0.00252), 3: np.float64(0.01514), 2: np.float64(0.05301)} K {4: np.float64(0.00133), 3: np.float64(0.0017), 2: np.float64(0.00492)} V {4: np.float64(0.00015), 3: np.float64(0.00031), 2: np.float64(0.0015)} peak GB 24.6
+kor|kor|logic|1 0 prompt 937 tokens 300 3 s; forecast KL a token, whole state at {8: np.float64(0.00164), 6: np.float64(0.02309), 4: np.float64(0.54012), 3: np.float64(1.03015), 2: np.float64(19.17009)} K {4: np.float64(0.00055), 3: np.float64(0.00199), 2: np.float64(0.00679)} V {4: np.float64(0.00015), 3: np.float64(0.00049), 2: np.float64(0.00226)} peak GB 24.6
+kor|kor|logic|1 1 prompt 937 tokens 300 3 s; forecast KL a token, whole state at {8: np.float64(0.00033), 6: np.float64(0.00554), 4: np.float64(0.07751), 3: np.float64(0.73293), 2: np.float64(3.86862)} K {4: np.float64(0.0004), 3: np.float64(0.00185), 2: np.float64(0.0062)} V {4: np.float64(0.00014), 3: np.float64(0.00056), 2: np.float64(0.00247)} peak GB 24.6
+[hy322] DONE
+part pr322_smoke rc 0
+EXIT 0 1798653320

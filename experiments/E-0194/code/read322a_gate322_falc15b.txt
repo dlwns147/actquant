@@ -1,0 +1,5 @@
+gate322_falc15b cnt: 100 rows, right 11.4, ended 98 %, tokens median 7714 (10 % 3742, 90 % 11664), right among ended 11.5
+gate322_falc15b kor: 100 rows, right 18.0, ended 100 %, tokens median 368 (10 % 150, 90 % 907), right among ended 18.0
+gate322_falc15b math: 91 rows, right 86.8, ended 100 %, tokens median 654 (10 % 415, 90 % 1165), right among ended 86.8
+gate322_falc15b zebra: 109 rows, right 0.0, ended 100 %, tokens median 1127 (10 % 852, 90 % 1645), right among ended 0.0
+GATE FAIL

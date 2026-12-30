@@ -1,2 +1,11 @@
 QUEUED gs14 1798652434
 START 1798652444
+[gate322] gate322_nemo4b: 400 answers, 2 at the limit, 1395 s, 1459 tok/s
+[gate322] DONE
+(MainProcess pid=7) INFO 12-30 18:07:42 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=277) INFO 12-30 18:07:42 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=277) INFO 12-30 18:07:42 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=277) INFO 12-30 18:07:42 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=277) INFO 12-30 18:07:42 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+part gate322_nemo4b rc 0
+EXIT 0 1798654070
