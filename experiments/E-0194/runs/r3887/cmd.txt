@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14p.sh '{gpu}' run299d.sh m294_ c7_4-8

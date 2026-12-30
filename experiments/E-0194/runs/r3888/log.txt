@@ -1,0 +1,44 @@
+QUEUED gs14 1798610664
+START 1798610674
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+NVIDIA L40S
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[each] 2 rows of the deployed rule beside 4 FILL rows, 2 layers, 24 writes: 290562048 bytes against the present path, differing: none
+[each] PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[fill] dither phase: write
+[fill] output of the write against plain torch: median 0, 99 % 1.6e-05, largest 0.0013 (10240 heads)
+[fill] stored total = matrix + pending, every write: median 0, 99 % 5.1e-08, largest 5.9e-08 (10240 heads)
+[fill] matrix after a fold, kernel - reference codec: median 0, 99 % 0.0077, largest 0.027 (736 heads)
+[fill] share of its values on another level: median 0, 99 % 0.0019, largest 0.0047 (736 heads)
+[fill] matrix after a width step, convert - reference: median 0, 99 % 0, largest 0 (736 heads)
+[fill] size of the slot formats, told not judged: total at a fold with FP16 scales against FP32 scales, relative median 0.00052, 99 % 0.0083, largest 0.012 (736 heads)
+[fill] control, reads against a twin that forgets the pending writes: median 0.503 (against the right one 0)
+[fill] 4 rows, 2 layers, 40 writes: folds of single heads 736, heads cut 736, row-layers with no fold whose codes moved 0; failures [] (36 s)
+[fill] phase write PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[fill] dither phase: fold
+[fill] output of the write against plain torch: median 0, 99 % 1.6e-05, largest 0.0013 (10240 heads)
+[fill] stored total = matrix + pending, every write: median 0, 99 % 5.1e-08, largest 5.8e-08 (10240 heads)
+[fill] matrix after a fold, kernel - reference codec: median 0, 99 % 0.66, largest 0.66 (736 heads)
+[fill] share of its values on another level: median 0, 99 % 0.98, largest 0.98 (736 heads)
+[fill] matrix after a width step, convert - reference: median 0, 99 % 0, largest 0 (736 heads)
+[fill] size of the slot formats, told not judged: total at a fold with FP16 scales against FP32 scales, relative median 0.00052, 99 % 0.0083, largest 0.012 (736 heads)
+[fill] control, reads against a twin that forgets the pending writes: median 0.503 (against the right one 0)
+[fill] 4 rows, 2 layers, 40 writes: folds of single heads 736, heads cut 736, row-layers with no fold whose codes moved 0; failures [] (36 s)
+[fill] phase fold FAIL
+[fill] FAIL
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[bytes] a row, 24 layers: ring 1,622,016 B (ledger's queue 1,622,016), counters held beside it: pending counts 768 B + kept phase 3,072 B = 3,840 B (charged to fill rows); not state: fold flags / diagnostic 6,144 B, fold scratch 8,388,608 B for the whole batch
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[speed] state write of one layer at 50 rows in a CUDA graph, heads over 8 6 4 3 2 bit, times 24 layers: each 29.66 ms a step, fill 10.71 ms a step (mean over the 9-write cycle), fill / each 0.36
+test300 unit FAIL
+s300 SMOKE FAIL
+tar: E-0191/logs/s300.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s300 rc 1
+EXIT 1 1798610987

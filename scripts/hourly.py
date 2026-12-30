@@ -5,7 +5,8 @@ checks owed, idleness; the records committed and pushed; what needs the research
 gives it to the project's owning session) and the hourly status to process/status.txt (shown by a hook, no model turn). Wakes nobody.
 
   python3 scripts/hourly.py --maint    the check (cron, scripts/wake.py)
-  python3 scripts/hourly.py --scratch  the run-host scratch sweep (every check starts it detached; sites.md `- Run scratch:` lines)
+  python3 scripts/hourly.py --scratch  the run-host scratch sweep (every check starts it detached; sites.md `- Run scratch:` and `- Assets:` lines)
+  python3 scripts/hourly.py --storage  what investigations finished before 12-30 left there; with "<what you put aside and why>" the pass is done and it goes
   python3 scripts/hourly.py            every fact in one block, for when the user asks for the state
 
 A part that fails or times out says so: a missing fact is never shown as a healthy one. The site's cleanup script (process/site_cleanup.
@@ -60,50 +61,68 @@ def cleanup_script() -> str:
     return ""
 
 
-SCRATCH_LIST = r'''
-for g in "$@"; do for p in $g; do [ -e "$p" ] || continue
-  r=$(find "$p" -mmin -1440 -print -quit 2>/dev/null); k=$(du -sk "$p" 2>/dev/null | cut -f1)
-  printf '%s\t%s\t%s\n' "$p" "${r:+recent}" "${k:-0}"; done; done
-'''
-# `:: <names>`: only the files of LARGE and more whose name is one of these; what else the folder holds (logs, scores, code) stays.
-LARGE = 51200                                          # KB
-LARGE_LIST = r'''
-n=$1; shift; names=("${@:1:n}"); shift "$n"; OF="-user $(id -u)"; w=(); for x in "${names[@]}"; do w+=(-o -name "$x"); done; w=("${w[@]:1}")
-big() { find "$1" -xdev -type f $OF -size +KBk \( "${w[@]}" \) "${@:2}"; }
-if [ "$DO" = remove ]; then                              # the folders as they were checked: never expanded again; the files as they were listed
-  for p in "$@"; do
-    l=$(mktemp) && big "$p" -printf '%s\t%TY-%Tm-%Td\t%P\0' > "$l" || exit 9
-    { date '+# removed %F %H:%M by the hourly check (investigation closed, no open one names it): bytes, date, path'; tr '\0' '\n' < "$l"; } >> "$p/REMOVED_LARGE_FILES.txt" || exit 9
-    while IFS=$'\t' read -r -d '' s d f; do [ "$(stat -c %s "$p/$f")" = "$s" ] && rm -f -- "$p/$f" || exit 9; done < "$l"
-    rm -f "$l"; done; exit 0; fi
-for g in "$@"; do for p in $g; do [ -d "$p" ] && [ ! -L "$p" ] || continue
-  [[ ${p##*/} =~ ^E-[0-9]+ && " $OK " != *" $BASH_REMATCH "* ]] && { printf '%s\t\t0\n' "$p"; continue; }             # open or unknown: not walked
-  read -r k o < <(OF=; big "$p" -printf '%U %k\n' 2>/dev/null | awk -v u="$(id -u)" '$1 == u {k += $2; next} {o += $2} END {print k+0, o+0}')
-  if [ "$k" = 0 ]; then [ "$o" = 0 ] || printf '%s\tforeign\t%s\n' "$p" "$o"; continue; fi    # none this account may remove: said, not passed over
-  r=$(find "$p" -mmin -1440 -print -quit 2>&1)           # an error counts as recent: not looked through, not removed
-  printf '%s\t%s\t%s\n' "$p" "${r:+recent}" "$k"; done; done
-'''.replace("KBk", f"{LARGE - 1}k")
-
-
-# An investigation with this line in its log.md (written by `lab.py new` from 12-28) says of its storage folders: temporary as a whole. Its folders are listed and
-# removed by what lies directly in them, so a link is never followed and what is kept beside is never touched.
+# What a finished investigation wrote on a storage is temporary (user 12-28, 12-30): it goes by what lies in its folder, whatever its name. A link is never followed,
+# keep/ never touched, and what a keep row names stays alone: the folder it lies in is opened and the rest of it goes. Of the investigations opened without a
+# `- Storage:` line (OLD) only the files of LARGE and more go: they never agreed to keep/, and their scores and logs may lie between the builds.
 TEMPORARY = "- Storage: "
-TEMP_LIST = r'''
-for g in "$@"; do for p in $g; do [ -d "$p" ] && [ ! -L "$p" ] || continue
-  [[ ${p##*/} =~ ^(E-[0-9]+)(_.*)?$ && " $OK " == *" ${BASH_REMATCH[1]} "* ]] || continue
+LARGE = 51200                                          # KB
+LOOK = r'''
+big=(-type f -size +KBk)
+walk() { # <folder of the investigation> <folder> <1: only large files>
+  local f=$1 at=$2 old=$3 c rel hit o r k x n own deep
   while IFS= read -r -d '' c; do
-    o=$(find "$c" -xdev ! -user "$(id -u)" -print -quit 2>&1); r=$(find "$c" -mmin -1440 -print -quit 2>&1); k=$(du -skx "$c" 2>/dev/null | cut -f1)      # an error counts as recent
-    [[ $c == *$'\n'* || $c == *$'\t'* ]] || printf '%s\t%s\t%s\n' "$c" "$([ "$(id -u)" != 0 ] && [ -n "$o" ] && echo foreign || echo "${r:+recent}")" "${k:-0}"
-  done < <(find "$p" -mindepth 1 -maxdepth 1 ! -name keep ! -name REMOVED_FILES.txt -print0); done; done
+    [[ $c == *$'\n'* || $c == *$'\t'* ]] && continue
+    rel=${f##*/}${c#"$f"}; hit=; n=${c##*/}; deep=$old
+    if [ -d "$c" ] && [ ! -L "$c" ]; then                  # another investigation's folder in this one, and a keep/ at any depth, are held as they are at the top
+      [ "$n" = keep ] && hit=kept
+      [[ $n =~ ^(E-[0-9]+) && " $OK " != *" ${BASH_REMATCH[1]} "* ]] && hit=kept
+      [[ $n =~ ^(E-[0-9]+) ]] && { [ "$hit" ] || hit=inside; [[ " $OLD " == *" ${BASH_REMATCH[1]} "* ]] && deep=1; }          # and by its own rule
+      [ "$hit" ] || [ -z "$(find "$c" -xdev -mindepth 1 -type d \( -name keep -o -name 'E-[0-9]*' \) -print -quit 2>/dev/null)" ] || hit=inside
+    fi
+    while [ "$hit" != kept ]; do                           # a keep row may name it from any investigation's folder on the way down
+      while IFS= read -r x; do
+        [ -n "$x" ] || continue
+        [[ $rel/ == "$x"/* ]] && { hit=kept; break; }
+        [[ $x == "$rel"/* ]] && hit=inside
+      done <<< "$KEEP"
+      [[ $rel =~ /(E-[0-9].*)$ ]] || break
+      rel=${rel#*/}; while [[ ! $rel =~ ^E-[0-9] ]]; do rel=${rel#*/}; done
+    done
+    if [ "$hit" = inside ] && [ -d "$c" ] && [ ! -L "$c" ]; then walk "$f" "$c" "$deep"; continue; fi
+    if [ "$hit" ]; then printf '%s\tkept\t%s\t%s\n' "$c" "$(du -skx "$c" 2>/dev/null | cut -f1)" "$f"; continue; fi
+    if [ "$old" ]; then
+      k=$(find "$c" -xdev "${big[@]}" -printf '%k\n' 2>/dev/null | awk '{n += $1} END {print n+0}'); [ "$k" = 0 ] && continue
+      o=$(find "$c" -xdev "${big[@]}" ! -user "$(id -u)" -print -quit 2>&1)
+    else k=$(du -skx "$c" 2>/dev/null | cut -f1); o=$(find "$c" -xdev ! -user "$(id -u)" -print -quit 2>&1); fi
+    if [ "$(id -u)" = 0 ] && [ -n "$o" ]; then             # root takes what root, this user (ME; the owner of the storage folder) made, nobody else's
+      own=$(stat -c %u "${f%/*}")
+      o=$(find "$c" -xdev ! -uid 0 ! -uid "${ME:-0}" ! -uid "${own:-0}" -print -quit 2>&1)
+    fi
+    r=$(find "$c" -mmin -1440 -print -quit 2>&1)           # an error counts as recent
+    printf '%s\t%s\t%s\t%s\n' "$c" "$([ -n "$o" ] && echo foreign || echo "${r:+recent}")" "${k:-0}" "$f"
+  done < <(find "$at" -mindepth 1 -maxdepth 1 ! \( -path "$f/keep" -o -path "$f/REMOVED_FILES.txt" -o -path "$f/REMOVED_LARGE_FILES.txt" \) -print0)
+}
+'''.replace("KBk", f"{LARGE - 1}k")
+TEMP_LIST = LOOK + r'''
+for g in "$@"; do for p in $g; do [ -d "$p" ] && [ ! -L "$p" ] || continue
+  [[ ${p##*/} =~ ^(E-[0-9]+)(_.*)?$ ]] || continue
+  [ -z "$(find "$p" -xdev -type d ! \( -readable -executable \) -print -quit 2>&1)" ] && s=folder || s=unread
+  printf '%s\t%s\t0\t%s\n' "$p" "$s" "$p"                # the place is there, and this one was looked through whole, or not
+  [[ " $OK " == *" ${BASH_REMATCH[1]} "* ]] || continue
+  old=; [[ " $OLD " == *" ${BASH_REMATCH[1]} "* ]] && old=1
+  walk "$p" "$p" "$old"; done; done
 '''
-TEMP_REMOVE = r'''
-for c in "$@"; do d=${c%/*}; [ -e "$c" ] || [ -L "$c" ] || continue; [ -L "$d" ] && exit 9
+TEMP_REMOVE = LOOK + r'''
+while [ $# -gt 0 ]; do c=$1; d=$2; shift 2; [ -e "$c" ] || [ -L "$c" ] || continue; [ -L "$d" ] && exit 9
+  up=${c%/*}; [ "$(readlink -f -- "$up")" = "$(readlink -f -- "$d")${up#"$d"}" ] || exit 9          # a link on the way down leads out of the folder
   while read -r _ _ _ _ m _; do printf -v m %b "$m"; case "$m/" in "$c"/*) exit 9;; esac; done < /proc/self/mountinfo || exit 9          # something is mounted in it
   [ -z "$(find "$c" -mmin -1440 -print -quit 2>&1)" ] || { echo "changed: $c"; continue; }                        # looked at once more, just before
-  { date '+# removed %F %H:%M by the hourly check (investigation closed, its storage is temporary): bytes, date, path of the files of 1 MB and more'
-    find "$c" -xdev -type f -size +1023k -printf '%s\t%TY-%Tm-%Td\t%p\n'; } >> "$d/REMOVED_FILES.txt" || exit 9
-  rm -rf --one-file-system -- "$c" || exit 9; done
-'''
+  old=; rel=/${d##*/}${c#"$d"}
+  while [[ $rel =~ /(E-[0-9]+)(.*)$ ]]; do rel=${BASH_REMATCH[2]}; [[ " $OLD " == *" ${BASH_REMATCH[1]} "* ]] && old=1; done
+  { date "+# removed %F %H:%M by the hourly check (investigation finished, its storage is temporary): bytes, date, path of the files of $([ "$old" ] && echo 'LMB MB; smaller ones stay' || echo '1 MB') and more"
+    if [ "$old" ]; then find "$c" -xdev "${big[@]}" -printf '%s\t%TY-%Tm-%Td\t%p\n'; else find "$c" -xdev -type f -size +1023k -printf '%s\t%TY-%Tm-%Td\t%p\n'; fi; } >> "$d/REMOVED_FILES.txt" || exit 9
+  if [ "$old" ]; then find "$c" -xdev "${big[@]}" -delete || exit 9; else rm -rf --one-file-system -- "$c" || exit 9; fi; done
+'''.replace("LMB MB", f"{LARGE // 1024} MB")
 
 
 def tz() -> str:
@@ -113,8 +132,67 @@ def tz() -> str:
 
 
 def temporary() -> set:
-    """The investigations whose storage folders are temporary."""
+    """The investigations opened with the word that their storage is temporary as a whole (`lab.py new`, from 12-28)."""
     return {f.parent.name for f in Path("experiments").glob("E-*/log.md") if f"\n{TEMPORARY}" in f.read_text(errors="replace").split("## Notebook", 1)[0]}
+
+
+PASSED = Path("process/storage_pass.json")               # the researcher has put aside what must stay of the investigations opened without that word (`--storage`)
+
+
+def passes() -> dict:
+    """process/storage_pass.json: {"seen": {place: [E-NNNN]} what `--storage` or a close listed there, "passed": the same once the researcher ended the pass, "absent": no folder there then (never passed: one that turns up is
+    listed again), "kept": the researcher's words}."""
+    try:
+        r = json.loads(PASSED.read_text())
+    except (OSError, ValueError):
+        r = {}
+    return {"seen": {}, "passed": {}, "absent": {}, "kept": [], **r}
+
+
+def listed(spec: str, ids: set, key: str = "seen") -> None:
+    """These investigations were looked through at this place (key "passed": and what must stay of them is put aside)."""
+    r = passes()
+    r[key][spec] = sorted({*r[key].get(spec, []), *ids})
+    tmp = PASSED.with_name(f"storage_pass.tmp{os.getpid()}")
+    tmp.write_text(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(tmp, PASSED)
+
+
+def over(spec: str | None = None) -> tuple:
+    """(finished investigations whose storage goes now, those of them opened without the storage line). The second kind counts at a place (spec) only when the researcher was shown
+    what it holds there (`passes`): what a later step needs of them was written down nowhere. Without a place: all of them. A closing date that cannot be read never counts as long ago by itself."""
+    import lab
+    day = {}
+    for o in lab.jsonl(Path("knowledge/outcomes.jsonl")):
+        if not o.get("amends"):
+            try:
+                day[o.get("exp")] = time.mktime(time.strptime(str(o.get("date"))[:16], "%Y-%m-%d %H:%M"))
+            except ValueError:
+                f = Path("experiments", str(o.get("exp")), "log.md")         # no readable date: its notebook's last change
+                day[o.get("exp")] = f.stat().st_mtime if f.is_file() else 0
+    shut, past = finished()
+    new = temporary()
+    old = {e for e in (shut | past) - new if e and (t := day.get(e, 1 if e in past else 0)) and time.time() - t > 86400}
+    if spec is not None:
+        old &= set(passes()["passed"].get(spec, []))
+    return {e for e in new & set(day) if day[e] and time.time() - day[e] > 86400} | old, old
+
+
+def keeps() -> list:
+    """What the rows of process/keep.jsonl that still hold name, on any storage: [(E-NNNN[_name]/<path in it>, the row)]. The same place has another name in a container, so its part
+    from the investigation's folder on is what counts; a pattern holds the folder it stands in. "Until E-1 (and E-2) close" is over when they have: nobody wrote the release."""
+    import lab
+    shut, past = finished()
+    out = []
+    for r in lab.jsonl(Path("process/keep.jsonl")):
+        u = str(r.get("until", "")).strip()
+        if "released" in r or re.fullmatch(r"E-\d+(?:(?:, | and )E-\d+)* close[sd]?", u) and set(re.findall(r"E-\d+", u)) <= shut | past:
+            continue
+        p = str(r.get("path", ""))
+        if (m := re.search(r"(?:^|/)(E-\d+[^/]*(?:/.*)?)$", p)) and not p.startswith("experiments/"):
+            x = m.group(1).rstrip("/")
+            out.append((x if not re.search(r"[*?\[]", x) else re.split(r"/?[^/]*[*?\[]", x)[0] or re.match(r"E-\d+", x).group(0), r))
+    return out
 
 
 ASSETS = re.compile(r"^\s*-\s*Assets:\s*`?(/[^\s<>`,;]*[^\s<>`,;/])(?:/<E>|/?(?=[\s`,;]|$))")
@@ -136,33 +214,41 @@ def places() -> list:
             out.append(("bash -c", [f"{m.group(1)}/E-*"], f"bash -c :: {m.group(1)}/E-* :: (Assets)"))
     others = "\n".join(f.read_text(errors="replace") for root in roots()[1:] if (f := Path(root, "process/sites.md")).is_file())
     theirs = {m.group(1) for ln in others.splitlines() if (m := ASSETS.match(ln))}
-    mine = lambda g: g.rsplit("/", 1)[0] not in theirs and not re.search(re.escape(g.rsplit("/", 1)[0]) + r"/(E-|<E>)", others)
+    theirs = {Path(x).name for x in theirs}                  # by its last name: a container calls the same place otherwise
+    mine = lambda g: Path(g).parent.name not in theirs and not re.search("/" + re.escape(Path(g).parent.name) + r"/(E-|<E>)", others)
     return [(rt, gs, ln) for rt, g, ln in out if (gs := [x for x in g if mine(x)])]
 
 
-def temp_list(route: str, globs: list, ids: set, timeout: int = 1800) -> list:
-    """[(path, "recent" | "foreign" | "", KB)] of what lies in the storage folders of these investigations, keep/ left out. Raises when the place was not looked through."""
+def temp_list(route: str, globs: list, ids: set, timeout: int = 1800, old: set = frozenset()) -> list:
+    """[(path, "kept" | "recent" | "foreign" | "" | "folder" (an investigation's folder itself, of any; "unread": a part of it cannot be opened), KB, the investigation's folder)] of what lies in the storage folders of these investigations, keep/ left out. Raises when the
+    place was not looked through."""
     import shlex
-    r = subprocess.run(shlex.split(route) + [f"env OK={shlex.quote(' '.join(sorted(ids)))} bash -s -- " + " ".join(shlex.quote(g) for g in globs)],
+    env = f"ME={os.getuid()} OK={shlex.quote(' '.join(sorted(ids)))} OLD={shlex.quote(' '.join(sorted(old)))} KEEP={shlex.quote(chr(10).join(x for x, _ in keeps()))}"
+    r = subprocess.run(shlex.split(route) + [f"env {env} bash -s -- " + " ".join(shlex.quote(g) for g in globs)],
                        input=TEMP_LIST, capture_output=True, text=True, timeout=timeout)
     if r.returncode:
-        raise OSError(f"rc {r.returncode} {r.stderr.strip()[-200:]}")
-    return [(a, b, int(c)) for a, b, c in (ln.split("\t") for ln in r.stdout.splitlines() if ln.count("\t") == 2)]
+        err = [x.strip() for x in r.stderr.splitlines() if x.strip() and not re.match(r"slurmstepd\S*: error: (Unable to create|Setting) TMPDIR", x)]
+        raise OSError(f"rc {r.returncode} {' '.join(err)[-200:]}")
+    return [(a, b, int(c or 0), d) for a, b, c, d in (ln.split("\t") for ln in r.stdout.splitlines() if ln.count("\t") == 3)]
 
 
 def going(e: str) -> list:
     """For `lab.py close`: what goes a day later, largest first, and folders of this investigation that no route reaches."""
-    out, tot, rows = [], 0, []
-    for route, globs, _ in places():
+    out, rows, before = [], [], e not in temporary()         # before the rule: a place counts as passed when it is listed here, the others wait for `--storage`
+    goes_ = "not listed; it waits for `hourly.py --storage`" if before else "not listed, but it goes too"
+    for route, globs, spec in places():
         if route.startswith("srun"):                       # minutes to start; mostly the folders of another route, as another account
             if not any(set(globs) <= set(g) for x, g, _ in places() if not x.startswith("srun")):
-                out.append(f"  not listed, but it goes too: {' '.join(globs)}")
+                out.append(f"  {goes_}: {' '.join(globs)}")
             continue
         try:
-            rows += temp_list(route, globs, {e}, 90)
+            got = temp_list(route, globs, {e}, 90, {e} if before else set())
+            rows += [x for x in got if x[1] != "kept"]
+            if before and {x[1] for x in got if x[1] in ("folder", "unread") and re.match(rf"{e}(_|$)", Path(x[0]).name)} == {"folder"}:
+                listed(spec, {e}, "passed")
         except (OSError, subprocess.TimeoutExpired) as x:
-            out.append(f"  not listed, but it goes too: {' '.join(globs)} ({type(x).__name__})")
-    rows = sorted({p: k for p, _, k in rows}.items(), key=lambda x: -x[1])
+            out.append(f"  {goes_}: {' '.join(globs)} ({type(x).__name__})")
+    rows = sorted({p: k for p, s, k, _ in rows if s not in ("folder", "unread")}.items(), key=lambda x: -x[1])
     for p, k in rows[:15]:
         out.append(f"  {k / 1048576:.2f} GB  {p}")
     if len(rows) > 15:
@@ -176,56 +262,145 @@ def going(e: str) -> list:
     return out
 
 
-def temp_sweep(route: str, globs: list, live: list, rows_kept: list, wanted) -> str:
-    """Removes what lies in the storage folders of closed investigations whose storage is temporary, a day after the close. '' when there is none."""
-    import shlex
+def goes(route: str, globs: list, ids: set, old: set, live: list, wanted) -> tuple:
+    """([(path, its investigation's folder, KB)] that may go, {why: KB} of what stays, the investigations that have a folder there, "!E-NNNN" where one could not be read whole) on one storage. Raises as temp_list."""
     import lab
-    day = {}
-    for o in lab.jsonl(Path("knowledge/outcomes.jsonl")):
-        if not o.get("amends"):
-            try:
-                day[o.get("exp")] = time.mktime(time.strptime(str(o.get("date"))[:16], "%Y-%m-%d %H:%M"))
-            except ValueError:
-                pass
-    ids = {e for e in temporary() & set(day) if time.time() - day[e] > 86400}
-    if not ids:
-        return ""
-    try:
-        rows = temp_list(route, globs, ids)
-    except (OSError, subprocess.TimeoutExpired) as x:
-        return f"temporary storage {route}: failed to look ({str(x)[:200]}); nothing removed"
-    held = {}                                              # folder -> what of it a live run or a keep row names ("" = all of it)
-    for n in live:                                         # commands
+    held = {}                                              # folder -> what of it a live run names ("" = all of it)
+    for n in live:
         for m in re.finditer(r"/(E-\d+[^/\s'\"]*)(?:/([^/\s'\"]*))?", n):
             held.setdefault(m.group(1), set()).add(m.group(2) or "")
-    for n in rows_kept:                                    # paths, spaces and all
-        if m := re.search(r"/(E-\d+[^/]*)(?:/([^/]*))?", n):
-            held.setdefault(m.group(1), set()).add(m.group(2) or "")
-    go, kept, kb = [], {}, 0
-    for p, state, k in rows:
-        q = Path(p)
-        e = re.match(r"E-\d+", q.parent.name).group(0)
-        h = held.get(q.parent.name, set())
-        why = ("check owed" if lab.pending(Path("experiments") / e) else "named by a live run or kept" if "" in h or q.name in h
-               else "named by an open investigation" if wanted(str(q.parent.parent / e), False, True) else {"recent": "changed in 24 h", "foreign": "of another account"}.get(state, ""))
+    told, disk = set(), lambda rt, g: (rt if rt.startswith("ssh") else "", str(Path(g).parent))
+    for x, r in keeps():                                   # `only`: of that one folder on that one storage; where two have its name, the row's path is the exact one of a single storage, or its "at" (a word of the route) says which
+        up = Path(str(r.get("path"))[:-len(x)]) if str(r.get("path")).endswith(x) else None
+        if r.get("only") is not True or not up:
+            continue
+        near = {disk(rt, g) for rt, gs, _ in places() for g in gs if Path(g).parent.name == up.name and str(r.get("at") or "") in rt}
+        near = {k for k in near if k[1] == str(up)} or near
+        if len(near) == 1 and near & {disk(route, g) for g in globs}:
+            told.add((min(near)[1], x.split("/")[0]))
+    go, kept, found = [], {}, set()
+    for p, state, k, f in temp_list(route, globs, ids, old=old):
+        if state in ("folder", "unread"):
+            found.add("!" * (state == "unread") + re.match(r"E-\d+", Path(p).name).group(0))
+            continue
+        why = "kept" if state == "kept" else ""
+        for q in [Path(f), *(x for x in reversed(Path(p).parents) if len(x.parts) > len(Path(f).parts)), Path(p)]:         # this investigation's folder, and any other's on the way down
+            if why or not (m := re.match(r"E-\d+", q.name)):
+                continue
+            e, h, top = m.group(0), held.get(q.name, set()), (Path(p).relative_to(q).parts or ("",))[0]
+            why = ("check owed" if (Path("experiments") / e).is_dir() and lab.pending(Path("experiments") / e) else "named by a live run" if "" in h or top in h or h and not top
+                   else "named by an open investigation" if wanted(str(q.parent / e), (str(q.parent), q.name) in told) else "")
+        why = why or {"recent": "changed in 24 h", "foreign": "of another account"}.get(state, "")
         if why:
             kept[why] = kept.get(why, 0) + k
         else:
-            go.append((p, k))
+            go.append((p, f, k))
+    return go, kept, found
+
+
+def temp_sweep(route: str, globs: list, live: list, wanted, spec: str) -> str:
+    """Removes what lies in the storage folders of finished investigations (`over`, `goes`). '' when there is none."""
+    import shlex
+    ids, old = over(spec)
+    if not ids:
+        return ""
+    kb = 0
+    try:
+        go, kept, _ = goes(route, globs, ids, old, live, wanted)
+    except (OSError, subprocess.TimeoutExpired) as x:
+        return f"temporary storage {route}: failed to look ({str(x)[:200]}); nothing removed" + (
+            " (137 = killed: some clusters end a container whose name does not start with the user's: `docker run --name <user>_...`, top of templates/sites.md)" if "rc 137" in str(x) and "docker run" in route else "")
     if go:
-        u = subprocess.run([sys.executable, str(HERE / "unused.py"), "--ssh", route, *[x for x, _ in go]], capture_output=True, text=True, timeout=300 + 60 * len(go))
-        busy = set(re.findall(r"^in use: (.+?) \(", u.stdout, re.M))
-        if u.returncode and not busy or "check failed" in u.stdout:
-            busy = {x for x, _ in go}
-        kept.update({"in use there": sum(k for x, k in go if x in busy)} if busy else {})
-        go = [(x, k) for x, k in go if x not in busy]
+        busy = set()                                       # a container's /proc shows its own processes only: where this machine sees the same folders, it is asked too
+        here = [] if route.startswith("ssh") or route == "bash -c" else [Path(g).parent for rt, gs, _ in places() if rt == "bash -c" for g in gs]
+        as_here = {f"{u}{x[len(str(Path(f).parent)):]}": x for x, f, _ in go for u in here if u.name == Path(f).parent.name}        # under every name it may have on this machine
+        for way, names in ((route, {x: x for x, _, _ in go}), ("bash -c", {a: x for a, x in as_here.items() if os.path.lexists(a)})):
+            if names:
+                u = subprocess.run([sys.executable, str(HERE / "unused.py"), "--ssh", way, *names], capture_output=True, text=True, timeout=300 + 60 * len(go))
+                b = set(re.findall(r"^in use: (.+?) \(", u.stdout, re.M))
+                busy |= set(names.values()) if u.returncode and not b or "check failed" in u.stdout else {names[x] for x in b if x in names}
+        kept.update({"in use there": sum(k for x, _, k in go if x in busy)} if busy else {})
+        go = [x for x in go if x[0] not in busy]
     if go:
-        d = subprocess.run(shlex.split(route) + [tz() + " bash -s -- " + " ".join(shlex.quote(x) for x, _ in go)], input=TEMP_REMOVE, capture_output=True, text=True, timeout=3600)
+        d = subprocess.run(shlex.split(route) + [f"env OLD={shlex.quote(' '.join(sorted(old)))} {tz()} bash -s -- " + " ".join(shlex.quote(x) for p, f, _ in go for x in (p, f))],
+                           input=TEMP_REMOVE, capture_output=True, text=True, timeout=3600)
         if d.returncode:
-            kept[f"failed to remove (rc {d.returncode})"] = sum(k for _, k in go)
+            kept[f"failed to remove (rc {d.returncode})"] = sum(k for _, _, k in go)
         else:
-            kb = sum(k for x, k in go if f"changed: {x}" not in d.stdout.splitlines())
-    return f"temporary storage {route}: {kb / 1048576:.1f} GB of {len(ids)} closed investigations removed; stays " + (", ".join(f"{k / 1048576:.1f} GB {w}" for w, k in sorted(kept.items())) or "none")
+            kb = sum(k for x, _, k in go if f"changed: {x}" not in d.stdout.splitlines())
+    return f"temporary storage {route}: {kb / 1048576:.1f} GB of {len(ids)} finished investigations removed; stays " + (", ".join(f"{k / 1048576:.1f} GB {w}" for w, k in sorted(kept.items())) or "none")
+
+
+def wanted_by() -> object:
+    """(folder, told apart) -> does an open investigation of any project name it. Told apart: rows with `"only": true` in this project's keep.jsonl say exactly what of that
+    investigation the open ones here still read, so a name in their code no longer holds the rest; one of another project's still does. What is read is not known: everything is named."""
+    texts: list = []
+
+    def f(path: str, told: bool = False) -> bool:
+        if not texts:
+            try:
+                texts.append(reads())
+            except (OSError, ValueError):
+                texts.append(None)
+        return texts[0] is None or named(path, [t for t in texts[0] if not (told and t[0])])
+    f.texts = texts
+    return f
+
+
+def waiting() -> dict:
+    """{place: investigations opened without the storage line, finished, whose files there nobody has looked through}."""
+    r, old = passes(), over()[1]
+    return {spec: w for _, _, spec in places() if (w := old - {*r["passed"].get(spec, []), *r["absent"].get(spec, [])})}
+
+
+def live_runs() -> list:
+    import lab
+    _, old = finished()
+    return [str(x.get("cmd", "")) for d in Path("experiments").glob("E-*") if d.name not in old for x in lab.runs(d).values() if lab.run_state(x)[0] == "live"]
+
+
+def storage(done: str = "") -> int:
+    """`hourly.py --storage`: the researcher's one pass over what finished investigations opened without a `- Storage:` line left on the storages (user 12-30: they were kept for his word
+    and he was asked for it seven times). It lists the files of LARGE and more that go; `--storage "<what was put aside and why>"` ends the pass for what was listed, place by place, and the
+    hourly check removes it."""
+    todo = waiting()
+    if done:
+        r = passes()
+        if not r["seen"]:
+            print("nothing was listed yet: `python3 scripts/hourly.py --storage` first")
+            return 1
+        for spec, ids in r["seen"].items():
+            r["passed"][spec] = sorted({*r["passed"].get(spec, []), *ids})
+        PASSED.write_text(json.dumps({**r, "seen": {}, "kept": [*r["kept"], f"{time.strftime('%Y-%m-%d %H:%M')} {done}"]}, ensure_ascii=False) + "\n")
+        print("noted: the hourly check removes what was listed, from its next sweep on" + "".join(f"\nstill to list: {len(v)} investigation(s) at {k}" for k, v in waiting().items()))
+        return 0
+    if not todo:
+        print("no finished investigation without a `- Storage:` line is left to look through")
+        return 0
+    live, wanted, bad = live_runs(), wanted_by(), 0
+    for route, globs, spec in places():
+        if not (old := over()[1] - set(passes()["passed"].get(spec, []))):
+            continue
+        try:
+            go, kept, found = goes(route, globs, old, old, live, wanted)
+        except (OSError, subprocess.TimeoutExpired) as x:
+            print(f"{route}: NOT LOOKED THROUGH ({str(x)[:200]})")
+            bad = 1
+            continue
+        if not found:
+            print(f"{route}: no investigation's folder is there ({' '.join(globs)}): nothing is taken as looked through")
+            continue
+        shut_ = {x[1:] for x in found if x[0] == "!"}
+        if shut_ & old:
+            print(f"  not read whole here, so not taken as looked through: {', '.join(sorted(shut_ & old))}")
+        listed(spec, (old & found) - shut_)
+        listed(spec, old - found - shut_, "absent")
+        print(f"\n{route}: {sum(k for _, _, k in go) / 1048576:.1f} GB goes; stays " + (", ".join(f"{k / 1048576:.1f} GB {w}" for w, k in sorted(kept.items())) or "none"))
+        print("\n".join(f"  {k / 1048576:.2f} GB  {p}" for p, _, k in sorted(go, key=lambda x: -x[2])))
+    print("\nOnly files of 50 MB and more go. Put aside what a claim or a later step needs and cannot be made again cheaply: into the folder's keep/, or a row in process/keep.jsonl "
+          '({"path", "for", "until", "added"}). `named by an open investigation`: write the builds its next steps read as such rows with `"only": true`, and the rest of that folder goes too. '
+          'Then: `python3 scripts/hourly.py --storage "<what you put aside and why>"`. This is yours to decide; the user is not asked.')
+    return bad
 
 
 def roots() -> list:
@@ -247,14 +422,13 @@ def finished(root: str = ".") -> tuple:
     return shut, {f"E-{n:04d}" for n in ids if n < first}
 
 
-def reads(old: bool = False) -> list:
+def reads() -> list:
     """[(this project?, code and commands, notebooks and plans)] of the open investigations of every project of this user. A closed investigation's
-    folder is still in use when an open one names it (12-23: E-0121 scored on the files of the closed E-0086; nobody had written a keep row).
-    old: those of the process before the lab count as open (what removes whole folders)."""
+    folder is still in use when an open one names it (12-23: E-0121 scored on the files of the closed E-0086; nobody had written a keep row)."""
     here, out = str(Path.cwd().resolve()), []
     for root in roots():
         shut, past = finished(root)
-        shut = shut if old else shut | past
+        shut = shut | past
         code, rest = [], []
         for d in Path(root, "experiments").glob("E-*"):
             if d.name in shut:
@@ -269,13 +443,12 @@ def reads(old: bool = False) -> list:
     return out
 
 
-def named(path: str, texts: list, temp: bool = False) -> bool:
+def named(path: str, texts: list) -> bool:
     """`<parent>/<name>` anywhere; its name alone in this project's code, or beside the parent's in another's (paths are often put together from
-    parts; numbers repeat between projects). temp: what is named under its keep/ does not hold the rest."""
+    parts; numbers repeat between projects). What is named under its keep/ does not hold the rest, and its records in the project are not its storage."""
     p = Path(path)
-    end = r"(?![A-Za-z0-9]|/keep(?:[/\s'\"`),;]|$)|/runs/)" if temp else r"(?![A-Za-z0-9])"
-    if temp:                                           # its records in the project are not its storage
-        texts = [(here, code.replace("experiments/E-", "experiments/"), rest.replace("experiments/E-", "experiments/")) for here, code, rest in texts]
+    end = r"(?![A-Za-z0-9]|/keep(?:[/\s'\"`),;]|$)|/runs/)"
+    texts = [(here, code.replace("experiments/E-", "experiments/"), rest.replace("experiments/E-", "experiments/")) for here, code, rest in texts]
     name, both = re.compile(re.escape(p.name) + end), re.compile(re.escape(f"{p.parent.name}/{p.name}") + end)
     return any(both.search(code) or both.search(rest) or name.search(code) and (here or p.parent.name in code) for here, code, rest in texts)
 
@@ -311,150 +484,48 @@ def scratch_start() -> str:
         block = __import__("sites").mine()[1] or []
     except Exception:                                  # noqa: BLE001
         block = []
-    if any(re.match(r"^\s*-\s*Run scratch:", ln) for ln in block):
+    if any(re.match(r"^\s*-\s*Run scratch:", ln) or ASSETS.match(ln) for ln in block):
         subprocess.Popen([sys.executable, str(HERE / "hourly.py"), "--scratch"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
     return f.read_text(errors="replace") if f.is_file() else ""
 
 
 def scratch() -> int:
-    """Run-host scratch (user 12-21: the hourly check removes temporary files where the runs are too; since cron on the login node owns
-    the check, gs14 /SSD filled to 98 %). Each `- Run scratch: <route> :: <glob>...` line of this site's block in process/sites.md
-    (route: the command that reaches the host or container, e.g. `ssh gs14 docker exec -i box`; each glob names E-* folders) is
-    listed there; a folder is removed only when its investigation is closed (`finished`) with no check owed, no run of any investigation is live
-    or names it, no open investigation names it (`reads`), process/keep.jsonl does not keep it, nothing under it changed in 24 h and unused.py finds
-    it unused there. A third part, `:: <file names>...` (kinds the user approved, e.g. model-*.safetensors), removes only the files of 50 MB and
-    more with such a name and writes them down in the folder: for shared disks, where the folder also holds records (route `bash -c`; files a container wrote as root need a route that is root there).
-    Fails closed: an unreachable host or an unknown folder stays. One line per route: removed, freed, kept. The one owner of investigations'
-    files (those whose log.md says `- Storage:`, opened from 12-28: `temp_sweep`, everything in their folders but keep/, the file names of a line not asked: user 12-28, 530 GB
-    had been deleted by hand because each new kind of file waited for somebody to register it); a project's own process/site_cleanup.sh is left with its machine's temporary files (12-23: those scripts asked for a report.md no lab
-    investigation has, so nothing closed since 12-20 was ever removed)."""
-    import shlex
-    sys.path.insert(0, str(HERE))
-    import lab
-    import sites
+    """The one owner of investigations' files on the storages (user 12-21: where the runs are too; 12-28 temporary as a whole; 12-30 one rule for all, the older ones by approved file
+    names retired: they covered no investigation of two projects and asked the user for the rest). Every place of `places` is looked through and what finished investigations left
+    there goes (`temp_sweep`): nothing of it changed in 24 h, no live run, open investigation or keep row names it, and unused.py finds it unused there.
+    Fails closed: an unreachable host or an unknown folder stays. One line per place in process/scratch.txt."""
     import fcntl
-    _, block = sites.mine()
-    decl = [m.group(1) for ln in block or [] if (m := re.match(r"^\s*-\s*Run scratch:\s*(.+?)\s*$", ln))]
-    temp = {ln: (route, globs) for route, globs, ln in places()}
-    decl += [ln for ln in temp if ln not in decl]          # the folder of `Assets:`
-    if not decl:
+    sys.path.insert(0, str(HERE))
+    import sites
+    all_ = places()
+    odd = [ln.strip() for ln in sites.mine()[1] or [] if re.match(r"^\s*-\s*Run scratch:", ln) and not re.search(r"\S\s+::\s+\S", ln)]
+    if not all_ and not odd:
         return 0
     lock = open("process/scratch.lock", "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         return 0                                       # a sweep still runs
-    report = []
-    print = lambda s: report.append(s)                 # noqa: A001  the result goes to process/scratch.txt
-    closed, old = finished()
-    fresh = temporary()
     f = Path("process/scratch.txt")
     before = f.read_text(errors="replace").splitlines() if f.is_file() else []
-    names, past, live = [], [], []                               # paths named by a live run of any investigation, or kept; past: by a run of the process before the lab
-    for d in Path("experiments").glob("E-*"):
-        for x in lab.runs(d).values():
-            st = lab.run_state(x)[0]
-            if st == "live" and d.name not in old:
-                live.append(str(x.get("cmd", "")))
-            if st != "ended":                          # one of the old process is over with it: it holds a whole folder only
-                (past if d.name in old else names).extend([str(x.get(k, "")) for k in ("cmd", "log", "end_file")])
-    def lapsed(r: dict) -> bool:                       # kept "until E-1 (and E-2) close", and they have: nobody wrote the release
-        u = str(r.get("until", "")).strip()
-        return bool(re.fullmatch(r"E-\d+(?:(?:, | and )E-\d+)* close[sd]?", u)) and set(re.findall(r"E-\d+", u)) <= closed | old
-    kept_ = [str(r.get("path", "")) for r in lab.jsonl(Path("process/keep.jsonl")) if "released" not in r and not lapsed(r)]
-    names += kept_
-    texts: dict = {}
-
-    def wanted(path: str, whole: bool, part: bool = False) -> bool:        # read once, and only when something could go
-        if whole not in texts:
-            try:
-                texts[whole] = reads(whole)
-            except (OSError, ValueError) as e:         # what is read is not known: nothing goes
-                print(f"run scratch: failed to read the open investigations ({type(e).__name__}); nothing removed")
-                texts[whole] = None
-        return texts[whole] is None or named(path, texts[whole], part)
-    for spec in decl:
-        route, globs, files = ([x.strip() for x in re.split(r"\s::(?:\s|$)", spec)] + ["", ""])[:3]
-        globs, files = [g.rstrip(",") for g in globs.split()], files.split()
-        label = f"run scratch {route}{' (' + ' '.join(files) + ')' if files else ''}: "
+    report, live, wanted, wait = [f"unreadable line `{ln}` (`- Run scratch: <route> :: <folders>`)" for ln in odd], live_runs(), wanted_by(), waiting()
+    if wait:
+        report.append(f"{len(set().union(*wait.values()))} investigations finished before their storage was temporary: `python3 scripts/hourly.py --storage` lists what they hold; it stays until that pass is done")
+    for route, globs, spec in all_:
         # a shared disk once a day (12-24: a network disk lists ~100 files a second, the walk took 26 minutes of every hour); each hour while the
         # quota is short, and the next hour after a check that could not be made. The stamp names the whole line: two lines may differ in folders only.
-        key = format(zlib.crc32(spec.encode()), "08x")
-        last = next((ln for ln in before if files and (m := re.search(rf"\[swept (\S+ \S+) {key}\]$", ln))
+        key = format(zlib.crc32(f"{spec} {passes()['passed'].get(spec)}".encode()), "08x")
+        last = next((ln for ln in before if not route.startswith("ssh") and (m := re.search(rf"\[swept (\S+ \S+) {key}\]$", ln))
                      and time.time() - time.mktime(time.strptime(m.group(1), "%Y-%m-%d %H:%M")) < 23.5 * 3600), "")
         if last and not any(left < 2 * need for _, left, need in room()):
-            print(last)
+            report.append(last)
             continue
-        said = temp_sweep(*temp[spec], live, kept_, wanted) if spec in temp else ""
-        if said:
-            print(said)
-        if files == ["(Assets)"]:
-            print(f"temporary storage of {' '.join(globs)}" + (time.strftime(f" [swept %Y-%m-%d %H:%M {key}]") if "failed" not in said and None not in texts.values() else ": not looked through"))
-            continue
-        listing = [(f"OK={shlex.quote(' '.join(sorted((closed | old) - fresh)))} " if files else "") + "bash -s -- " + " ".join(shlex.quote(g) for g in ([str(len(files)), *files] if files else []) + globs)]
-        if not route or not globs:
-            print(f"run scratch: unreadable line `{spec}` (`<route> :: <glob>...`)")
-            continue
-        try:
-            r = subprocess.run(shlex.split(route) + listing, input=LARGE_LIST if files else SCRATCH_LIST, capture_output=True, text=True, timeout=1800)
-        except (OSError, subprocess.TimeoutExpired) as e:
-            print(f"run scratch {route}: not reached ({type(e).__name__}); nothing removed")
-            continue
-        if r.returncode and re.search(r"container \S+ is not running|No such container", r.stderr):   # a stopped (paused) site:
-            print(f"run scratch {route}: container stopped, nothing to sweep")                     # nothing writes there, no failure
-            continue
-        if r.returncode:
-            err = [x.strip() for x in r.stderr.splitlines() if x.strip() and not re.match(r"slurmstepd\S*: error: (Unable to create|Setting) TMPDIR", x)]
-            print(f"run scratch {route}: not reached (rc {r.returncode} {' '.join(err)[:200]}); nothing removed"
-                  + (" (137 = killed: some clusters end a container whose name does not start with the user's: `docker run --name <user>_...`, top of templates/sites.md)"
-                     if r.returncode == 137 and "docker run" in route else ""))
-            continue
-        by = names if files else names + past
-        go, kept, held, kb, foreign, whole = [], {}, 0, 0, [], True
-        for ln in r.stdout.splitlines():
-            path, recent, size = (ln.split("\t") + ["", "", "0"])[:3]
-            m = re.match(r"(E-\d+)", Path(path).name)
-            e = m.group(1) if m else ""
-            if e in fresh:                             # temp_sweep's
-                continue
-            why = ("not an investigation" if not e else "finished before the lab, without a closing row" if e in old - closed else "open" if e not in closed
-                   else "check owed" if (Path("experiments") / e).is_dir() and lab.pending(Path("experiments") / e)
-                   else "named by a live run or kept" if any(n and (path in n or n.rstrip("/") in path) for n in by if len(n) > 8)
-                   or any(re.search(re.escape("/".join(Path(path).parts[-2:])) + r"(?!\d)", n) for n in by)      # the same folder under another mount
-                   else "named by an open investigation" if recent != "recent" and wanted(path, not files)
-                   else "of another account" if recent == "foreign" else "changed in 24 h" if recent else "")
-            if why == "of another account":
-                foreign.append(int(size))
-            if why:
-                kept[why] = kept.get(why, 0) + 1
-                held += int(size) if size.isdigit() and why != "open" else 0
-            else:
-                go.append((path, int(size) if size.isdigit() else 0))
-        removed = 0
-        if go:                                         # one in-use check and one remove for all of them
-            u = subprocess.run([sys.executable, str(HERE / "unused.py"), "--ssh", route, *[x for x, _ in go]], capture_output=True,
-                               text=True, timeout=300 + 60 * len(go))
-            busy = set(re.findall(r"^in use: (\S+)", u.stdout, re.M))
-            if u.returncode and not busy or "check failed" in u.stdout:
-                busy, whole = {x for x, _ in go}, False
-            free = [(x, s) for x, s in go if x.rstrip("/") not in busy]
-            if len(free) < len(go):
-                kept["in use there"] = len(go) - len(free)
-            if free:
-                what = " ".join(shlex.quote(x) for x, _ in free)
-                d = subprocess.run(shlex.split(route) + [f"DO=remove {tz()} bash -s -- " + " ".join(shlex.quote(x) for x in [str(len(files)), *files]) + " " + what if files
-                                                         else "rm -rf -- " + what], input=LARGE_LIST if files else "", capture_output=True, text=True, timeout=3600)
-                if d.returncode:
-                    kept["remove failed (rc %d)" % d.returncode] = len(free)
-                else:
-                    removed, kb = len(free), sum(s for _, s in free)
-        print(f"{label}{removed} removed, {kb / 1048576:.1f} GB freed; kept "
-              + (", ".join(f"{n} {w}" for w, n in sorted(kept.items())) or "none")
-              + (f"; {held / 1048576:.1f} GB of finished investigations stay" if held >= 104858 else "")
-              + (f"; NOT removable by this route: {sum(foreign) / 1048576:.1f} GB of closed investigations, written by another account (a route that "
-                 "is that account: top of the template's templates/sites.md)" if foreign else "")
-              + (time.strftime(f" [swept %Y-%m-%d %H:%M {key}]") if files and whole and None not in texts.values() and "failed" not in said and not any("failed" in w for w in kept) else ""))
+        said = temp_sweep(route, globs, live, wanted, spec)
+        if re.search(r"container \S+ is not running|No such container", said):              # a stopped (paused) site: nothing writes there, no failure
+            said = f"temporary storage {route}: container stopped, nothing to sweep"
+        sure = "failed" not in said and None not in wanted.texts
+        report.append((said or f"temporary storage {route}: " + (f"{len(wait[spec])} finished investigations wait for `hourly.py --storage`" if spec in wait else "no finished investigation")) + f" ({' '.join(globs)})" + (time.strftime(f" [swept %Y-%m-%d %H:%M {key}]") if sure else ""))
     Path("process/scratch.tmp").write_text(f"{time.strftime('%Y-%m-%d %H:%M')}\n" + "".join(x + "\n" for x in report))
     os.replace("process/scratch.tmp", "process/scratch.txt")
     return 0
@@ -547,7 +618,7 @@ def spare(probe: str, idle: list) -> list:
     return out
 
 
-MAINT_FAIL = re.compile(r"^(maint: (.+?) failed|(PUSH|COMMIT|GIT) FAILED|run scratch (\S+).*not reached)")
+MAINT_FAIL = re.compile(r"^(maint: (.+?) failed|(PUSH|COMMIT|GIT) FAILED|temporary storage (.+?): failed to look)")
 
 
 def lasting(found: list) -> list:
@@ -602,7 +673,7 @@ def check() -> int:
         part("cleanup", ["bash", cl], 120)
     elif cl:
         lines.append(f"CLEANUP NOT RUN: {cl} deletes without scripts/unused.py")
-    lines += [ln for ln in scratch_start().splitlines() if "not reached" in ln or "unreadable" in ln or "failed" in ln]
+    lines += [ln for ln in scratch_start().splitlines() if "unreadable" in ln or "failed" in ln]
     part("run ends (watch.py --reconcile: the one writer of end rows)", [py, str(HERE / "watch.py"), "--reconcile"], 120)
     probe = out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
     lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
@@ -731,6 +802,10 @@ def maintain(lines: list, gpu: str = "") -> int:
                 out.append("pushed" if p.returncode == 0 else f"PUSH FAILED: {(p.stderr or p.stdout).strip()[:200]}")
     except (OSError, subprocess.TimeoutExpired) as e:
         out.append(f"GIT FAILED ({type(e).__name__})")
+    import lab
+    for d in Path("experiments").glob("E-*"):                    # what was under way before `lab.py decide` starts from what its plan has first now, not at its next run
+        if (d / "log.md").is_file() and lab.underway(d) and d.name not in lab.closed_exps():
+            lab.decide_gate(d)
     act, seen, done = [], set(), []
     for ln in lines:            # what needs an act, once each, reviews first (12-21: the Resume cut the news at 1200 chars; three equal
         if ln in seen:
@@ -786,6 +861,9 @@ def main() -> int:
         return 1
     if "--scratch" in sys.argv[1:]:
         sys.exit(scratch())
+    if "--storage" in sys.argv[1:]:
+        sys.path.insert(0, str(HERE))
+        return storage(" ".join(sys.argv[sys.argv.index("--storage") + 1:]).strip())
     if "--maint" in sys.argv[1:]:
         return check()
     py = sys.executable

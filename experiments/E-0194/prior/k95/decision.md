@@ -1,0 +1,1 @@
+2026-12-30 14:48 nothing to go on with: step 301 measured it, the switch to the learned whole-plan price loses in all four looks (1.02 to 1.32 of X in the last half); published and never claimed: whole-plan predictor (AMQ 2509.12019), direct swap evaluation (CASA 2609.25916); no rival owed, the line has ended

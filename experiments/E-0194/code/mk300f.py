@@ -2,14 +2,16 @@
  counters [--arm A] [--price F]         q179t69<A>H | K (.50 | .60) from q179t69XH | XK: the same 100 items, seeds, caps, sampler, KV cuts; A = F (X's order, default) or P (with --price)
  class    [--arm A] [--price F] [--k a,b] [--r 50,60]   q179<a|b><50|60><A>0 | 1 from q179<k><r>X0 | 1 (N4 | N8); A = FX (default) or PX (with --price)
  smoke                                  s300f: 4 of the counter items under 'fill' and under 'each' (X itself) in one file, 8 rows for 4 slots, 640 to 900 new tokens, XH's steps moved to the 128-token places of this short text
+A fill row's cap is X's cap MINUS 3,840 B (pending count 1 B + dither phase counter 4 B for each of 768 heads, not in the ledger; meta.M is the lowered cap, meta.phase = 'fold'), so a fill table is the same search under that cap, not X's table.
 Only the STATE PRICE TABLE may differ between two fill arms: --price npz with st [768, 5] (widths 2 3 4 6 8, damage a token) and kv [64, 2] (4 > 3, 3 > 2), put through the same zero at 8 bit and monotone rule as sched179.prices.
-Before anything is written the same solve with X's own prices must give X's table of every row, step for step (so the maker is the one X came from); --dry writes nothing"""
+Before anything is written the same solve with X's own prices and X's cap must give X's table of every row, step for step (so the maker is the one X came from); --dry writes nothing"""
 import argparse, hashlib, json, os, numpy as np, sched179 as S, mk179 as K9
 from verify207 import walk as walk_v
 from verify179 import walk as walk_m
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 K0 = [8] * 768
+CNT = 768 * (1 + 4)      # bytes a row of the fill rule's counters a head (pending writes, dither phase), charged to fill rows (kern300.py)
 
 
 def read(n):
@@ -71,11 +73,11 @@ def make(src, new_name, a_old, a_new, price, label='step300'):
         p, T = len(x['prompt_ids']), x['n_end']
         assert m['j'] == 'Tab' and a_old in x['rid'], x['rid']
         assert X(m['M'], p, T)[0] == m['tab'], ('X\'s own prices do not give X\'s table: not the maker of this spec', src, x['rid'])
-        _, v, h = Y(m['M'], p, T)
+        _, v, h = Y(m['M'] - CNT, p, T)
         assert any('l' in e for _, e in v), 'no KV unit goes down'
         held.append(h)
         differ += v != in_v(m['tab'])
-        me = dict(m, tab=v, wr='fill', label=label, arm=m['arm'].replace(a_old, a_new), by='step 300: fill, ' + ('new state prices ' + os.path.basename(price) if price else "X's order"), price=sha)
+        me = dict(m, tab=v, M=m['M'] - CNT, wr='fill', phase='fold', label=label, arm=m['arm'].replace(a_old, a_new), by='step 300: fill, ' + ('new state prices ' + os.path.basename(price) if price else "X's order"), price=sha)
         rid = x['rid'].replace(a_old, a_new)
         assert rid != x['rid'] and me['arm'] != m['arm']
         rows.append(dict(x, rid=rid, meta=me))
@@ -85,7 +87,8 @@ def make(src, new_name, a_old, a_new, price, label='step300'):
         for w, _k, g in e.get('v', []):
             last.update({h: w for h in g})
     end = {w: sum(u == w for u in last.values()) for w in (6, 4, 3, 2)}
-    print(f'{new_name}: {len(rows)} rows from {src}, {D["mf"]} slots in the file, tables {"that differ from X in " + str(differ) + " rows" if price else "= X in every row"}; new tokens a row can hold {min(held)} to {max(held)} of {rows[0]["n_end"]}; row 0: heads at 6 / 4 / 3 / 2 bit at the end of its table {[end[w] for w in (6, 4, 3, 2)]}')
+    kind = 'new' if price else 'the same'
+    print(f'{new_name}: {len(rows)} rows from {src}, {D["mf"]} slots in the file, cap = X minus {CNT} B, tables that differ from X in {differ} rows ({kind} state prices); new tokens a row can hold {min(held)} to {max(held)} of {rows[0]["n_end"]}; row 0: heads at 6 / 4 / 3 / 2 bit at the end of its table {[end[w] for w in (6, 4, 3, 2)]}')
     return new_name, out
 
 
@@ -111,7 +114,7 @@ def smoke():
         M = max(b for b, *_ in walk_v(v, K0, p, p + n_end, 1 << 40).values())
         tag = 's300F' if rule == 'fill' else 's300E'
         rid = x['rid'].rsplit('_', 1)[0] + '_' + tag
-        return dict(x, rid=rid, group=x['group'] + tag[-1], n_end=n_end, meta=dict(x['meta'], tab=v, M=M, last=p + n_end, wr=rule, arm=tag, label='step300', by='step 300 smoke of free generation'))
+        return dict(x, rid=rid, group=x['group'] + tag[-1], n_end=n_end, meta=dict(x['meta'], tab=v, M=M, last=p + n_end, wr=rule, **({'phase': 'fold'} if rule == 'fill' else {}), arm=tag, label='step300', by='step 300 smoke of free generation'))
 
     order = [(0, 'fill'), (1, 'fill'), (2, 'each'), (3, 'each'), (0, 'each'), (1, 'each'), (2, 'fill'), (3, 'fill')]      # a slot changes its rule when it takes its second row
     rows = [one(R[i], rule, ends[i]) for i, rule in order]

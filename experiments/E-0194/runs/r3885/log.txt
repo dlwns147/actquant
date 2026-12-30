@@ -1,1 +1,98 @@
 QUEUED gs14 1798609068
+START 1798609681
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9)
+NVIDIA L40S
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[each] 2 rows of the deployed rule beside 4 FILL rows, 2 layers, 24 writes: 290562048 bytes against the present path, differing: none
+[each] PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[fill] output of the write against plain torch: median 0, 99 % 1.6e-05, largest 0.0013 (10240 heads)
+[fill] stored total = matrix + pending, every write: median 0, 99 % 5.1e-08, largest 5.8e-08 (10240 heads)
+[fill] matrix after a fold, kernel - reference codec: median 0, 99 % 0.015, largest 0.038 (736 heads)
+[fill] share of its values on another level: median 0, 99 % 0.0019, largest 0.0059 (736 heads)
+[fill] matrix after a width step, convert - reference: median 0, 99 % 0, largest 0 (736 heads)
+[fill] size of the slot formats, told not judged: total at a fold with FP16 scales against FP32 scales, relative median 0.00052, 99 % 0.0083, largest 0.012 (736 heads)
+[fill] control, reads against a twin that forgets the pending writes: median 0.503 (against the right one 0)
+[fill] 4 rows, 2 layers, 40 writes: folds of single heads 736, heads cut 736, row-layers with no fold whose codes moved 0; failures [] (38 s)
+[fill] PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[speed] state write of one layer at 50 rows in a CUDA graph, heads over 8 6 4 3 2 bit, times 24 layers: each 29.66 ms a step, fill 10.65 ms a step (mean over the 9-write cycle), fill / each 0.36
+test300 unit PASS
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (18914, 7168) = 0.079 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[refill] 8 rows in 8 slots: 1099 steps, occupancy 1.000, 8800 tokens, 90 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 8792 V tokens left it one by one; 576 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 8
+[pkv179k] pools 80.9 MiB for 8 rows (10.11 a row), least free pages (code, side) [0, 0] of [18914, 7168]; held now 80.9 MiB; beside it table 0.19, exact first tokens 0.03 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 8 rows x 2048 tokens: allocated before the slice 10.02, peak from there on 11.48 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.48 GiB (weights in it) | ledger: largest row 34332768 B, the 8 largest rows together 0.20 GiB | allocated: KV pages 0.08 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[s207] 11012 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 11012]; queue entries written out at steps 0; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[j107] check attention against dense torch, rows with 2-bit blocks: 2496 times, largest relative error 1.06e-03
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 41 times, largest relative error 0.00e+00, bit for bit 41
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 43 times, largest relative error 0.00e+00, bit for bit 43
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 36 times, largest relative error 0.00e+00, bit for bit 36
+[j107] check pkv179k new K block: pages = its codes: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 88 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 bytes held, counted token by token, <= the ledger: 8792 times, largest relative error 0.00e+00, bit for bit 8792
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 72 times; ALL CHECKS PASS
+[verify207] s300v: bytes (264 B a queue entry charged) and KV widths = the table at all 8792 row-tokens, never over the cap; 11012 steps of heads over (bits, K) as in the table; 0 of 8 rows ended by full memory: PASS
+s300v complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 8 slots x 2048 tokens, pages (18914, 7168) = 0.079 GiB (the most the 8 hungriest rows can hold together) in place of 0.5 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 8 rows in 8 slots: 1099 steps, occupancy 1.000, 8800 tokens, 35 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 8792 V tokens left it one by one; 576 looks at stored values against ref179, attention looked at 30 times between block ends; most held / charged KV 0.9997; rows ended by full memory 0 of 8
+[pkv179k] pools 80.9 MiB for 8 rows (10.11 a row), least free pages (code, side) [0, 0] of [18914, 7168]; held now 80.9 MiB; beside it table 0.19, exact first tokens 0.03 MiB; BF16 arenas would be 512 MiB
+[p163] packed store, 8 rows x 2048 tokens: allocated before the slice 10.06, peak from there on 11.53 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.53 GiB (weights in it) | ledger: largest row 34332768 B, the 8 largest rows together 0.20 GiB | allocated: KV pages 0.08 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.000, engine arena left 0.006
+[s207] 11012 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 11012]; queue entries written out at steps 17705; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 4 / 4; folds of single heads in the graph 372052; pending writes folded at width steps 17705; heads looked at between folds 249712, codes moved 0; heads that folded and moved 30973
+[j107] check attention against dense torch, rows with 2-bit blocks: 2496 times, largest relative error 1.06e-03
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 32 times, largest relative error 0.00e+00, bit for bit 32
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 41 times, largest relative error 0.00e+00, bit for bit 41
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 43 times, largest relative error 0.00e+00, bit for bit 43
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 36 times, largest relative error 0.00e+00, bit for bit 36
+[j107] check pkv179k new K block: pages = its codes: 72 times, largest relative error 0.00e+00, bit for bit 72
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check w179 K: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 KVSIGN: the slot holds the patterns of its own question: 88 times, largest relative error 0.00e+00
+[j107] check w179 V: what a reader sees = ref179 token by token, bit for bit: 288 times, largest relative error 0.00e+00, bit for bit 288
+[j107] check w179 bytes held, counted token by token, <= the ledger: 8792 times, largest relative error 0.00e+00, bit for bit 8792
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 72 times; ALL CHECKS PASS
+[verify207] s300: bytes (264 B a queue entry charged) and KV widths = the table at all 8792 row-tokens, never over the cap; 11012 steps of heads over (bits, K) as in the table; 0 of 8 rows ended by full memory: PASS
+[verify300] s300: rows each / fill 4 / 4 as the spec says, 372052 folds: PASS
+s300 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+[smoke300] rule each: 4400 tokens of 4 rows, 27648 head states by crc, step records, laws, bytes against the present path: EQUAL
+[smoke300] rule fill: folds of single heads 372052; heads looked at between folds 249712, codes moved 0; pending writes folded at width steps 17705
+[smoke300] KL to the reference row, m nats a token, each | fill: {'X4': (10.13, 9.0), 'X8': (1.27, 1.49), 'path': (145.97, 69.4)} ; cut at the prompt's end, fill: 49.94
+smoke300 PASS
+s300 SMOKE PASS
+part s300 rc 0
+EXIT 0 1798610408

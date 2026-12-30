@@ -4,11 +4,9 @@ the block of the machine the session runs on (scripts/sites.py: $KIT_SITE, else 
 the first one also match, e.g. a container's id). Only machine facts here; research state stays in the other files.
 "Claude binary: auto" = the one found on the machine. "Download:" = how models and datasets are fetched on this
 machine (the kit guard prints it when it refuses a download on a capped login node).
-"Assets: <folder>/<E>" = where investigations write large files, "Run scratch: <route> :: <folders>" = any other such place (a run host, a second disk) and how it is reached: of an investigation
-whose log.md says `- Storage:`, everything there but keep/ goes a day after its close. For those opened before it, "Run scratch: <route> :: <folders> [:: <file names>]" = what the hourly check removes of a CLOSED investigation once no open one (code, commands,
-notebook, any project of the user) names its folder: two parts, the WHOLE folder (copies on a run host); three parts, only the files of 50 MB and
-more with these names, written down in the folder (a shared disk that also holds records; route `bash -c`): only kinds that can be made again and
-the user approved. The route must be the account that owns the files: those a container wrote as root go only through a container, e.g.
+"Assets: <folder>/<E>" = where investigations write large files, "Run scratch: <route> :: <folders>" = any other such place (a run host, a second disk) and how it is reached:
+everything a finished investigation left there but keep/ goes a day after its close, without asking anybody (of one whose log.md has no `- Storage:` line: the files of 50 MB and more). What
+a keep row, a live run or an open investigation (code, commands, notebook, any project of the user) names stays. The route must be the account that owns the files: those a container wrote as root go only through a container, e.g.
 `srun -Q --immediate=300 -p <cpu partitions> -q <no-GPU QOS> -c 1 docker run -i --rm --name <user>_sweep -v /data/user:/data/user debian:stable-slim bash -c` (the name starts with
 the user's: some clusters end every other container after minutes, exit 137; mounted at the same path, or the check cannot tell which folders an open investigation names; this small public image is fetched in seconds on any node, a
 project's own image is on some nodes only and the route then fails on the others). Nothing else on the line: every word is a folder or a name.
@@ -31,7 +29,7 @@ memory or directives. -->
 - Shared queue: p1 at most 4 jobs queued or running per user, p2 at most 2 (the cluster's limits; keep them filled)
 - Assets: /data/user/proj-assets/<E> (never > 1 GB under the project root)
 - Run scratch: ssh server-b docker exec -i box :: /ssd/user/proj/E-*
-- Run scratch: bash -c :: /data/user/proj-assets/E-* :: model-*.safetensors
+- Run scratch: bash -c :: /data2/user/proj/E-*
 - Download: models and datasets never on this login node (shared; each user's memory is capped): a CPU Slurm job,
   `cd /data/user && MODEL=<org/name> sbatch /data/user/sbatch/download.sh` (CPU partition, no-GPU QOS; writes
   /data/user/models/<org>/<name>); a GPU job that needs it waits with --dependency=afterok

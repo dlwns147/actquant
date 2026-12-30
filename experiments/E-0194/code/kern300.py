@@ -4,9 +4,14 @@
        and keeps the old scales in the scratch for _f2
  _f2   heads that fold only: kern207's _b2 (text taken from it: same fit, dither, nearest level, RSR, counters) with x = TB in place of its own one-write target, the write correction a = b = c = 0, and a dither phase of
        the head's own: decode at PH, encode at PH + 1 (one step a FOLD, not a token)
- slots a ring over the row's write count: ring row = TT % 9 (8 pending + the write in hand, so no slot is read and written in one step). k once a KEY head (BF16, as it enters, normalised again when read), v FP8 + scale a value head,
-       g and beta. A head's pending writes are the last FN of them, so a head that folds on its own (width step) needs nothing moved
- FN [rows, H] pending writes 0 .. 8 | PH [rows, H] phase of the stored codes, -1 = TT - 1 (what the deployed rule and the join leave) | FF [rows, H] this write folds | FC [rows, H] folds so far
+ slots the ring holds the bytes the ledger charges for the queue, 264 B a slot and value head (bytes187.py, layout Q): 8 slots a layer; k in BF16 ONCE a key head (a pair of value heads), v in FP8 with an FP16 scale,
+       gate g FP32, beta BF16 (the inputs' own types). Ring row = the row's write count TT % 8. A head's pending writes are the last FN of them, so a head that folds on its own (width step) needs nothing moved
+ _key  the ninth write of a head reads the slot the write in hand goes into. Its v / g / beta slot is the head's own, but the k slot is shared with the other head of the pair, whose program (maybe of another store,
+       launched later) still has to read the key 8 writes back: _f1 only marks PUSH, and _key puts k into the ring after the LAST store's launches of the layer (ks = 0)
+ FN [rows, H] uint8 pending writes 0 .. 8: the one thing stored beside the slots and the codes (not in the slot bytes)
+ PH [rows, H] dither phase of a head's codes, switch fill300.PHASE. 'fold' (default; PH >= -1, -1 = TT - 1, what the deployed rule and the join leave): the kept counter goes up by one a fold (4 B a head, charged).
+       'write' (PH = -2, never stored): the write number of the last fold or width step, TT - 1 - FN, nothing to keep; raises KL by 18 % with all heads at 2 bit
+ PUSH (mark from _f1 to _key) and TB (the fold's target) are scratch of one step; FC [rows, H] folds so far is a diagnostic
 Heads of a 'each' row never come here: their gate is -1 (fill300.py), and theirs in kern207's launches for the rows of this file"""
 import os as _os, hashlib as _hl, tempfile as _tf
 import torch
@@ -26,21 +31,22 @@ _fitgate = _cut('@triton.jit\ndef _fit(', '@triton.jit\ndef _b1(')
 _near = _cut('@triton.jit\ndef _near(', '@triton.jit\ndef _b2(')
 _b2 = _cut('@triton.jit\ndef _b2(', '@triton.jit\ndef _bf(')
 for _a, _b, _n in (
-    ('LY, KQ,', 'LY, KQ, TB, PH, FF, FC,', 3),
-    ('te = tl.load(TT + r).to(tl.uint32); tp = te - 1;', 'ph_ = tl.load(PH + pid); tp = ph_.to(tl.uint32); te = tp + 1;', 1),
+    ('LY, KQ,', 'LY, KQ, TB, PH, FN, FC,', 3),
+    ('te = tl.load(TT + r).to(tl.uint32); tp = te - 1;',      # a fold. 'fold' phase: kept phase -> + 1; 'write' phase: the codes are 9 writes old (TT - 1 - 8), the new ones get TT
+     'ph_ = tl.load(PH + pid); tn_ = tl.load(TT + r).to(tl.int32); te = tl.where(ph_ >= 0, ph_ + 1, tn_).to(tl.uint32); tp = tl.where(ph_ >= 0, ph_, tn_ - 9).to(tl.uint32);', 1),
     ('    co_ = CO + (tl.load(KQ + pid) * H + h) * 3; ah = tl.load(co_); bh = tl.load(co_ + 1); ch = tl.load(co_ + 2);', '    ah = 0.0; bh = 0.0; ch = 0.0;', 1),
     ('        x = a * (m - tl.load(sb + 5 * 128 + kk)[:, None] * tl.load(sb + cc_)[None, :])\n        x = x + tl.load(sb + 4 * 128 + kk)[:, None] * tl.load(sb + 128 + cc_)[None, :]\n',
      '        x = tl.load(TB + pid.to(tl.int64) * K * V + kk[:, None] * V + cc_[None, :])\n', 1),
     ('        xt = a * (m - tl.load(sb + 5 * 128 + j) * t1)\n        xt = xt + tl.load(sb + 4 * 128 + j) * v0\n', '        xt = tl.load(TB + pid.to(tl.int64) * K * V + j * V + vv)\n', 1),
-    ('tl.store(st + 2, a2 + tl.sum(s1, 0), mask=act)\n', 'tl.store(st + 2, a2 + tl.sum(s1, 0), mask=act)\n    tl.store(PH + pid, ph_ + 1); tl.store(FC + pid, tl.load(FC + pid) + 1)\n', 1),
-    ('    if md >= 1:\n        _b2(', '    if (md >= 1) & (tl.load(FF + pid) == 1):\n        _b2(', 1)):
+    ('tl.store(st + 2, a2 + tl.sum(s1, 0), mask=act)\n', 'tl.store(st + 2, a2 + tl.sum(s1, 0), mask=act)\n    tl.store(PH + pid, tl.where(ph_ >= 0, ph_ + 1, ph_)); tl.store(FC + pid, tl.load(FC + pid) + 1)\n', 1),
+    ('    if md >= 1:\n        _b2(', '    if (md >= 1) & (tl.load(FN + pid) == 0):\n        _b2(', 1)):      # after _f1 a live head has 0 pending exactly when it folds in this step
     assert _b2.count(_a) == _n, ('kern207.py has changed', _b2.count(_a), _a); _b2 = _b2.replace(_a, _b)
 
 _F1 = '''@triton.jit
-def _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, Wt, CS, md, r, h, pid, TT, scale, LY, FK, FV, FVS, FG, FN, FF, PH, TB,
+def _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, Wt, CS, md, r, h, pid, TT, scale, LY, FK, FV, FVS, FG, FB, FN, PUSH, PH, TB,
         H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr, L2: tl.constexpr, BC: tl.constexpr, WP: tl.constexpr, DM: tl.constexpr, LX: tl.constexpr, YF: tl.constexpr):
     CB: tl.constexpr = 32
-    NR: tl.constexpr = M + 1
+    NR: tl.constexpr = M
     co = tl.load(META + h * 4 + 1); ao = tl.load(META + h * 4 + 2)
     kk = tl.arange(0, K); vall = tl.arange(0, V)
     abase = r.to(tl.int64) * NA + ao; cbase = r.to(tl.int64) * NB + co; sb = S + pid.to(tl.int64) * (11 * 128)
@@ -52,8 +58,9 @@ def _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, 
     gin = tl.load(Gp + pid).to(tl.float32); a = tl.exp(gin); beta = tl.load(Bp + pid).to(tl.float32)
     v = tl.load(Vp + pid * V + vall).to(tl.float32)
     tn = tl.load(TT + r).to(tl.int32)
-    ph0 = tl.load(PH + pid); ph = tl.where(ph0 >= 0, ph0, tn - 1); tp = ph.to(tl.uint32); kbase = ((LY * 64 + h) * 128).to(tl.uint32)
-    n = tl.load(FN + pid); fold = n >= M
+    n = tl.load(FN + pid).to(tl.int32); fold = n >= M
+    ph0 = tl.load(PH + pid); ph = tl.where(ph0 >= 0, ph0, tn - 1 - tl.where(ph0 == -2, n, 0))      # the phase of the stored codes: see the top
+    tp = ph.to(tl.uint32); kbase = ((LY * 64 + h) * 128).to(tl.uint32)
     # read: q' of the recurrence, newest write first
     c = beta * tl.sum(q * k, 0); acc = c * v; u = a * (q - c * k)
     for j in range(1, n + 1):
@@ -61,8 +68,8 @@ def _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, 
         kj = tl.load(FK + (s * HK + h // REP) * K + kk).to(tl.float32)
         if L2:
             kj = kj * (1.0 / tl.sqrt(tl.sum(kj * kj, 0) + 1e-6))
-        aj = tl.exp(tl.load(FG + pj * 2)); bj = tl.load(FG + pj * 2 + 1)
-        vj = tl.load(FV + pj * V + vall).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(FVS + pj)
+        aj = tl.exp(tl.load(FG + pj)); bj = tl.load(FB + pj).to(tl.float32)
+        vj = tl.load(FV + pj * V + vall).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(FVS + pj).to(tl.float32)
         cj = bj * tl.sum(u * kj, 0); acc = acc + cj * vj; u = aj * (u - cj * kj)
     tl.store(sb + vall, acc, mask=vall < V)
     w = tl.load(Wt + h * K + kk)
@@ -101,8 +108,8 @@ def _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, 
                 kj = tl.load(FK + (s * HK + h // REP) * K + kk).to(tl.float32)
                 if L2:
                     kj = kj * (1.0 / tl.sqrt(tl.sum(kj * kj, 0) + 1e-6))
-                aj = tl.exp(tl.load(FG + pj * 2)); bj = tl.load(FG + pj * 2 + 1)
-                vj = tl.load(FV + pj * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(FVS + pj)
+                aj = tl.exp(tl.load(FG + pj)); bj = tl.load(FB + pj).to(tl.float32)
+                vj = tl.load(FV + pj * V + cc_).to(tl.float8e4nv, bitcast=True).to(tl.float32) * tl.load(FVS + pj).to(tl.float32)
                 t = tl.sum(kj[:, None] * X, 0)
                 X = aj * (X - (bj * kj)[:, None] * t[None, :]) + (bj * kj)[:, None] * vj[None, :]
             t = tl.sum(k[:, None] * X, 0)
@@ -128,14 +135,14 @@ def _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, 
                 tl.store(AUX + abase + K + cc_, cs_.to(tl.float16))
             tl.debug_barrier()
             tl.store(AUX + abase + kk, rfv.to(tl.float16), mask=kk < K)
-    # this write into the ring (also at a fold: the other value head of the key may still hold it)
+    # this write into the ring (also at a fold, where nobody will read it): the slot's bytes as the ledger charges them; k follows in _key
     s = r * NR + tn % NR; pp = s * H + h
-    vc, vs = _fp8(v, 0)
-    tl.store(FV + pp * V + vall, vc.to(tl.uint8, bitcast=True), mask=vall < V); tl.store(FVS + pp, vs * 1.0)
-    tl.store(FG + pp * 2, gin); tl.store(FG + pp * 2 + 1, beta)
+    am = tl.max(tl.abs(v), 0); vs = _half(tl.div_rn(am, 448.0)); vc = tl.minimum(tl.maximum(tl.div_rn(v, vs), -448.0), 448.0).to(tl.float8e4nv); vs = tl.where(am > 0, vs, 0.0)
+    tl.store(FV + pp * V + vall, vc.to(tl.uint8, bitcast=True), mask=vall < V); tl.store(FVS + pp, vs.to(tl.float16))
+    tl.store(FG + pp, gin); tl.store(FB + pp, beta.to(tl.bfloat16))
     if h % REP == 0:
-        tl.store(FK + (s * HK + h // REP) * K + kk, kin.to(tl.bfloat16), mask=kk < K)
-    tl.store(FN + pid, tl.where(fold, 0, n + 1)); tl.store(FF + pid, tl.where(fold, 1, 0)); tl.store(PH + pid, ph)
+        tl.store(PUSH + pid, tn + 1)
+    tl.store(FN + pid, tl.where(fold, 0, n + 1).to(tl.uint8)); tl.store(PH + pid, tl.where(ph0 == -2, ph0, ph))
     act = md >= 2
     cs = CS + pid * 5
     tl.store(cs, tl.load(cs) + tl.where(act & (n < M), 1.0, 0.0))      # a fold's write is counted by _f2
@@ -144,12 +151,22 @@ def _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, 
 
 
 @triton.jit
-def _f1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, HL, Wt, CS, MODE, AT, KS, NC, TT, scale, LY, FK, FV, FVS, FG, FN, FF, PH, TB,
+def _f1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, HL, Wt, CS, MODE, AT, KS, NC, TT, scale, LY, FK, FV, FVS, FG, FB, FN, PUSH, PH, TB,
         H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, V: tl.constexpr, M: tl.constexpr, L2: tl.constexpr, BC: tl.constexpr, WP: tl.constexpr, DM: tl.constexpr, LX: tl.constexpr, YF: tl.constexpr, GH: tl.constexpr):
     i = tl.program_id(0); r = i // NC; h = tl.load(HL + i % NC); pid = r * H + h
     md = _gate(MODE, AT, KS, r, pid, GH)
     if md >= 1:
-        _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, Wt, CS, md, r, h, pid, TT, scale, LY, FK, FV, FVS, FG, FN, FF, PH, TB, H, HK, REP, K, V, M, L2, BC, WP, DM, LX, YF)
+        _g1(Qp, Kp, Vp, Gp, Bp, O, META, CODES, C32, AUX, NB, NA, S, Y, FX, FM, FA, Wt, CS, md, r, h, pid, TT, scale, LY, FK, FV, FVS, FG, FB, FN, PUSH, PH, TB, H, HK, REP, K, V, M, L2, BC, WP, DM, LX, YF)
+
+
+@triton.jit
+def _key(Kp, FK, PUSH, H: tl.constexpr, HK: tl.constexpr, REP: tl.constexpr, K: tl.constexpr, NR: tl.constexpr):
+    i = tl.program_id(0); r = i // HK; hk = i % HK; pid = r * H + hk * REP
+    t = tl.load(PUSH + pid)
+    if t > 0:
+        kk = tl.arange(0, K)
+        tl.store(FK + ((r * NR + (t - 1) % NR) * HK + hk) * K + kk, tl.load(Kp + i * K + kk).to(tl.bfloat16))
+        tl.store(PUSH + pid, 0)
 
 
 '''
@@ -164,8 +181,9 @@ exec(compile(_q, _p, 'exec'), globals())
 def launches(L, d, inp, o, S, Y, mode, at, ks, tt, ly, co, cs, kap, tau, ut, st, lam, dm, per, l2, Hk, M, last, kq, F, only=None, loss=None, K=128, V=128):
     """as kern207.launches for the rows of rule FILL; at must be the gate table that holds -1 for the other rows. F: the ring and counters of layer ly (fill300.py) -> [(kernel, grid, args, kwargs)]"""
     q, k, v, g, b = inp; m = mode.shape[0]; H = L.H; REP = H // Hk
+    assert k.dtype == torch.bfloat16 and b.dtype == torch.bfloat16 and g.dtype == torch.float32, ('the slot formats are the input formats of k, beta, g', k.dtype, b.dtype, g.dtype)
     gh = K7.gate(mode, at, m, H); assert gh == 2 and M == 8 and dm in (0, 1) and K == V == 128 and H % Hk == 0 and S.shape == (m, H, 11, 128)
-    assert cs.shape == (m, H, 5) and ut.shape == (2, H, K, 9) and st.shape == (m, H, 3) and F['fk'].numel() >= m * 9 * Hk * K and F['fn'].shape == (m, H) and F['tb'].shape == (m, H, K, V)
+    assert cs.shape == (m, H, 5) and ut.shape == (2, H, K, 9) and st.shape == (m, H, 3) and F['fk'].numel() >= m * 8 * Hk * K and F['fn'].shape == (m, H) and F['fn'].dtype == torch.uint8 and F['tb'].shape == (m, H, K, V)
     c32 = d['codes'].view(torch.int32); r = []; X = loss or (None, None, None)
     if S.device not in K7.ZERO: K7.ZERO[S.device] = torch.full((32,), -0.0, device=S.device)
     for c, hl in L.xcls:
@@ -173,8 +191,9 @@ def launches(L, d, inp, o, S, Y, mode, at, ks, tt, ly, co, cs, kap, tau, ut, st,
         if not hl.numel(): continue
         z = per[c]; assert z.get('fq') and not any(z.get(n) for n in ('fd', 'dx', 'rc', 'sp')), ('kern300 has the text of fq = 1, fd = dx = rc = sp = 0', c, z); D = dm if c == 2 else 0; n = hl.numel()
         C = dict(H=H, HK=Hk, REP=REP, K=K, V=V, L2=bool(l2), BC=c, DM=D, GH=gh, YF=int(last), enable_fp_fusion=False)
-        r.append((_f1, (m * n,), (q, k, v, g, b, o, L.meta, d['codes'], c32, d['aux'], L.NB, L.NA, S, Y, *X, hl, L.w, cs, mode, at, int(ks), n, tt, K ** -0.5, int(ly), F['fk'], F['fv'], F['fvs'], F['fg'], F['fn'], F['ff'], F['ph'], F['tb']),
+        r.append((_f1, (m * n,), (q, k, v, g, b, o, L.meta, d['codes'], c32, d['aux'], L.NB, L.NA, S, Y, *X, hl, L.w, cs, mode, at, int(ks), n, tt, K ** -0.5, int(ly), F['fk'], F['fv'], F['fvs'], F['fg'], F['fb'], F['fn'], F['push'], F['ph'], F['tb']),
                   dict(C, LX=int(bool(loss)), M=M, WP=z.get('wp', 0), num_warps=max(4, z['nw']))))
-        r.append((_k2, (m * n,), (d['codes'], c32, d['aux'], S, K7.ZERO[S.device], Y, k, g, b, co, cs, L.meta, hl, mode, at, int(ks), n, tt, ut, st, L.NB, L.NA, float(kap), float(tau), float(lam), int(ly), kq, F['tb'], F['ph'], F['ff'], F['fc']),
+        r.append((_k2, (m * n,), (d['codes'], c32, d['aux'], S, K7.ZERO[S.device], Y, k, g, b, co, cs, L.meta, hl, mode, at, int(ks), n, tt, ut, st, L.NB, L.NA, float(kap), float(tau), float(lam), int(ly), kq, F['tb'], F['ph'], F['fn'], F['fc']),
                   dict(C, num_warps=4)))
+    if int(ks) == 0: r.append((_key, (m * Hk,), (k, F['fk'], F['push']), dict(H=H, HK=Hk, REP=REP, K=K, NR=M, num_warps=4)))      # the last store of the layer (fuse207 direct): every _f1 has read
     return r

@@ -1,7 +1,7 @@
 """test300.py (container, GPU, no model; k300.sh s300 runs it; step 300): kern300.py / fuse300.py / fill300.py on the stores and inputs of gpu183.py, by test207.py's set-up (both texts read here, not edited), 2 layers
  each  rows of the deployed rule in a batch with FILL rows against the present path (no FILL row: fuse207 itself) on the same stores and inputs: outputs, codes, scales, queues of the 'each' rows, every byte equal
  fill  FILL rows against a plain torch twin of meas299b.py's class Plan (q = 1): total = exact recurrence of (stored matrix + pending writes), the newest v rounded to FP8, the 9th write folded by ONE encode. The encode is
-       the engine's own reference codec (ref207.encode: fit, dither, RSR 32, correction zero) and the kept phase goes up by one a fold. meas299b.py itself prices with price293's codec, which needs the model; the recurrence is the same
+       the engine's own reference codec (ref207.encode: fit, dither, RSR 32, correction zero) and the dither phase is the switch of fill300.PHASE, both run. meas299b.py itself prices with price293's codec, which needs the model; the recurrence is the same
        widths go down by state207.convert (patched by fill300): 8 > 4 > 3 > 2 (and 6 for one row) at given writes, halves of the heads apart, so counts differ; a slot takes a new text half way
        teacher forced AT THE STORED MATRIX: after each fold / step the twin takes the engine's codes, because a level turned by FP32 order sends two closed loops apart by the codec's noise (test285.py). Read before that
        'control': the same reads against a twin that forgets the pending writes must fail
@@ -71,15 +71,15 @@ def fill(m, n):
     adv = lambda M_, k, v, a, be: a[:, None, None] * (M_ - (be[:, None] * k)[:, :, None] * torch.einsum('hk,hkv->hv', k, M_)[:, None]) + (be[:, None] * k)[:, :, None] * v[:, None]
     stored = lambda r, j: S158.own_mat(P_(), r, j, int(d170.TT[r]) - 1)
     codes = lambda r, j: torch.cat([torch.cat([raw(S.d[j][k]['codes'][r]), raw(S.d[j][k]['aux'][r])]) for k in range(6)])
-    E = dict(read=[], ctl=[], write=[], elem=[], step=[], total=[]); fail = []; cnt = {}; ph = {}; M = {}; H_ = {(r, j): [] for r in rows for j in range(NL)}; folds = cuts = moved = 0
+    E = dict(read=[], ctl=[], write=[], elem=[], step=[], total=[], slot=[]); fail = []; cnt = {}; M = {}; pht = {}; own = fill300.PHASE == 'write'; H_ = {(r, j): [] for r in rows for j in range(NL)}; folds = cuts = moved = 0      # pht: the twin's kept phase of 'fold' mode
     def reset(r):
-        for j in range(NL): cnt[r, j] = torch.zeros(H, dtype=torch.long, device=dev); ph[r, j] = torch.full((H,), int(d170.TT[r]) - 1, device=dev); M[r, j] = None; H_[r, j] = []
+        for j in range(NL): cnt[r, j] = torch.zeros(H, dtype=torch.long, device=dev); M[r, j] = None; H_[r, j] = []; pht[r, j] = torch.full((H,), int(d170.TT[r]) - 1, device=dev)
     for r in rows: reset(r)
-    def total(r, j):
-        """the twin's total: stored matrix + pending writes"""
+    def total(r, j, exact=False):
+        """the twin's total: stored matrix + pending writes; exact: v's scale FP32 instead of the slot's FP16 (gate and beta are the inputs' own FP32 / BF16 in both)"""
         T = M[r, j]
         for age in range(int(cnt[r, j].max()), 0, -1):
-            k, v, a, be = H_[r, j][-age]; on = (cnt[r, j] >= age)[:, None, None]; T = torch.where(on, adv(T, k, v, a, be), T)
+            k, v, a, be, vx = H_[r, j][-age]; v = vx if exact else v; on = (cnt[r, j] >= age)[:, None, None]; T = torch.where(on, adv(T, k, v, a, be), T)
         return T
     def cut(r, s):
         """{head: width} of row r at write s"""
@@ -102,11 +102,11 @@ def fill(m, n):
             for w in sorted(set(g.values()), reverse=True):
                 hs = [32 * j + h for j in range(NL) for h, v in g.items() if v == w]; want = {}
                 for j in range(NL):
-                    T = total(r, j); te = ph[r, j] + (cnt[r, j] > 0); k_ = 2 + X.wid.index(w); ix = torch.tensor([h for h, v in g.items() if v == w], device=dev)
+                    T = total(r, j); te = torch.full((H,), int(d170.TT[r]) - 1, device=dev) if own else pht[r, j] + (cnt[r, j] > 0); k_ = 2 + X.wid.index(w); ix = torch.tensor([h for h, v in g.items() if v == w], device=dev)
                     want[j] = (ix, cod.q(T[ix], torch.full((len(ix),), w, device=dev), wt[j][k_][ix], te[ix], psi[j][ix])[0], te)
                 bad = []; S158.convert(X.eng, sl, r, (hs, (w, [8] * len(hs))), 100, chk=True, tally=lambda *a: None, bad=bad); fail.extend(bad)
                 for j in range(NL):
-                    ix, enc, te = want[j]; ph[r, j][ix] = te[ix]; cnt[r, j][ix] = 0; O = stored(r, j); E['step'] += rel(O[ix], enc); M[r, j] = O; cuts += len(ix)
+                    ix, enc, te = want[j]; pht[r, j][ix] = te[ix]; cnt[r, j][ix] = 0; O = stored(r, j); E['step'] += rel(O[ix], enc); M[r, j] = O; cuts += len(ix)
                     if not bool((X.F[j]['fn'][r][ix] == 0).all()): fail.append(('slots after a width step', s, r))
         modes(S, kind); inps = [inputs(m, 500 + s * NL + j) for j in range(NL)]; before = {(r, j): codes(r, j) for r in rows for j in range(NL)}; tt = d170.TT.clone(); Z.on(); o = step(S, inps)
         for j in range(NL):
@@ -114,15 +114,15 @@ def fill(m, n):
             for r in rows:
                 T = total(r, j); F_ = adv(T, k[r], v[r], a[r], be[r]); got = o[j][r].float(); E['read'] += rel(got, bf(torch.einsum('hk,hkv->hv', q[r], F_)))
                 if int(cnt[r, j].min()) > 0: E['ctl'] += rel(got, bf(torch.einsum('hk,hkv->hv', q[r], adv(M[r, j], k[r], v[r], a[r], be[r]))))
-                f = cnt[r, j] == 8; H_[r, j].append((k[r], R.fp8(v[r]), a[r], be[r])); H_[r, j] = H_[r, j][-9:]
-                cnt[r, j] = torch.where(f, 0, cnt[r, j] + 1); ph[r, j] = ph[r, j] + f; after = codes(r, j)
+                f = cnt[r, j] == 8
+                if bool(f.any()): E['slot'] += rel(F_[f], adv(total(r, j, True), k[r], v[r], a[r], be[r])[f])
+                H_[r, j].append((k[r], R.fp8(v[r], True), a[r], be[r], R.fp8(v[r]))); H_[r, j] = H_[r, j][-9:]
+                pht[r, j] = pht[r, j] + f; cnt[r, j] = torch.where(f, 0, cnt[r, j] + 1); after = codes(r, j)
                 O = S158.own_mat(P_(), r, j, int(tt[r]))      # TT of the next write - 1
-                if not torch.equal(X.F[j]['fn'][r].long(), cnt[r, j]) or not torch.equal(X.F[j]['ff'][r] == 1, f): fail.append(('count', s, r, j))
-                p_ = X.F[j]['ph'][r].long(); p_ = torch.where(p_ >= 0, p_, int(tt[r]) - 1)
-                if not torch.equal(p_, ph[r, j]): fail.append(('phase', s, r, j))
+                if not torch.equal(X.F[j]['fn'][r].long(), cnt[r, j]) or bool((X.F[j]['push'][r] != 0).any()): fail.append(('count, or a key not put into the ring', s, r, j))
                 if bool(f.any()):
                     bits = torch.tensor([WD[int(x)] for x in X.at[j][r]], device=dev); w_ = torch.stack([wt[j][int(x)][h] for h, x in enumerate(X.at[j][r])]); ix = f.nonzero()[:, 0]
-                    ref = R.encode(cod, F_[ix], F_[ix], k[r][ix], a[r][ix], be[r][ix], bits[ix], w_[ix], ph[r, j][ix], psi[j][ix], torch.zeros(len(ix), 3, device=dev), U[ix])[0]
+                    ref = R.encode(cod, F_[ix], F_[ix], k[r][ix], a[r][ix], be[r][ix], bits[ix], w_[ix], (torch.full_like(pht[r, j], int(tt[r])) if own else pht[r, j])[ix], psi[j][ix], torch.zeros(len(ix), 3, device=dev), U[ix])[0]
                     E['write'] += rel(O[ix], ref); E['elem'] += ((O[ix] - ref).abs() > 1e-3 * F_[ix].abs().amax((1, 2))[:, None, None]).float().mean((1, 2)).tolist(); folds += len(ix)
                 if j == NL - 1 and not torch.equal(S.Y[r], M[r, j]): fail.append(('the kernel\'s decode (Y) is not the torch decode of the stored codes', s, r, int((S.Y[r] != M[r, j]).sum())))
                 M[r, j] = torch.where(f[:, None, None], O, M[r, j])
@@ -131,12 +131,20 @@ def fill(m, n):
                 if not (bool(torch.isfinite(O).all()) and bool(torch.isfinite(got).all())): fail.append(('not finite', s, r, j))
         for r in rows:      # the total as fill300 reads the ring (TT has moved on) against the twin's
             for j in range(NL): E['total'] += rel(fill300.pending(M[r, j], j, r, torch.arange(H, device=dev), X.F[j]['fn'][r].long()), total(r, j))
-    Z.off(); Qn = lambda x: 'median %.2g, 99 %% %.2g, largest %.2g' % tuple(np.quantile(np.array(x), (.5, .99, 1)))
+    Z.off(); print(f'[fill] dither phase: {fill300.PHASE or "fold"}'); Qn = lambda x: 'median %.2g, 99 %% %.2g, largest %.2g' % tuple(np.quantile(np.array(x), (.5, .99, 1)))
     for k_, what in (('read', 'output of the write against plain torch'), ('total', 'stored total = matrix + pending, every write'), ('write', 'matrix after a fold, kernel - reference codec'), ('elem', 'share of its values on another level'), ('step', 'matrix after a width step, convert - reference')):
         print(f'[fill] {what}: {Qn(E[k_])} ({len(E[k_])} heads)', flush=True)
+    print(f'[fill] size of the slot formats, told not judged: total at a fold with FP16 scales against FP32 scales, relative {Qn(E["slot"])} ({len(E["slot"])} heads)', flush=True)
     c, w = np.median(E['ctl']), np.median(E['read']); print(f'[fill] control, reads against a twin that forgets the pending writes: median {c:.3g} (against the right one {w:.3g})')
     ok = not fail and moved == 0 and folds > 0 and cuts > 0 and np.quantile(E['read'], .99) < 1e-3 and np.quantile(E['total'], .99) < 1e-3 and np.quantile(E['elem'], .5) <= 2e-3 and np.mean(E['elem']) <= 1e-2 and max(E['step']) < 1e-3 and c > 10 * max(w, 1e-6)
     print(f'[fill] {len(rows)} rows, {NL} layers, {n} writes: folds of single heads {folds}, heads cut {cuts}, row-layers with no fold whose codes moved {moved}; failures {fail[:5]} ({time.time() - t0:.0f} s)', flush=True); return ok
+
+
+def bytes_(m=4):
+    """bytes a row of what fill300.init allocates, measured on the tensors, x 24 layers; the deployed queue is what the ledger charges (8 slots)"""
+    prepare(m, 1, ['fill'] * m, False); F = X.F[0]; per = lambda q: 24 * F[q].numel() * F[q].element_size() / m
+    ring = sum(per(q) for q in ('fk', 'fv', 'fvs', 'fg', 'fb'))
+    print(f"[bytes] a row, 24 layers: ring {ring:,.0f} B (ledger's queue 1,622,016), counters held beside it: pending counts {per('fn'):,.0f} B + kept phase {per('ph'):,.0f} B = {per('fn') + per('ph'):,.0f} B (charged to fill rows); not state: fold flags / diagnostic {per('push') + per('fc'):,.0f} B, fold scratch {F['tb'].numel() * 4:,.0f} B for the whole batch", flush=True)
 
 
 def speed(m, reps=900):
@@ -157,8 +165,11 @@ def speed(m, reps=900):
 
 if __name__ == '__main__':
     print(torch.cuda.get_device_name(), flush=True); gate(False); Z.on(); Z.off()
-    a = each(6, 24); print('[each]', 'PASS' if a else 'FAIL', flush=True); b = fill(6, 40); print('[fill]', 'PASS' if b else 'FAIL', flush=True)
-    try: speed(50)      # a time, not a check: its failure is told and does not fail the smoke
+    a = each(6, 24); print('[each]', 'PASS' if a else 'FAIL', flush=True); b = True
+    for ph in ('write', None):      # both settings of the phase switch; None = the default, one step a fold (speed below runs with it)
+        fill300.PHASE = ph; ok = fill(6, 40); print(f"[fill] phase {ph or 'fold'}", 'PASS' if ok else 'FAIL', flush=True); b = b and ok
+    print('[fill]', 'PASS' if b else 'FAIL', flush=True)
+    try: bytes_(); speed(50)      # a time, not a check: its failure is told and does not fail the smoke
     except Exception:
         import traceback; traceback.print_exc(); print('[speed] NOT MEASURED', flush=True)
     print('test300 unit', 'PASS' if a and b else 'FAIL'); sys.exit(not (a and b))

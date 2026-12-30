@@ -1,0 +1,32 @@
+QUEUED gs14 1798611671
+START 1798611704
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 35 slots x 13312 tokens, pages (426477, 174272) = 1.793 GiB (the most the 35 hungriest rows can hold together) in place of 14.2 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 35 rows in 35 slots: 11648 steps, occupancy 0.780, 318115 tokens, 290 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 318080 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 35
+[pkv179k] pools 1836.1 MiB for 35 rows (52.46 a row), least free pages (code, side) [667, 0] of [426477, 174272]; held now 1833.5 MiB; beside it table 5.34, exact first tokens 0.03 MiB; BF16 arenas would be 14560 MiB
+[p163] packed store, 35 rows x 13312 tokens: allocated before the slice 12.86, peak from there on 17.00 GiB (model load 14.97)
+[pkv179k] memory: torch peak from the decode slice on 17.00 GiB (weights in it) | ledger: largest row 130904160 B, the 35 largest rows together 2.21 GiB | allocated: KV pages 1.79 GiB, two rings of 256 0.27 (ledger 0.14), tables 0.005, engine arena left 0.028
+[s207] 58143 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 58143]; queue entries written out at steps 153126; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 15 / 20; folds of single heads in the graph 16029240; pending writes folded at width steps 153126
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k new K block: pages = its codes: 91 times, largest relative error 0.00e+00, bit for bit 91
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 154 times; ALL CHECKS PASS
+[verify207] q179c50V_fG3: bytes (264 B a queue entry charged) and KV widths = the table at all 318080 row-tokens, never over the cap; 58143 steps of heads over (bits, K) as in the table; 0 of 35 rows ended by full memory: PASS
+[verify300] q179c50V_fG3: rows each / fill 15 / 20 as the spec says, 16029240 folds: PASS
+q179c50V_fG3 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179c50V_fG3 rc 0
+EXIT 0 1798612830

@@ -1,0 +1,6 @@
+GPU use, last 24 h: the cards our runs held, one look every 5 min (runs of a few minutes, arrays and jobs on several nodes are not seen). Slow = at work, but under 40 % utilization and half of the power; loading, CPU phases and latency measurements can be right as they are.
+E-0194 gs14: 31.0 card-hours seen, mean utilization 63 %, power 57 %; did nothing 2 %, slow 25 % of them
+E-0194 Slurm: 1.0 card-hours seen, mean utilization 71 %, power 39 %; did nothing 8 %, slow 0 % of them
+slow spell 12-30 14:31 to 12-30 14:46: E-0194-r3879 on gs14 card 5
+slow spell 12-30 14:31 to 12-30 14:46: E-0194-r3882 on gs14 card 0
+no look on record: E-0178 1 run(s), E-0194 223 run(s)

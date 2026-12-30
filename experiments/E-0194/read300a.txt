@@ -1,0 +1,6 @@
+all heads at 2 3 4 6 bit, m nats: price fill [237.31  12.57   4.43   0.61] measured [158.88, 12.92, 4.66, 0.67] ratio [1.49 0.97 0.95 0.9 ]
+old price under each [460.41  25.54  14.12   2.55] measured [236.89 49.15 75.13 2.75]
+KV rank against p179h_k1: to 3 bit 0.992, to 2 bit 0.985; size 0.99 0.92
+RAW sums, no monotone clean-up (p150) [2.3731e+02 1.2570e+01 4.4300e+00 6.1000e-01 9.0000e-02] | heads with a reversal {'2<3': 4, '3<4': 3, '4<6': 4, '6<8': 31} share of the 4 bit price in heads with 3<4: 0.01
+VALID
+halves of the texts, rank a width [np.float64(0.995), np.float64(0.986), np.float64(0.989), np.float64(0.969)] | fill against old [np.float64(0.969), np.float64(0.973), np.float64(0.975), np.float64(0.963)]
