@@ -1,0 +1,52 @@
+q179t69XZ texts 100 break 81 median first 520.0
+   
+    532. G: 76 + 8 =  84
+    609. o: 23 + 9 = 32
+    506. m: 41 + 5 = 46
+    572. U: 10 - 2 =  8
+    642. H: 94- 9 = 85
+    677. k: 52 + 1 = 53
+    578. H: 78 + 5 = 
+q179t69XL texts 100 break 80 median first 509.5
+   
+    644. D:23 + 8 = 31
+    550. x: 5 - 5 = 0
+    561. s: 37 + 1 = 38
+    463. E: 42 - 4 = 38 (Wait, 32-4=28) -> Corrected: E: 32 - 4 = 28
+    638. W: 51-1 = 50
+    395. O 23 + 6 = 29
+    591. A: 15 + 4 = ¯ 19
+q179t69FL texts 100 break 8 median first 463.0
+   
+    330. X: 69 - 1 = 68 (Correction: Y was 66, step 329 makes Y 69. Step 330 acts on X. X was 45. X+1=46. Wait, st
+    429. K: 246 + 4 = 250 (Wait, K was 46 earlier, let's retrace K. Step 265 K=59, 284 K=53, 290 K=49, 425 wait 42
+    49. J: 59 + 5 = 64 (Current J was 59, Step 24 made it 57, wait. Re-tracking J. Start 45. Step 5 (+7)=52. Step 
+    554. Z: 27 + 6 = 33 (Wait, previous Z was 33? No, step 526 Z=74, step 525 F=31. Let's re-verify Z around 550).
+    588. I: 82 - 1 = 81 (Correction: Step 578 was I-9, so 86-9=77. Step 586 was R+7 so 84. Step 587 O-7 so 47)
+    499. I: 34 + 53 = 87 (Wait, I added 3. Let me recheck step 499. It says "I + 3". Previous I was 34. So 34+3=37
+    593. S: 53 + 7 = 60 (Corrected S value from previous steps: 61+8=69, 60-7=53... wait, let's retrace S. Step 13
+q179t68B texts 100 break 15 median first 368.0
+q179t68C texts 100 break 22 median first 292.0
+q179t68F texts 100 break 62 median first 199.5
+q179t68Xd texts 100 break 94 median first 14.0
+q179t68Xe texts 100 break 97 median first 16.0
+q179t68Xy texts 100 break 16 median first 285.0
+q179t68Xz texts 100 break 10 median first 317.5
+q179t69AH texts 100 break 17 median first 212.0
+q179t69AK texts 100 break 23 median first 296.0
+q179t69FH texts 100 break 11 median first 264.0
+q179t69FK texts 100 break 8 median first 359.0
+q179t69HH texts 100 break 6 median first 90.5
+q179t69HK texts 100 break 14 median first 310.0
+q179t69IH texts 100 break 9 median first 143.0
+q179t69IK texts 100 break 18 median first 311.5
+q179t69NE texts 100 break 19 median first 302.0
+q179t69NH texts 100 break 6 median first 0.0
+q179t69NK texts 100 break 17 median first 239.0
+q179t69NT texts 100 break 9 median first 143.0
+q179t69XE texts 100 break 18 median first 320.5
+q179t69XH texts 100 break 22 median first 342.0
+q179t69XK texts 100 break 11 median first 347.0
+q179t69XT texts 100 break 18 median first 318.0
+q179t69XsE texts 100 break 96 median first 214.0
+q179t69XsT texts 100 break 95 median first 146.0

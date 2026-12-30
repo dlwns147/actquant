@@ -1,0 +1,6 @@
+# Lead's own answer, 2026-12-30 17:05 (not shown to the others)
+Cause: the stored state's error from encoding at EVERY write is there before any cut (1.33 / 2.17 against .83 / .98 m nats) and grows with length; no order of cuts can remove it, which is why 81 orders were level. It shows in answers only past about 8,700 tokens, as loss of the asked form and fresh slips; at 420 lines it is not visible.
+Next: take fill + prices retaken under fill (G) as the candidate method and measure it on the MAIN tasks at 8K and 4K, .50 and .60, against X, frozen: pooled over 8K cells >= +3 with the interval above 0. Then the decisive one for credit: the same write rule given to PM-KVQ on GGA+PW and on 8 bit; our allocation must keep its lead at the same write rule. The +3.1 at 720 lines is NOT claimed: the gate failed. A setting that passes the gate (about 560 lines) with new texts is a cheap confirmation, about 3 GPU-h, uncompressed and uncut fill included, so that the ceiling is a true one.
+Kills it: G - X below +3 on main tasks at 8K and on the 560 lines: fill stays for time (.36 of the state write) and KL only.
+Not now: more prices or orders, 9B, 2 x 2 of cuts.
+Decision I doubt: step 304's reference row was uncut under "each", so the ROOM was measured to a damaged ceiling; and the 420 line bar.

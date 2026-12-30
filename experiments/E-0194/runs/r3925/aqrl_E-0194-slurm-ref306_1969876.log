@@ -1,0 +1,5 @@
+slurmstepd-n85: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n85: error: Setting TMPDIR to /tmp
+slurmstepd-n85: error: *** JOB 1969876 ON n85 CANCELLED AT 2026-12-30T17:38:13 ***
+kjob: the command ended with 143 (stopped: cancelled or out of time)
+kjob: nothing in $KIT_OUT

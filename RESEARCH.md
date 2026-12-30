@@ -80,6 +80,8 @@ N8 = 200 development items the original ends at 6K to 10K, right by 12,288, abou
 
 ## Queue
 What the user asked for or is owed:
+- 2026-12-30 17:08 (user, DIRECTION): "여러가지 테스트 해서 뭘로 사용할지 제안해" -> owed: gates of several published long-output tasks (uncompressed), then how much each loses under compression, then ONE recommendation with numbers.
+- 2026-12-30 16:51 (user): "뭘하고 잇지? 왜 수학에만 집중하지? 망각이 일반적으로 긴 출력에 중요한지 분석하지 않았나?" -> answered: analysed (step 268), not general; owed: the new write rule judged on long outputs beyond maths, not on maths first; a published long-output task the uncompressed model can do.
 - 2026-12-30 13:5x (user): "왜 계속 배분순서탐색에서 얻을 점수가 없다는 결론이 계속 나오는 거지? 전체 모델 점수는 어케됬는데?" -> answered with the numbers of steps 294, 298b and the limits of that conclusion.
 - 2026-12-30 13:5x (user): "gs14를 왜 못돌린다고 생각허지 또 파일들 정리 안해서 저장공간 부족해서?" -> answered: no, my misreading; step 299 runs there.
 - 2026-12-30 13:48 (user, DIRECTION): "지금 중요한 판단을 너혼자 하나 시작 계획 판단 등 중요한 거를 왜 다른 모델들이랑 같이 안하지?"; 13:5x "계속 이상한 판단을 하니가 다른 모델둘이랑 같이 생각하라는건데 왜 그런느 거지ㅡ" -> starts, turns, stops go to the models blind before the decision; first done with round i12.

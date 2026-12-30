@@ -1,0 +1,15 @@
+slurmstepd-n85: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n85: error: Setting TMPDIR to /tmp
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/ref306.py", line 39, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/ref306.py", line 27, in main
+    X=lcb()+gpqa();assert sum(x['task']=='lcb' for x in X)==95 and len(X)==293,len(X)
+      ^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/ref306.py", line 11, in lcb
+    for r in map(json.loads,open(A+'E-0099/data/livecodebench_data/test6.jsonl')):
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0099/data/livecodebench_data/test6.jsonl'
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT
