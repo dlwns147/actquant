@@ -1,0 +1,67 @@
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+0 Triton kernels read, score, mix, put compile to PTX
+1 enc8 and dec8 = .to(float8_e4m3fn), codes and values equal
+[transformers] `use_mamba_kernels=False` is deprecated and has no effect. The implementation is selected automatically: Hub kernels when loading with `use_kernels=True`, otherwise the `mamba-ssm` and `causal-conv1d` packages if installed, otherwise the PyTorch implementation.
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 233.76it/s]
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 5674.32it/s]
+2 scan: 40 steps, 4 folds, 2 changes, an empty row: stored state equal bit for bit; outputs, largest difference / largest value 0.0e+00
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+3 torch.float32 eng322c against eng322d, 9 rows x 280 tokens: logits, largest difference / std 0.0e+00, KL a token 0.0e+00; share of stored entries that differ none ; ledgers equal
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 3000.00it/s]
+3 torch.bfloat16 eng322c against eng322d, 9 rows x 280 tokens: logits, largest difference / std 0.0e+00, KL a token 0.0e+00; share of stored entries that differ none ; ledgers equal
+[eng322] 0 texts on file, 7 to run in 3 rows
+[eng322] 4 s, step 290, 424 tokens, 94 tok/s now, 94 mean, rows 1, waiting 0, cached tokens a row 0, ledger MB a row 0.3, torch peak GB 0.0
+[eng322] 0 texts on file, 7 to run in 3 rows
+[eng322] 5 s, step 290, 424 tokens, 92 tok/s now, 92 mean, rows 1, waiting 0, cached tokens a row 0, ledger MB a row 0.3, torch peak GB 0.0
+[eng322] 0 texts on file, 7 to run in 1 rows
+[eng322] 6 s, step 417, 424 tokens, 68 tok/s now, 68 mean, rows 1, waiting 0, cached tokens a row 0, ledger MB a row 0.3, torch peak GB 0.0
+[eng322] 1 texts on file, 6 to run in 3 rows
+[eng322] 4 s, step 287, 400 tokens, 97 tok/s now, 97 mean, rows 1, waiting 0, cached tokens a row 0, ledger MB a row 0.3, torch peak GB 0.0
+4 serve {'q1': (24, 'eos', 0), 'q2': (29, 'eos', 0), 'q3': (9, 'max', 0), 'q0': (40, 'max', 2), 'q6': (18, 'eos', 0), 'q4': (44, 'eos', 0), 'q5': (260, 'max', 4)}
+  the records of eng322c (3 rows) and eng322d (3 rows, 1 row, restart after a cut line) are the same
+W1230 21:44:43.815000 1507369 torch/utils/cpp_extension.py:140] [0/0] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+COMPILED cpu torch.float32 encode8 largest differences by output 0:codes 0.0e+00 1:half 0.0e+00 2:half 0.0e+00 
+COMPILED cpu torch.float32 encode6 largest differences by output 0:codes 0.0e+00 1:half 0.0e+00 2:half 0.0e+00 
+COMPILED cpu torch.float32 encode4 largest differences by output 0:codes 3.9e-05 1:half 3.7e-04 2:half 2.1e-04 
+COMPILED cpu torch.float32 encode3 largest differences by output 0:codes 0.0e+00 1:half 0.0e+00 2:half 0.0e+00 
+COMPILED cpu torch.float32 encode2 largest differences by output 0:codes 0.0e+00 1:half 6.0e-04 2:half 5.9e-04 
+COMPILED cpu torch.float32 mamba_a largest differences by output 0:float 2.5e-07 1:float 2.2e-07 2:float 2.6e-07 3:float 3.3e-07 4:float 5.0e-07 5:float 1.7e-07 6:float 0.0e+00 7:float 2.0e-07 8:float 2.5e-07 9:float 2.3e-07 
+COMPILED cpu torch.float32 mamba_b largest differences by output 0:float 1.8e-07 1:codes 0.0e+00 2:float 0.0e+00 3:float 0.0e+00 4:codes 0.0e+00 5:float 0.0e+00 
+COMPILED cpu torch.float32 mlp_f largest differences by output 0:float 3.2e-07 
+COMPILED cpu torch.float32 att_in largest differences by output 0:float 3.4e-07 1:float 2.4e-07 2:float 2.9e-07 3:float 4.3e-07 
+COMPILED cpu torch.float32 att_mid largest differences by output 0:float 1.0e-07 1:float 1.1e-07 
+COMPILED cpu torch.float32 att_out largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.float32 head largest differences by output 0:float 1.9e-07 
+COMPILED cpu torch.float32 gather largest differences by output 0:float 0.0e+00 1:float 0.0e+00 2:float 6.1e-08 
+COMPILED cpu torch.float32 fold2 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.float32 fold3 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.float32 fold4 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.float32 fold6 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.float32 fold8 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.float32 PASS 18 functions
+5 graphs compiled 25 (one a function and shape, not one a layer) 26 s
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 1893.87it/s]
+COMPILED cpu torch.bfloat16 encode8 largest differences by output 0:codes 0.0e+00 1:half 0.0e+00 2:half 0.0e+00 
+COMPILED cpu torch.bfloat16 encode6 largest differences by output 0:codes 0.0e+00 1:half 0.0e+00 2:half 5.5e-05 
+COMPILED cpu torch.bfloat16 encode4 largest differences by output 0:codes 2.0e-05 1:half 3.3e-04 2:half 3.6e-04 
+COMPILED cpu torch.bfloat16 encode3 largest differences by output 0:codes 0.0e+00 1:half 1.4e-04 2:half 9.2e-05 
+COMPILED cpu torch.bfloat16 encode2 largest differences by output 0:codes 0.0e+00 1:half 2.9e-04 2:half 0.0e+00 
+COMPILED cpu torch.bfloat16 mamba_a largest differences by output 0:half 0.0e+00 1:half 0.0e+00 2:float 1.1e-07 3:float 1.7e-07 4:float 1.5e-07 5:float 1.3e-07 6:float 0.0e+00 7:float 0.0e+00 8:float 0.0e+00 9:float 0.0e+00 
+COMPILED cpu torch.bfloat16 mamba_b largest differences by output 0:half 7.8e-03 1:codes 0.0e+00 2:float 0.0e+00 3:float 0.0e+00 4:codes 0.0e+00 5:float 0.0e+00 
+COMPILED cpu torch.bfloat16 mlp_f largest differences by output 0:half 7.7e-03 
+COMPILED cpu torch.bfloat16 att_in largest differences by output 0:float 0.0e+00 1:half 0.0e+00 2:half 0.0e+00 3:float 0.0e+00 
+COMPILED cpu torch.bfloat16 att_mid largest differences by output 0:float 1.0e-07 1:float 1.1e-07 
+COMPILED cpu torch.bfloat16 att_out largest differences by output 0:half 6.7e-03 
+COMPILED cpu torch.bfloat16 head largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.bfloat16 gather largest differences by output 0:float 0.0e+00 1:float 0.0e+00 2:float 6.1e-08 
+COMPILED cpu torch.bfloat16 fold2 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.bfloat16 fold3 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.bfloat16 fold4 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.bfloat16 fold6 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.bfloat16 fold8 largest differences by output 0:float 0.0e+00 
+COMPILED cpu torch.bfloat16 PASS 18 functions
+5 graphs compiled 25 (one a function and shape, not one a layer) 5 s
+TEST PASS
+rc 0

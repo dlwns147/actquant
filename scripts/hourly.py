@@ -829,7 +829,7 @@ def maintain(lines: list, gpu: str = "") -> int:
         cut = time.time() - 3 * 3600                             # a call's ENDED line (no record to derive it from) stays 3 h
         for ln in (f.read_text(errors="replace").splitlines()[1:] if f.is_file() else []):
             m = re.match(r"ENDED (\d\d-\d\d \d\d:\d\d) ", ln)
-            if m and ln not in act and time.mktime(time.strptime(f"{time.strftime('%Y')}-{m.group(1)}", "%Y-%m-%d %H:%M")) > cut:
+            if m and ln not in act and cut < time.mktime(time.strptime(f"{time.strftime('%Y')}-{m.group(1)}", "%Y-%m-%d %H:%M")) < cut + 4 * 3600:       # ahead of now: last year's
                 act.append(ln)
         order = ("REVIEW", "TOLD", "CHECK ", "KIT RULES", "KIT TO DO", "GPU IDLE", "ENDED", "IDLE", "MAINT")
         act.sort(key=lambda x: next((i for i, k in enumerate(order) if x.startswith(k)), len(order)))

@@ -21,6 +21,7 @@ import time
 
 QUIET = "[확인 필요]"                                      # how hourly.unheard starts its line, the first of a project's status.txt
 POLL_S = float(os.environ.get("KIT_STATUS_POLL_S", "30"))
+HOLD_S = float(os.environ.get("KIT_ENDED_HOLD_S", "180"))   # runs that end, and partner answers that come, within about three minutes wake the session once (user 12-31; replay in work/1231-usage2)
 LOCKS = os.path.join(os.path.expanduser("~"), ".cache", "rloop", "watch")
 
 
@@ -71,6 +72,16 @@ def act(ln: str) -> bool:
     """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a job whose GPUs do nothing, a word from the project's other session, a maintenance
     failure lasting 6 h, full storage, CLAUDE.md lines the kit changed, a kit step only the researcher can do (KIT TO DO). A transient maintenance failure is the hourly check's own to retry (no line here)."""
     return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "TOLD ", "GPU IDLE ", "GPU WAIT ", "MAINT ", "storage over", "KIT RULES", "KIT TO DO")) and not ln.startswith("REVIEW FAILED")
+
+
+def soon(lines: list) -> bool:
+    """Only runs that ended well (or were withdrawn) and partner answers, the oldest under HOLD_S old by its own time: they wait for what ends beside them. A failure, an answer a run
+    waits for (a comparison, a round) or any other act line gives them all at once; so does a date ahead of now (the turn of the year)."""
+    try:
+        at = [time.mktime(time.strptime(f"{time.localtime().tm_year}-{ln[6:17]}", "%Y-%m-%d %H:%M")) for ln in lines if re.match(r"ENDED \S+ \S+ (?:E-|partner )", ln) and not re.search(r"\b(?:failed|unknown|FAILED)\b|rc=(?!0\b|None)", ln)]
+    except ValueError:
+        return False
+    return len(at) == len(lines) > 0 and 0 <= time.time() - min(at) < HOLD_S
 
 
 def tracks(r: str) -> dict:
@@ -132,7 +143,7 @@ def news(r: str, seen: str, who: set) -> str:
         if give and size + len(ln) > 8000:        # the rest at the next turn end, whole
             break
         give.append(ln); size += len(ln)
-    if not give:
+    if not give or soon([ln for ln in dict.fromkeys(lines) if ln not in told]):
         return ""
     try:
         t = f"{seen}.tmp{os.getpid()}"

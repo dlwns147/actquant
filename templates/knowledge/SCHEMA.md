@@ -52,5 +52,5 @@ a search.
 ```json
 {"id":"arXiv:2601.00001","title":"...","date":"2026-01","result":"main result with numbers","assumption":"...","endpoint":"what it measures, on which units","open":"what it leaves open","contradicts":"arXiv:2512.00002","added":"2026-12-06","batch":"scouts/261206-1000-abcd","by":"codex"}
 ```
-Upserted by id by the researcher (or from a call's `papers` rows). No `relation_to_us` field: our interpretation stays out of what
+Upserted by id by the researcher (or from a call's `papers` rows). Optional: what the comparisons with published work (`lab.py prior`) find is read from their answers, together with these rows. No `relation_to_us` field: our interpretation stays out of what
 idea authors read.

@@ -1,0 +1,9 @@
+h1r7 own path against the whole forward, KL a token [2e-05, 0.0004, 0.00036, 0.00021, 1e-05, 0.00028, 0.00027, 0.00037]
+Traceback (most recent call last):
+  File "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/read322b.py", line 8, in <module>
+    s,k,_=S.rates([f'pr322b_{key}_{i}' for i in range(4)],I['B']);sA,_,_=S.rates([f'pr322b_{key}_{i}' for i in range(4)],I['A']);tot=s.sum((1,2));nd=8;t=tot.reshape(8,nd,5)
+  File "/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/sol322b.py", line 10, in rates
+    z=np.load(D+f'E-0194/b/{n}.jsonl.price.npz');rid=[str(r) for r in z['rids']]
+  File "/login2-home/leesangjun/.local/lib/python3.9/site-packages/numpy/lib/_npyio_impl.py", line 455, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: '/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/b/pr322b_h1r7_0.jsonl.price.npz'

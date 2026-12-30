@@ -1,0 +1,10 @@
+QUEUED gs14 1798665653
+START 1798665663
+[prof] rows 48: 78.5 ms a step, 611 tok/s, 4588 GPU operations a step, GPU busy 0.35 (profiled step 126.1 ms), read pieces 149, KV pieces 136, torch peak GB 14.1, reserved 14.2
+[prof] rows 96: 128.8 ms a step, 746 tok/s, 6417 GPU operations a step, GPU busy 0.41 (profiled step 178.2 ms), read pieces 244, KV pieces 265, torch peak GB 19.7, reserved 19.8
+[prof] rows 144: 167.4 ms a step, 860 tok/s, 8415 GPU operations a step, GPU busy 0.44 (profiled step 232.8 ms), read pieces 335, KV pieces 400, torch peak GB 25.3, reserved 25.5
+[prof] DONE
+tar: E-0191/logs/c1.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part c1 rc 0
+EXIT 0 1798665930

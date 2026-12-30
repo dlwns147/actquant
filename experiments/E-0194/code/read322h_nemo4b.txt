@@ -1,0 +1,33 @@
+J KL a token 0.0223; state cuts alone 0.620, KV alone 0.375, interaction +0.005 [-0.029, 0.043] RULE 1 PASS
+J / P4: 0.513 [0.393, 0.618] on 8 texts | mean reach 6371 of J 8192
+J / PF: 0.089 [0.064, 0.139] on 8 texts RULE 2 PASS
+   by text [('zebra', np.float64(0.18)), ('zebra', np.float64(0.16)), ('zebra', np.float64(0.16)), ('zebra', np.float64(0.2)), ('cnt|0', np.float64(0.07)), ('cnt|2', np.float64(0.05)), ('cnt|3', np.float64(0.05)), ('cnt|5', np.float64(0.05))]
+J / GS: 0.077 [0.055, 0.116] on 8 texts static
+   by text [('zebra', np.float64(0.14)), ('zebra', np.float64(0.14)), ('zebra', np.float64(0.14)), ('zebra', np.float64(0.16)), ('cnt|0', np.float64(0.07)), ('cnt|2', np.float64(0.05)), ('cnt|3', np.float64(0.05)), ('cnt|5', np.float64(0.03))]
+J4 / J: 1.160 [1.073, 1.303] on 8 texts 
+Jq / J: 1.110 [1.011, 1.255] on 8 texts 
+JX / J: 1.550 [1.432, 1.701] on 8 texts 
+G2 / J: 1.151 [1.078, 1.299] on 8 texts 
+H / J: 29.252 [23.448, 35.932] on 8 texts 
+zebra|zebra|e140-6x2-449 {'J': np.float64(188.7), 'S': np.float64(139.4), 'K': np.float64(61.1), 'H': np.float64(6094.0), 'J4': np.float64(201.5), 'Jq': np.float64(194.5), 'JX': np.float64(260.7), 'G2': np.float64(206.6), 'PF': np.float64(1068.5), 'GS': np.float64(1373.0), 'P4': np.float64(155.4)} {'PF': 8192, 'J': 8192, 'P8': 2302, 'P4': 6526, 'P5': 5374, 'P6': 4350}
+zebra|zebra|e140-5x3-88 {'J': np.float64(208.4), 'S': np.float64(151.5), 'K': np.float64(66.1), 'H': np.float64(4395.9), 'J4': np.float64(236.5), 'Jq': np.float64(211.5), 'JX': np.float64(304.9), 'G2': np.float64(227.1), 'PF': np.float64(1310.8), 'GS': np.float64(1516.5), 'P4': np.float64(180.1)} {'PF': 8192, 'J': 8192, 'P8': 2234, 'P4': 6458, 'P5': 5306, 'P6': 4282}
+zebra|zebra|e140-5x3-73 {'J': np.float64(198.5), 'S': np.float64(145.2), 'K': np.float64(60.8), 'H': np.float64(8368.6), 'J4': np.float64(225.6), 'Jq': np.float64(206.5), 'JX': np.float64(319.9), 'G2': np.float64(226.1), 'PF': np.float64(1232.9), 'GS': np.float64(1466.9), 'P4': np.float64(162.2)} {'PF': 8192, 'J': 8192, 'P8': 2229, 'P4': 6453, 'P5': 5301, 'P6': 4277}
+zebra|zebra|e140-5x3-32 {'J': np.float64(209.3), 'S': np.float64(153.1), 'K': np.float64(60.4), 'H': np.float64(5704.7), 'J4': np.float64(214.6), 'Jq': np.float64(207.7), 'JX': np.float64(273.5), 'G2': np.float64(218.5), 'PF': np.float64(1026.7), 'GS': np.float64(1273.2), 'P4': np.float64(162.8)} {'PF': 8192, 'J': 8192, 'P8': 2216, 'P4': 6440, 'P5': 5288, 'P6': 4264}
+cnt|0 {'J': np.float64(228.5), 'S': np.float64(108.1), 'K': np.float64(109.2), 'H': np.float64(4254.6), 'J4': np.float64(243.5), 'Jq': np.float64(239.3), 'JX': np.float64(343.7), 'G2': np.float64(248.1), 'PF': np.float64(3199.0), 'GS': np.float64(3251.9), 'P4': np.float64(166.8)} {'PF': 8192, 'J': 8192, 'P8': 1920, 'P4': 6272, 'P5': 5120, 'P6': 3968}
+cnt|2 {'J': np.float64(159.3), 'S': np.float64(75.4), 'K': np.float64(76.7), 'H': np.float64(6851.2), 'J4': np.float64(201.8), 'Jq': np.float64(215.0), 'JX': np.float64(312.3), 'G2': np.float64(173.0), 'PF': np.float64(2930.2), 'GS': np.float64(3435.3), 'P4': np.float64(109.4)} {'PF': 8192, 'J': 8192, 'P8': 1920, 'P4': 6272, 'P5': 5120, 'P6': 3968}
+cnt|3 {'J': np.float64(151.0), 'S': np.float64(79.3), 'K': np.float64(62.3), 'H': np.float64(3619.8), 'J4': np.float64(160.7), 'Jq': np.float64(146.2), 'JX': np.float64(224.7), 'G2': np.float64(167.0), 'PF': np.float64(3090.5), 'GS': np.float64(3213.8), 'P4': np.float64(120.1)} {'PF': 8192, 'J': 8192, 'P8': 1920, 'P4': 6272, 'P5': 5120, 'P6': 3968}
+cnt|5 {'J': np.float64(117.8), 'S': np.float64(53.5), 'K': np.float64(51.4), 'H': np.float64(3459.8), 'J4': np.float64(211.2), 'Jq': np.float64(202.2), 'JX': np.float64(225.8), 'G2': np.float64(216.2), 'PF': np.float64(2607.2), 'GS': np.float64(3474.3), 'P4': np.float64(124.2)} {'PF': 8192, 'J': 8192, 'P8': 1920, 'P4': 6272, 'P5': 5120, 'P6': 3968}
+KL a token by eighth of the text (mean over texts)
+  J [0.0025, 0.0047, 0.0069, 0.0119, 0.0158, 0.0236, 0.0402, 0.0729]
+  S [0.0016, 0.0039, 0.0058, 0.0101, 0.0114, 0.0166, 0.0238, 0.0372]
+  K [0.001, 0.0012, 0.0015, 0.0021, 0.0044, 0.0079, 0.0179, 0.031]
+  H [0.0715, 0.2569, 0.4856, 0.7231, 0.8297, 0.9115, 0.9497, 0.9903]
+  J4 [0.0024, 0.0048, 0.0075, 0.0131, 0.0192, 0.0314, 0.0467, 0.0819]
+  Jq [0.0024, 0.005, 0.0072, 0.0121, 0.0175, 0.0312, 0.0471, 0.0756]
+  JX [0.0026, 0.0056, 0.0084, 0.0167, 0.0263, 0.0386, 0.065, 0.1132]
+  G2 [0.0025, 0.0049, 0.0074, 0.0119, 0.017, 0.0274, 0.045, 0.0894]
+  PF [0.0485, 0.1028, 0.182, 0.2427, 0.3139, 0.3574, 0.3778, 0.3849]
+  GS [0.0764, 0.1579, 0.259, 0.3149, 0.3573, 0.377, 0.388, 0.3895]
+  P4 [0.0041, 0.0069, 0.0145, 0.0208, 0.0348, 0.0488, 0.062, 0.0746]
+cnt {'S': np.float64(2.076), 'K': np.float64(2.191), 'H': np.float64(0.036), 'J4': np.float64(0.803), 'Jq': np.float64(0.818), 'JX': np.float64(0.593), 'G2': np.float64(0.816), 'PF': np.float64(0.056), 'GS': np.float64(0.049)} = J / arm
+zeb {'S': np.float64(1.366), 'K': np.float64(3.24), 'H': np.float64(0.033), 'J4': np.float64(0.917), 'Jq': np.float64(0.981), 'JX': np.float64(0.694), 'G2': np.float64(0.916), 'PF': np.float64(0.173), 'GS': np.float64(0.143)} = J / arm

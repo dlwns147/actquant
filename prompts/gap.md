@@ -41,7 +41,9 @@ charter defines cost), and the closest published method with the difference. A t
 3. Is it worth its cost (what others would do differently, the most the final score could gain)?
 
 ## What a result ends, and what comes back
-Before measuring, write M: the smallest gain that would change someone's choice. What a fix could return at most, over the strongest practical method with the simplest fix, lies in an interval L to U:
+Before measuring, write M: the smallest gain that would change someone's choice. What a fix could return at most, over the strongest practical method with the simplest fix, lies in an interval L to U. U is a ceiling worked out, not an estimate: from
+results on file (the loss an ideal version removes, the share of cases it can touch), with the file and the arithmetic, and why nothing it leaves out (a case, an interaction, the noise, other conditions than the target's) could return more. What an
+earlier or similar step returned is no ceiling. When nothing on file gives one, U is "unknown": the cheapest measurement of it comes before the method is built, or, where only the method shows it, the method's smallest deciding test:
 - U < M: the problem is closed, under the conditions tested. The bound on one method's gain closes that method, never the problem.
 - M <= L: there is room, go on.
 - otherwise not resolved: one stronger test (more items, a larger dose); still so, it is parked as not resolved, never written as "no effect".

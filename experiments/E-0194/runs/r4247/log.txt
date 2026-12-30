@@ -1,0 +1,23 @@
+START 1798666646
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:34,  7.53it/s]Loading weights:   7%|▋         | 19/263 [00:00<00:02, 88.99it/s]Loading weights:  13%|█▎        | 35/263 [00:00<00:02, 113.47it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:01, 131.07it/s]Loading weights:  25%|██▌       | 67/263 [00:00<00:01, 129.30it/s]Loading weights:  31%|███       | 81/263 [00:00<00:01, 125.51it/s]Loading weights:  40%|████      | 106/263 [00:00<00:00, 162.21it/s]Loading weights:  48%|████▊     | 126/263 [00:00<00:00, 154.18it/s]Loading weights:  54%|█████▍    | 142/263 [00:01<00:00, 155.58it/s]Loading weights:  60%|██████    | 158/263 [00:01<00:00, 147.84it/s]Loading weights:  67%|██████▋   | 175/263 [00:01<00:00, 141.07it/s]Loading weights:  72%|█
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|69 prompt 6656 tokens 4096 522 s KL sum {'exact': 0.0, 'J': 46.11000061035156, 'G2': 36.90999984741211, 'SP': 33.22999954223633, 'S2': 27.68000030517578, 'SB': 22.110000610351562, 'SR': 19.0, 'FQ': 55.40999984741211} peak GB 24.5
+[hy322] DONE
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+part rr322p50_4 rc 0
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing

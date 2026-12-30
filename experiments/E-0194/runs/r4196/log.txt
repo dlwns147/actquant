@@ -12,3 +12,16 @@ nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
 zebra|zebra|e140-6x2-449 prompt 770 tokens 8192 644 s KL sum {'exact': 0.0, 'J': 188.66000366210938, 'S': 139.42999267578125, 'K': 61.11000061035156, 'H': 6093.97998046875, 'J4': 201.47000122070312, 'Jq': 194.47000122070312, 'JX': 260.69000244140625, 'G2': 206.60000610351562, 'PF': 1068.530029296875, 'GS': 1373.050048828125, 'P4': 257.239990234375} peak GB 19.7
 [hy322] DONE
 part rr322t8_nemo4b_0 rc 0
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:36,  7.13it/s]Loading weights:   6%|▋         | 17/263 [00:00<00:03, 77.11it/s]Loading weights:  12%|█▏        | 32/263 [00:00<00:02, 100.98it/s]Loading weights:  19%|█▉        | 51/263 [00:00<00:01, 132.17it/s]Loading weights:  25%|██▍       | 65/263 [00:00<00:01, 121.59it/s]Loading weights:  30%|██▉       | 78/263 [00:00<00:01, 119.34it/s]Loading weights:  35%|███▍      | 91/263 [00:00<00:01, 119.75it/s]Loading weights:  41%|████      | 107/263 [00:00<00:01, 126.62it/s]Loading weights:  46%|████▌     | 120/263 [00:01<00:01, 125.12it/s]Loading weights:  51%|█████     | 134/263 [00:01<00:01, 124.74it/s]Loading weights:  57%|█████▋    | 151/263 [00:01<00:00, 134.20it/s]Loading weights:  63%|████
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-5x3-88 prompt 838 tokens 8192 650 s KL sum {'exact': 0.0, 'J': 208.36000061035156, 'S': 151.49000549316406, 'K': 66.06999969482422, 'H': 4395.93994140625, 'J4': 236.4499969482422, 'Jq': 211.4600067138672, 'JX': 304.92999267578125, 'G2': 227.1199951171875, 'PF': 1310.7900390625, 'GS': 1516.550048828125, 'P4': 272.7099914550781} peak GB 19.8
+[hy322] DONE
+part rr322t8_nemo4b_1 rc 0
+EXIT 0 1798663651

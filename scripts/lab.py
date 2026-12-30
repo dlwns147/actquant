@@ -7,8 +7,8 @@ checks; it decides nothing. Run from the project root.
   lab.py prior new "<question>"  the comparison with published work for a candidate, before it is recommended or opened (process/prior/kN/answer.md):
                                  Codex astra and Claude Opus apart, each STOP or GO; `new` with the same words takes it over
   lab.py prior E-NNNN ["<method>" | kN]   the same for its question, or for a method (prior/kN/answer.md). Starts by itself at `new`, after the
-                                 question is rewritten, and when the notebook settles on a method (the hourly check: `look`); by hand to ask
-                                 at once or again (kN: a failed one). GPU runs wait until it has ended
+                                 question is rewritten, and when a decision takes a method (`decide --method`); by hand to ask
+                                 at once or again (kN: a failed one). GPU runs wait until it has ended, unless a later decision left that method
   lab.py prior E-NNNN kN --decide "<what you do and why>"   your decision where the two are not both GO; GPU runs wait for it
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
   lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --on host | --elsewhere "<kind>: <why>"] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted
@@ -378,9 +378,14 @@ def prior_done(d: Path) -> Path | None:
     return ks[-1] / "answer.md" if ks and (ks[-1] / "answer.md").is_file() else None
 
 
+def same_method(m: str) -> str:
+    return " ".join(m.split()).lower()
+
+
 def prior_gate(d: Path) -> str:
     """'' when a GPU run may start: every comparison (the present question, each method) has ended and, where the two are not both GO, the
-    researcher has written a decision. What failed or was killed is asked once more by itself; then that too is the researcher's decision."""
+    researcher has written a decision. What failed or was killed is asked once more by itself; then that too is the researcher's decision.
+    A method that a later decision left is not waited for (12-31: a ready measurement stood 34 min behind the comparison of a method already given up); its verdict, once there, is still answered."""
     if os.environ.get("KIT_NO_PRIOR"):
         return ""
     e, q, last, n = d.name, f"Question: {asked(d)[0]}", {}, {}
@@ -391,8 +396,18 @@ def prior_gate(d: Path) -> str:
         h = head_of(k)
         if h.startswith("Method: ") or h == q:
             last[h], n[h] = k, n.get(h, 0) + 1
+    dec = jsonl(d / "decided.jsonl")
+    row = (dec or [{}])[-1]
+    force = [x for x in dec if x.get("covers") == row.get("covers")]       # the decision in force, from when it was made: its steps taken up since add rows, and one may be returned to
+    ours = {same_method(x["method"]) for x in force if x.get("method")}
+    try:
+        at = time.mktime(time.strptime(str((force or [{}])[0].get("t")), "%Y-%m-%d %H:%M"))
+    except ValueError:
+        at = 0
     for h, k in last.items():
         if (k / "decision.md").is_file():
+            continue
+        if h != q and "method" in row and same_method(h.partition(": ")[2]) not in ours and (k / "question.md").stat().st_mtime < at and not ((k / "ended").is_file() and verdicts(k)):
             continue
         if not (k / "ended").is_file() and time.time() - (k / "question.md").stat().st_mtime < PRIOR_DEAD:
             return f"{e}: Codex and Claude are comparing with published work (prior/{k.name}: {h}), 2 to 5 minutes; an ENDED line tells you when. Read it, then run this again"
@@ -425,27 +440,51 @@ def decide(e: str, k: str, what: str) -> int:
     return 0
 
 
+def compared() -> dict:
+    """{paper: {id, says: [what each comparison with published work wrote about it, its place]}} of the whole project, candidates included: this is where papers are put on file since lab mode
+    (12-31: near.md read only map.jsonl, which nothing writes any more; the strongest rival, found on 12-28, reached no decision until a review named it)."""
+    out: dict = {}
+    for f in sorted([*Path("experiments").glob("E-*/prior/k*/answer.md"), *PRIOR_NEW.glob("k*/answer.md")], key=lambda f: f.stat().st_mtime, reverse=True):
+        for b in re.split(r"\n\s*\n|\n(?=(?:[-*•]|\d+[.)]) )|\n(?=[^\n|]{3,90}\| ?(?:same|part|different)\b)", re.sub(r"```\w*", "", f.read_text(errors="replace"))):      # a paragraph, or one item of a list with what is under it
+            ids = lambda x: list(dict.fromkeys(re.findall(r"(?<![\d.])\d{4}\.\d{5}(?!\d)", x))) or [x.rstrip("./") for x in re.findall(r"https?://[^\s)>\]\"',;`]+", x)[:1]]
+            for x in [b] if len(ids(b)) <= 3 else b.splitlines():        # an index of many papers says something of each only line by line
+                if len(ids(x)) <= 3 and len(re.sub(r"\[[^\]]*\]\([^)]*\)|https?://\S+|[\W\d_]", "", x)) > 60:             # more than a bare link
+                    for k in ids(x):                                     # the verdict on another question is left out: the next reader gives its own
+                        out.setdefault(k, {"id": k, "says": []})["says"].append((re.sub(r"\bVERDICT\W+(?:STOP|GO)\b\W*", "", " ".join(x.split())), str(f.parent)))
+    return out
+
+
 def near(core: str, to: Path, n: int = 40) -> None:
-    """near.md: the papers the project has on file (knowledge/literature/map.jsonl) nearest to a sentence by its words (BM25), one row each
-    (12-23: the overlapping paper was on file and nobody read the file; 40 rows, since it ranked 8th to 19th)."""
+    """near.md: the papers the project has on file nearest to a sentence by its words (BM25): what the comparisons with published work found (`compared`) and the rows of knowledge/literature/map.jsonl
+    (12-23: the overlapping paper was on file and nobody read the file; 40, since it ranked 8th to 19th)."""
     import collections
     import math
-    recs: dict = {}
+    recs: dict = compared()
     for r in jsonl(Path("knowledge/literature/map.jsonl")):
         if isinstance(r, dict):
-            recs.setdefault(str(r.get("id") or r.get("title")), {}).update({k: v for k, v in r.items() if v})
+            i = str(r.get("id") or r.get("title"))
+            recs.setdefault(re.sub(r"^arxiv:|v\d+$", "", i, flags=re.I), {"id": i}).update({k: v for k, v in r.items() if v})
     if not recs:
         return
-    docs = {i: collections.Counter(re.findall(r"[a-z]+", json.dumps(r).lower())) for i, r in recs.items()}
+    tok = lambda x: re.findall(r"[a-z]+", x.lower())
+    docs = {i: collections.Counter(tok(json.dumps([v for k, v in r.items() if k != "says"] + [t for t, _ in r.get("says", [])]))) for i, r in recs.items()}
     df = collections.Counter(w for c in docs.values() for w in c)
     size = {i: sum(c.values()) for i, c in docs.items()}
     mean = sum(size.values()) / len(docs)
-    words = set(re.findall(r"[a-z]+", core.lower()))
+    words = set(tok(core))
     score = {i: sum(math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) * c[w] * 2.2 / (c[w] + 1.2 * (.25 + .75 * size[i] / mean))
                     for w in words if c[w]) for i, c in docs.items()}
-    rank = [f"- {i} | {recs[i].get('title')} | {recs[i].get('date')} | {recs[i].get('result')} | assumes: {recs[i].get('assumption')} | open: {recs[i].get('open')}\n"
-            for i in sorted(score, key=lambda x: -score[x])]
-    to.write_text("# Papers the project already has on file, nearest first\n" + "".join(rank[:n])
+    idf = lambda t: sum(math.log(1 + (len(docs) - df[w] + .5) / (df[w] + .5)) for w in words & set(tok(t))) / (20 + len(tok(t))) ** .5
+
+    def row(r: dict) -> str:                              # of what was said of a paper the statement nearest to the question, whole; where the others stand
+        says = sorted(r.get("says", []), key=lambda x: -idf(x[0]))
+        at: dict = {}
+        for p in dict.fromkeys(p for _, p in says[1:] if p != says[0][1]):
+            at.setdefault(p.rpartition("/")[0], []).append(p.rpartition("/")[2])
+        return (f"- {r['id']}" + (f" | {r.get('title')} | {r.get('date')} | {r.get('result')} | assumes: {r.get('assumption')} | open: {r.get('open')}" if r.get("title") else "") + "\n"
+                + (f"  - {says[0][1]}: {says[0][0]}\n" + (f"  - also in {'; '.join(f'{x}/ ' + ' '.join(ks) for x, ks in at.items())}\n" if at else "") if says else ""))
+    rank = [row(recs[i]) for i in sorted(score, key=lambda x: -score[x])]
+    to.write_text("# Papers the project already has on file, nearest first (under a paper: what a comparison with published work said of it, the statement nearest to the question; its answer.md, and those of the others named, hold the rest)\n" + "".join(rank[:n])
                   + (f"({len(rank) - n} more on file, less near by their words: near_rest.md beside this file)\n" if len(rank) > n else ""))
     if len(rank) > n:
         to.with_name("near_rest.md").write_text("".join(rank[n:]))
@@ -1159,7 +1198,7 @@ def compare(e: str, m: str) -> None:
     """A method of the investigation's own is compared with published work, once: not when it was already here, or as a candidate whose comparison is over and decided."""
     if os.environ.get("KIT_NO_PRIOR"):
         return
-    is_ = lambda k: " ".join(head_of(k).partition(": ")[2].split()).lower() == " ".join(m.split()).lower()
+    is_ = lambda k: same_method(head_of(k).partition(": ")[2]) == same_method(m)
     over_ = lambda k: (k / "ended").is_file() and len(v := verdicts(k)) == len(SEATS) and (set(v.values()) == {"GO"} or (k / "decision.md").is_file())
     if not any(is_(k) for k in prior_dirs(exp(e) / "prior")) and not any(is_(k) and over_(k) for k in prior_dirs(PRIOR_NEW)):
         prior(e, m)

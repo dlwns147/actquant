@@ -26,7 +26,7 @@ the passage, table or figure that supports it):
      rightly, or makes it unnecessary, within the same budget, and work it through on one concrete case from the records: what the existing
      method does, what yours does, because of these values. No such case -> it is the same method; drop it;
    - buildable and scored on the goal's own measure within the charter's limits; say what it costs, also at run time;
-   - predict its score and the incumbent's with the source of each number; "unknown, measure X first" is valid, an invented number is not;
+   - its M and U against the incumbent (`gap.md`, last section), U with the source of each number; "unknown, measure X first" is valid, an invented number is not;
    - name the result that retires it and the simplest control that would give the same gain if your cause is wrong;
    - the nearest published method by what it decides, not by name (opened, with its link), and the difference in one sentence;
    - an idea that repeats a line of `tried.md` names it and what is different now.

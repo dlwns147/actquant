@@ -1,2 +1,27 @@
 QUEUED gs14 1798662580
 START 1798662600
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:15,  9.98it/s]Loading weights:   3%|▎         | 22/751 [00:00<00:08, 88.72it/s]Loading weights:   5%|▌         | 40/751 [00:00<00:06, 117.15it/s]Loading weights:   8%|▊         | 62/751 [00:00<00:04, 147.45it/s]Loading weights:  11%|█         | 84/751 [00:00<00:03, 170.41it/s]Loading weights:  14%|█▍        | 105/751 [00:00<00:03, 170.94it/s]Loading weights:  17%|█▋        | 124/751 [00:00<00:03, 168.28it/s]Loading weights:  19%|█▉        | 142/751 [00:00<00:03
+falcon_h1 loaded 8 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|28 3072 tokens 756 s ref 0.0000 mean KL {'16/1': 0.0, '8/1': 9.999999747378752e-05, '8/9': 9.999999747378752e-05, '6/1': 0.00019999999494757503, '6/9': 9.999999747378752e-05, '4/1': 0.002300000051036477, '4/9': 0.0008999999845400453, '3/1': 0.0024999999441206455, '3/9': 0.00139999995008111, '2/1': 0.17430000007152557, '2/9': 0.1460999995470047} peak GB 22.8
+kor|kor|logic|105 3072 tokens 759 s ref 0.0004 mean KL {'16/1': 0.0, '8/1': 0.025699999183416367, '8/9': 0.0035000001080334187, '6/1': 0.039799999445676804, '6/9': 0.020800000056624413, '4/1': 0.06289999932050705, '4/9': 0.04179999977350235, '3/1': 0.08179999887943268, '3/9': 0.05810000002384186, '2/1': 0.43549999594688416, '2/9': 0.3828999996185303} peak GB 22.8
+[hyb322] DONE
+part hy322a_h1r7_0 rc 0
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<02:41,  4.63it/s]Loading weights:   3%|▎         | 22/751 [00:00<00:08, 85.85it/s]Loading weights:   5%|▌         | 40/751 [00:00<00:06, 112.49it/s]Loading weights:   9%|▊         | 64/751 [00:00<00:04, 150.32it/s]Loading weights:  11%|█         | 83/751 [00:00<00:04, 162.59it/s]Loading weights:  14%|█▍        | 106/751 [00:00<00:03, 171.92it/s]Loading weights:  17%|█▋        | 125/751 [00:00<00:03, 159.18it/s]Loading weights:  20%|█▉        | 148/751 [00:01<00:03
+falcon_h1 loaded 8 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|mathtrain|precalculus|543 3072 tokens 754 s ref 0.0003 mean KL {'16/1': 0.0, '8/1': 0.0044999998062849045, '8/9': 0.0008999999845400453, '6/1': 0.008799999952316284, '6/9': 0.0038999998942017555, '4/1': 0.02239999920129776, '4/9': 0.009499999694526196, '3/1': 0.03370000049471855, '3/9': 0.019700000062584877, '2/1': 0.42809998989105225, '2/9': 0.34049999713897705} peak GB 19.5
+zebra|zebra|e140-6x4-687 3072 tokens 752 s ref 0.0004 mean KL {'16/1': 0.0, '8/1': 0.0803999975323677, '8/9': 0.010900000110268593, '6/1': 0.11540000140666962, '6/9': 0.0714000016450882, '4/1': 0.14090000092983246, '4/9': 0.11100000143051147, '3/1': 0.15729999542236328, '3/9': 0.12729999423027039, '2/1': 0.6241999864578247, '2/9': 0.5773000121116638} peak GB 20.0
+[hyb322] DONE
+part hy322a_h1r7_3 rc 0
+EXIT 0 1798665652
