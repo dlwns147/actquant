@@ -694,7 +694,7 @@ def check() -> int:
     sys.path.insert(0, str(HERE))
     for m, left_, keep_ in room():                       # the same words every hour: told once
         if left_ < 2 * keep_:
-            lines.insert(0, f"storage: less than {2 * keep_:g} GB of your quota is left on {m} (`quota -s`): free some before big outputs; under {keep_:g} GB no GPU run starts")
+            lines.insert(0, f"storage: less than {2 * keep_:g} GB of your quota is left on {m} (`quota -s`): free some before big outputs; under {keep_:g} GB no GPU run that may write there starts")
     import lab
     out = part("research review", [py, str(HERE / "review.py"), "tick"], 240) + part("reviews owed", [py, str(HERE / "review.py"), "owed"], 30)
     lines += [ln for ln in out.splitlines() if ln.startswith("REVIEW ")]

@@ -697,6 +697,12 @@ def job_env(to: Path) -> dict:
             "PATH": f"{HERE / 'slurm'}{os.pathsep}{os.environ.get('PATH', '')}"}
 
 
+def says(line: str) -> str:
+    """A run's command and the text of every file it names."""
+    return "\n".join([line, *(Path(w).read_text(errors="replace") for w in dict.fromkeys(re.findall(r"[^\s'\"=;|&()<>]+", line))
+                              if len(w) < 200 and Path(w).is_file() and os.access(w, os.R_OK) and Path(w).stat().st_size < 20_000_000)])
+
+
 def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", elsewhere: str = "") -> int:
     d = exp(e)
     if not cmd:
@@ -708,7 +714,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
     if any_:
         if any_ not in [s["host"] for s in cards.servers()[0]]:
             return die(f"lab.py run --on {any_}: not a server of the `First GPUs:` lines of process/sites.md; or name the card, <host>:<gpu>")
-        if "{gpu}" not in line and not any("KIT_GPU" in Path(w).read_text(errors="replace") for w in re.findall(r"[^\s'\"=;|&()<>]+", line) if len(w) < 200 and Path(w).is_file()):
+        if "{gpu}" not in line and "KIT_GPU" not in says(line):
             return die(f"lab.py run --on {any_}: the card is known only when it starts: write {{gpu}} in the command where its number goes (e.g. `ssh {any_} docker exec -e CUDA_VISIBLE_DEVICES={{gpu}} ...`), "
                        "or let the script it starts read $KIT_GPU")
     elif any(not re.fullmatch(r"[\w.-]+:\d+", x) for x in held):
@@ -720,8 +726,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
         return die(f"lab.py run: --gpus {gpus} but --on names {len(held)} GPU(s); give the same count")
     import hourly
     import partner
-    for m, left, need in hourly.room() if gpus else []:
-        if left < need:
+    for m, left, need in hourly.room() if gpus else []:       # a run on a server of ours (--on) writes to that server's disks: another disk counts only when it is named (tcq_sens 12-31)
+        if left < need and (not held or f"{Path.cwd().resolve()}/".startswith(m.rstrip("/") + "/") or re.search(re.escape(m.rstrip("/")) + r"(?![\w.-])", says(line))):
             return die(f"{e}: {left:.0f} GB of your quota is left on {m}, under the {need:g} GB a run must find (`quota -s`): the outputs of the runs already open would "
                        f"fill it and all would be lost. Free some first: builds no running or planned step reads, of this and other investigations, after scripts/unused.py; that is yours to decide, not the user's")
     if gpus and (why := prior_gate(d) or decide_gate(d)):

@@ -1,0 +1,18 @@
+U   right   3.9 | ended  59.2 | right among ended   6.7 | cut by full memory   0.0, by 12,288  40.8 | tokens median 11536
+SP  right   2.0 | ended  65.8 | right among ended   3.0 | cut by full memory   0.0, by 12,288  34.2 | tokens median 11050
+G2  right   0.7 | ended  68.4 | right among ended   1.0 | cut by full memory   0.0, by 12,288  31.6 | tokens median 10892
+J   right   3.3 | ended  62.5 | right among ended   5.3 | cut by full memory   0.0, by 12,288  37.5 | tokens median 11246
+P4  right   2.6 | ended  42.8 | right among ended   6.2 | cut by full memory  57.2, by 12,288   0.0 | tokens median 10272
+P5  right   1.3 | ended  24.3 | right among ended   5.4 | cut by full memory  75.7, by 12,288   0.0 | tokens median 9157
+P6  right   0.7 | ended  14.5 | right among ended   4.5 | cut by full memory  85.5, by 12,288   0.0 | tokens median 8125
+SP - G2: +1.3 [-1.3, 3.9] | SP wrong where longer than the planned reach of G2 (p166): +1.3 [-1.3, 3.9] | same grade 97 %
+SP - P4: -0.7 [-3.3, 2.0] | SP wrong where longer than the planned reach of P4 (p166): -1.3 [-3.9, 1.3] | same grade 97 %
+SP - P5: +0.7 [-1.3, 3.3] | SP wrong where longer than the planned reach of P5 (p166): +0.0 [-2.0, 2.0] | same grade 97 %
+SP - P6: +1.3 [0.0, 3.3] | SP wrong where longer than the planned reach of P6 (p166): +0.7 [0.0, 2.0] | same grade 99 %
+SP - J: -1.3 [-5.3, 2.0] | SP wrong where longer than the planned reach of J (p166): -1.3 [-5.3, 2.0] | same grade 96 %
+U - SP: +2.0 [-1.3, 5.3] | U wrong where longer than the planned reach of SP (p166): +2.0 [-1.3, 5.3] | same grade 94 %
+U - P4: +1.3 [-2.0, 5.3] | U wrong where longer than the planned reach of P4 (p166): +0.7 [-2.6, 3.9] | same grade 93 %
+U - P5: +2.6 [0.7, 5.3] | U wrong where longer than the planned reach of P5 (p166): +2.0 [0.0, 4.6] | same grade 96 %
+U - P6: +3.3 [0.7, 6.6] | U wrong where longer than the planned reach of P6 (p166): +2.6 [0.7, 5.3] | same grade 95 %
+G2 - P4: -2.0 [-5.3, 0.7] | G2 wrong where longer than the planned reach of P4 (p166): -2.0 [-5.3, 0.7] | same grade 97 %
+FROZEN: room U - P4 1.3 -> CLOSED for a score test | SP - G2 +1.3 [-1.3, 3.9] | SP - P4 -0.7 [-3.3, 2.0]

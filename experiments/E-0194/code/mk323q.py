@@ -9,7 +9,8 @@ g=S.geo(HF);I=json.load(open(f'../info322_{K}.json'));NM=[f'pr322l_{K}_{i}' for 
 for n in NM:
     z=np.load(D+f'E-0194/b/{n}.jsonl.price.npz')
     for q in z.files:
-        x=z[q].astype(float);t=x.shape[-1]*9 if x.ndim else 0
+        if q[:3] not in('sp_','st_'): continue
+        x=z[q].astype(float);t=x.shape[-1]*9
         if q[:3]=='sp_': P_['sp'].append(.5*x.sum(-1)**2/(t-9));P_['spf'].append(.5*(x**2).sum(-1)/(t-9))
         if q[:3]=='st_': P_['fq'].append(.5*x.sum(-1)**2/t)
 sp,spf,fq=(np.mean(P_[a],0) for a in('sp','spf','fq'));print(K,'draws',len(P_['sp']),'whole state a token at 8 6 4 3 2 bit: old',s.sum((0,1)).round(4),'stored',sp[:,:,0].sum((0,1)).round(4),'folds apart',spf[:,:,0].sum((0,1)).round(4),'rotated',sp[:,:,1].sum((0,1)).round(4),'KV at 4 3 2',k.sum((0,1,2)).round(5))

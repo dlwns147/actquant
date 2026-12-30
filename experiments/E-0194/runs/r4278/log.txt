@@ -1,0 +1,25 @@
+QUEUED gs14 1798672074
+START 1798672105
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 195/707 [00:00<00:00, 1915.55it/s]Loading weights:  55%|█████▍    | 387/707 [00:00<00:00, 1754.33it/s]Loading weights:  80%|███████▉  | 564/707 [00:00<00:00, 1722.29it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 1713.63it/s]
+falcon_h1 44 recurrent layers x 24 heads 128 x 64 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|mathtrain|algebra|422 prompt 129 tokens 4096 639 s KL sum {'exact': 0.0, 'J': 12.789999961853027, 'SP': 12.739999771118164, 'SPf': 12.390000343322754, 'SR': 62.45000076293945, 'FQ': 12.3100004196167, 'G2': 12.569999694824219, 'Gf': 13.359999656677246, 'P4': 23.780000686645508, 'P5': 22.06999969482422, 'P6': 27.979999542236328, 'PF': 25.739999771118164} peak GB 7.5
+[hy322] DONE
+part rq323_tinyr_a60_6 rc 0
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:   7%|▋         | 48/707 [00:00<00:02, 264.88it/s]Loading weights:  28%|██▊       | 198/707 [00:00<00:00, 806.29it/s]Loading weights:  51%|█████     | 358/707 [00:00<00:00, 1110.79it/s]Loading weights:  72%|███████▏  | 511/707 [00:00<00:00, 1258.54it/s]Loading weights:  94%|█████████▍| 668/707 [00:00<00:00, 1358.97it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 1165.68it/s]
+falcon_h1 44 recurrent layers x 24 heads 128 x 64 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-6x3-546 prompt 1121 tokens 4096 693 s KL sum {'exact': 0.0, 'J': 47.91999816894531, 'SP': 44.4900016784668, 'SPf': 43.58000183105469, 'SR': 55.93000030517578, 'FQ': 44.560001373291016, 'G2': 43.61000061035156, 'Gf': 44.4900016784668, 'P4': 113.05999755859375, 'P5': 151.47000122070312, 'P6': 162.3800048828125, 'PF': 129.30999755859375} peak GB 8.8
+[hy322] DONE
+part rq323_tinyr_a60_7 rc 0
+EXIT 0 1798673464

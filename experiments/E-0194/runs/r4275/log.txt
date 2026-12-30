@@ -1,1 +1,15 @@
 QUEUED gs14 1798670622
+START 1798671433
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<08:11,  1.52it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:20, 36.04it/s]Loading weights:   5%|▍         | 35/751 [00:00<00:12, 55.47it/s]Loading weights:   6%|▋         | 47/751 [00:01<00:12, 58.32it/s]Loading weights:   8%|▊         | 57/751 [00:01<00:12, 53.40it/s]Loading weights:  10%|▉         | 72/751 [00:01<00:09, 69.01it/s]Loading weights:  12%|█▏        | 87/751 [00:01<00:07, 85.48it/s]Loading weights:  13%|█▎        | 99/751 [00:01<00:08, 74.70it/s]Loading weights:  15%|█▍        | 109/751 [00:01<00:10, 63.92it/s]Loading weights:  16%|█▋        | 123/751 [00:02<00:09, 67.59it/s]Loading weights:  19%|█▊        | 140/751 [00:02<00:08, 74.56it/s]Loading weights:  21%|██        | 157/751 [00:02<00:08, 72.60it/s]Loading weigh
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+kor|kor|logic|96 prompt 514 tokens 3072 414 s KL sum {'exact': 0.0, 's4|1': 118.79000091552734, 's4|0.3': 91.12000274658203, 's4|0.1': 45.290000915527344, 's4|0.03': 13.489999771118164, 's4|0': 0.1599999964237213, 's8|1': 9.039999961853027, 's8|0.1': 1.0299999713897705} peak GB 38.0
+[hy322] DONE
+part dx323_h1r7_0 rc 0
+gs14 /SSD has 19 GB free, 20 needed: dx323_h1r7_1 not started
+EXIT 9 1798671869

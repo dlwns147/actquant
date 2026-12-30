@@ -1,0 +1,16 @@
+QUEUED gs14 1798672075
+START 1798672115
+    if g.mode=='step': return step_att(z,q,k[:,:,-1:],v[:,:,-1:],sc),None
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322n.py", line 140, in step_att
+    o=sdpa(q.float(),g.X[z][0][:,:,:n+1],g.X[z][1][:,:,:n+1],None,sc).to(q.dtype);m=n+1;W=g.kbits[z]          # [role, arms, Hk]; after this token m are cached
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322n.py", line 98, in sdpa
+    r=q.shape[1]//k.shape[1];a=(q@rep(k,r).transpose(-1,-2)*sc)
+                                  ^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322n.py", line 96, in rep
+    def rep(x,r): return x.repeat_interleave(r,1)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 284.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 278.38 MiB is free. Including non-PyTorch memory, this process has 44.16 GiB memory in use. Of the allocated memory 42.65 GiB is allocated by PyTorch, and 1017.31 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+part dx323_h1r7_1 rc 1
+EXIT 1 1798672533

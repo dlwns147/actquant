@@ -1,0 +1,13 @@
+QUEUED gs14 1798672346
+START 1798672367
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:41,  7.35it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:10, 69.10it/s]Loading weights:   5%|▌         | 39/751 [00:00<00:07, 98.00it/s]Loading weights:   7%|▋         | 56/751 [00:00<00:05, 119.41it/s]Loading weights:  10%|▉         | 73/751 [00:00<00:05, 134.17it/s]Loading weights:  12%|█▏        | 90/751 [00:00<00:04, 144.26it/s]Loading weights:  14%|█▍        | 107/751 [00:00<00:04, 151.41it/s]Loading weights:  17%|█▋        | 124/751 [00:01<00:03, 156.84it/s]Loading weights:  19%|█▉        | 141/751 [00:01<00:03, 160.34it/s]Loading weights:  21%|██        | 158/751 [00:01<00:03, 163.01it/s]Loading weights:  23%|██▎       | 175/751 [00:01<00:03, 163.92it/s]Loading weights:  26%|██▌       | 192/751 [00:01<00:03, 164.14it
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+kor|kor|logic|27 prompt 683 tokens 8192 1678 s KL sum {'exact': 0.0, 'J': 474.2300109863281, 'SP': 345.69000244140625, 'SPf': 353.92999267578125, 'SR': 345.05999755859375, 'FQ': 487.2699890136719, 'G2': 535.6900024414062, 'Gf': 566.0399780273438, 'P4': 655.4400024414062, 'P5': 284.94000244140625, 'P6': 252.63999938964844, 'PF': 3133.60009765625} peak GB 40.6
+[hy322] DONE
+part rq323_h1r7_a50_5 rc 0

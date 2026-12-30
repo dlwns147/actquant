@@ -1,0 +1,27 @@
+QUEUED gs14 1798672347
+START 1798672558
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:20,  9.26it/s]Loading weights:   3%|▎         | 22/751 [00:00<00:09, 80.11it/s]Loading weights:   5%|▌         | 40/751 [00:00<00:06, 108.11it/s]Loading weights:   9%|▊         | 64/751 [00:00<00:04, 146.31it/s]Loading weights:  11%|█         | 83/751 [00:00<00:04, 158.55it/s]Loading weights:  14%|█▍        | 105/751 [00:00<00:03, 176.98it/s]Loading weights:  17%|█▋        | 124/751 [00:00<00:03, 161.46it/s]Loading weights:  19%|█▉        | 142/751 [00:01<00:03, 158.60it/s]Loading weights:  22%|██▏       | 165/751 [00:01<00:03, 177.13it/s]Loading weights:  25%|██▍       | 184/751 [00:01<00:03, 175.56it/s]Loading weights:  27%|██▋       | 206/751 [00:01<00:02, 187.14it/s]Loading weights:  30%|███       | 226/751 [00:01<00:03, 17
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-6x3-529 prompt 1158 tokens 8192 1656 s KL sum {'exact': 0.0, 'J': 836.27001953125, 'SP': 720.1799926757812, 'SPf': 720.72998046875, 'SR': 646.47998046875, 'FQ': 863.280029296875, 'G2': 958.9500122070312, 'Gf': 930.4600219726562, 'P4': 962.02001953125, 'P5': 668.2899780273438, 'P6': 584.280029296875} peak GB 39.5
+[hy322] DONE
+part rq323_h1r7_a50_7 rc 0
+    if __name__=='__main__': dict(test=test,price=lambda:price(sys.argv[2]),replay=lambda:replay(sys.argv[2]))[sys.argv[1]]()
+                                                                                          ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322n.py", line 181, in replay
+    y=y.float().expand(na,-1,-1,-1);q=torch.zeros(na,Hk,N,D,device='cuda');q[:,:,:P]=y;w=torch.zeros_like(q);w[:,:,:P]=g.rot[z].f(y,r);e=torch.zeros(na,Hk,2*SEG,D,device='cuda');j=torch.arange(max(0,P-2*SEG),P,device='cuda');e[:,:,j%(2*SEG)]=w[:,:,j];X.append(q);R.append(w);E.append(e)
+                                                                                                                       ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322n.py", line 42, in f
+    def f(s,x,r): return x@s.M[r]
+                         ~^~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 82.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 50.38 MiB is free. Including non-PyTorch memory, this process has 44.38 GiB memory in use. Of the allocated memory 43.78 GiB is allocated by PyTorch, and 79.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+part rq323_h1r7_a50_4 rc 1
+EXIT 1 1798674250

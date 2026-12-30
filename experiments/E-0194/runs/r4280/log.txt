@@ -1,0 +1,27 @@
+QUEUED gs14 1798672229
+START 1798672239
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:01, 12.18it/s]Loading weights:   3%|▎         | 24/751 [00:00<00:06, 105.71it/s]Loading weights:   7%|▋         | 56/751 [00:00<00:03, 177.50it/s]Loading weights:  12%|█▏        | 89/751 [00:00<00:02, 227.23it/s]Loading weights:  16%|█▋        | 123/751 [00:00<00:02, 257.57it/s]Loading weights:  21%|██        | 159/751 [00:00<00:02, 255.07it/s]Loading weights:  27%|██▋       | 206/751 [00:00<00:01, 279.09it/s]Loading weights:  32%|███▏      | 239/751 [00:01<00:01, 282.89it/s]Loading weights:  37%|███▋      | 278/751 [00:01<00:01, 304.03it/s]Loading weights:  41%|████      | 309/751 [00:01<00:01, 290.39it/s]Loading weights:  46%|████▌     | 342/751 [00:01<00:01, 300.48it/s]Loading weights:  50%|█████     | 
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+kor|kor|logic|35 prompt 795 tokens 8192 1596 s KL sum {'exact': 0.0, 'J': 629.27001953125, 'SP': 490.3399963378906, 'SPf': 504.3399963378906, 'SR': 488.70001220703125, 'FQ': 720.280029296875, 'G2': 827.6099853515625, 'Gf': 880.2000122070312, 'P4': 682.5, 'P5': 385.5799865722656, 'P6': 367.3299865722656} peak GB 38.6
+[hy322] DONE
+part rq323_h1r7_a50_1 rc 0
+    if __name__=='__main__': dict(test=test,price=lambda:price(sys.argv[2]),replay=lambda:replay(sys.argv[2]))[sys.argv[1]]()
+                                                                                          ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322n.py", line 181, in replay
+    y=y.float().expand(na,-1,-1,-1);q=torch.zeros(na,Hk,N,D,device='cuda');q[:,:,:P]=y;w=torch.zeros_like(q);w[:,:,:P]=g.rot[z].f(y,r);e=torch.zeros(na,Hk,2*SEG,D,device='cuda');j=torch.arange(max(0,P-2*SEG),P,device='cuda');e[:,:,j%(2*SEG)]=w[:,:,j];X.append(q);R.append(w);E.append(e)
+                                                                                                                       ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy322n.py", line 42, in f
+    def f(s,x,r): return x@s.M[r]
+                         ~^~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 82.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 50.38 MiB is free. Including non-PyTorch memory, this process has 44.38 GiB memory in use. Of the allocated memory 43.78 GiB is allocated by PyTorch, and 79.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+part rq323_h1r7_a50_0 rc 1
+EXIT 1 1798673872

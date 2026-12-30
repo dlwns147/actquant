@@ -1,0 +1,18 @@
+tinyr a60 exact row largest 0.0 | reach (smallest) {'J': 4096, 'SP': 4096, 'SPf': 4096, 'SR': 4096, 'FQ': 4096, 'G2': 4096, 'Gf': 4096, 'P4': 4096, 'P5': 3913, 'P6': 3590, 'PF': 4096}
+m nats a token to own reach {'J': np.float64(7.41), 'SP': np.float64(7.28), 'SPf': np.float64(7.66), 'SR': np.float64(10.28), 'FQ': np.float64(6.97), 'G2': np.float64(6.62), 'Gf': np.float64(7.22), 'P4': np.float64(24.14), 'P5': np.float64(27.49), 'P6': np.float64(26.01), 'PF': np.float64(25.59)}
+texts ['cnt|19', 'kor|kor|logic|79', 'math|mathtrain|algebra|628', 'zebra|zebra|e140-5x3-25', 'cnt|91', 'kor|kor|logic|17', 'math|mathtrain|algebra|422', 'zebra|zebra|e140-6x3-546']
+  SP / G2 1.100 [0.998, 1.303], lower in 3 of 8 | by text [1.82, 0.97, 1.1, 0.99, 1.1, 0.98, 1.01, 1.02]
+  SPf / Gf 1.062 [1.002, 1.154], lower in 3 of 8 | by text [1.08, 0.98, 1.12, 1.05, 1.39, 1.02, 0.93, 0.98]
+  SPf / SP 1.053 [0.997, 1.119], lower in 3 of 8 | by text [1.02, 1.03, 0.96, 1.13, 1.25, 1.05, 0.97, 0.98]
+  SP / J 0.982 [0.943, 1.052], lower in 5 of 8 | by text [0.95, 1.0, 1.18, 0.93, 1.14, 0.93, 1.0, 0.93]
+  SP / FQ 1.045 [0.977, 1.132], lower in 3 of 8 | by text [1.21, 0.97, 1.22, 0.92, 1.08, 1.05, 1.03, 1.0]
+  SR / SP 1.413 [1.171, 1.960], lower in 0 of 8 | by text [1.19, 1.16, 1.08, 1.34, 1.21, 1.17, 4.9, 1.26]
+  SR / G2 1.554 [1.226, 2.197], lower in 0 of 8 | by text [2.15, 1.13, 1.19, 1.32, 1.33, 1.15, 4.97, 1.28]
+  SP / P4 0.302 [0.258, 0.368], lower in 8 of 8 | by text [0.31, 0.28, 0.48, 0.23, 0.25, 0.27, 0.54, 0.39]
+  SP / P5 0.249 [0.215, 0.299], lower in 8 of 8 | by text [0.26, 0.25, 0.38, 0.19, 0.19, 0.24, 0.58, 0.3]
+  SP / P6 0.231 [0.199, 0.272], lower in 8 of 8 | by text [0.28, 0.22, 0.25, 0.18, 0.2, 0.17, 0.49, 0.26]
+  SPf / P4 0.318 [0.283, 0.370], lower in 8 of 8 | by text [0.31, 0.29, 0.46, 0.26, 0.31, 0.28, 0.52, 0.39]
+  G2 / P4 0.274 [0.226, 0.346], lower in 8 of 8 | by text [0.17, 0.29, 0.44, 0.23, 0.23, 0.27, 0.53, 0.39]
+  SR / P4 0.426 [0.323, 0.662], lower in 7 of 8 | by text [0.36, 0.32, 0.52, 0.3, 0.3, 0.31, 2.63, 0.49]
+  SP / PF on the 8 texts where a fixed state lasts: [0.329, 0.267, 0.445, 0.239, 0.194, 0.24, 0.495, 0.344]
+FROZEN: does not carry
