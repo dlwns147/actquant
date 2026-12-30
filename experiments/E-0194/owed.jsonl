@@ -23,3 +23,7 @@
 {"t": "2026-12-31 00:20", "over": [9], "done": "317 e on real queues: Q / S .921 [.903, .940] N4, .963 [.952, .976] N8"}
 {"t": "2026-12-31 00:20", "over": [10], "done": "r4017, r4042, r4053 to r4060 read"}
 {"t": "2026-12-31 00:20", "over": [4], "dropped": "step 308 showed no arm above G (flat over a factor 16)"}
+{"t": "2026-12-31 00:54", "over": [15], "done": "r4067, r4068: law (9/P)^.5 alone HOLDS on held end plans"}
+{"n": 18, "t": "2026-12-31 01:00", "from": "k98", "what": "PACE's decay-aware period factor (1/(1-a^(2P)) a head) in our own queue against the common (9/P)^.5, before the law is credited"}
+{"t": "2026-12-31 01:01", "over": [18], "done": "pace317.txt: common law .361 against PACE's form .630 weighted log error; not built as an arm"}
+{"n": 19, "t": "2026-12-31 01:18", "from": "p160", "what": "--then of i18 'KV share >= .70 -> KV timing next' needs a new decide round first (step 308: KV price x 16, no answers)"}

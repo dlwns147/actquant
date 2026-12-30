@@ -1,0 +1,34 @@
+half life quartiles [7.000e-01 5.000e+00 1.480e+01 7.910e+01 7.836e+02]
+== all
+2 bit P2 measured total ratio 2.33, by half-life quartile [4.33, 4.76, 2.51, 2.2] | law .5 0.91 PACE E 1.79 PACE E^2 7.48 constant 1 0.43 9/P 1.93
+2 bit P4 measured total ratio 1.74, by half-life quartile [2.06, 2.47, 1.93, 1.63] | law .5 0.86 PACE E 1.23 PACE E^2 2.62 constant 1 0.58 9/P 1.29
+3 bit P2 measured total ratio 1.56, by half-life quartile [3.54, 3.12, 1.49, 1.38] | law .5 1.36 PACE E 2.58 PACE E^2 10.51 constant 1 0.64 9/P 2.88
+3 bit P4 measured total ratio 1.28, by half-life quartile [1.85, 2.33, 1.22, 1.18] | law .5 1.17 PACE E 1.63 PACE E^2 3.40 constant 1 0.78 9/P 1.76
+4 bit P2 measured total ratio 1.97, by half-life quartile [2.32, 3.59, 2.5, 1.44] | law .5 1.08 PACE E 2.09 PACE E^2 8.70 constant 1 0.51 9/P 2.28
+4 bit P4 measured total ratio 1.55, by half-life quartile [1.44, 1.93, 1.88, 1.28] | law .5 0.97 PACE E 1.36 PACE E^2 2.88 constant 1 0.64 9/P 1.45
+6 bit P2 measured total ratio 2.51, by half-life quartile [0.82, 1.87, 2.93, 2.4] | law .5 0.84 PACE E 1.65 PACE E^2 6.90 constant 1 0.40 9/P 1.79
+6 bit P4 measured total ratio 1.75, by half-life quartile [0.88, 1.32, 1.92, 1.72] | law .5 0.86 PACE E 1.21 PACE E^2 2.58 constant 1 0.57 9/P 1.28
+== texts A
+2 bit P2 measured total ratio 2.20, by half-life quartile [4.12, 5.09, 2.12, 2.19] | law .5 0.96 PACE E 1.89 PACE E^2 7.89 constant 1 0.45 9/P 2.04
+2 bit P4 measured total ratio 1.75, by half-life quartile [1.98, 2.45, 1.89, 1.66] | law .5 0.86 PACE E 1.21 PACE E^2 2.58 constant 1 0.57 9/P 1.28
+3 bit P2 measured total ratio 1.48, by half-life quartile [3.13, 3.17, 1.36, 1.39] | law .5 1.43 PACE E 2.73 PACE E^2 11.14 constant 1 0.68 9/P 3.04
+3 bit P4 measured total ratio 1.22, by half-life quartile [1.75, 2.08, 1.15, 1.18] | law .5 1.23 PACE E 1.71 PACE E^2 3.58 constant 1 0.82 9/P 1.85
+4 bit P2 measured total ratio 1.95, by half-life quartile [2.35, 3.92, 2.47, 1.44] | law .5 1.09 PACE E 2.12 PACE E^2 8.83 constant 1 0.51 9/P 2.31
+4 bit P4 measured total ratio 1.54, by half-life quartile [1.36, 2.07, 1.85, 1.28] | law .5 0.98 PACE E 1.38 PACE E^2 2.92 constant 1 0.65 9/P 1.46
+6 bit P2 measured total ratio 2.53, by half-life quartile [0.72, 1.75, 3.0, 2.41] | law .5 0.84 PACE E 1.64 PACE E^2 6.88 constant 1 0.40 9/P 1.78
+6 bit P4 measured total ratio 1.72, by half-life quartile [0.84, 1.3, 1.68, 1.79] | law .5 0.87 PACE E 1.23 PACE E^2 2.63 constant 1 0.58 9/P 1.31
+== texts B
+2 bit P2 measured total ratio 2.45, by half-life quartile [4.7, 4.38, 2.93, 2.2] | law .5 0.86 PACE E 1.70 PACE E^2 7.14 constant 1 0.41 9/P 1.83
+2 bit P4 measured total ratio 1.71, by half-life quartile [2.3, 2.44, 1.95, 1.6] | law .5 0.88 PACE E 1.24 PACE E^2 2.66 constant 1 0.58 9/P 1.31
+3 bit P2 measured total ratio 1.71, by half-life quartile [3.89, 3.15, 1.76, 1.36] | law .5 1.24 PACE E 2.35 PACE E^2 9.51 constant 1 0.59 9/P 2.63
+3 bit P4 measured total ratio 1.40, by half-life quartile [1.89, 2.6, 1.41, 1.18] | law .5 1.07 PACE E 1.47 PACE E^2 3.07 constant 1 0.71 9/P 1.60
+4 bit P2 measured total ratio 1.95, by half-life quartile [2.34, 3.22, 2.45, 1.41] | law .5 1.09 PACE E 2.11 PACE E^2 8.71 constant 1 0.51 9/P 2.31
+4 bit P4 measured total ratio 1.54, by half-life quartile [1.53, 1.73, 1.85, 1.26] | law .5 0.98 PACE E 1.37 PACE E^2 2.89 constant 1 0.65 9/P 1.46
+6 bit P2 measured total ratio 2.41, by half-life quartile [0.95, 1.97, 2.7, 2.34] | law .5 0.88 PACE E 1.71 PACE E^2 7.13 constant 1 0.41 9/P 1.86
+6 bit P4 measured total ratio 1.77, by half-life quartile [0.96, 1.3, 2.16, 1.63] | law .5 0.85 PACE E 1.19 PACE E^2 2.54 constant 1 0.57 9/P 1.27
+damage-weighted |log(measured / forecast)| a head: all, A, B
+  law .5 [0.361 0.418 0.376]
+  PACE E [0.63  0.694 0.637]
+  PACE E^2 [1.653 1.706 1.644]
+  constant 1 [0.557 0.561 0.566]
+  9/P [0.682 0.744 0.686]

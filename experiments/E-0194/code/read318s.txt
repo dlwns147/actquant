@@ -1,0 +1,10 @@
+texts 20 ['GN4_50', 'GN8_50', 'KN4_50', 'KN8_50', 'VN4_50', 'VN8_50']
+N4_50 V / G 0.333 [0.319, 0.346] texts 20 last half 0.283 [0.267, 0.297]
+N4_50 K / G 0.820 [0.793, 0.852] texts 20 last half 0.805 [0.774, 0.841]
+N4_50 V + K = 1.153 of G
+N8_50 V / G 0.360 [0.326, 0.423] texts 20 last half 0.277 [0.254, 0.321]
+N8_50 K / G 0.926 [0.912, 0.946] texts 20 last half 0.916 [0.898, 0.939]
+N8_50 V + K = 1.287 of G
+N4_50 uncut row R / G 0.358 = most that V / G and K / G each owe to the uncut state
+N8_50 uncut row R / G 0.762 = most that V / G and K / G each owe to the uncut state
+(p160: no next method from this alone) KV timing / choice next | state format no lever by this split

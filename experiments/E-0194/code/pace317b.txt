@@ -1,0 +1,11 @@
+law 0.361
+rms 0.368
+E 0.630
+N4 Q reach 4954 state 12.566 KV 13.106, total against Q 1.000 heads with another end format than law 50 mean slots at the end 1.04
+N4 law reach 4954 state 15.353 KV 13.048, total against Q 1.106 heads with another end format than law 0 mean slots at the end 1.01
+N4 rms reach 4954 state 16.212 KV 12.710, total against Q 1.127 heads with another end format than law 7 mean slots at the end 1.00
+N4 E reach 4954 state 15.423 KV 13.393, total against Q 1.123 heads with another end format than law 37 mean slots at the end 1.09
+N8 Q reach 11738 state 15.829 KV 25.234, total against Q 1.000 heads with another end format than law 35 mean slots at the end 1.01
+N8 law reach 11738 state 18.659 KV 24.756, total against Q 1.057 heads with another end format than law 0 mean slots at the end 1.00
+N8 rms reach 11738 state 19.463 KV 24.557, total against Q 1.072 heads with another end format than law 0 mean slots at the end 1.00
+N8 E reach 11738 state 18.798 KV 25.227, total against Q 1.072 heads with another end format than law 21 mean slots at the end 1.05
