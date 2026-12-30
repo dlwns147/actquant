@@ -137,7 +137,7 @@ def mixed(m=6, n=48):
         for j in range(NL):
             q_, k_, v_, g_, be_ = inps[j]; hk = lambda x: R.RP.l2n(x.float().view(m, Hk, 128)).repeat_interleave(H // Hk, 1); q = hk(q_) * 128 ** -.5; k = hk(k_); v = v_.float().view(m, H, 128); a = g_.float().view(m, H).exp(); be = be_.float().view(m, H)
             for r in rows:
-                T = total(r, j); F_ = adv(T, k[r], v[r], a[r], be[r]); got = o[j][r].float(); (s < 3 and print('DBG read', s, r, j, [(h, int(slots[r,j][h]), int(cnt[r,j][h]), round(x, 4)) for h, x in enumerate(rel(got, bf(torch.einsum('hk,hkv->hv', q[r], F_)))) if x > 1e-3], flush=True)); E['read'] += rel(got, bf(torch.einsum('hk,hkv->hv', q[r], F_)))
+                T = total(r, j); F_ = adv(T, k[r], v[r], a[r], be[r]); got = o[j][r].float(); (s < 3 and any(1 for x in rel(got, bf(torch.einsum('hk,hkv->hv', q[r], F_))) if x > 1e-3) and print('DBG read', s, r, j, [(h, int(slots[r,j][h]), int(cnt[r,j][h]), round(x, 4)) for h, x in enumerate(rel(got, bf(torch.einsum('hk,hkv->hv', q[r], F_)))) if x > 1e-3], flush=True)); E['read'] += rel(got, bf(torch.einsum('hk,hkv->hv', q[r], F_)))
                 on = cnt[r, j] > 0
                 if bool(on.any()): E['ctl'] += rel(got[on], bf(torch.einsum('hk,hkv->hv', q[r], adv(M[r, j], k[r], v[r], a[r], be[r])))[on])
                 f = cnt[r, j] >= slots[r, j]
@@ -168,6 +168,6 @@ def mixed(m=6, n=48):
 
 if __name__ == '__main__':
     print(torch.cuda.get_device_name(), flush=True); gate(False); Z.on(); Z.off(); ok = {}
-    for name, f in (('mixed', mixed),):
+    for name, f in (('mixed1', mixed), ('mixed2', mixed), ('each', lambda: each(6, 24)), ('mixed3', mixed), ('all9', all9), ('mixed4', mixed), ('mixed5', mixed)):
         use(True); ok[name] = f(); print(f'[{name}]', 'PASS' if ok[name] else 'FAIL', flush=True)
     print('test317 unit', 'PASS' if all(ok.values()) else 'FAIL'); sys.exit(not all(ok.values()))

@@ -1,0 +1,15 @@
+N4 0.5 reach G P1+ C2 S2 4591 4975 4975 4591
+  N4_50 mid 2800 C2 heads whose format differs from P1+ 440 mean bits 4.54 slots 2.22 | widths differ from C 77
+  N4_50 mid 2800 S2 heads whose format differs from P1+ 593 mean bits 4.39 slots 6.33  
+  N4_50 end 4464 C2 heads whose format differs from P1+ 368 mean bits 3.33 slots 1.44 | widths differ from C 63
+  N4_50 end 4464 S2 heads whose format differs from P1+ 649 mean bits 3.21 slots 3.97  
+N8 0.5 reach G P1+ C2 S2 11375 11759 11759 11375
+  N8_50 mid 8048 C2 heads whose format differs from P1+ 471 mean bits 4.95 slots 2.63 | widths differ from C 82
+  N8_50 mid 8048 S2 heads whose format differs from P1+ 560 mean bits 4.84 slots 6.68  
+  N8_50 end 11248 C2 heads whose format differs from P1+ 373 mean bits 3.39 slots 1.48 | widths differ from C 49
+  N8_50 end 11248 S2 heads whose format differs from P1+ 661 mean bits 3.18 slots 3.90  
+N4 0.6 reach G P1+ C2 S2 5120 5120 5120 5120
+  N4_60 mid 3568 C2 heads whose format differs from P1+ 448 mean bits 4.80 slots 2.51 | widths differ from C 66
+  N4_60 mid 3568 S2 heads whose format differs from P1+ 571 mean bits 4.62 slots 6.51  
+  N4_60 end 5104 C2 heads whose format differs from P1+ 442 mean bits 3.94 slots 1.74 | widths differ from C 82
+  N4_60 end 5104 S2 heads whose format differs from P1+ 613 mean bits 3.87 slots 5.59  

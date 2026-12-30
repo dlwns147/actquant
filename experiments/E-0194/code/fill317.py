@@ -68,6 +68,10 @@ def on(state, rows):
         return bad
 
     state.alloc, state.ok, state.finish = alloc, ok, finish
+    import os, inspect
+    if os.environ.get('E317_ALL') == '1' and hasattr(state, 'probe'):      # fill300.probe in every layer, not 0 and 7 only
+        t = inspect.getsource(fill300.probe); assert t.count('for j in (0, 7):') == 1
+        g = dict(vars(fill300)); exec(t.replace('for j in (0, 7):', 'for j in range(24):'), g); state.probe = g['probe']; print('[s317] fold probe on in all 24 layers', flush=True)
 
 
 @torch.no_grad()

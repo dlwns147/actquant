@@ -80,6 +80,7 @@ class Orders:
         s.menu = S.menu(os.path.join(HERE, 'cells_all.npz'), [])
         s.d, s.kv, s.sha = q_prices(price)
         s.name = os.path.basename(price)
+        s.dc, _, s.shac = q_prices(os.path.join(HERE, '..', 'pair_priceC.npz'))
         s.done = {}
 
     def solve(s, key, M, p, T, d, kv, ps):
@@ -93,7 +94,17 @@ class Orders:
         return s.solve(('G', sha), M, p, T, np.repeat(st[:, :, None], 4, 2), kv, (3,))
 
     def new(s, M, p, T):
-        return s.solve(('Q', s.sha), M, p, T, s.d, s.kv, (0, 1, 2, 3))
+        return s.solve(('Q', s.sha), M, p, T, s.d, s.kv, (1, 2, 3))      # at least one slot (period 1 not valid, sched317.txt)
+
+    def common(s, M, p, T):
+        """arm C: one period ratio a width for all heads (pair_priceC.npz = C2 of mk317c2.py), the same search"""
+        return s.solve(('C', s.shac), M, p, T, s.dc, s.kv, (1, 2, 3))
+
+    def swap(s, M, p, T):
+        """arm S: 3 bit + 3 slots in the place of 2 bit + 8 slots at every head, one rule, the same search and prices"""
+        S7.SWAP = S7.SWAPS
+        try: return s.solve(('S', s.sha), M, p, T, s.d, s.kv, (2, 3))
+        finally: S7.SWAP = None
 
 
 def check(t, p, end, M, e):
@@ -150,14 +161,15 @@ def replay(price, dry, only=None, held=False):
             upto = min(last, p + T)
             E, e = O7.fixed8(M, p, T, st, kv, gsha)
             assert with_k(table(E, upto), last) == m['tab'], ('the solver with the period held at 9 does not give G\'s table', x['rid'])
-            E, e = O7.new(M, p, T)
-            t = with_k(table(E, upto), last)
-            check(t, p, p + min(L, T), M, e)
-            rid = x['rid'].replace('_300gG', '_300gQ')
-            assert rid != x['rid']
-            I[rid] = [int(min(e - p, L)), t[0][0] - p]
-            O.append(dict(x, rid=rid, meta=dict(m, tab=t, arm='s300gQ' + a[1:], by=f'step 317 e: a write period a head, order of {O7.how}, {O7.name}', price=O7.sha, plan_M=int(M))))
-            told(rid, m['tab'], t, e - p)
+            for z, f in (('Q', O7.new), ('S', O7.swap), ('C', O7.common)):
+                E, e = f(M, p, T)
+                t = with_k(table(E, upto), last)
+                check(t, p, min(p + min(L, T), p + L - 1), M, e)      # the last token kept is p + L - 1; a step due at p + L is not in the table (upto), as in mk300g
+                rid = x['rid'].replace('_300gG', '_300g' + z)
+                assert rid != x['rid']
+                I[rid] = [int(min(e - p, L)), t[0][0] - p]
+                O.append(dict(x, rid=rid, meta=dict(m, tab=t, arm=f's300g{z}' + a[1:], by=f'step 317 e: a write period a head{dict(S=" (plain swap)", C=" (one ratio a width, pair_priceC.npz)").get(z, "")}, order of {O7.how}, {O7.name}', price=O7.shac if z == 'C' else O7.sha, plan_M=int(M))))
+                told(rid, m['tab'], t, e - p)
         n = len({x['group'] for x in O})
         assert len(O) % n == 0 and sum(x['meta']['arm'].startswith('s300gQ') for x in O) == 2 * n, (b, len(O), n)
         out.append((f'q179c50V_fQ{b}', dict(D, mf=len(O), rows=O)))

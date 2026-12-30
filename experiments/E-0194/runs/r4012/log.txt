@@ -1,2 +1,11 @@
 QUEUED gs14 1798632371
 START 1798634280
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:35,  2.74it/s]Loading weights:   5%|▌         | 23/426 [00:00<00:06, 63.79it/s]Loading weights:   9%|▊         | 37/426 [00:00<00:05, 71.12it/s]Loading weights:  11%|█▏        | 48/
+n031_E [2.26, 1.56, 0.99] 18 GB
+n037_E [1.97, 1.24, 0.74] 18 GB
+n038_E [1.99, 1.3, 0.82] 18 GB
+n045_E [1.15, 0.8, 0.52] 18 GB
+ok
+m294_c19_4-8 ok
+part c19_4-8 rc 0
+EXIT 0 1798635069

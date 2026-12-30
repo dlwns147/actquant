@@ -1,0 +1,18 @@
+16 texts; whole state, m nats a token: price / measured
+ P 1: {2: np.float64(631.91), 3: np.float64(1616.63), 4: np.float64(12.7), 6: np.float64(2.59), 8: np.float64(0.45)} ratio {3: np.float64(43.01), 4: np.float64(0.8), 6: np.float64(0.99), 8: np.float64(1.13)} order False -> NOT VALID
+ P 2: {2: np.float64(536.34), 3: np.float64(21.88), 4: np.float64(8.62), 6: np.float64(1.56), 8: np.float64(0.23)} ratio {3: np.float64(0.81), 4: np.float64(0.87), 6: np.float64(0.95)} order True -> VALID
+ P 4: {2: np.float64(399.74), 3: np.float64(17.28), 4: np.float64(6.8), 6: np.float64(1.08), 8: np.float64(0.14)} ratio {2: np.float64(1.64), 3: np.float64(0.9), 4: np.float64(0.97), 6: np.float64(0.99)} order True -> VALID
+ P 9: {2: np.float64(230.02), 3: np.float64(13.44), 4: np.float64(4.38), 6: np.float64(0.62), 8: np.float64(0.09)} ratio {2: np.float64(1.45), 3: np.float64(1.04), 4: np.float64(0.94), 6: np.float64(0.92), 8: np.float64(0.64)} order True -> VALID
+NOT ALL VALID
+16 texts; whole state, m nats a token: price / measured
+ P 1: {2: np.float64(631.91), 3: np.float64(1616.63), 4: np.float64(12.7), 6: np.float64(2.59), 8: np.float64(0.45)} ratio {3: np.float64(43.01), 4: np.float64(0.8), 6: np.float64(0.99), 8: np.float64(1.13)} order False -> NOT VALID
+ P 2: {2: np.float64(536.34), 3: np.float64(21.88), 4: np.float64(8.62), 6: np.float64(1.56), 8: np.float64(0.23)} ratio {3: np.float64(0.81), 4: np.float64(0.87), 6: np.float64(0.95)} order True -> VALID
+ P 4: {2: np.float64(399.74), 3: np.float64(17.28), 4: np.float64(6.8), 6: np.float64(1.08), 8: np.float64(0.14)} ratio {2: np.float64(1.64), 3: np.float64(0.9), 4: np.float64(0.97), 6: np.float64(0.99)} order True -> VALID
+ P 9: {2: np.float64(230.02), 3: np.float64(13.44), 4: np.float64(4.38), 6: np.float64(0.62), 8: np.float64(0.09)} ratio {2: np.float64(1.45), 3: np.float64(1.04), 4: np.float64(0.94), 6: np.float64(0.92), 8: np.float64(0.64)} order True -> VALID
+NOT ALL VALID
+N4 .50: nats G 15.40, pairs 13.44 = x0.873; reach 4591 -> 4975; end formats {'2b0s': 430, '2b1s': 75, '2b3s': 12, '3b0s': 213, '3b1s': 26, '3b3s': 6, '4b0s': 2, '4b1s': 3, '4b3s': 1}
+N4 .60: nats G 7.38, pairs 6.94 = x0.941; reach 5120 -> 5120; end formats {'2b0s': 55, '2b1s': 69, '2b3s': 43, '2b8s': 4, '3b0s': 58, '3b1s': 53, '3b3s': 71, '3b8s': 27, '4b0s': 21, '4b1s': 39, '4b3s': 96, '4b8s': 50, '6b0s': 6, '6b1s': 37, '6b3s': 82, '6b8s': 27, '8b1s': 13, '8b3s': 17}
+N8 .50: nats G 27.56, pairs 25.60 = x0.929; reach 11375 -> 11759; end formats {'2b0s': 480, '2b1s': 66, '2b3s': 12, '3b0s': 186, '3b1s': 20, '4b0s': 1, '4b1s': 3}
+N8 .60: nats G 12.64, pairs 12.34 = x0.977; reach 12288 -> 12288; end formats {'2b0s': 29, '2b1s': 51, '2b3s': 41, '2b8s': 6, '3b0s': 25, '3b1s': 43, '3b3s': 77, '3b8s': 19, '4b0s': 10, '4b1s': 20, '4b3s': 104, '4b8s': 48, '6b0s': 10, '6b1s': 49, '6b3s': 107, '6b8s': 55, '8b1s': 21, '8b3s': 41, '8b8s': 12}
+N16 .50: nats G 48.00, pairs 44.82 = x0.934; reach 23023 -> 23407; end formats {'2b0s': 662, '2b1s': 18, '2b3s': 3, '3b0s': 82, '3b1s': 3}
+N16 .60: nats G 21.18, pairs 20.96 = x0.989; reach 24576 -> 24576; end formats {'2b0s': 10, '2b1s': 45, '2b3s': 37, '2b8s': 4, '3b0s': 7, '3b1s': 31, '3b3s': 68, '3b8s': 20, '4b0s': 8, '4b1s': 28, '4b3s': 73, '4b8s': 56, '6b0s': 14, '6b1s': 65, '6b3s': 107, '6b8s': 47, '8b0s': 5, '8b1s': 41, '8b3s': 64, '8b8s': 38}

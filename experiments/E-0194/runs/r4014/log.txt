@@ -1,2 +1,44 @@
 QUEUED gs14 1798634785
 START 1798634796
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[s317] kern317.py in place of kern300.py: a write period a state head (slots 0 / 1 / 3 / 8)
+NVIDIA L40S
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[replay187] codec fit = fitref168(ref163.fit_parts)
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+DBG read 0 2 0 []
+DBG read 0 3 0 []
+DBG read 0 4 0 []
+DBG read 0 5 0 []
+DBG read 0 2 1 []
+DBG read 0 3 1 []
+DBG read 0 4 1 []
+DBG read 0 5 1 []
+DBG read 1 2 0 []
+DBG read 1 3 0 []
+DBG read 1 4 0 []
+DBG read 1 5 0 []
+DBG read 1 2 1 []
+DBG read 1 3 1 []
+DBG read 1 4 1 []
+DBG read 1 5 1 []
+DBG read 2 2 0 []
+DBG read 2 3 0 []
+DBG read 2 4 0 []
+DBG read 2 5 0 []
+DBG read 2 2 1 []
+DBG read 2 3 1 []
+DBG read 2 4 1 []
+DBG read 2 5 1 []
+[mixed] output of the write against plain torch: median 0, 99 % 1.1e-05, largest 0.0013 (12288 heads)
+[mixed] stored total = matrix + pending, every write: median 0, 99 % 5.3e-08, largest 6.5e-08 (12288 heads)
+[mixed] matrix after a fold, kernel - reference codec: median 0, 99 % 0.0025, largest 0.049 (5414 heads)
+[mixed] share of its values on another level: median 0, 99 % 0.0015, largest 0.048 (5414 heads)
+[mixed] matrix after a width step, convert - reference: median 0, 99 % 0, largest 0.00093 (896 heads)
+[mixed] control, reads against a twin that forgets the pending writes: median 0.325 (against the right one 0)
+[mixed] 4 rows, 2 layers, 48 writes: folds of single heads 5414, width steps of heads 896, slots-only steps 504 (with more pending than the new period holds 162), heads whose slots went up 274; (width, period) that never wrote: none; failures [] (47 s)
+[mixed] PASS
+test317 unit PASS
+u317d UNIT PASS
+part u317d rc 0
+EXIT 0 1798634855

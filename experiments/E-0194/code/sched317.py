@@ -17,10 +17,12 @@ def price(I,S1,t):
     f=np.maximum(I[t].mean((0,1)),(S1[t]**2).mean((0,1)))/2/2048;f=f-f[:,4:,3:];f=np.maximum.accumulate(f[:,::-1],1)[:,::-1];return np.maximum(np.maximum.accumulate(f[:,:,::-1],2)[:,:,::-1],0)
 CODE=np.array([S.B[i]-264*8 for i in range(5)]);SL=np.array(PS)-1
 _i,_j=np.divmod(np.arange(20),4);PB=CODE[_i][:,None]+CODE[_i][None]+136*(SL[_j][:,None]+SL[_j][None])+256*np.maximum(SL[_j][:,None],SL[_j][None]);TOP=19
+SWAP=None      # node set of the plain-swap arm S: every width at 8 slots but 2 bit, whose place 3 bit + 3 slots takes (same bytes); the search is the same
+SWAPS={4*w+3 for w in(1,2,3,4)}|{4*1+2}
 LEGAL=True      # a head's bits never rise again, and its slots rise only together with a fall of its bits (12-30 21:2x: the free pair hull had raised a partner's bits, which nothing can give back)
 def hull(da,db,oa,ob,ps):
     """a pair -> [(node a, node b)], start first; node = 4 width + period"""
-    n=lambda ok:[x for x in range(20) if ok[_i[x]] and _j[x] in ps];A,Bn=n(oa),n(ob);D=da.ravel()[A][:,None]+db.ravel()[Bn][None];Y=PB[np.ix_(A,Bn)];c=(A.index(TOP),Bn.index(TOP));o=[(TOP,TOP)]
+    n=lambda ok:[x for x in range(20) if (ok[_i[x]] or SWAP and _i[x]==1 and _j[x]==2 and ok[0]) and _j[x] in ps and (not SWAP or x in SWAP)];A,Bn=n(oa),n(ob);D=da.ravel()[A][:,None]+db.ravel()[Bn][None];Y=PB[np.ix_(A,Bn)];c=(A.index(TOP),Bn.index(TOP));o=[(TOP,TOP)]
     while 1:
         f=Y[c]-Y;wa,wb=_i[A],_i[Bn];ja,jb=_j[A],_j[Bn];la=(wa<wa[c[0]])|(wa==wa[c[0]])&(ja<=ja[c[0]]);lb=(wb<wb[c[1]])|(wb==wb[c[1]])&(jb<=jb[c[1]]);f=np.where(la[:,None]&lb[None],f,0) if LEGAL else f;g=np.where(f>0,(D-D[c])/np.maximum(f,1),np.inf)
         if not np.isfinite(g).any(): return o

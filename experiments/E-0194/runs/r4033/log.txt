@@ -1,0 +1,6 @@
+QUEUED gs14 1798637609
+START 1798637619
+[vfa320] chkfa320: 832 answers, 22 at the limit, 245 s
+[vfa320] DONE
+part chkfa320 rc 0
+EXIT 0 1798638113
