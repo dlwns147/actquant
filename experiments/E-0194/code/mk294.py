@@ -1,5 +1,5 @@
 """mk294.py ROUND PRICES.npz [run] (host; step 294): real gradual queues replayed on calibration texts (r104_0, r104_1, arm E, order of the price runs), N4 .50, given tokens. PRICES.npz: names [Q], st [Q, 768, 5] (widths 2 3 4 6 8), kv [Q, 64, 2] (to 3, to 2; from 4), sets [Q] (which half of the texts a queue goes to: -1 both), lo, hi (texts). One spec a text: the reference + its queues -> E-0191/specs/q179c50V_h285_ROUND_i.json, info in ../info294_ROUND.json"""
-import sys,json;A_=sys.argv[1:];sys.argv=[sys.argv[0],'d'];import loop294 as L,numpy as np
+import sys,json,os;A_=sys.argv[1:];sys.argv=[sys.argv[0],'d'];import loop294 as L,numpy as np
 M,S=L.M,L.S;SP='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/'
 def texts():
     o={}
@@ -24,6 +24,9 @@ def main():
             rid=f"{x['group']}_294{a}#1";info[rid]=[int(p),int(end),[[int(n),q,u,int(w)] for n,q,u,w in E if n<=last]]
             O.append(dict(R,rid=rid,hist=x['hist'][:end],t_b=end,n_end=end,sched=tm['sched'],kind=tm['kind'],after=tm['after'],actions=[],meta=dict(tm['meta'],tab=[[k,t[k]] for k in sorted(t)],last=p+end,arm='s294'+a,by='step 294',by285='ledger',ref=int(a=='R'),len0=end+len(O)/1000,item=x['meta']['item'],task=x['meta']['task'])))
         nq+=len(O);print(tag,i,x['group'],p,'end',end,'rows',len(O),flush=True) if i<2 else 0
-        if 'run' in A_: json.dump(dict(h,by='ledger',mf=len(O),rows=O),open(SP+f'q179c50V_h285_{tag}_{i}.json','x'))
+        if 'run' in A_:   # one on file must be the same rows (an interrupted writer is resumed, never overwritten)
+            f_=SP+f'q179c50V_h285_{tag}_{i}.json';D_=json.loads(json.dumps(dict(h,by='ledger',mf=len(O),rows=O)))
+            if os.path.exists(f_): assert json.load(open(f_))==D_,f_
+            else: json.dump(D_,open(f_,'x'))
     print('rows',nq);'run' in A_ and json.dump(info,open(f'../info294_{tag}.json','x'))
-main()
+if __name__=="__main__": main()

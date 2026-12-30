@@ -1,2 +1,10 @@
 QUEUED gs14 1798585090
 START 1798585101
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<03:44,  1.89it/s]Loading weights:   2%|▏         | 8/426 [00:00<00:27, 15.03it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:09, 41.74it/s]Loading weights:   8%|▊         | 36/426
+  warnings.warn(
+n011_E 1790 s peak 29 GB [[1.621, 2.927, 6.779, 13.463, 18.882, 31.44]]
+n018_E 1774 s peak 29 GB [[0.89, 1.977, 3.942, 6.552, 12.584, 20.481]]
+ok
+m294_c1_0-2 ok
+part c1_0-2 rc 0
+EXIT 0 1798588684

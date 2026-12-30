@@ -1,0 +1,18 @@
+blocks [1536 2048 2560 3072 3584 4096 4479]
+tau (0.001, 0.001) objective -2156.86
+tau (150, 30) objective -2155.89
+tau (300, 30) objective -2157.36
+tau (600, 30) objective -2158.27
+tau (1200, 30) objective -2158.11
+tau (300, 150) objective -2156.99
+tau (600, 150) objective -2157.73
+tau (1200, 150) objective -2157.46
+tau (600, 600) objective -2151.86
+tau (1200, 600) objective -2150.89
+chosen (600, 30) {'s2': 0.7597, 's3': 2.0464, 's4': 1.4322, 's6': 0.7076, 'K3': 0.9248, 'K2': 0.8666, 'V3': 2.9615, 'V2': 1.0586, '-': 1.0, 't1': 0.738, 't2': 0.7097, 'sr': 0.0657, 's0': 0.0, 'r0': 0.0008}
+ages, fitted units           order even / odd: all 0.586 / 0.422 (23) | near X 0.648 / 0.670 (21) | rms log 0.0547 | would pick ['X 1.000', 'X 1.000']
+ages, class constants only   order even / odd: all 0.613 / 0.287 (23) | near X 0.648 / 0.530 (21) | rms log 0.0589 | would pick ['X 1.000', 'X 1.000']
+no ages, fitted units        order even / odd: all 0.622 / 0.462 (23) | near X 0.406 / 0.668 (21) | rms log 0.055 | would pick ['X 1.000', 'X 1.000']
+no ages, class constants only order even / odd: all 0.727 / 0.350 (23) | near X 0.612 / 0.619 (21) | rms log 0.0598 | would pick ['X 1.000', 'X 1.000']
+gradient price alone (0.001, 0.001) order even / odd: all 0.724 / 0.458 (23) | near X 0.964 / 0.743 (21) | rms log 0.0559 | would pick ['X 1.000', 'X 1.000']
+gradient price alone (600, 30) order even / odd: all 0.662 / 0.573 (23) | near X 0.964 / 0.761 (21) | rms log 0.0527 | would pick ['X 1.000', 'X 1.000']

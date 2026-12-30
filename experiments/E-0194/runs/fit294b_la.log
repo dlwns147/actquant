@@ -1,0 +1,48 @@
+la:m25     J / X 0.984 [0.928, 1.030] 16 texts
+la:m50     J / X 0.998 [0.957, 1.031] 16 texts
+X          J / X 1.000 [1.000, 1.000] 16 texts
+la:x17     J / X 1.049 [0.944, 1.130] 8 texts
+la:x13     J / X 1.054 [0.968, 1.131] 8 texts
+la:m75     J / X 1.056 [0.995, 1.105] 16 texts
+la:h18     J / X 1.067 [0.998, 1.125] 8 texts
+la:x18     J / X 1.072 [0.986, 1.141] 8 texts
+la:x10     J / X 1.072 [1.012, 1.132] 8 texts
+la:x11     J / X 1.074 [0.980, 1.151] 8 texts
+la:x16     J / X 1.077 [1.002, 1.157] 8 texts
+la:h14     J / X 1.080 [0.972, 1.167] 8 texts
+la:x14     J / X 1.084 [1.039, 1.125] 8 texts
+la:h11     J / X 1.088 [0.986, 1.182] 8 texts
+la:h10     J / X 1.090 [0.986, 1.176] 8 texts
+la:h17     J / X 1.094 [0.986, 1.178] 8 texts
+la:x19     J / X 1.104 [0.988, 1.197] 8 texts
+la:x03     J / X 1.104 [1.065, 1.143] 8 texts
+la:h13     J / X 1.112 [0.989, 1.221] 8 texts
+la:h15     J / X 1.114 [1.036, 1.182] 8 texts
+la:h12     J / X 1.114 [1.025, 1.202] 8 texts
+la:h16     J / X 1.115 [1.015, 1.196] 8 texts
+N          J / X 1.117 [1.046, 1.185] 16 texts
+la:x09     J / X 1.122 [1.074, 1.162] 8 texts
+la:x07     J / X 1.125 [1.100, 1.145] 8 texts
+la:x05     J / X 1.130 [1.086, 1.166] 8 texts
+la:h03     J / X 1.135 [1.113, 1.159] 8 texts
+la:x00     J / X 1.139 [1.092, 1.196] 8 texts
+la:h00     J / X 1.146 [1.103, 1.207] 8 texts
+la:x06     J / X 1.155 [1.123, 1.188] 8 texts
+la:x15     J / X 1.156 [1.099, 1.215] 8 texts
+la:x08     J / X 1.156 [1.116, 1.211] 8 texts
+la:h01     J / X 1.157 [1.108, 1.230] 8 texts
+la:x02     J / X 1.159 [1.102, 1.241] 8 texts
+la:x04     J / X 1.164 [1.128, 1.195] 8 texts
+la:h08     J / X 1.169 [1.099, 1.225] 8 texts
+la:x01     J / X 1.177 [1.155, 1.199] 8 texts
+la:x12     J / X 1.195 [1.152, 1.238] 8 texts
+la:h04     J / X 1.210 [1.159, 1.269] 8 texts
+la:h06     J / X 1.219 [1.166, 1.285] 8 texts
+la:h07     J / X 1.248 [1.198, 1.334] 8 texts
+la:h02     J / X 1.254 [1.206, 1.298] 8 texts
+la:h05     J / X 1.255 [1.234, 1.285] 8 texts
+tau (75, 30) objective -3471.08 38
+tau (150, 30) objective -3472.09 40
+tau (300, 30) objective -3473.42 39
+tau (600, 30) objective -3474.46 43
+Error: stopped by hand 09:33, replaced by fit294c.py

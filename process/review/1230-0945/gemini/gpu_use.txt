@@ -1,0 +1,3 @@
+GPU use, last 24 h: the cards our runs held, one look every 5 min (runs of a few minutes, arrays and jobs on several nodes are not seen). Slow = at work, but under 40 % utilization and half of the power; loading, CPU phases and latency measurements can be right as they are.
+E-0194 gs14: 14.0 card-hours seen, mean utilization 70 %, power 64 %; did nothing 1 %, slow 21 % of them
+no look on record: E-0178 1 run(s), E-0194 270 run(s)

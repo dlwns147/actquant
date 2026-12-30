@@ -1,2 +1,9 @@
 QUEUED gs14 1798585091
 START 1798585138
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   3%|▎         | 12/426 [00:00<00:03, 112.19it/s]Loading weights:   6%|▌         | 24/426 [00:00<00:04, 98.39it/s] Loading weights:   8%|▊         | 36/426 [00:00<00:03, 99.70it/s]Loading weights:  11%|█         | 
+n038_E 1775 s peak 29 GB [[1.471, 3.395, 7.462, 14.557, 27.106, 40.851]]
+n045_E 1773 s peak 29 GB [[1.086, 2.116, 4.289, 8.255, 14.722, 24.779]]
+ok
+m294_c1_6-8 ok
+part c1_6-8 rc 0
+EXIT 0 1798588704
