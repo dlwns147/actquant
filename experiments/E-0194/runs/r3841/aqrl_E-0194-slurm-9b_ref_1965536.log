@@ -1,1 +1,13 @@
-/data-store1/leesangjun/kit_jobs/job/1230-110522-312bfc96/log/aqrl_E-0194-slurm-9b_ref_1965536.log
+slurmstepd-n98: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n98: error: Setting TMPDIR to /tmp
+GPU 0: NVIDIA RTX PRO 6000 Blackwell Server Edition (UUID: GPU-3eeec377-bcce-b54f-fabb-74f844820ba5)
+[rebuild9b] model.safetensors-00001-of-00004.safetensors
+[rebuild9b] model.safetensors-00002-of-00004.safetensors
+[rebuild9b] model.safetensors-00003-of-00004.safetensors
+[rebuild9b] model.safetensors-00004-of-00004.safetensors
+[rebuild9b] four shards = the marks of the parked checkpoint: PASS
+[ref268] 4 texts, mean 300 tokens, at the limit 4, 151 tok/s, 8 s
+[ref268] 100 texts, mean 7034 tokens, at the limit 0, 2434 tok/s, 289 s
+[ref268] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT
