@@ -1172,6 +1172,9 @@ def take(e: str, r: str, what: str, then: list, user: str = "") -> int:
         return die(f"lab.py decide {e} iN --take: which round? (ideas/iN)")
     elif why := (f"round {r} was decided on already: what comes after it is asked again" if r in [x.get("round") for x in jsonl(d / "decided.jsonl")] else round_state(d / "ideas" / r)):
         return die(why)
+    last = (jsonl(d / "decided.jsonl") or [{}])[-1]
+    if user and last.get("then") and partner.same(now_["question"], last["question"]) and partner.same(now_["open"][0], last["covers"][0]):
+        then += [x for x in last["then"] if x not in then]    # the user added something beside it: what was weighed before still stands
     row = {"t": now(), **({"user": one(user)} if user else {"round": r}), "question": now_["question"], "covers": [now_["open"][0], *[x.split(" -> ", 1)[1].strip() for x in then]], "then": then, "take": one(what)}
     if r and not user:
         end = max([f.stat().st_mtime for f in (d / "ideas" / r).glob("*/ended")] or [0])

@@ -1,1 +1,1 @@
-{"at": 1842178, "last": ". User 17:31: use Slurm to the full; a group GPU limit (AssocGrpGRES) holds normal-queue jobs, so the parts on A100 / H200 also get a way on gs14 card 3 (vLLM environment in gs14 memory, gs14vllm.sh)\n"}
+{"at": 1845594, "last": "ping tails\n- 2026-12-30 18:36 18:3x copy-back of gr305.sh fetched every arm's results again (17 min lost, two old files cut short and restored from gs14 by size); gr305b.sh copies the named arms only\n"}

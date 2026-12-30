@@ -1,1 +1,7 @@
-/data-store1/leesangjun/kit_jobs/job/1230-171758-2eefd23e/log/aqrl_E-0194-slurm-ref305_1969906.log
+slurmstepd-n93: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n93: error: Setting TMPDIR to /tmp
+[ref305] 4 texts, mean 300 tokens, at the limit 4, 108 tok/s, 11 s
+[ref305] 100 texts, mean 12169 tokens, at the limit 2, 914 tok/s, 1331 s
+[ref305] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

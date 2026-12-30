@@ -119,7 +119,7 @@ while [ $# -gt 0 ]; do c=$1; d=$2; shift 2; [ -e "$c" ] || [ -L "$c" ] || contin
   [ -z "$(find "$c" -mmin -1440 -print -quit 2>&1)" ] || { echo "changed: $c"; continue; }                        # looked at once more, just before
   old=; rel=/${d##*/}${c#"$d"}
   while [[ $rel =~ /(E-[0-9]+)(.*)$ ]]; do rel=${BASH_REMATCH[2]}; [[ " $OLD " == *" ${BASH_REMATCH[1]} "* ]] && old=1; done
-  { date "+# removed %F %H:%M by the hourly check (investigation finished, its storage is temporary): bytes, date, path of the files of $([ "$old" ] && echo 'LMB MB; smaller ones stay' || echo '1 MB') and more"
+  { date "+# removed %F %H:%M by the hourly check (investigation finished, its storage is temporary): bytes, date, path of the files of $([ "$old" ] && echo 'LMB MB and more; smaller ones stay' || echo '1 MB and more')"
     if [ "$old" ]; then find "$c" -xdev "${big[@]}" -printf '%s\t%TY-%Tm-%Td\t%p\n'; else find "$c" -xdev -type f -size +1023k -printf '%s\t%TY-%Tm-%Td\t%p\n'; fi; } >> "$d/REMOVED_FILES.txt" || exit 9
   if [ "$old" ]; then find "$c" -xdev "${big[@]}" -delete || exit 9; else rm -rf --one-file-system -- "$c" || exit 9; fi; done
 '''.replace("LMB MB", f"{LARGE // 1024} MB")
@@ -366,6 +366,9 @@ def storage(done: str = "") -> int:
     todo = waiting()
     if done:
         r = passes()
+        if not r["seen"] and not todo:
+            print("nothing is left to look through: no pass is needed")
+            return 0
         if not r["seen"]:
             print("nothing was listed yet: `python3 scripts/hourly.py --storage` first")
             return 1

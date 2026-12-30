@@ -1,0 +1,12 @@
+QUEUED gs14 1798621346
+START 1798621360
+[ref306] prompt ends with 'mat with backticks)<|im_end|>\n<|im_start|>assistant\n<think>\n' 446
+[ref306] prompt ends with '.g., "answer": "C".<|im_end|>\n<|im_start|>assistant\n<think>\n' 134
+[ref306] prompt ends with 'wer]].\n\n### Answer:<|im_end|>\n<|im_start|>assistant\n<think>\n' 679
+[ref306] prompt ends with 'he answer is: (a)".<|im_end|>\n<|im_start|>assistant\n<think>\n' 1701
+[ref306] prompt ends with 'wer> and </answer>.<|im_end|>\n<|im_start|>assistant\n<think>\n' 78
+[ref306] 4 texts, mean 300 tokens, at the limit 4, 86 tok/s, 14 s
+[ref306] 109 texts, mean 18719 tokens, at the limit 66, 945 tok/s, 2159 s
+[ref306] DONE
+part 4 rc 0
+EXIT 0 1798623812

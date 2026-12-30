@@ -1,0 +1,6 @@
+# Asked (2026-12-30 18:46)
+
+What should be done next in this investigation, and why: the cause of what stands in the way, what follows from it, the one test to run first, what is not to be done now, and which earlier decision was wrong? In particular: Step 305 (less state rounding: a third less KL, no more right answers on maths and puzzles, +3.8 on own counters) and step 306 stage 1 (no published task beyond maths passes on the uncompressed 4B with thinking on) are read. (1) What should be the evaluation that shows whether our choice of what to lower keeps CONTENT in long output: name published tasks with set-up (thinking on, off or bounded; length; grader) that a 4B can do and that need its own old output, and say which ONE to recommend to the user. (2) Which one experiment comes next for the method itself, the score that decides state against KV, and what outcome would make you change the score?
+
+Investigation E-0194: Why is the best state bit plan (HX1017) best: which heads may forget and which must remember, does forgetting help solving or only finishing, and can that be told from a head without any accuracy?
+Goal sentence: find novel, theory-grounded methods that allocate the runtime memory

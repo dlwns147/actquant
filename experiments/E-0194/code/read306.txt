@@ -1,0 +1,26 @@
+bbeh                               n 120 ends  40.8 right  25.0 wrong among ended  38.8 ended without a readable answer  0.0 tokens median  24576 [11016, 24576] fails ends,right,length
+bbeh / mini                        n 120 ends  40.8 right  25.0 wrong among ended  38.8 ended without a readable answer  0.0 tokens median  24576 [11016, 24576] fails ends,right,length
+gpqa                               n 198 ends  29.3 right  26.3 wrong among ended  10.3 ended without a readable answer  0.0 tokens median  24576 [15437, 24576] fails ends,right,wrong,length
+gpqa / Biology                     n  19 ends  73.7 right  47.4 wrong among ended  35.7 ended without a readable answer  0.0 tokens median  10213 [7729, 20256] fails ends,right
+gpqa / Chemistry                   n  93 ends  12.9 right  12.9 wrong among ended   0.0 ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+gpqa / Physics                     n  86 ends  37.2 right  36.0 wrong among ended   3.1 ended without a readable answer  0.0 tokens median  21521 [12929, 24576] fails ends,right,wrong,length
+kor                                n 120 ends  66.7 right  49.2 wrong among ended  26.2 ended without a readable answer  5.0 tokens median   9682 [5390, 20231] fails ends,right
+kor / cipher                       n  40 ends  72.5 right  70.0 wrong among ended   3.4 ended without a readable answer  0.0 tokens median   9352 [5410, 17453] fails ends,wrong
+kor / logic                        n  40 ends  95.0 right  52.5 wrong among ended  44.7 ended without a readable answer 15.0 tokens median   6490 [3080, 8278] PASS
+kor / puzzle                       n  40 ends  32.5 right  25.0 wrong among ended  23.1 ended without a readable answer  0.0 tokens median  19750 [11574, 24576] fails ends,right,length
+lcb                                n  95 ends  35.8 right  35.8 wrong among ended   0.0 ended without a readable answer  0.0 tokens median  24576 [10652, 24576] fails ends,right,wrong,length
+lcb / easy                         n  43 ends  69.8 right  69.8 wrong among ended   0.0 ended without a readable answer  0.0 tokens median  10171 [6051, 21666] fails ends,wrong
+lcb / medium                       n  52 ends   7.7 right   7.7 wrong among ended   0.0 ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg                                 n 120 ends   6.7 right   6.7 wrong among ended   0.0 ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / bf                            n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / futoshiki                     n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / jugs                          n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / n_queens                      n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / self_reference                n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / shortest_path                 n  10 ends  10.0 right  10.0 wrong among ended   0.0 ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / sokoban                       n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / spiral_matrix                 n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / string_manipulation           n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / sudoku                        n  10 ends  20.0 right  20.0 wrong among ended   0.0 ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / tower_of_hanoi                n  10 ends   0.0 right   0.0 wrong among ended   nan ended without a readable answer  0.0 tokens median  24576 [24576, 24576] fails ends,right,wrong,length
+rg / word_sorting                  n  10 ends  50.0 right  50.0 wrong among ended   0.0 ended without a readable answer  0.0 tokens median  15260 [4916, 24576] fails ends,wrong
