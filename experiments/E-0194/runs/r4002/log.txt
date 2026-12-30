@@ -1,0 +1,13 @@
+QUEUED gs14 1798631536
+START 1798631577
+texts 32 taken 4 there 0 | state {16: 768} KV {4: 64, 3: 0, 2: 0}
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:21,  3.00it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:07, 55.81it/s]Loading weights:   8%|▊         | 36/426 [00:00<00:05, 72.50it/s]Loading weights:  11%|█         | 46/426 [00:00<00:06, 62.70it/s]Loading weights:  14%|█▍        | 61/426 [00:00<00:04, 73.18it/s]Loading weights:  18%|█▊        | 77/426 [00:01<00:03, 88.79it/s]Loading weights:  21%|██     
+  warnings.warn(
+0 4 ['n063_E'] 671 s peak 39 GB KL [[0.02, 0.03, 0.01]] N [[-379.5, -534.0, -356.7]] {'state replayed for the adjoint against the forward run': '0.0e+00'}
+1 4 ['n084_E'] 671 s peak 39 GB KL [[0.02, 0.01, 0.01]] N [[-1099.9, -939.5, -1254.6]] {'state replayed for the adjoint against the forward run': '0.0e+00'}
+2 4 ['n087_E'] 671 s peak 39 GB KL [[0.01, 0.01, 0.01]] N [[-1221.9, -1202.7, -1024.3]] {'state replayed for the adjoint against the forward run': '0.0e+00'}
+3 4 ['n091_E'] 670 s peak 39 GB KL [[0.01, 0.05, 0.02]] N [[-626.6, -619.1, -487.7]] {'state replayed for the adjoint against the forward run': '0.0e+00'}
+ok
+p317_1_12-16 ok, 2698 s
+part 1_12-16 rc 0
+EXIT 0 1798634278

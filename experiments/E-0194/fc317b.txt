@@ -1,0 +1,6 @@
+5120 0.5 fixed 8: nats 15.78 reach 4720 | 0,1,3,8: x0.81 reach 5120 | 0..16: x0.81 reach 5120 | 3,8: x0.84 reach 4976 | 0,8: x0.84 reach 5120 | 
+5120 0.6 fixed 8: nats 6.03 reach 5120 | 0,1,3,8: x0.88 reach 5120 | 0..16: x0.88 reach 5120 | 3,8: x0.90 reach 5120 | 0,8: x0.91 reach 5120 | 
+12288 0.5 fixed 8: nats 28.20 reach 11504 | 0,1,3,8: x0.88 reach 11888 | 0..16: x0.88 reach 11888 | 3,8: x0.90 reach 11760 | 0,8: x0.90 reach 11888 | 
+12288 0.6 fixed 8: nats 11.70 reach 12288 | 0,1,3,8: x0.94 reach 12288 | 0..16: x0.94 reach 12288 | 3,8: x0.96 reach 12288 | 0,8: x0.96 reach 12288 | 
+24576 0.5 fixed 8: nats 49.35 reach 23152 | 0,1,3,8: x0.90 reach 23408 | 0..16: x0.90 reach 23408 | 3,8: x0.91 reach 23280 | 0,8: x0.91 reach 23408 | 
+24576 0.6 fixed 8: nats 20.87 reach 24576 | 0,1,3,8: x0.97 reach 24576 | 0..16: x0.97 reach 24576 | 3,8: x0.97 reach 24576 | 0,8: x0.98 reach 24576 | 
