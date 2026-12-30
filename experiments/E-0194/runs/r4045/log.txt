@@ -1,0 +1,48 @@
+QUEUED gs14 1798638474
+START 1798638520
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+Terminated
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[s300e] 5 of 50 rows keep the exact state (FP32, never coded after the prompt)
+[s317] kern317.py in place of kern300.py: a write period a state head (slots 0 / 1 / 3 / 8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 50 slots x 12288 tokens, pages (627876, 244480) = 2.628 GiB (the most the 50 hungriest rows can hold together) in place of 18.8 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[br190] row 29: rsr from token 1
+[br190] row 31: rsr from token 1
+[br190] row 32: rsr from token 1
+[br190] row 33: rsr from token 1
+[br190] row 34: rsr from token 1
+[br190] row 35: rsr from token 1
+[br190] row 36: rsr from token 1
+[br190] row 37: rsr from token 1
+[br190] row 38: rsr from token 1
+[br190] row 39: rsr from token 1
+[br190] row 41: rsr from token 1
+[br190] row 42: rsr from token 1
+[br190] row 43: rsr from token 1
+[br190] row 44: rsr from token 1
+[br190] row 45: rsr from token 1
+[br190] row 46: rsr from token 1
+[br190] row 47: rsr from token 1
+[br190] row 48: rsr from token 1
+[br190] row 49: rsr from token 1
+[conv126] first call (50, 8192, 1) (50, 8192, 4) (8192, 4) torch.bfloat16 torch.bfloat16 True silu
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[br185] 86s steps 161 live 50 2.67 steps/s, last minute 2.67, waiting 0
+[br185] 146s steps 324 live 50 2.69 steps/s, last minute 2.70, waiting 0
+q179c50V_fQ4 FAIL
+q179c50V_fQ4 FAIL
+tar: E-0191/logs/q179c50V_fQ4.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179c50V_fQ4 rc 1
+EXIT 1 1798638701

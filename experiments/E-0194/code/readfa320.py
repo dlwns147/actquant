@@ -51,7 +51,7 @@ def rows(V):
     write(f'rows_fa320{V}.jsonl',[row(i,U,f'{a}|{v}|{i}|{k}',T,g,F['reserve']) for (a,v,i,k),(g,_) in sorted(o.items()) if a!='U' or v=='b'])
 def read(V):
     T=M.tok();I,U,X=items();F,o=outputs(V);R=F['reserve'];S={q['id']:q['value']>0 for q in json.load(open(B+f'score_fa320{V}.json'))};N=natural()
-    Lof={r['meta']['item']:r['meta']['fa'][2] for r in json.load(open(M.SP+f'q179f{V[0]}aXfa320.json'))['rows']};cls=np.array(['4K' if len(U[i]['gen'])<=4096 else '8K' if len(U[i]['gen'])<=10240 else '16K' for i in I]);full=np.array([Lof[i]==U[i]['gen'].index(TE) for i in I])
+    Lof={r['meta']['item']:r['meta']['fa'][2] for r in json.load(open(M.SP+f'q179f{V[0]}aXfa320.json'))['rows']};cls=np.array(['4K' if len(U[i]['gen'])<=4096 else '8K' if len(U[i]['gen'])<=10240 else '16K' for i in I]);full=np.array([Lof[i]==U[i]['gen'].index(TE) for i in I]);red={q:np.array([M.arm(q)[1][i][0]['meta']['tab'][0][0]<=len(X[i][0]['prompt_ids'])+Lof[i] for i in I]) for q in 'XG'};red['U']=red['X']&red['G']      # p158, before any answer was read: the forced text reaches the arm's first scheduled cut
     pick=np.random.default_rng(320).integers(0,len(I),(10000,len(I)));saved={a:{} for a in 'XG'}
     for a in 'XG':
         for c in '486':
@@ -65,7 +65,7 @@ def read(V):
             z=[o[a,v,i,k] for i in I for k in(1,2)];print(f'{a}: right {Y[a].mean():5.1f} | '+' '.join(f'{c} {Y[a][cls==c].mean():.1f} (n {(cls==c).sum()})' for c in('4K','8K','16K'))+f' | does not parse {100*np.mean([ans("</think>"+T.decode(g[:R])) is None for g,_ in z]):.1f} % | at the reserve {100*np.mean([not s for _,s in z]):.1f} % | answer tokens median {np.median([len(g) for g,_ in z]):.0f}')
         for a,b in(('U','X'),('G','X'),('U','G')):
             d=Y[a]-Y[b];out=[]
-            for name,w in(('all',np.ones(len(I),bool)),('4K',cls=='4K'),('8K',cls=='8K'),('16K',cls=='16K'),("cut at U's close",full),('cut earlier',~full)):
+            for name,w in(('all',np.ones(len(I),bool)),('4K',cls=='4K'),('8K',cls=='8K'),('16K',cls=='16K'),("cut at U's close",full),('cut earlier',~full),('already reduced at the cut',red[b] if a!='G' else red['U']),('not yet reduced',~(red[b] if a!='G' else red['U']))):
                 if not w.any(): continue
                 s=(d*w)[pick].sum(1)/np.maximum(w[pick].sum(1),1);lo,hi=np.percentile(s,[2.5,97.5]);out.append(f'{name} (n {w.sum()}) {d[w].mean():+.1f} [{lo:.1f}, {hi:.1f}]')
                 if name=='all' and (a,b,v)==('U','X','b'): verdict='CONTENT LOSS under X: the task judges G and later arms' if d.mean()>=4 and lo>0 else 'NO content loss of 4 points inside the common reach' if hi<4 else 'OPEN'
