@@ -1,0 +1,7 @@
+STEP 179, cap .50 of the memory with nothing lowered, N8, 200 items x 2 seeds
+ours, heads in GGA order right 62.0 | not ended 35.8 (full memory 35.8, at the target length 0.0) | right among ended 96.5 of 257 | mean tokens 9365 | maths 42.3 (not ended 53.3) | puzzles 78.4 (not ended 21.1) | seeds 61.5 / 62.5 | end rule 0
+Og, KV price x .25     right 56.2 | not ended 43.2 (full memory 43.2, at the target length 0.0) | right among ended 99.1 of 227 | mean tokens 9452 | maths 37.4 (not ended 61.5) | puzzles 72.0 (not ended 28.0) | seeds 56.0 / 56.5 | end rule 0
+Og, KV price x 4       right 52.8 | not ended 44.5 (full memory 44.5, at the target length 0.0) | right among ended 95.0 of 222 | mean tokens 9515 | maths 35.2 (not ended 61.5) | puzzles 67.4 (not ended 30.3) | seeds 51.5 / 54.0 | end rule 0
+Og - Og, KV price x .25   right +5.8 [1.0, 10.5] simultaneous | not ended -7.5 [-12.0, -3.0] | full -7.5 [-12.0, -3.0] | tokens -87.6 [-225.8, 52.5] | maths +4.9 [-1.6, 11.6] | puzzles +6.4 [0.9, 12.0] | texts both ended 201: right 99.0 against 99.0 | right in one arm only 49 / 26
+Og - Og, KV price x 4     right +9.2 [4.2, 14.3] simultaneous | not ended -8.8 [-13.5, -4.2] | full -8.8 [-13.5, -4.2] | tokens -150.0 [-296.5, -6.2] | maths +7.1 [0.6, 13.7] | puzzles +11.0 [4.8, 17.5] | texts both ended 199: right 96.5 against 96.0 | right in one arm only 58 / 21
+one length or a pair of arms: told beside, no word

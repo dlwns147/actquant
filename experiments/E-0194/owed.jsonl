@@ -123,3 +123,5 @@
 {"t": "2027-01-01 04:30", "over": [67], "dropped": "condition not met: Op does not lead Og (pooled -3.75 [-6.6, -0.9])"}
 {"t": "2027-01-01 04:30", "over": [68], "done": "both sides told: Og - H inside +7.2 / +7.0, beyond +6.5 / +2.0 at 8K / 16K; Op - H +0.8 / +6.2 inside, +6.8 / +1.5 beyond"}
 {"n": 70, "t": "2027-01-01 04:44", "from": "p186", "what": "steps 385 and 386 read also before Op's jump of slow heads to 3 bit (first token with 81 or more), beside the cap; Og against Op on the counters before a word on allocation quality beyond finishing"}
+{"t": "2027-01-01 05:23", "over": [69], "done": "step 383 verdict -3.75 [-6.6, -0.9]; crossover 385: neither part; KL 387: Og 1.70 x Op"}
+{"t": "2027-01-01 05:44", "over": [70], "done": "both read before the jump (cut385, cut386); counters: Og - Op +0.15 [-0.88, 1.16]"}

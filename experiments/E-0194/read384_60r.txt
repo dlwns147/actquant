@@ -1,0 +1,1 @@
+NOT COMPLETE, nothing is read: ['q179r60T0', 'q179r60T1', 'q179r60E0', 'q179r60E1', 'q179r60W0', 'q179r60W1']

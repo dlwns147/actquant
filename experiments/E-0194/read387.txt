@@ -1,0 +1,22 @@
+
+set L: 8 texts, tokens [7515, 7464, 7425, 7518, 7496, 7542, 7425, 7533] exact row on both cards apart by 5e-05
+ P/1 all           Og / Op 1.703 [1.566, 1.950]  nats a text [22.03, 37.51]  by text [1.73, 1.74, 1.63, 1.75, 1.44, 1.5, 4.64, 1.65]
+ P/1 first half    Og / Op 1.048 [0.955, 1.156]  nats a text [5.04, 5.28]  by text 
+ P/1 third quarter Og / Op 1.305 [1.214, 1.430]  nats a text [4.66, 6.08]  by text 
+ P/1 last quarter  Og / Op 2.121 [1.840, 2.629]  nats a text [12.33, 26.15]  by text 
+ P/9 all           Og / Op 1.662 [1.577, 1.753]  nats a text [8.93, 14.84]  by text [1.81, 1.65, 1.16, 1.58, 1.59, 1.79, 2.33, 1.56]
+ P/9 first half    Og / Op 1.006 [0.928, 1.132]  nats a text [1.65, 1.66]  by text 
+ P/9 third quarter Og / Op 1.251 [1.160, 1.371]  nats a text [1.61, 2.01]  by text 
+ P/9 last quarter  Og / Op 1.968 [1.821, 2.152]  nats a text [5.67, 11.17]  by text 
+ texts ['bbeh|4', 'math|ds182a|19603', 'cnt_000_U', 'bbeh|25', 'math|ds182a|18829', 'kor|logic|15', 'cnt_001_U', 'kor|logic|16']
+
+set short: 16 texts, tokens [2651, 2600, 2616, 2561, 2654, 2632, 2678, 2561, 2573, 2682, 2669, 2561, 2634, 2634, 2636, 2561] exact row on both cards apart by 8e-05
+ P/1 all           Og / Op 2.200 [2.055, 2.348]  nats a text [10.74, 23.64]  by text [1.93, 2.25, 1.84, 2.5, 2.22, 2.2, 2.17, 3.47, 1.93, 2.67, 2.22, 1.41, 1.88, 2.54, 2.35, 0.99]
+ P/1 first half    Og / Op 1.427 [1.309, 1.531]  nats a text [1.32, 1.89]  by text 
+ P/1 third quarter Og / Op 1.972 [1.818, 2.103]  nats a text [1.77, 3.48]  by text 
+ P/1 last quarter  Og / Op 2.386 [2.205, 2.581]  nats a text [7.65, 18.26]  by text 
+ P/9 all           Og / Op 2.129 [1.975, 2.307]  nats a text [5.43, 11.56]  by text [2.04, 1.78, 1.89, 1.96, 2.12, 2.58, 2.78, 1.01, 1.58, 2.11, 2.08, 2.18, 2.16, 2.34, 2.08, 5.12]
+ P/9 first half    Og / Op 1.187 [1.090, 1.261]  nats a text [0.68, 0.8]  by text 
+ P/9 third quarter Og / Op 1.937 [1.800, 2.061]  nats a text [0.83, 1.62]  by text 
+ P/9 last quarter  Og / Op 2.333 [2.127, 2.568]  nats a text [3.92, 9.14]  by text 
+ texts ['bbeh|4', 'math|ds182a|19603', 'kor|logic|10', 'cnt_000_U', 'bbeh|25', 'math|ds182a|18829', 'kor|logic|15', 'cnt_001_U', 'bbeh|44', 'math|ds182a|15721', 'kor|logic|16', 'cnt_002_U', 'bbeh|136', 'math|ds182a|25435', 'kor|logic|19', 'cnt_003_U']

@@ -1,0 +1,15 @@
+Og right of 720 45.6 by quarter of lines [86.5, 59.6, 30.6, 5.6] written 81.7 program lost (median line) 531 tokens 10875
+Op right of 720 45.4 by quarter of lines [86.3, 59.6, 30.8, 5.0] written 80.1 program lost (median line) 524 tokens 10873
+N right of 720 40.4 by quarter of lines [86.3, 54.3, 21.0, 0.0] written 70.4 program lost (median line) 474 tokens 8961
+A right of 720 37.7 by quarter of lines [83.7, 48.1, 16.8, 2.2] written 74.9 program lost (median line) 443 tokens 10369
+H right of 720 42.0 by quarter of lines [86.5, 55.2, 23.4, 3.1] written 74.8 program lost (median line) 479 tokens 9967
+I right of 720 42.1 by quarter of lines [85.0, 55.7, 25.2, 2.6] written 74.6 program lost (median line) 452 tokens 9715
+Og - Op: all lines +0.15 [-0.88, 1.16] | both wrote +0.05 [-1.05, 1.14] | recall slips a 100 lines -0.27 [-0.87, 0.19] (2118 / 2245 of 46520)
+Og - N: all lines +5.19 [3.34, 6.98] | both wrote +3.97 [1.74, 6.15] | recall slips a 100 lines -1.97 [-4.31, -0.33] (1565 / 2352 of 40036)
+Og - A: all lines +7.91 [6.00, 9.80] | both wrote +7.67 [5.43, 9.83] | recall slips a 100 lines -3.16 [-4.04, -2.41] (1618 / 2862 of 39333)
+Og - H: all lines +3.55 [1.64, 5.45] | both wrote +2.62 [0.58, 4.60] | recall slips a 100 lines -0.94 [-1.45, -0.50] (1664 / 2057 of 41860)
+Og - I: all lines +3.47 [1.71, 5.32] | both wrote +3.06 [1.09, 5.01] | recall slips a 100 lines -1.39 [-2.95, -0.42] (1746 / 2309 of 40602)
+Og - N: all lines +5.19 [2.92, 7.45] | both wrote +3.97 [1.21, 6.72] | recall slips a 100 lines -1.97 [-5.20, 0.03] (1565 / 2352 of 40036)
+Og - A: all lines +7.91 [5.49, 10.34] | both wrote +7.67 [4.84, 10.41] | recall slips a 100 lines -3.16 [-4.30, -2.23] (1618 / 2862 of 39333)
+Og - H: all lines +3.55 [1.11, 5.95] | both wrote +2.62 [-0.03, 5.14] | recall slips a 100 lines -0.94 [-1.61, -0.39] (1664 / 2057 of 41860)
+Og - I: all lines +3.47 [1.25, 5.83] | both wrote +3.06 [0.55, 5.54] | recall slips a 100 lines -1.39 [-3.55, -0.30] (1746 / 2309 of 40602)

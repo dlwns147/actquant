@@ -8,3 +8,21 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 14336 tokens, pages (1217408, 608704) = 5.225 GiB (the most the 100 hungriest rows can hold together) in place of 43.8 GiB BF16
+[refill] 200 rows in 100 slots: 22745 steps, occupancy 0.832, 1893719 tokens, 964 tokens/s; prompts of refills 7 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 1889304 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 86 of 200
+[pkv179k] pools 5349.9 MiB for 100 rows (53.50 a row), least free pages (code, side) [108495, 142784] of [1217408, 608704]; held now 4786.7 MiB; beside it table 16.43, exact first tokens 0.03 MiB; BF16 arenas would be 44800 MiB
+[p163] packed store, 200 rows x 14336 tokens: allocated before the slice 18.56, peak from there on 30.50 GiB (model load 24.61)
+[pkv179k] memory: torch peak from the decode slice on 30.50 GiB (weights in it) | ledger: largest row 67624544 B, the 100 largest rows together 6.19 GiB | allocated: KV pages 5.22 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.016, engine arena left 0.079
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 22 times, largest relative error 0.00e+00, bit for bit 22
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 25 times, largest relative error 0.00e+00, bit for bit 25
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 15 times, largest relative error 0.00e+00, bit for bit 15
+[j107] check pkv179k new K block: pages = its codes: 126 times, largest relative error 0.00e+00, bit for bit 126
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 873 times; ALL CHECKS PASS
+[verify179] q179u50Oq1: bytes and widths = the table at all 1893519 row-tokens, never over the cap; 86 of 200 rows ended by full memory: PASS
+q179u50Oq1 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179u50Oq1 rc 0
+EXIT 0 1798748394

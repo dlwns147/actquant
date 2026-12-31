@@ -1,0 +1,9 @@
+jump at new token, median 10807.5
+Op right 223 before the jump 208
+Og right 248 before the jump 233
+Os right 228 before the jump 212
+Oe right 221 before the jump 209
+Os - Op | all +1.2 [-2.8, 5.2] | before the jump +1.0 [-3.2, 5.2]
+Os - Og | all -5.0 [-9.8, -0.2] | before the jump -5.2 [-10.0, -0.2]
+Oe - Op | all -0.5 [-4.5, 3.5] | before the jump +0.2 [-3.8, 4.2]
+Oe - Og | all -6.8 [-11.0, -2.2] | before the jump -6.0 [-10.5, -1.5]
