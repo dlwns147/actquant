@@ -43,7 +43,8 @@ checks; it decides nothing. Run from the project root.
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while the partner's closing turn is
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
-  lab.py choose <review id> <D1|D2|both|"D1 D3"|"own: ..."> --why ".." --test ".." [--for E-NNNN] [--blocker B1=".."]   the one answer to a 6-hour review
+  lab.py choose <review id> <D1|D2|both|"D1 D3"|"own: ..."> --why ".." --test ".." [--for E-NNNN] [--blocker B1=".."]   the one answer to a 6-hour review;
+                                 its test and open blockers are owed by it (`owe` only for what else you take)
   lab.py track take <name> "<the user's words>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
                                  its investigations (those named, and each `new` here) are this session's; again after a start that lost it.
                                  `track` lists them; `track drop <name>`: its investigations go to the lead
@@ -1599,13 +1600,13 @@ def choose(rid: str, pick: str, why: str, test: str, blockers: dict, where_: str
         had = review.rows_answering().get(rid)
         if had:
             return die(f"review {rid} already answered: {json.dumps(had)[:400]}")
-        for to, x, src in [(e, test, f"review {rid} {pick[:40]}")] + [(next(iter(names(x))) if len(names(x)) == 1 else e, f"{b}: {x}", f"review {rid} {b}")
+        for to, x, src in [(e, test, f"review {rid} {'own' if pick.startswith('own:') else pick}")] + [(next(iter(names(x))) if len(names(x)) == 1 else e, f"{b}: {x}", f"review {rid} {b}")
                                                                       for b, x in sorted(blockers.items()) if not re.match(r"done\b", x, re.I)]:
             if to and not any(y.partition("): ")[2] == " ".join(x.split()) for y in owed(exp(to))):
                 owe(to, x, src)                          # before the answer's row: one cut off here is answered again, and nothing is owed twice
         add(Path("decisions.jsonl"), {"review": f"process/review/{rid}", "time": now(), "chosen": pick, "why": why, "test": test,
                                       **({"blockers": blockers} if blockers else {})})
-    print(f"owed now (`lab.py owe {e}`); what is already done: `--done N \"<result>\"`" if e else "no investigation is open to owe the test: after `lab.py new`, `lab.py owe E-NNNN \"<the test>\" --from \"review " + rid + "\"`")
+    print(f"written down as owed by this command, not to be added again:\n" + "\n".join(x for t in open_ for x in owed(exp(t)) if f"review {rid} " in x) + f"\nwhat is already done: `lab.py owe {e} --done N \"<result>\"`" if e else "no investigation is open to owe the test: after `lab.py new`, `lab.py owe E-NNNN \"<the test>\" --from \"review " + rid + "\"`")
     print(f"review {rid}: {pick} chosen; now tell the user each direction and what you do")
     return 0
 

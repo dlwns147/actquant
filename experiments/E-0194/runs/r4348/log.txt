@@ -1,2 +1,25 @@
 QUEUED gs14 1798681577
 START 1798681597
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   1%|          | 4/751 [00:00<00:24, 30.80it/s]Loading weights:   3%|▎         | 23/751 [00:00<00:06, 111.06it/s]Loading weights:   6%|▌         | 45/751 [00:00<00:04, 151.51it/s]Loading weights:   9%|▊         | 65/751 [00:00<00:04, 169.29it/s]Loading weights:  11%|█▏        | 86/751 [00:00<00:03, 182.75it/s]Loading weights:  14%|█▍        | 106/751 [00:00<00:03, 166.93it/s]Loading weights:  17%|█▋        | 125/751 [00:00<00:03, 165.84it/s]Loading weights:  20%|█▉        | 149/751 [00:00<00:03, 182.58it/s]Loading weights:  23%|██▎       | 169/751 [00:01<00:03, 186.17it/s]Loading weights:  25%|██▌       | 189/751 [00:01<00:03, 178.30it/s]Loading weights:  28%|██▊       | 209/751 [00:01<00:03, 176.74it/s]Loading weights:  30%|███       | 227/751 [00:01<00:03,
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|12 prompt 7476 tokens 8192 1195 s KL sum {'exact': 0.0, 'C': 247.99000549316406, 'S': 322.54998779296875} peak GB 25.2
+[hy322] DONE
+part rq331_h1r7_a50_4 rc 0
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   3%|▎         | 22/751 [00:00<00:03, 184.94it/s]Loading weights:   5%|▌         | 41/751 [00:00<00:04, 170.74it/s]Loading weights:   9%|▊         | 64/751 [00:00<00:03, 187.84it/s]Loading weights:  11%|█         | 83/751 [00:00<00:03, 188.18it/s]Loading weights:  14%|█▍        | 104/751 [00:00<00:03, 195.31it/s]Loading weights:  17%|█▋        | 124/751 [00:00<00:03, 173.79it/s]Loading weights:  19%|█▉        | 142/751 [00:00<00:03, 167.27it/s]Loading weights:  22%|██▏       | 166/751 [00:00<00:03, 183.65it/s]Loading weights:  25%|██▍       | 185/751 [00:01<00:03, 183.73it/s]Loading weights:  27%|██▋       | 206/751 [00:01<00:02, 190.75it/s]Loading weights:  30%|███       | 226/751 [00:01<00:03, 172.90it/s]Loading weights:  32%|███▏      | 244/751 [00:
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|mathtrain|intermediate_algebra|1194 prompt 221 tokens 8192 1185 s KL sum {'exact': 0.0, 'C': 48.040000915527344, 'S': 55.880001068115234} peak GB 20.5
+[hy322] DONE
+part rq331_h1r7_a50_6 rc 0
+EXIT 0 1798684010

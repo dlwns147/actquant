@@ -1,0 +1,6 @@
+U right 53.9 quarters [np.float64(89.7), np.float64(63.4), np.float64(38.7), np.float64(23.9)] ends 92 % tokens 12333 last line 702 form breaks 10
+G right 48.0 quarters [np.float64(85.9), np.float64(60.3), np.float64(34.8), np.float64(11.2)] ends 0 % tokens 10881 last line 628 form breaks 10
+W right 48.4 quarters [np.float64(85.7), np.float64(60.7), np.float64(36.3), np.float64(11.0)] ends 0 % tokens 10881 last line 629 form breaks 7
+first token where W and G differ: median 4388, same text 1
+W - G all lines +0.41 [-0.50, 1.32] | common reach right +0.44 [-0.57, 1.45] fresh errors -0.69 [-1.67, 0.07] | U - G +5.90 [3.21, 8.66] U - W +5.48 [2.77, 8.23]
+FROZEN: RETIRED here: our lead is under 1.5 points
