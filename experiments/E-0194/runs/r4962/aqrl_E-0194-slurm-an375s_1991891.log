@@ -1,0 +1,11 @@
+slurmstepd-n118: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n118: error: Setting TMPDIR to /tmp
+1 rows, 305 steps, 0.0253 s a step, rows in work 1.00 of all, graphs made 2, steps played 303, peak GB 14.8
+CHECK PASS: nothing compressed, 300 sampled tokens of zebra|zebra|e140-6x2-390: KL a token of our loop against the model's whole pass 3.41e-04, of the model's own token path 3.38e-04 (bar 2 x + 1e-5); our loop against that path 3.04e-04; top token the same 0.9933
+1 rows, 6002 steps, 0.0274 s a step, rows in work 1.00 of all, graphs made 13, steps played 6000, peak GB 16.4
+[hy375] 213 s: trunks done, 1 reach their fork, their stores hold 0.5 GB on the host
+[hy375] 6 rows of 7499 columns, 2 couples
+6 rows, 306 steps, 0.0441 s a step, rows in work 1.00 of all, graphs made 2, steps played 304, peak GB 23.2
+[hy375] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

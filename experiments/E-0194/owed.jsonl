@@ -90,3 +90,5 @@
 {"t": "2026-12-31 23:20", "over": [51], "done": "DS / CS .835 [.772, .963] under stochastic rounding everywhere (read374.txt); KL only"}
 {"n": 59, "t": "2026-12-31 23:27", "from": "p181", "what": "every KV / state fault of the .50 B runs (u50B0, u50B1, v50B0, v50B1) shown to lie in dead (nan) texts, before the 2611.38968 rows at .50 are told as final"}
 {"n": 60, "t": "2026-12-31 23:27", "from": "p181", "what": "read373: collapse counted apart, no ratio from an arm with nan KL inside a text (done in code), before the rounding verdict"}
+{"n": 61, "t": "2027-01-01 00:32", "from": "p182", "what": "head order alone under the rivals' plain code: width counts and KV cuts held, our order against GGA's, before the counters lead is credited to the SCORE's choice of heads"}
+{"t": "2027-01-01 00:32", "over": [60], "done": "read373.py lists collapsed arms, no ratio from nan"}

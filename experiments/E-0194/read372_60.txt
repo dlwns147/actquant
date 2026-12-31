@@ -1,0 +1,20 @@
+P right of 720 46.9 last line 640 texts whose program fails before their last line 67 tokens 12603
+O right of 720 48.2 last line 632 texts whose program fails before their last line 71 tokens 12536
+X right of 720 49.4 last line 636 texts whose program fails before their last line 74 tokens 12462
+G right of 720 50.9 last line 703 texts whose program fails before their last line 16 tokens 12314
+N right of 720 46.4 last line 645 texts whose program fails before their last line 77 tokens 12267
+A right of 720 39.4 last line 613 texts whose program fails before their last line 73 tokens 12796
+H right of 720 45.3 last line 623 texts whose program fails before their last line 74 tokens 12526
+I right of 720 45.8 last line 628 texts whose program fails before their last line 75 tokens 12445
+P - N: all lines +0.49 [-2.13, 3.19] | lines both wrote +0.12 [-2.50, 2.80] | recall slips before the first program failure 1852 / 2383 over 44217 lines, a 100 lines -1.20 [-5.64, 1.69]
+P - A: all lines +7.42 [4.98, 9.91] | lines both wrote +6.64 [3.91, 9.27] | recall slips before the first program failure 1767 / 2749 over 42343 lines, a 100 lines -2.32 [-2.87, -1.77]
+P - H: all lines +1.55 [-1.08, 4.17] | lines both wrote +0.46 [-1.61, 2.54] | recall slips before the first program failure 1857 / 2004 over 44331 lines, a 100 lines -0.33 [-0.80, 0.20]
+P - I: all lines +1.05 [-1.73, 4.04] | lines both wrote +0.51 [-1.92, 3.08] | recall slips before the first program failure 1911 / 2225 over 44392 lines, a 100 lines -0.71 [-2.19, 0.10]
+P best rival N | all lines, both wrote, slips: (np.False_, False, False)
+O - N: all lines +1.87 [-0.37, 4.21] | lines both wrote +2.11 [-0.13, 4.43] | recall slips before the first program failure 2127 / 2110 over 42554 lines, a 100 lines +0.04 [-0.94, 1.71]
+O - A: all lines +8.80 [6.14, 11.55] | lines both wrote +8.90 [5.47, 12.04] | recall slips before the first program failure 1871 / 2490 over 40392 lines, a 100 lines -1.53 [-3.12, 0.79]
+O - H: all lines +2.94 [0.27, 5.57] | lines both wrote +2.73 [0.11, 5.15] | recall slips before the first program failure 2189 / 1773 over 42675 lines, a 100 lines +0.97 [-0.91, 4.44]
+O - I: all lines +2.43 [-0.09, 5.11] | lines both wrote +2.41 [0.27, 4.75] | recall slips before the first program failure 1941 / 2083 over 42555 lines, a 100 lines -0.33 [-1.40, 0.76]
+O best rival N | all lines, both wrote, slips: (np.False_, False, False)
+FROZEN (mk370.py): not shown
+O - P (dither + read-shaped rounding) all +1.38 [-0.65, 3.39] | both wrote +2.20 [0.24, 4.13] ; X - P all +2.53 [0.90, 4.23]

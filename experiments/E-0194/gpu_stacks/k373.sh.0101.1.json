@@ -1,0 +1,1 @@
+{"run": "E-0194-r4949", "t": 1798730462, "why": "e to create TMPDIR [/login-scratch]: Permission denied\nslurmstepd-n114: error: Setting TMPDIR to /tmp\nsrun: Job step aborted: Waiting up to 32 seconds for job step to finish.\nslurmstepd-n114: error: *** STEP 1991363.1 ON n114 CANCELLED AT 2027-01-01T00:21:07 ***\nsrun: error: n114: task 0: Terminated"}

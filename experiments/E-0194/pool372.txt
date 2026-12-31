@@ -1,0 +1,11 @@
+1 P - N slips 1617 2400 largest texts [(56, -438), (22, 156), (6, -47)] | without it -0.87 [-1.82, 0.57] (98.75 %) | right lines without it +4.78 texts up/down 77 22
+1 P - A slips 1738 2720 largest texts [(57, -71), (22, 55), (9, -38)] | without it -2.36 [-3.09, -1.56] (98.75 %) | right lines without it +7.78 texts up/down 78 22
+1 P - H slips 1777 2012 largest texts [(32, -50), (36, -46), (0, 36)] | without it -0.45 [-1.02, 0.15] (98.75 %) | right lines without it +3.31 texts up/down 63 37
+1 P - I slips 1830 2289 largest texts [(56, -273), (22, 44), (1, -21)] | without it -0.47 [-0.92, 0.05] (98.75 %) | right lines without it +3.06 texts up/down 67 31
+6 P - N slips 1852 2383 largest texts [(56, -582), (22, 259), (52, -43)] | without it 0.12 [-0.84, 2.07] (98.75 %) | right lines without it +0.04 texts up/down 55 45
+6 P - A slips 1767 2749 largest texts [(15, -57), (40, -40), (48, -33)] | without it -2.22 [-2.71, -1.70] (98.75 %) | right lines without it +7.40 texts up/down 82 18
+6 P - H slips 1857 2004 largest texts [(22, 50), (25, -31), (76, -31)] | without it -0.45 [-0.86, -0.08] (98.75 %) | right lines without it +1.58 texts up/down 56 44
+6 P - I slips 1911 2225 largest texts [(56, -193), (60, -57), (14, 23)] | without it -0.27 [-0.79, 0.17] (98.75 %) | right lines without it +0.61 texts up/down 54 46
+X - P .50 +1.41 [-0.13, 2.99] .60 +2.53 [0.90, 4.23] mean +1.97 [0.72, 3.29] | both wrote mean +2.51 [1.05, 4.03]
+O - P .50 +0.39 [-1.46, 2.28] .60 +1.38 [-0.65, 3.39] mean +0.89 [-0.83, 2.61] | both wrote mean +1.54 [-0.29, 3.39]
+X - O .50 +1.02 [-0.43, 2.49] .60 +1.14 [-0.53, 2.88] mean +1.08 [-0.24, 2.47] | both wrote mean +0.81 [-0.66, 2.34]
