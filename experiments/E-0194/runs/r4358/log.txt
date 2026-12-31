@@ -62,3 +62,66 @@ kor|kor|logic|105 prompt 674 tokens 3072 sum over heads, KL a token at 4 and 2 b
 tar: E-0191/logs/m333_h1r7_2.log: Cannot stat: No such file or directory
 tar: Exiting with failure status due to previous errors
 part m333_h1r7_2 rc 0
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<06:39,  1.88it/s]Loading weights:   2%|▏         | 17/751 [00:00<00:20, 35.23it/s]Loading weights:   4%|▎         | 27/751 [00:00<00:15, 45.26it/s]Loading weights:   5%|▌         | 38/751 [00:00<00:12, 56.27it/s]Loading weights:   7%|▋         | 53/751 [00:01<00:09, 76.88it/s]Loading weights:   9%|▊         | 64/751 [00:01<00:09, 71.66it/s]Loading weights:  10%|▉         | 73/751 [00:01<00:10, 63.73it/s]Loading weights:  11%|█         | 81/751 [00:01<00:11, 59.27it/s]Loading weights:  12%|█▏        | 88/751 [00:01<00:10, 61.17it/s]Loading weights:  13%|█▎        | 95/751 [00:01<00:11, 54.84it/s]Loading weights:  14%|█▍        | 106/751 [00:01<00:10, 60.06it/s]Loading weights:  16%|█▌        | 117/751 [00:02<00:09, 68.78it/s]Loading weights:  1
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[emb327] embedding factor 5.656854249492381
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+kor|kor|logic|30 exact pass against the model, KL a token -1.42e-09
+floor from layer 0 [2.36771702e-10 2.36771702e-10]
+floor from layer 22 [7.43253191e-10 7.43253191e-10]
+layer 0 max 4 bit 0.0542 2 bit 0.202 | 108 s, peak GB 36.2
+layer 1 max 4 bit 0.0741 2 bit 1.93 | 214 s, peak GB 36.2
+layer 2 max 4 bit 0.363 2 bit 0.732 | 317 s, peak GB 36.2
+layer 3 max 4 bit 0.0125 2 bit 0.0475 | 419 s, peak GB 36.2
+layer 4 max 4 bit 0.127 2 bit 5.14 | 518 s, peak GB 36.2
+layer 5 max 4 bit 0.0818 2 bit 2.16 | 616 s, peak GB 36.2
+layer 6 max 4 bit 0.0341 2 bit 2.48 | 710 s, peak GB 36.2
+layer 7 max 4 bit 0.14 2 bit 2.19 | 803 s, peak GB 36.2
+layer 8 max 4 bit 0.0325 2 bit 4.52 | 892 s, peak GB 36.2
+layer 9 max 4 bit 0.068 2 bit 6.73 | 980 s, peak GB 36.2
+layer 10 max 4 bit 0.137 2 bit 2.09 | 1065 s, peak GB 36.2
+layer 11 max 4 bit 0.0426 2 bit 6.69 | 1148 s, peak GB 36.2
+layer 12 max 4 bit 0.0332 2 bit 1.48 | 1229 s, peak GB 36.2
+layer 13 max 4 bit 0.33 2 bit 0.896 | 1307 s, peak GB 36.2
+layer 14 max 4 bit 0.197 2 bit 7.87 | 1383 s, peak GB 36.2
+layer 15 max 4 bit 0.311 2 bit 27.5 | 1456 s, peak GB 36.2
+layer 16 max 4 bit 0.144 2 bit 0.437 | 1528 s, peak GB 36.2
+layer 17 max 4 bit 0.42 2 bit 32.6 | 1597 s, peak GB 36.2
+layer 18 max 4 bit 0.151 2 bit 2.19 | 1664 s, peak GB 36.2
+layer 19 max 4 bit 0.483 2 bit 48.7 | 1728 s, peak GB 36.2
+layer 20 max 4 bit 2.8 2 bit 141 | 1791 s, peak GB 36.2
+layer 21 max 4 bit 0.139 2 bit 1.05 | 1851 s, peak GB 36.2
+layer 22 max 4 bit 0.0287 2 bit 16 | 1908 s, peak GB 36.2
+layer 23 max 4 bit 0.099 2 bit 0.333 | 1964 s, peak GB 36.2
+layer 24 max 4 bit 0.24 2 bit 0.474 | 2016 s, peak GB 36.2
+layer 25 max 4 bit 0.442 2 bit 1.14 | 2067 s, peak GB 36.2
+layer 26 max 4 bit 0.00794 2 bit 0.0784 | 2115 s, peak GB 36.2
+layer 27 max 4 bit 0.0755 2 bit 0.914 | 2161 s, peak GB 36.2
+layer 28 max 4 bit 1.06 2 bit 0.939 | 2205 s, peak GB 36.2
+layer 29 max 4 bit 0.0256 2 bit 0.139 | 2247 s, peak GB 36.2
+layer 30 max 4 bit 0.0694 2 bit 0.921 | 2286 s, peak GB 36.2
+layer 31 max 4 bit 0.386 2 bit 3.74 | 2323 s, peak GB 36.2
+layer 32 max 4 bit 0.00772 2 bit 0.264 | 2357 s, peak GB 36.2
+layer 33 max 4 bit 0.107 2 bit 2.13 | 2389 s, peak GB 36.2
+layer 34 max 4 bit 0.332 2 bit 1.43 | 2420 s, peak GB 36.2
+layer 35 max 4 bit 0.0199 2 bit 1.74 | 2447 s, peak GB 36.2
+layer 36 max 4 bit 0.0158 2 bit 0.109 | 2473 s, peak GB 36.2
+layer 37 max 4 bit 0.00928 2 bit 2.53 | 2496 s, peak GB 36.2
+layer 38 max 4 bit 0.219 2 bit 1.1 | 2516 s, peak GB 36.2
+layer 39 max 4 bit 0.43 2 bit 46.3 | 2535 s, peak GB 36.2
+layer 40 max 4 bit 0.0505 2 bit 4.7 | 2551 s, peak GB 36.2
+layer 41 max 4 bit 10.5 2 bit 16.2 | 2565 s, peak GB 36.2
+layer 42 max 4 bit 0.652 2 bit 439 | 2577 s, peak GB 36.2
+layer 43 max 4 bit 0.0346 2 bit 18 | 2586 s, peak GB 36.2
+kor|kor|logic|30 prompt 931 tokens 3072 sum over heads, KL a token at 4 and 2 bit [0.01491, 1.19933] | 16 + 2586 s
+[hy333] DONE
+tar: E-0191/logs/m333_h1r7_5.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part m333_h1r7_5 rc 0
+EXIT 0 1798689640

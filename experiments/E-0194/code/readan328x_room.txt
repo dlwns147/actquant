@@ -1,0 +1,8 @@
+== zebra 109
+P4: U right 77, of them inside P4's reach 77 -> {'right': 59, 'full': 13, 'length': 0, 'wrong': 5}; beyond 0; P4 alone right 14; length P4 / U where both right: median 1.01, mean 1.13, U shorter on 31 of 59
+P5: U right 77, of them inside P5's reach 76 -> {'right': 55, 'full': 18, 'length': 0, 'wrong': 3}; beyond 1; P5 alone right 16; length P5 / U where both right: median 1.03, mean 1.12, U shorter on 31 of 55
+P6: U right 77, of them inside P6's reach 73 -> {'right': 53, 'full': 14, 'length': 0, 'wrong': 6}; beyond 4; P6 alone right 13; length P6 / U where both right: median 0.90, mean 1.03, U shorter on 23 of 56
+== kor 100
+P4: U right 53, of them inside P4's reach 51 -> {'right': 45, 'full': 3, 'length': 0, 'wrong': 3}; beyond 2; P4 alone right 8; length P4 / U where both right: median 1.02, mean 1.10, U shorter on 24 of 46
+P5: U right 53, of them inside P5's reach 50 -> {'right': 40, 'full': 3, 'length': 0, 'wrong': 7}; beyond 3; P5 alone right 7; length P5 / U where both right: median 1.05, mean 1.23, U shorter on 23 of 40
+P6: U right 53, of them inside P6's reach 48 -> {'right': 43, 'full': 2, 'length': 0, 'wrong': 3}; beyond 5; P6 alone right 9; length P6 / U where both right: median 1.07, mean 1.13, U shorter on 24 of 45

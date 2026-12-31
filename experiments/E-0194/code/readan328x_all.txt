@@ -1,0 +1,24 @@
+== zebra 109
+SP: U right 77, of them inside SP's reach 77 -> {'right': 59, 'full': 10, 'length': 0, 'wrong': 8}; beyond 0; SP alone right 19; length SP / U where both right: median 0.96, mean 1.06, U shorter on 27 of 59
+G2: U right 77, of them inside G2's reach 77 -> {'right': 67, 'full': 7, 'length': 0, 'wrong': 3}; beyond 0; G2 alone right 17; length G2 / U where both right: median 1.00, mean 1.10, U shorter on 33 of 67
+P4: U right 77, of them inside P4's reach 77 -> {'right': 59, 'full': 13, 'length': 0, 'wrong': 5}; beyond 0; P4 alone right 14; length P4 / U where both right: median 1.01, mean 1.13, U shorter on 31 of 59
+P5: U right 77, of them inside P5's reach 76 -> {'right': 55, 'full': 18, 'length': 0, 'wrong': 3}; beyond 1; P5 alone right 16; length P5 / U where both right: median 1.03, mean 1.12, U shorter on 31 of 55
+P6: U right 77, of them inside P6's reach 73 -> {'right': 53, 'full': 14, 'length': 0, 'wrong': 6}; beyond 4; P6 alone right 13; length P6 / U where both right: median 0.90, mean 1.03, U shorter on 23 of 56
+SP alone 7 (inside G2 reach 7), G2 alone 13 (inside SP reach 13); not ended SP 21, G2 20; median reach 15943, 15943
+SP alone 19 (inside P4 reach 17), P4 alone 14 (inside SP reach 14); not ended SP 21, P4 29; median reach 15943, 14535
+G2 alone 19 (inside P4 reach 17), P4 alone 8 (inside G2 reach 8); not ended G2 20, P4 29; median reach 15943, 14535
+first unlike cut, median and range 5894.0 5732 6011 ; first unlike token, median 1221.0 ; texts unlike BEFORE the first unlike cut (sampling or arithmetic, not the plan): 109
+   U text reaches it 92 {'U': np.float64(66.3), 'SP': np.float64(67.4), 'G2': np.float64(73.9), 'P4': np.float64(63.0), 'P5': np.float64(60.9), 'P6': np.float64(57.6)}
+   does not 17 {'U': np.float64(94.1), 'SP': np.float64(94.1), 'G2': np.float64(94.1), 'P4': np.float64(88.2), 'P5': np.float64(88.2), 'P6': np.float64(94.1)}
+== kor 100
+SP: U right 53, of them inside SP's reach 53 -> {'right': 45, 'full': 0, 'length': 2, 'wrong': 6}; beyond 0; SP alone right 8; length SP / U where both right: median 1.01, mean 1.12, U shorter on 23 of 45
+G2: U right 53, of them inside G2's reach 53 -> {'right': 45, 'full': 1, 'length': 1, 'wrong': 6}; beyond 0; G2 alone right 8; length G2 / U where both right: median 1.03, mean 1.15, U shorter on 24 of 45
+P4: U right 53, of them inside P4's reach 51 -> {'right': 45, 'full': 3, 'length': 0, 'wrong': 3}; beyond 2; P4 alone right 8; length P4 / U where both right: median 1.02, mean 1.10, U shorter on 24 of 46
+P5: U right 53, of them inside P5's reach 50 -> {'right': 40, 'full': 3, 'length': 0, 'wrong': 7}; beyond 3; P5 alone right 7; length P5 / U where both right: median 1.05, mean 1.23, U shorter on 23 of 40
+P6: U right 53, of them inside P6's reach 48 -> {'right': 43, 'full': 2, 'length': 0, 'wrong': 3}; beyond 5; P6 alone right 9; length P6 / U where both right: median 1.07, mean 1.13, U shorter on 24 of 45
+SP alone 2 (inside G2 reach 2), G2 alone 2 (inside SP reach 2); not ended SP 9, G2 10; median reach 8192, 8192
+SP alone 7 (inside P4 reach 6), P4 alone 8 (inside SP reach 8); not ended SP 9, P4 14; median reach 8192, 6845
+G2 alone 8 (inside P4 reach 8), P4 alone 9 (inside G2 reach 9); not ended G2 10, P4 14; median reach 8192, 6845
+first unlike cut, median and range 1988.0 1637 2213 ; first unlike token, median 1884.0 ; texts unlike BEFORE the first unlike cut (sampling or arithmetic, not the plan): 52
+   U text reaches it 58 {'U': np.float64(39.7), 'SP': np.float64(37.9), 'G2': np.float64(36.2), 'P4': np.float64(41.4), 'P5': np.float64(29.3), 'P6': np.float64(43.1)}
+   does not 42 {'U': np.float64(71.4), 'SP': np.float64(73.8), 'G2': np.float64(76.2), 'P4': np.float64(71.4), 'P5': np.float64(71.4), 'P6': np.float64(69.0)}

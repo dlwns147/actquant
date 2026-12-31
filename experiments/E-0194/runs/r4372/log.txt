@@ -1,2 +1,127 @@
 QUEUED gs14 1798685664
 START 1798687983
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<04:09,  3.00it/s]Loading weights:   0%|          | 2/751 [00:00<03:24,  3.65it/s]Loading weights:   3%|▎         | 20/751 [00:00<00:16, 44.26it/s]Loading weights:   4%|▎         | 28/751 [00:00<00:15, 46.80it/s]Loading weights:   5%|▌         | 38/751 [00:00<00:12, 55.01it/s]Loading weights:   7%|▋         | 54/751 [00:01<00:09, 74.74it/s]Loading weights:   8%|▊         | 63/751 [00:01<00:10, 67.60it/s]Loading weights:  10%|▉         | 72/751 [00:01<00:10, 64.18it/s]Loading weights:  11%|█         | 80/751 [00:01<00:12, 54.53it/s]Loading weights:  12%|█▏        | 88/751 [00:01<00:11, 55.59it/s]Loading weights:  13%|█▎        | 94/751 [00:01<00:12, 52.67it/s]Loading weights:  14%|█▍        | 106/751 [00:02<00:10, 62.11it/s]Loading weights:  16%|█
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[emb327] embedding factor 5.656854249492381
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+kor|kor|logic|105 exact pass against the model, KL a token -3.16e-11
+floor from layer 0 [-2.0378102e-09 -2.0378102e-09]
+floor from layer 22 [-1.47225759e-09 -1.47225759e-09]
+layer 0 max 3 bit 0.312 | 53 s, peak GB 36.1
+layer 1 max 3 bit 0.523 | 105 s, peak GB 36.1
+layer 2 max 3 bit 1.88 | 156 s, peak GB 36.1
+layer 3 max 3 bit 0.105 | 206 s, peak GB 36.1
+layer 4 max 3 bit 0.316 | 255 s, peak GB 36.1
+layer 5 max 3 bit 0.265 | 303 s, peak GB 36.1
+layer 6 max 3 bit 0.132 | 349 s, peak GB 36.1
+layer 7 max 3 bit 0.407 | 395 s, peak GB 36.1
+layer 8 max 3 bit 0.162 | 439 s, peak GB 36.1
+layer 9 max 3 bit 0.17 | 483 s, peak GB 36.1
+layer 10 max 3 bit 0.417 | 525 s, peak GB 36.1
+layer 11 max 3 bit 0.259 | 566 s, peak GB 36.1
+layer 12 max 3 bit 0.104 | 606 s, peak GB 36.1
+layer 13 max 3 bit 1.05 | 645 s, peak GB 36.1
+layer 14 max 3 bit 0.746 | 682 s, peak GB 36.1
+layer 15 max 3 bit 0.592 | 719 s, peak GB 36.1
+layer 16 max 3 bit 0.379 | 755 s, peak GB 36.1
+layer 17 max 3 bit 1.26 | 789 s, peak GB 36.1
+layer 18 max 3 bit 0.466 | 822 s, peak GB 36.1
+layer 19 max 3 bit 0.875 | 854 s, peak GB 36.1
+layer 20 max 3 bit 3.43 | 885 s, peak GB 36.1
+layer 21 max 3 bit 0.424 | 915 s, peak GB 36.1
+layer 22 max 3 bit 0.191 | 944 s, peak GB 36.1
+layer 23 max 3 bit 0.146 | 972 s, peak GB 36.1
+layer 24 max 3 bit 0.354 | 998 s, peak GB 36.1
+layer 25 max 3 bit 0.594 | 1024 s, peak GB 36.1
+layer 26 max 3 bit 0.0512 | 1048 s, peak GB 36.1
+layer 27 max 3 bit 0.177 | 1071 s, peak GB 36.1
+layer 28 max 3 bit 1.66 | 1093 s, peak GB 36.1
+layer 29 max 3 bit 0.151 | 1114 s, peak GB 36.1
+layer 30 max 3 bit 0.478 | 1134 s, peak GB 36.1
+layer 31 max 3 bit 0.352 | 1153 s, peak GB 36.1
+layer 32 max 3 bit 0.0441 | 1170 s, peak GB 36.1
+layer 33 max 3 bit 0.0896 | 1187 s, peak GB 36.1
+layer 34 max 3 bit 0.116 | 1202 s, peak GB 36.1
+layer 35 max 3 bit 0.0562 | 1216 s, peak GB 36.1
+layer 36 max 3 bit 0.0852 | 1229 s, peak GB 36.1
+layer 37 max 3 bit 0.0111 | 1241 s, peak GB 36.1
+layer 38 max 3 bit 0.736 | 1252 s, peak GB 36.1
+layer 39 max 3 bit 0.792 | 1262 s, peak GB 36.1
+layer 40 max 3 bit 0.223 | 1270 s, peak GB 36.1
+layer 41 max 3 bit 43.4 | 1278 s, peak GB 36.1
+layer 42 max 3 bit 0.552 | 1284 s, peak GB 36.1
+layer 43 max 3 bit 0.146 | 1289 s, peak GB 36.1
+kor|kor|logic|105 prompt 674 tokens 3072 sum over heads, KL a token at 3 bit [0.04176] | 16 + 1289 s
+[hy333] DONE
+tar: E-0191/logs/m333_h1r7_2.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part m333_h1r7_2 rc 0
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<04:00,  3.11it/s]Loading weights:   0%|          | 2/751 [00:00<03:16,  3.80it/s]Loading weights:   3%|▎         | 19/751 [00:00<00:17, 42.53it/s]Loading weights:   3%|▎         | 26/751 [00:00<00:15, 45.71it/s]Loading weights:   5%|▌         | 38/751 [00:00<00:13, 52.23it/s]Loading weights:   7%|▋         | 55/751 [00:01<00:09, 70.99it/s]Loading weights:   9%|▉         | 70/751 [00:01<00:08, 84.52it/s]Loading weights:  11%|█         | 80/751 [00:01<00:08, 78.44it/s]Loading weights:  12%|█▏        | 89/751 [00:01<00:08, 78.58it/s]Loading weights:  13%|█▎        | 98/751 [00:01<00:08, 76.96it/s]Loading weights:  14%|█▍        | 107/751 [00:01<00:09, 65.49it/s]Loading weights:  16%|█▋        | 123/751 [00:02<00:08, 75.12it/s]Loading weights:  18%|
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[emb327] embedding factor 5.656854249492381
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+math|mathtrain|prealgebra|373 exact pass against the model, KL a token 5.79e-11
+floor from layer 0 [-1.87340204e-09 -1.87340204e-09]
+floor from layer 22 [9.7173021e-10 9.7173021e-10]
+layer 0 max 3 bit 0.0387 | 51 s, peak GB 35.8
+layer 1 max 3 bit 0.0303 | 102 s, peak GB 35.8
+layer 2 max 3 bit 0.276 | 151 s, peak GB 35.8
+layer 3 max 3 bit 0.00965 | 199 s, peak GB 35.8
+layer 4 max 3 bit 0.0474 | 246 s, peak GB 35.8
+layer 5 max 3 bit 0.0352 | 293 s, peak GB 35.8
+layer 6 max 3 bit 0.019 | 338 s, peak GB 35.8
+layer 7 max 3 bit 0.0458 | 382 s, peak GB 35.8
+layer 8 max 3 bit 0.0262 | 425 s, peak GB 35.8
+layer 9 max 3 bit 0.0652 | 466 s, peak GB 35.8
+layer 10 max 3 bit 0.144 | 507 s, peak GB 35.8
+layer 11 max 3 bit 0.0642 | 547 s, peak GB 35.8
+layer 12 max 3 bit 0.0579 | 586 s, peak GB 35.8
+layer 13 max 3 bit 0.147 | 623 s, peak GB 35.8
+layer 14 max 3 bit 0.32 | 660 s, peak GB 35.8
+layer 15 max 3 bit 0.465 | 696 s, peak GB 35.8
+layer 16 max 3 bit 0.248 | 730 s, peak GB 35.8
+layer 17 max 3 bit 0.52 | 763 s, peak GB 35.8
+layer 18 max 3 bit 0.205 | 796 s, peak GB 35.8
+layer 19 max 3 bit 0.636 | 827 s, peak GB 35.8
+layer 20 max 3 bit 2.42 | 857 s, peak GB 35.8
+layer 21 max 3 bit 0.254 | 886 s, peak GB 35.8
+layer 22 max 3 bit 0.153 | 914 s, peak GB 35.8
+layer 23 max 3 bit 0.1 | 940 s, peak GB 35.8
+layer 24 max 3 bit 0.247 | 966 s, peak GB 35.8
+layer 25 max 3 bit 0.354 | 991 s, peak GB 35.8
+layer 26 max 3 bit 0.0274 | 1014 s, peak GB 35.8
+layer 27 max 3 bit 0.118 | 1037 s, peak GB 35.8
+layer 28 max 3 bit 0.264 | 1058 s, peak GB 35.8
+layer 29 max 3 bit 0.0628 | 1078 s, peak GB 35.8
+layer 30 max 3 bit 0.145 | 1098 s, peak GB 35.8
+layer 31 max 3 bit 0.192 | 1116 s, peak GB 35.8
+layer 32 max 3 bit 0.00822 | 1133 s, peak GB 35.8
+layer 33 max 3 bit 0.102 | 1149 s, peak GB 35.8
+layer 34 max 3 bit 0.0882 | 1164 s, peak GB 35.8
+layer 35 max 3 bit 0.0115 | 1178 s, peak GB 35.8
+layer 36 max 3 bit 0.0193 | 1191 s, peak GB 35.8
+layer 37 max 3 bit 0.0457 | 1202 s, peak GB 35.8
+layer 38 max 3 bit 0.587 | 1213 s, peak GB 35.8
+layer 39 max 3 bit 0.41 | 1222 s, peak GB 35.8
+layer 40 max 3 bit 0.0802 | 1231 s, peak GB 35.8
+layer 41 max 3 bit 7.32 | 1238 s, peak GB 35.8
+layer 42 max 3 bit 0.234 | 1245 s, peak GB 35.8
+layer 43 max 3 bit 0.0379 | 1250 s, peak GB 35.8
+math|mathtrain|prealgebra|373 prompt 139 tokens 3072 sum over heads, KL a token at 3 bit [0.01415] | 15 + 1250 s
+[hy333] DONE
+tar: E-0191/logs/m333_h1r7_3.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part m333_h1r7_3 rc 0
+EXIT 0 1798690597

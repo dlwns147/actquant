@@ -62,3 +62,66 @@ zebra|zebra|e140-5x3-28 prompt 1001 tokens 3072 sum over heads, KL a token at 4 
 tar: E-0191/logs/m333_h1r7_4.log: Cannot stat: No such file or directory
 tar: Exiting with failure status due to previous errors
 part m333_h1r7_4 rc 0
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<07:07,  1.76it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:20, 35.93it/s]Loading weights:   5%|▌         | 38/751 [00:00<00:12, 57.19it/s]Loading weights:   7%|▋         | 52/751 [00:01<00:09, 73.26it/s]Loading weights:   8%|▊         | 63/751 [00:01<00:09, 69.36it/s]Loading weights:  10%|▉         | 72/751 [00:01<00:10, 64.28it/s]Loading weights:  12%|█▏        | 89/751 [00:01<00:16, 41.14it/s]Loading weights:  14%|█▍        | 106/751 [00:02<00:11, 54.30it/s]Loading weights:  16%|█▌        | 120/751 [00:02<00:09, 63.93it/s]Loading weights:  17%|█▋        | 129/751 [00:02<00:10, 62.08it/s]Loading weights:  19%|█▊        | 140/751 [00:02<00:10, 58.59it/s]Loading weights:  21%|██        | 157/751 [00:02<00:08, 73.38it/s]Loading weig
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[emb327] embedding factor 5.656854249492381
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+zebra|zebra|e140-6x4-687 exact pass against the model, KL a token -1.33e-09
+floor from layer 0 [1.26998088e-09 1.26998088e-09]
+floor from layer 22 [1.30277171e-09 1.30277171e-09]
+layer 0 max 4 bit 0.241 2 bit 0.704 | 109 s, peak GB 36.4
+layer 1 max 4 bit 0.295 2 bit 4.87 | 216 s, peak GB 36.4
+layer 2 max 4 bit 1.67 2 bit 4.48 | 321 s, peak GB 36.4
+layer 3 max 4 bit 0.0239 2 bit 0.359 | 423 s, peak GB 36.4
+layer 4 max 4 bit 0.289 2 bit 8.19 | 523 s, peak GB 36.4
+layer 5 max 4 bit 0.346 2 bit 7.98 | 621 s, peak GB 36.4
+layer 6 max 4 bit 0.211 2 bit 14.4 | 716 s, peak GB 36.4
+layer 7 max 4 bit 0.799 2 bit 4.39 | 809 s, peak GB 36.4
+layer 8 max 4 bit 0.078 2 bit 9.19 | 899 s, peak GB 36.4
+layer 9 max 4 bit 0.361 2 bit 13 | 988 s, peak GB 36.4
+layer 10 max 4 bit 0.438 2 bit 15.9 | 1074 s, peak GB 36.4
+layer 11 max 4 bit 0.206 2 bit 11.5 | 1157 s, peak GB 36.4
+layer 12 max 4 bit 0.103 2 bit 3.96 | 1239 s, peak GB 36.4
+layer 13 max 4 bit 1.15 2 bit 2.92 | 1318 s, peak GB 36.4
+layer 14 max 4 bit 0.373 2 bit 25.8 | 1395 s, peak GB 36.4
+layer 15 max 4 bit 1.27 2 bit 36.8 | 1469 s, peak GB 36.4
+layer 16 max 4 bit 0.963 2 bit 2.14 | 1541 s, peak GB 36.4
+layer 17 max 4 bit 0.837 2 bit 65.6 | 1611 s, peak GB 36.4
+layer 18 max 4 bit 1.98 2 bit 10.4 | 1678 s, peak GB 36.4
+layer 19 max 4 bit 1.45 2 bit 165 | 1744 s, peak GB 36.4
+layer 20 max 4 bit 11 2 bit 337 | 1806 s, peak GB 36.4
+layer 21 max 4 bit 0.336 2 bit 4.32 | 1867 s, peak GB 36.4
+layer 22 max 4 bit 0.114 2 bit 33.4 | 1925 s, peak GB 36.4
+layer 23 max 4 bit 0.243 2 bit 0.777 | 1981 s, peak GB 36.4
+layer 24 max 4 bit 1.08 2 bit 1.28 | 2035 s, peak GB 36.4
+layer 25 max 4 bit 41.1 2 bit 19.8 | 2086 s, peak GB 36.4
+layer 26 max 4 bit 0.0299 2 bit 0.378 | 2135 s, peak GB 36.4
+layer 27 max 4 bit 1.03 2 bit 5.16 | 2181 s, peak GB 36.4
+layer 28 max 4 bit 14 2 bit 48.3 | 2225 s, peak GB 36.4
+layer 29 max 4 bit 0.0673 2 bit 0.62 | 2267 s, peak GB 36.4
+layer 30 max 4 bit 0.413 2 bit 3.13 | 2307 s, peak GB 36.4
+layer 31 max 4 bit 5.56 2 bit 9.94 | 2344 s, peak GB 36.4
+layer 32 max 4 bit 0.0292 2 bit 0.841 | 2379 s, peak GB 36.4
+layer 33 max 4 bit 0.152 2 bit 13.6 | 2411 s, peak GB 36.4
+layer 34 max 4 bit 2.24 2 bit 2.02 | 2442 s, peak GB 36.4
+layer 35 max 4 bit 0.0285 2 bit 2.1 | 2470 s, peak GB 36.4
+layer 36 max 4 bit 0.485 2 bit 11.9 | 2495 s, peak GB 36.4
+layer 37 max 4 bit 0.0375 2 bit 12.8 | 2519 s, peak GB 36.4
+layer 38 max 4 bit 1.31 2 bit 16.1 | 2539 s, peak GB 36.4
+layer 39 max 4 bit 3.54 2 bit 149 | 2558 s, peak GB 36.4
+layer 40 max 4 bit 0.32 2 bit 19.8 | 2574 s, peak GB 36.4
+layer 41 max 4 bit 140 2 bit 181 | 2588 s, peak GB 36.4
+layer 42 max 4 bit 28.5 2 bit 391 | 2600 s, peak GB 36.4
+layer 43 max 4 bit 1.85 2 bit 71.6 | 2609 s, peak GB 36.4
+zebra|zebra|e140-6x4-687 prompt 1331 tokens 3072 sum over heads, KL a token at 4 and 2 bit [0.13342, 3.35391] | 16 + 2609 s
+[hy333] DONE
+tar: E-0191/logs/m333_h1r7_7.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part m333_h1r7_7 rc 0
+EXIT 0 1798689704
