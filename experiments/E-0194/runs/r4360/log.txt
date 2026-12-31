@@ -1,2 +1,64 @@
 QUEUED gs14 1798684426
 START 1798684456
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<10:54,  1.15it/s]Loading weights:   5%|▌         | 38/751 [00:01<00:15, 46.66it/s]Loading weights:   7%|▋         | 55/751 [00:01<00:12, 54.70it/s]Loading weights:  10%|▉         | 72/751 [00:01<00:09, 69.46it/s]Loading weights:  11%|█         | 84/751 [00:01<00:08, 77.17it/s]Loading weights:  13%|█▎        | 96/751 [00:01<00:10, 62.32it/s]Loading weights:  14%|█▍        | 106/751 [00:01<00:09, 64.58it/s]Loading weights:  16%|█▌        | 120/751 [00:02<00:08, 76.66it/s]Loading weights:  17%|█▋        | 130/751 [00:02<00:09, 68.18it/s]Loading weights:  19%|█▊        | 140/751 [00:02<00:08, 69.93it/s]Loading weights:  20%|█▉        | 149/751 [00:02<00:08, 68.74it/s]Loading weights:  21%|██        | 158/751 [00:02<00:08, 69.23it/s]Loading w
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[emb327] embedding factor 5.656854249492381
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1Model.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+zebra|zebra|e140-5x3-28 exact pass against the model, KL a token 1.42e-09
+floor from layer 0 [-1.44443559e-09 -1.44443559e-09]
+floor from layer 22 [-1.83372229e-09 -1.83372229e-09]
+layer 0 max 4 bit 0.127 2 bit 0.458 | 106 s, peak GB 36.3
+layer 1 max 4 bit 0.253 2 bit 2.13 | 212 s, peak GB 36.3
+layer 2 max 4 bit 1.4 2 bit 2.12 | 314 s, peak GB 36.3
+layer 3 max 4 bit 0.0152 2 bit 0.112 | 415 s, peak GB 36.3
+layer 4 max 4 bit 0.128 2 bit 3.87 | 513 s, peak GB 36.3
+layer 5 max 4 bit 0.184 2 bit 2.94 | 609 s, peak GB 36.3
+layer 6 max 4 bit 0.0845 2 bit 4.55 | 702 s, peak GB 36.3
+layer 7 max 4 bit 0.229 2 bit 2.35 | 794 s, peak GB 36.3
+layer 8 max 4 bit 0.0419 2 bit 4.34 | 883 s, peak GB 36.3
+layer 9 max 4 bit 0.195 2 bit 7.35 | 969 s, peak GB 36.3
+layer 10 max 4 bit 0.251 2 bit 5.06 | 1054 s, peak GB 36.3
+layer 11 max 4 bit 0.174 2 bit 9.52 | 1136 s, peak GB 36.3
+layer 12 max 4 bit 0.126 2 bit 2.28 | 1216 s, peak GB 36.3
+layer 13 max 4 bit 0.482 2 bit 1.38 | 1293 s, peak GB 36.3
+layer 14 max 4 bit 0.415 2 bit 16.6 | 1368 s, peak GB 36.3
+layer 15 max 4 bit 0.96 2 bit 28.6 | 1441 s, peak GB 36.3
+layer 16 max 4 bit 0.631 2 bit 1.37 | 1512 s, peak GB 36.3
+layer 17 max 4 bit 0.482 2 bit 40.6 | 1580 s, peak GB 36.3
+layer 18 max 4 bit 0.933 2 bit 8.34 | 1647 s, peak GB 36.3
+layer 19 max 4 bit 0.997 2 bit 93.1 | 1711 s, peak GB 36.3
+layer 20 max 4 bit 7.41 2 bit 285 | 1772 s, peak GB 36.3
+layer 21 max 4 bit 0.264 2 bit 2.56 | 1831 s, peak GB 36.3
+layer 22 max 4 bit 0.0694 2 bit 22 | 1889 s, peak GB 36.3
+layer 23 max 4 bit 0.19 2 bit 0.519 | 1943 s, peak GB 36.3
+layer 24 max 4 bit 0.505 2 bit 0.754 | 1996 s, peak GB 36.3
+layer 25 max 4 bit 4.6 2 bit 1.66 | 2046 s, peak GB 36.3
+layer 26 max 4 bit 0.0148 2 bit 0.15 | 2094 s, peak GB 36.3
+layer 27 max 4 bit 0.34 2 bit 2.99 | 2140 s, peak GB 36.3
+layer 28 max 4 bit 8.39 2 bit 17.6 | 2183 s, peak GB 36.3
+layer 29 max 4 bit 0.0464 2 bit 0.5 | 2224 s, peak GB 36.3
+layer 30 max 4 bit 0.129 2 bit 1.71 | 2263 s, peak GB 36.3
+layer 31 max 4 bit 6 2 bit 3.85 | 2300 s, peak GB 36.3
+layer 32 max 4 bit 0.00752 2 bit 0.251 | 2334 s, peak GB 36.3
+layer 33 max 4 bit 0.113 2 bit 5.61 | 2366 s, peak GB 36.3
+layer 34 max 4 bit 1.72 2 bit 1.41 | 2395 s, peak GB 36.3
+layer 35 max 4 bit 0.033 2 bit 6.12 | 2423 s, peak GB 36.3
+layer 36 max 4 bit 0.0998 2 bit 3.76 | 2448 s, peak GB 36.3
+layer 37 max 4 bit 0.0114 2 bit 1.98 | 2471 s, peak GB 36.3
+layer 38 max 4 bit 1.13 2 bit 13.6 | 2491 s, peak GB 36.3
+layer 39 max 4 bit 3.13 2 bit 81.6 | 2510 s, peak GB 36.3
+layer 40 max 4 bit 0.228 2 bit 16.2 | 2526 s, peak GB 36.3
+layer 41 max 4 bit 91.5 2 bit 107 | 2539 s, peak GB 36.3
+layer 42 max 4 bit 29 2 bit 289 | 2551 s, peak GB 36.3
+layer 43 max 4 bit 0.57 2 bit 49.8 | 2560 s, peak GB 36.3
+zebra|zebra|e140-5x3-28 prompt 1001 tokens 3072 sum over heads, KL a token at 4 and 2 bit [0.08128, 2.16215] | 16 + 2560 s
+[hy333] DONE
+tar: E-0191/logs/m333_h1r7_4.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part m333_h1r7_4 rc 0

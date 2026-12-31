@@ -1,0 +1,40 @@
+all items
+== zebra, 109 items, class 16384
+U   right  70.6 | ended  78.0 | right among ended  90.6 | cut by full memory   0.0 | tokens median 9823
+P4  right  67.0 | ended  73.4 | right among ended  91.2 | cut by full memory  26.6 | tokens median 10022
+P5  right  65.1 | ended  69.7 | right among ended  93.4 | cut by full memory  30.3 | tokens median 10236
+P6  right  63.3 | ended  70.6 | right among ended  89.6 | cut by full memory  29.4 | tokens median 9307
+  U - P4: +3.7 [-6.4, 13.8] | U wrong where longer than the reach of P4: +3.7 [-6.4, 13.8]
+  U - P5: +5.5 [-5.5, 16.5] | U wrong where longer than the reach of P5: +4.6 [-6.4, 15.6]
+  U - P6: +7.3 [-2.8, 17.4] | U wrong where longer than the reach of P6: +3.7 [-7.3, 14.7]
+FROZEN zebra: room U - P4 3.7 open
+all items
+== kor, 100 items, class 8192
+U   right  53.0 | ended  92.0 | right among ended  57.6 | cut by full memory   0.0 | tokens median 2456
+P4  right  54.0 | ended  86.0 | right among ended  62.8 | cut by full memory  14.0 | tokens median 2306
+P5  right  47.0 | ended  84.0 | right among ended  56.0 | cut by full memory  16.0 | tokens median 2528
+P6  right  54.0 | ended  82.0 | right among ended  65.9 | cut by full memory  18.0 | tokens median 2582
+  U - P4: -1.0 [-9.0, 7.0] | U wrong where longer than the reach of P4: -3.0 [-10.0, 4.0]
+  U - P5: +6.0 [-3.0, 15.0] | U wrong where longer than the reach of P5: +3.0 [-5.0, 11.0]
+  U - P6: -1.0 [-9.0, 7.0] | U wrong where longer than the reach of P6: -6.0 [-14.0, 2.0]
+FROZEN kor: room U - P4 -1.0 CLOSED for a score test
+without the calibration items
+== zebra, 105 items, class 16384
+U   right  69.5 | ended  77.1 | right among ended  90.1 | cut by full memory   0.0 | tokens median 9925
+P4  right  65.7 | ended  72.4 | right among ended  90.8 | cut by full memory  27.6 | tokens median 10022
+P5  right  65.7 | ended  70.5 | right among ended  93.2 | cut by full memory  29.5 | tokens median 10155
+P6  right  62.9 | ended  70.5 | right among ended  89.2 | cut by full memory  29.5 | tokens median 9307
+  U - P4: +3.8 [-6.7, 14.3] | U wrong where longer than the reach of P4: +3.8 [-6.7, 14.3]
+  U - P5: +3.8 [-7.6, 15.2] | U wrong where longer than the reach of P5: +2.9 [-8.6, 14.3]
+  U - P6: +6.7 [-3.8, 17.1] | U wrong where longer than the reach of P6: +2.9 [-8.6, 13.3]
+FROZEN zebra: room U - P4 3.8 open
+without the calibration items
+== kor, 96 items, class 8192
+U   right  52.1 | ended  91.7 | right among ended  56.8 | cut by full memory   0.0 | tokens median 2422
+P4  right  54.2 | ended  86.5 | right among ended  62.7 | cut by full memory  13.5 | tokens median 2252
+P5  right  49.0 | ended  84.4 | right among ended  58.0 | cut by full memory  15.6 | tokens median 2528
+P6  right  55.2 | ended  83.3 | right among ended  66.2 | cut by full memory  16.7 | tokens median 2529
+  U - P4: -2.1 [-9.4, 5.2] | U wrong where longer than the reach of P4: -4.2 [-11.5, 3.1]
+  U - P5: +3.1 [-5.2, 11.5] | U wrong where longer than the reach of P5: +0.0 [-7.3, 7.3]
+  U - P6: -3.1 [-10.4, 4.2] | U wrong where longer than the reach of P6: -8.3 [-15.6, -1.0]
+FROZEN kor: room U - P6 -3.1 CLOSED for a score test
