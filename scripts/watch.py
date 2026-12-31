@@ -280,6 +280,7 @@ def gpu_idle(run: Path, kids: dict, rid: str) -> list:
         if p.returncode or len(v) != kids[j]["gpus"] or any(len(x) != 10 for x in v.values()):
             continue
         gpus.tally(run, now, {j: v})
+        gpus.stack(run, v, ["srun", f"--jobid={j}", "--overlap", "-N1", "-n1", "-c1", "-t3", "bash", "-c"], kids[j].get("start") or now)
         if any(u for x in v.values() for u, _ in x):
             r.pop("since", None)
             r["busy"] = now
@@ -297,6 +298,13 @@ def gpu_idle(run: Path, kids: dict, rid: str) -> list:
     return out
 
 
+def took(run: Path) -> float:
+    """When a run got its cards (START in its log, after its wait in line); now when that is not known: then nothing on them is taken for its own."""
+    with (run / "log.txt").open(errors="replace") as f:
+        m = re.search(r"^START (\d+)$", f.read(20000), re.M)
+    return float(m[1]) if m else time.time()
+
+
 def cards_work(run: Path, on: list, after: float) -> float:
     """How much the cards a run holds on our own servers (`on`: host:gpu, known once it holds them) work, one look every 5 minutes (gpus.work, shared), into
     runs/rK/gpu_use.json. `after`: the last look counted, or when it took them; returns the new one."""
@@ -309,6 +317,7 @@ def cards_work(run: Path, on: list, after: float) -> float:
         t, seen = gpus.work(h, after)
         if mine := {i: seen[i] for i in ids if len(seen.get(i, [])) > 1}:
             gpus.tally(run, t, {h: mine})
+            gpus.stack(run, mine, gpus.there(h), took(run))
         new = max(new, t)
     return new
 

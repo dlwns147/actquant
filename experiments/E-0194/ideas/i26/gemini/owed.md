@@ -1,0 +1,19 @@
+# Taken before and not done yet (number, when, from whom)
+- 1 (2026-12-30 19:47, from i14): rivals N, A, H, I under the fill write rule on the counters .50 (question 4 to the user), before any gain of G is credited to the choice
+- 2 (2026-12-30 19:47, from i14): equal MEASURED peak: engine must free the old write queue beside the fill ring, before G is called better at equal memory
+- 5 (2026-12-30 19:47, from i16): content prices tested on NEW counter texts, not the 100 of step 305 b, before a new price is credited
+- 8 (2026-12-30 20:52, from k97): rival: static split with PACE's write periods + GGA head costs + progressive KV at the same cap, and our allocator with the period fixed at 9, before (bits, slots) is credited
+- 12 (2026-12-30 21:59, from review 1230-2145 B3): B3: replays are told as provisional; physical reuse of freed slots, pending writes in transitions and measured peak are owed before any equal-memory claim
+- 13 (2026-12-30 21:59, from review-1230-2145): physical reuse of freed queue slots (ring shrinks, transitional writes and metadata charged), measured peak and tok/s beside G, before any equal-memory claim of (bits, slots)
+- 19 (2026-12-31 01:18, from p160): --then of i18 'KV share >= .70 -> KV timing next' needs a new decide round first (step 308: KV price x 16, no answers)
+- 22 (2026-12-31 05:51, from i20): read QBitDelta (Research Square rs-12098009: query- and retention-aware head bits, KL -66 % against uniform 4 bit) and FisherQuant 2612.33476 whole, before the stored-path price is called ours
+- 25 (2026-12-31 06:31, from p165): marginal cuts measured from the same already lowered prefix (KV and state bytes of J held), heads that SP and J order differently, before 'no room at head level' is said
+- 26 (2026-12-31 06:31, from p165): answers reader: U cut at 12,288 tokens on both seeds; KOR logic answers on Nemotron
+- 30 (2026-12-31 09:52, from p168): answers on H1R: first token where SP and G2 differ, paired right rates by exposure; equal measured memory
+- 33 (2026-12-31 13:18, from i24): SP / G2 (and any answers test of the head score) forked from ONE shared text just before the first unlike cut, coupled draws, an identical duplicate as control, before any more answers of SP against G2
+- 34 (2026-12-31 14:59, from p173): share of the starting codes on Qwen and H1R against the SAME reference (KV exact in both, prompt KV treated alike), before any word of a cause shared by the two models
+- 35 (2026-12-31 15:49, from review 1231-1545 D1 D2 D3): Step 345: Qo / E8 and E8w / E8 name the part, SPi / SP <= .90 with the interval below 1 the repair. Writes: exact u alone, exact B alone, four FP8 / INT8 pairs in the real queue on H1R, then the other hybrids; a format chosen by the stored-path price must beat the best UNIFORM format (INT8 included) on fresh texts at equal bytes. Matrix: 12, 16 bit and an unclipped scale, one KL run. Neither: owed 25
+- 36 (2026-12-31 16:03, from p174): H1R control with the 9th write exact and B in BF16 (the Qwen engine's own rule), and periodic reset to the exact matrix (hy348.py: nx, rs), before any format choice (owed 35) and before carrying the format to Qwen
+- 37 (2026-12-31 16:03, from p174): step 344 and 340 / 342: first program failure (line missed or wrong operation) told apart from errors carried on, before the .60 / .50 counters lead is described as content
+- 39 (2026-12-31 16:47, from user): loss grid of 2611.38968 again WITH the PW queue and the state codec arm S runs, prompt exact (user), then its picks at .50 .60 .70 .80; S rows whose pick changes are run again
+- 41 (2026-12-31 17:13, from p175): replay the same Qwen2.5-7B queries through the user's own packed cache and fake cache (residual window in), changing only score precision and K centering; if FP32 scores alone close the gap centering is not needed, else keep it; before the user is told again that K mean subtraction can go

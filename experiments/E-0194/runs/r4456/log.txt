@@ -1,0 +1,43 @@
+QUEUED gs14 1798704403
+START 1798704413
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 6144 tokens, pages (582144, 291072) = 2.498 GiB (the most the 100 hungriest rows can hold together) in place of 18.8 GiB BF16
+                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint179f.py)", line 333, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 230, in main185
+    its=serve(eng,sl,smp,TE,BR.M.IM_END,tok.eos_token_id,a.stat_from)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 188, in serve
+    for r in range(MF): admit(r)
+                        ^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 179, in admit
+    it=dict(x=x,ids=list(x['prompt_ids']),cap=x['n_end'],gen=torch.Generator().manual_seed(int(x['seed'])),ent=[],marg=[],lp=[],stops=(IM,EOS),st=[],fired=set());c1,lg=eng.prefill(it['ids']);sl.join(r,c1,len(it['ids']));del c1
+                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "refill162c(joint179f.py)", line 239, in prefill
+AssertionError: ('encodes of the prompt', {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1}, 7)
+[d170] DM 0 joins {"rows": 40, "layers_checked": 960} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k355] prompt attention passes on exact K and V: 328; state pieces carried on exact: 4608, coded at a prompt's end: 960
+q179r60G0 FAIL
+q179r60G0 FAIL
+tar: E-0191/logs/q179r60G0.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179r60G0 rc 1
+EXIT 1 1798704465

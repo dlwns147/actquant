@@ -1,0 +1,44 @@
+QUEUED gs14 1798703723
+START 1798703733
+q179zg60Gstate complete
+q179zg60Gstate FAIL: the exact prompt rule was not at work
+== gate state
+p0.pt: 839 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0335 largest 0.0533 | model against itself in pieces: median 0.0262 largest 0.0376 | FAIL
+  V: engine against the model: median 0.0367 largest 0.0506 | model against itself in pieces: median 0.0277 largest 0.0389 | FAIL
+  O: engine against the model: median 0.0159 largest 0.0303 | model against itself in pieces: median 0.0149 largest 0.0244 | FAIL
+  S: engine against the model: median 0.0397 largest 0.1112 | model against itself in pieces: median 0.0168 largest 0.0425 | FAIL
+p1.pt: 772 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0344 largest 0.0515 | model against itself in pieces: median 0.0448 largest 0.0677 | PASS
+  V: engine against the model: median 0.0374 largest 0.0501 | model against itself in pieces: median 0.0421 largest 0.0594 | PASS
+  O: engine against the model: median 0.0192 largest 0.0233 | model against itself in pieces: median 0.0153 largest 0.0269 | FAIL
+  S: engine against the model: median 0.0506 largest 0.1182 | model against itself in pieces: median 0.0189 largest 0.0597 | FAIL
+p2.pt: 703 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0579 largest 0.0807 | model against itself in pieces: median 0.0398 largest 0.0670 | FAIL
+  V: engine against the model: median 0.0508 largest 0.0772 | model against itself in pieces: median 0.0418 largest 0.0664 | FAIL
+  O: engine against the model: median 0.0160 largest 0.0272 | model against itself in pieces: median 0.0142 largest 0.0178 | FAIL
+  S: engine against the model: median 0.0399 largest 0.1102 | model against itself in pieces: median 0.0188 largest 0.0509 | FAIL
+codes: 16 tensors at [2] bit against the user's fake_quant: error to the exact values, ours / theirs 1.0000 to 1.0000; difference to their FP32 form at most 0.0294, their BF16 form to it 0.1145 | PASS
+[gate355] FAIL
+q179zg60Gnew complete
+== gate new
+p0.pt: 839 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0177 largest 0.0272 | model against itself in pieces: median 0.0262 largest 0.0376 | PASS
+  V: engine against the model: median 0.0200 largest 0.0252 | model against itself in pieces: median 0.0277 largest 0.0389 | PASS
+  O: engine against the model: median 0.0127 largest 0.0198 | model against itself in pieces: median 0.0149 largest 0.0244 | PASS
+  S: engine against the model: median 0.0138 largest 0.0353 | model against itself in pieces: median 0.0168 largest 0.0425 | PASS
+p1.pt: 772 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0241 largest 0.0430 | model against itself in pieces: median 0.0448 largest 0.0677 | PASS
+  V: engine against the model: median 0.0239 largest 0.0384 | model against itself in pieces: median 0.0421 largest 0.0594 | PASS
+  O: engine against the model: median 0.0122 largest 0.0187 | model against itself in pieces: median 0.0153 largest 0.0269 | PASS
+  S: engine against the model: median 0.0139 largest 0.0473 | model against itself in pieces: median 0.0189 largest 0.0597 | PASS
+p2.pt: 703 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0213 largest 0.0364 | model against itself in pieces: median 0.0398 largest 0.0670 | PASS
+  V: engine against the model: median 0.0215 largest 0.0356 | model against itself in pieces: median 0.0418 largest 0.0664 | PASS
+  O: engine against the model: median 0.0132 largest 0.0139 | model against itself in pieces: median 0.0142 largest 0.0178 | PASS
+  S: engine against the model: median 0.0149 largest 0.0378 | model against itself in pieces: median 0.0188 largest 0.0509 | PASS
+codes: 16 tensors at [2] bit against the user's fake_quant: error to the exact values, ours / theirs 1.0000 to 1.0000; difference to their FP32 form at most 0.0290, their BF16 form to it 0.1132 | PASS
+[gate355] PASS
+g355c PASS (old rule caught, new rule passes)
+part g355_c rc 0
+EXIT 0 1798704105

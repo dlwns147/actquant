@@ -13,13 +13,16 @@ class K355:
         import torch;c=k.c
         if what=='A':
             ids,K,V,o=a
-            if c['ids']!=list(ids): k.put();c.update(ids=list(ids),k=c['k']+1,o={})
+            c['ids']=list(ids)
             if c['k']<3: c['o'][f'A{i}']=(K.detach().float().cpu(),V.detach().float().cpu(),o[:,-1:].detach().float().cpu())
-        elif c['k']<3:
-            r,X,Y,w,d,j=a;c['o'][f'C{i}{r}']=(X.detach().float().cpu(),Y.detach().float().cpu(),w,d,j)
     @classmethod
     def seeS(k,what,l,x,y):
-        k.c.setdefault('s',{})[l]=(x.detach().float().cpu(),y.detach().float().cpu())
+        if l in k.c.setdefault('s',{}) or k.c['k']<0: k.put();k.c.update(k=k.c['k']+1,o={})      # the first recurrent layer of the next prompt
+        k.c['s'][l]=(x.detach().float().cpu(),y.detach().float().cpu())
+    @classmethod
+    def seeC(k,x,y,r,w,first):
+        import torch;z=k.c.setdefault('codes',[])
+        if len(z)<64 and x.shape[1]>=256: z.append((x.detach().float().cpu(),y.detach().float().cpu(),r,w,first));torch.save(z,os.path.join(os.environ['GATE355'],'codes.pt'))
     @classmethod
     def put(k):
         import torch;c=k.c
@@ -32,6 +35,6 @@ class K355:
 sys.path.insert(0,K355.h)
 if os.environ.get('KX355')!='old':
     K355.load('chunk169',os.path.join(K355.h,'kp355','chunk169.py'));K355.load('win179',os.path.join(K355.h,'kp355','win179.py'))
-    if os.environ.get('GATE355'): K355.m['win179'].S.see355=K355.seeA;K355.m['chunk169'].CK['see355']=K355.seeS
+    if os.environ.get('GATE355'): K355.m['win179'].S.see355=K355.seeA;K355.m['win179'].S.seeC=K355.seeC;K355.m['chunk169'].CK['see355']=K355.seeS
 os.environ['RF_SAVE']='';K355.atexit.register(K355.end)
 K355.g=os.environ.get('G353');sys.argv=([os.path.join(K355.h,K355.g)] if K355.g else [])+sys.argv[1:];K355.f=sys.argv[0] if K355.g else os.path.join(K355.h,sys.argv[0]);sys.argv[0]=K355.f;__file__=K355.f;exec(compile(open(K355.f).read(),K355.f,'exec'),globals())

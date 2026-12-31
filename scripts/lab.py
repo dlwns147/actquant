@@ -811,7 +811,7 @@ def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
             seen = watch.cards_work(r, runs(exp(e)).get(rid, {}).get("on"), seen)
             for ln in watch.gpu_idle(r, watch.see_jobs(r), rid):
                 news(ln)
-            slow_card(rid)
+            gpu_loss(e)
             while time.time() < t and Path(f"/proc/{pid}").exists() and not (r / "returned").exists():
                 time.sleep(min(2, gap))
         return 0
@@ -819,19 +819,16 @@ def where(e: str, rid: str, rc: int | None, pid: int = 0) -> int:
     partner.meet(exp(e))                                                    # before its end row
     (r / "returned").write_text(f"{rc}\n")                                  # the watcher beside the command ends; this one goes on
     kids = watch.see_jobs(r)
-    if not kids:
-        news(drop=f"GPU SLOW {rid}:")
     add(exp(e) / "jobs.jsonl", {"run_id": rid, "event": "where", "where": "slurm" if kids else "local"})
     if not kids:
         return 1
     while not watch.jobs_over(kids):
         for ln in watch.gpu_idle(r, kids, rid):
             news(ln)
-        slow_card(rid)
+        gpu_loss(e)
         time.sleep(gap)
         kids = watch.see_jobs(r)
     news(drop=f"GPU IDLE {rid} ")
-    news(drop=f"GPU SLOW {rid}:")
     if subprocess.run([sys.executable, str(HERE / "slurm/disk.py"), "wait", *kids], capture_output=True, env={**os.environ, "KIT_ROOT": str(Path.cwd())}).returncode:     # the outputs are here before the run is told as ended
         print("kit: outputs of these jobs are not here after half an hour; tried further, `python3 scripts/slurm/disk.py ensure` says why")
     print("Slurm " + " ".join(f"{j}={'GONE (its end was not seen)' if k.get('gone') else k['state']}" for j, k in kids.items()) + f"\nEXIT {rc} {int(time.time())}", flush=True)
@@ -1443,10 +1440,10 @@ def group_ends(g: dict, hourly: bool = False) -> list:
     the others, what the session itself withdrew too (12-27: 132 lines in three hours told it so), in one line with the last end (actquant 12-26: 768 runs in a day woke the researcher 349 times; so about 170). `hourly`: what is done of a group still open, so nothing is held over an hour."""
     ends, at = g["ends"], lambda x: float(x.get("end") or x.get("seen") or 0)      # seen: when a run that left no exit code was found gone (12-27: five such ends told nobody, or "01-01 09:00")
     said = [x for x in ends if x.get("status") != "unknown" or x.get("slurm") or x.get("seen")]
-    slow = f"; its card worked slowly: {SLOW}" if (Path("experiments") / g["runs"][0].rpartition("-r")[0] / "runs" / g["runs"][0].rpartition("-")[2] / "gpu_slow.json").is_file() else ""
+    whole = len(ends) == len(g["runs"])
+    slow = f" SLOW CARD: {slow}{STACK}" if whole and (slow := stacks(Path("experiments") / g["runs"][0].rpartition("-r")[0], g["runs"])) else ""
     if len(g["runs"]) == 1:
         return [(at(x), ended_text(x) + slow) for x in said]
-    whole = len(ends) == len(g["runs"])
     out = [(at(x), ended_text(x)) for x in said if x.get("status") not in ("done", "cancelled") and not (whole and x is ends[-1])]
     done = [x["run_id"] for x in ends if x.get("status") == "done"]
     if not (whole or hourly and done):
@@ -1459,7 +1456,7 @@ def group_ends(g: dict, hourly: bool = False) -> list:
     text = f"ENDED {time.strftime('%m-%d %H:%M', time.localtime(t or time.time()))} {e} {len(g['runs'])} runs launched together ({short(g['runs'])})"
     text += (", all ended: " + "; ".join(f"{s} {short(i)}" for s, i in by.items()) + ": " + (READ.replace("its result", "their results together") if t >= READ_SINCE else "read their results together and take the next step")) if whole else \
         f", done so far: {short(done)}; the others are still open, one line comes when the last has ended"
-    return out + [(t, text + (slow if whole else ""))]
+    return out + [(t, text + slow)]
 
 
 def end_news(rid: str) -> list:
@@ -1492,39 +1489,100 @@ def idle_gpus() -> list:
     return out
 
 
-SLOW = "before this code runs again, find what holds the card back (a loop on the CPU, tensors in host memory, one item at a time) and repair it, or write in the notebook why it is right as it is (loading, a CPU phase, a latency measurement)"
+LOSS_H, LOSS_UTIL = 4.0, 85
 
 
-def slow_card(rid: str) -> None:
-    """One GPU SLOW line per group of runs launched together (groups), when the record of one of them has its first slow spell of 15 minutes (gpus.tally): actquant 12-29 to
-    12-31 ran loops bound by one CPU thread at 30 % for days, the reviews had the table, and it was repaired only when the user asked. The file in the folder of the group's
-    first run is the claim and the record: slow_gpus and the ENDED line (group_ends) read it."""
-    e, _, k = rid.rpartition("-r")
-    d = Path("experiments") / e
-    try:
-        at = [s for p in json.loads((d / "runs" / f"r{k}" / "gpu_use.json").read_text()).values() for s in p["slow"]]
-        g = next((g for g in groups(jsonl(d / "jobs.jsonl")) if rid in g["runs"]), None) if at else None
-        if not g:
-            return
-        ln = (f"GPU SLOW {rid}: its card has worked under 40 % and under half of its power since {time.strftime('%m-%d %H:%M', time.localtime(min(s[1] for s in at)))}"
-              + (f" (launched together: {short(g['runs'])}; said once for all)" if len(g["runs"]) > 1 else "") + f": {SLOW}")
-        with (d / "runs" / g["runs"][0].rpartition("-")[2] / "gpu_slow.json").open("x") as f:
-            f.write(json.dumps({"run": rid, "line": ln}) + "\n")
-    except (OSError, ValueError, KeyError):                      # told already, or no record yet
-        return
-    news(ln)
+def program(x: dict) -> str:
+    """The script a run starts, the innermost one its command names (the launchers around it are shared by many programs)."""
+    return (re.findall(r"([\w.-]+\.(?:sh|py))\b", str(x.get("cmd") or "")) or ["(no script)"])[-1]
 
 
-def slow_gpus() -> list:
-    """The GPU SLOW lines of runs still open, from their records (as idle_gpus)."""
+def stacks(d: Path, runs_: list | None = None, script: str = "") -> str:
+    """Where a program's time went while its card was not busy (gpus.stack), in words: of the programs these runs were looked at in, or the last look at one script. "" when nobody looked."""
+    import gpus
     out = []
-    for f in Path("experiments").glob("E-*/runs/r*/gpu_slow.json"):
+    for f in sorted((d / "gpu_stacks").glob("*.json"), key=lambda f: f.name.rsplit(".", 3)[1:]):
         try:
             r = json.loads(f.read_text())
         except (OSError, ValueError):
             continue
-        x = runs(f.parents[2]).get(r["run"])
-        out += [r["line"]] if x and run_state(x)[0] == "live" else []
+        k = f.name.rsplit(".", 3)[0]
+        if r.get("top") and r["util"] < gpus.LOW and (k == script if script else r["run"] in (runs_ or [])):
+            out.append(f"{k}, looked at for 10 s with its card {r['util']} % busy: " + ", ".join(f"{s} % in {w}" for s, w in r["top"])
+                       + (f" (only {r['samples']} of 200 samples at work: it mostly waits, for a disk, another process or the network)" if r["samples"] < 100 else ""))
+    return "; ".join(out[-1:] if script else out)
+
+
+STACK = " (of the samples; a line that reads from the card, .item() or .cpu(), also waits for what was queued before it). Repair that and time the same input before and after, before this code runs again"
+
+
+def gpu_loss(e: str) -> None:
+    """One GPU LOSS line each time the cards an investigation's runs held have done nothing for LOSS_H more card-hours, over all its runs: a loss adds up over dozens of short runs of
+    one engine under changing names, at 45 to 80 % (12-30 to 12-31: 70 of 187 card-hours in one project, no single run bad enough for the rule of 15 slow minutes before this one).
+    Programs over LOSS_UTIL % count for nothing. gpu_loss.json in its folder holds what was counted at the last line; without it the count begins now."""
+    import fcntl
+
+    import gpus
+    d = Path("experiments") / e
+    f = d / "gpu_loss.json"
+    try:
+        if time.time() - f.stat().st_mtime < gpus.LOOK:          # nothing new to count since another run of it looked
+            return
+    except OSError:
+        pass
+    with f.open("a+") as h:
+        try:
+            fcntl.flock(h, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return
+        h.seek(0)
+        try:
+            old = json.loads(h.read())
+        except ValueError:
+            old = {}
+        now: dict = {}
+        for rid, x in runs(d).items():
+            try:
+                rec = json.loads((d / "runs" / rid.rsplit("-", 1)[-1] / "gpu_use.json").read_text())
+            except (OSError, ValueError):
+                continue
+            a = now.setdefault(program(x), [0, 0.0, 0])
+            for v in (v for r in rec.values() for v in r["hours"].values()):
+                a[0], a[1] = a[0] + v[0], round(a[1] + v[1], 2)
+            a[2] += 1
+        new = {**old, "at": old.get("at") or int(time.time()), "seen": old.get("seen", now)}
+        since = {k: [p - q for p, q in zip(v, new["seen"].get(k, [0, 0, 0]))] for k, v in now.items()}
+        bad = {k: v for k, v in since.items() if v[0] > 0 and v[1] / v[0] < LOSS_UTIL}
+        n, u = (sum(v[i] for v in bad.values()) for i in (0, 1))
+        ln = ""
+        if n and gpus.lost(n, u) >= LOSS_H:
+            total = new.get("total", 0) + gpus.lost(n, u)
+            top = sorted(bad.items(), key=lambda x: -gpus.lost(*x[1][:2]))[:3]
+            ln = (f"GPU LOSS {e}: since {time.strftime('%m-%d %H:%M', time.localtime(new['at']))} its cards did nothing for {gpus.lost(n, u):.1f} of {n * gpus.LOOK / 3600:.1f} card-hours held"
+                  + (f" ({total:.0f} h over {new['times'] + 1} such lines)" if new.get("times") else "") + ": "
+                  + ", ".join(f"{k} {gpus.lost(*v[:2]):.1f} h at {v[1] / v[0]:.0f} %" for k, v in top) + "." + (f" Where the time goes: {at}{STACK}." if (at := next((s for k, _ in top if (s := stacks(d, script=k))), "")) else "") + f" {LOSS}")
+            new.update(at=int(time.time()), seen=now, total=round(total, 2), times=new.get("times", 0) + 1, lines=[*new.get("lines", []), [int(time.time()), ln]][-20:])
+        h.seek(0)
+        h.truncate()
+        h.write(json.dumps(new) + "\n")
+    if ln:
+        news(ln)
+
+
+LOSS = ("Every further run of this code pays it again: before the next one, time one run by its phases (loading, work on the CPU, copies, the card at work), repair what the card waits for "
+        "(a loop over items or layers, tensors in host memory, one item at a time, one process on a card that holds several) and compare the time for the same result. Where it must be so, the measured phases go in the notebook, not the utilization alone")
+
+
+def gpu_losses(hours: float = 3) -> list:
+    """The GPU LOSS lines younger than `hours`, from their records: the hourly check writes the news anew, and counts what the last runs lost after the last look of any wrapper."""
+    out = []
+    for f in Path("experiments").glob("E-*/gpu_loss.json"):
+        try:
+            if time.time() - f.stat().st_mtime < hours * 3600:
+                gpu_loss(f.parent.name)
+            out += [ln for t, ln in json.loads(f.read_text()).get("lines", []) if time.time() - t < hours * 3600]
+        except (OSError, ValueError):
+            continue
     return out
 
 

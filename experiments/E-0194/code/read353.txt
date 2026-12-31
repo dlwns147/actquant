@@ -1,0 +1,9 @@
+U right of 720 53.9 quarters [89.7, 63.4, 38.7, 23.9] tokens 12333 last line 702 form breaks 10
+G right of 720 48.0 quarters [85.9, 60.3, 34.8, 11.2] tokens 10881 last line 628 form breaks 10
+H right of 720 43.2 quarters [85.9, 58.0, 25.6, 3.2] tokens 9974 last line 551 form breaks 48
+G2 right of 720 47.2 quarters [86.1, 59.2, 33.0, 10.4] tokens 10881 last line 623 form breaks 12
+H2 right of 720 42.8 quarters [86.0, 58.9, 23.6, 2.8] tokens 9985 last line 551 form breaks 50
+G: exact prompt - coded prompt, all lines -0.86 [-2.70, 1.13] | lines both wrote -1.40 [-3.45, 0.49]
+H: exact prompt - coded prompt, all lines -0.34 [-2.21, 1.57] | lines both wrote +0.59 [-1.51, 2.72]
+G - H old +4.86 [2.57, 7.11] | new +4.34 [2.07, 6.61] | new, lines both wrote +1.99 [-0.33, 4.24]
+FROZEN (1) change of the lead -0.52 [-3.30, 2.50] -> tables stand, limit told

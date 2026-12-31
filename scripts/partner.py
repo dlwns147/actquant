@@ -10,8 +10,8 @@ A turn is a new call every time (12-22: a resumed thread cost more at each turn 
   close   at once: afresh, without the earlier answers; the conclusion is provisional and its evidence kept until it is settled
   follow  changed code, ended GPU runs and results together, at most one turn an hour; at once for the first code and
           for changed code that reserves BIG GPU-h or more
-Where the user asked for it (12-31), kit.json {"partner": {"models": ["codex", "gemini"]}} gives the turns that weigh most (the first code, a run of BIG GPU-h or more, the close) to Gemini Neon too, apart from Codex: its
-answer is partner/pN.gemini.md, told in the same line. The turn stays Codex's: without Codex's answer it is asked again (Gemini's is kept for it), without Gemini's it stands.
+Where the user asked for it (12-31), kit.json {"partner": {"models": ["codex", "gemini"]}} lets Gemini Neon read too, apart from Codex: the close, and a turn SPAN after its own last reading of that
+investigation, on all that is new since then (12-31: read at every turn or at each large run it took half of the quota's use; what it found was in no kind of turn more than in another). Its answer is partner/pN.gemini.md, told in the same line. The turn stays Codex's: without Codex's answer it is asked again (Gemini's is kept for it), without Gemini's it stands.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ import lab
 WAIT = 900                                          # s from the start of a turn that Gemini's answer is waited for (Codex's takes about 3 min)
 FLOOR = 20                                          # % of Gemini's week left under which it reads no turn (as in the project review): the rest is for decisions and ideas
 OFF = bool(os.environ.get("KIT_NO_PARTNER"))       # tests: never a real model
-GAP, BIG, TRIES, AGAIN = 3600, 4.0, 2, 3000       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
+GAP, BIG, TRIES, AGAIN, SPAN = 3600, 4.0, 2, 3000, 7200       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
 
 
 def turns(d: Path) -> list:
@@ -124,12 +124,12 @@ def course(d: Path) -> dict:
     return {"question": m.group(1).strip() if m else "", "open": rows(read("plan.md"))}
 
 
-def unread(d: Path) -> dict:
-    """What no answer has read yet: new code that a GPU run uses, ended GPU runs, results; and the byte offsets it reaches."""
-    last = (turns(d) or [{}])[-1]
+def unread(d: Path, last: dict | None = None) -> dict:
+    """What no answer has read yet (or what is new since the turn `last`): new code that a GPU run uses, ended GPU runs, results; and the byte offsets it reaches."""
+    last = (turns(d) or [{}])[-1] if last is None else last
     jobs, ja = tail(d / "jobs.jsonl", last.get("jobs", 0))
     res, ra = tail(d / "results.jsonl", last.get("results", 0))
-    all_, revs, code, ended, big = lab.runs(d), list(last.get("revs", [])), [], [], False
+    all_, revs, code, ended = lab.runs(d), list(last.get("revs", [])), [], []
     for x in jobs:
         r = all_.get(x.get("run_id"), {})
         if not lab.gpus(r):
@@ -137,10 +137,9 @@ def unread(d: Path) -> dict:
         if x.get("code_rev") and x["code_rev"] not in revs:
             revs.append(x["code_rev"])
             code.append((x["run_id"], lab.gpus(r) * float(r.get("hours") or 0)))
-        big = big or x.get("event") == "launch" and lab.gpus(r) * float(r.get("hours") or 0) >= BIG        # on code read before too: a short trial first, then the large run
         if x.get("event") == "end" and x.get("status") != "cancelled":      # withdrawn while queued: nothing to read
             ended.append(x["run_id"])
-    return {"code": code, "ended": ended, "results": res, "jobs": ja, "at": ra, "revs": revs, "big": big}
+    return {"code": code, "ended": ended, "results": res, "jobs": ja, "at": ra, "revs": revs}
 
 
 def settled(d: Path) -> str:
@@ -185,12 +184,13 @@ def elsewhere(d: Path, since: float) -> list:
     return [f"- {t} {e} {x.get('run') or ''}: {x.get('result')}" for t, e, x in sorted(out, key=lambda y: y[:2])]
 
 
-def replanned(d: Path, n: str, ts: list) -> str:
+def replanned(d: Path, n: str, ts: list, seat: str = "") -> str:
     """The plan this turn reads: partner/<n>.plan, a copy (the file may change meanwhile), beside what changed since the plan an answer last had
     (12-26: a new step was read only once its code ran or its result was in). The answer's row names its copy, so a failed or killed turn moves nothing."""
     if not (d / "plan.md").is_file():
         return ""
-    t, p = (d / "plan.md").read_text(errors="replace"), d / "partner"
+    p = d / "partner"
+    t = (p / f"{n}.plan" if seat and (p / f"{n}.plan").is_file() else d / "plan.md").read_text(errors="replace")
     was = next((p / x["plan"] for x in reversed(ts) if x.get("plan") and (p / x["plan"]).is_file()), None)
     b = was.read_text(errors="replace") if was else ""
     if was and b == t:
@@ -198,8 +198,8 @@ def replanned(d: Path, n: str, ts: list) -> str:
     (p / f"{n}.plan").write_text(t)
     if not was:
         return f"The plan as it stands: experiments/{d.name}/partner/{n}.plan (a copy of plan.md; its open steps matter)."
-    (p / f"{n}.plan.diff").write_text("".join(ln if ln.endswith("\n") else ln + "\n" for ln in difflib.unified_diff(b.splitlines(True), t.splitlines(True), was.name, f"{n}.plan")))
-    return (f"The plan changed since an answer last read it: experiments/{d.name}/partner/{n}.plan.diff (whole: {n}.plan). For each new or changed step: "
+    (p / f"{n}{seat}.plan.diff").write_text("".join(ln if ln.endswith("\n") else ln + "\n" for ln in difflib.unified_diff(b.splitlines(True), t.splitlines(True), was.name, f"{n}.plan")))
+    return (f"The plan changed since an answer last read it: experiments/{d.name}/partner/{n}{seat}.plan.diff (whole: {n}.plan). For each new or changed step: "
             "which earlier result already answers it or changes how it will be read?")
 
 
@@ -208,9 +208,16 @@ def weighty(ts: list, code: list) -> bool:
     return bool(code) and (not any(t["kind"] == "follow" for t in ts) or max(h for _, h in code) >= BIG)
 
 
-def second(kind: str, ts: list, u: dict) -> bool:
-    """Gemini reads this turn too: asked for in kit.json, a turn where a second reading matters most (user 12-31: every turn would have taken 35 to 50 % of its week a day), and it can (on, installed, quota)."""
-    if kind != "close" and not weighty(ts, u["code"]) and not u["big"] and not (ts and ts[-1].get("live")):
+def theirs(d: Path, ts: list) -> list:
+    """The turns up to Gemini's last reading (all of them before its first)."""
+    k = [i for i, t in enumerate(ts) if (d / "partner" / f"{t['n']}.gemini.md").is_file()]
+    return ts[:k[-1]] + [{**ts[k[-1]], **ts[k[-1]].get("gemini", {})}] if k else ts
+
+
+def second(d: Path, kind: str, ts: list) -> bool:
+    """Gemini reads this turn too: asked for in kit.json, the close or SPAN after its last reading here, and it can (on, installed, quota)."""
+    mine = theirs(d, ts)
+    if kind != "close" and mine and (d / "partner" / f"{mine[-1]['n']}.gemini.md").is_file() and time.time() - mine[-1]["t"] < SPAN:
         return False
     try:
         m = json.loads(Path("kit.json").read_text())["partner"]["models"]
@@ -222,10 +229,12 @@ def second(kind: str, ts: list, u: dict) -> bool:
 def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p", seat: str = "") -> str:
     """The turn's prompt: the principle, the partner's question, and what is new (paths and ids, never the researcher's reading). `seat`: '.gemini' for the
     second reader, whose earlier answers are its own."""
-    e, runs = d.name, lab.runs(d)
+    e, runs, was = d.name, lab.runs(d), ts
+    if seat and kind == "follow" and len(mine := theirs(d, ts)) < len(ts):      # what is new to this reader
+        was, u = mine, unread(d, mine[-1])
     p = "".join((lab.KIT / "prompts" / f).read_text() + "\n" for f in ("review_principle.md", "lab_partner.md"))
     out = [p.replace("@ROOT@", str(Path.cwd().resolve())).replace("@EXP@", str(d.resolve())), f"# This turn ({lab.now()})"]
-    if kind == "follow" and (x := replanned(d, n, ts)):
+    if kind == "follow" and (x := replanned(d, n, was, seat)):
         out.append(x)
     if u["code"]:
         kept = lambda r: (f"code_at {runs[r]['code_at'][:12]}" if runs[r].get("code_at") else "its code.tgz" if (d / "runs" / r.rsplit("-", 1)[1] / "code.tgz").is_file()
@@ -254,7 +263,7 @@ def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p", seat: str = "") -> 
             out.append(f"What the work does now was decided before it began (experiments/{e}/decided.jsonl, last row{'; their answers: experiments/' + e + '/ideas/' + row['round'] + '/' if row.get('round') else '; the user chose it' if row.get('user') else '; it was under way before that'}). Say it when the runs do something else than was decided.")
         if o := lab.owed(d):
             out.append("Taken from earlier answers and reviews and not done yet:\n" + "\n".join(o) + "\nSay it when what now runs, or a result, rests on one of them.")
-        new = elsewhere(d, ts[-1]["t"])
+        new = elsewhere(d, was[-1]["t"])
         if new:
             out.append("Results of other investigations since then:\n" + "\n".join(new))
     if seat:
@@ -298,13 +307,18 @@ def turn(d: Path, kind: str) -> bool:
     p = d / "partner"
     out, tmp = p / f"{n}.md", p / f"{n}.part"
     row = {"kind": kind, "jobs": u["jobs"], "results": u["at"], "revs": u["revs"]}   # what this call was given, not what is there when it ends
-    two = second(kind, ts, u)
+    two = second(d, kind, ts)
     a, t0, t = p / "gemini" / f"{n}-{kind}" / "answer.md", time.time(), ""
     (p / f"{n}.prompt").write_text(ask(d, kind, u, ts, n) + (f"\nAnother model answers this same turn apart from you: open nothing under experiments/{d.name}/partner/gemini/.\n" if two or a.is_file() else ""))
     cmd = ["codex", "exec", "-c", "web_search=\"live\"", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only", "--skip-git-repo-check", "--json",
            "--output-last-message", str(tmp.resolve()), "-"]
     if os.environ.get("LAB_CHECK_CMD"):                       # tests: never a real model
         cmd = ["bash", "-c", os.environ["LAB_CHECK_CMD"], "x", str(tmp.resolve())]
+    if two and not a.is_file():                               # what Gemini was given: its answer may outlive this try (Codex's fails, more arrives, the turn is asked again)
+        a.parent.mkdir(parents=True, exist_ok=True)
+        if (d / "plan.md").is_file():
+            (p / f"{n}.gemini.plan").write_text((d / "plan.md").read_text(errors="replace"))
+        (a.parent / "given.json").write_text(json.dumps({"jobs": u["jobs"], "results": u["at"], "revs": u["revs"], "t": t0, **({"plan": f"{n}.gemini.plan"} if (d / "plan.md").is_file() else {})}) + "\n")
     g = None if a.is_file() or not two else gemini(a, ask(d, kind, u, ts, n, ".gemini"), f"{d.name}-{n}")     # there already: this turn's, kept when Codex gave none
     for _ in range(TRIES):
         tmp.unlink(missing_ok=True)
@@ -333,6 +347,7 @@ def turn(d: Path, kind: str) -> bool:
     os.replace(tmp, out)
     if two:
         os.replace(a, p / f"{n}.gemini.md")
+        row["gemini"] = json.loads(g_.read_text()) if (g_ := a.parent / "given.json").is_file() else {}
     yes = [f"{n}{x}.md" for x, y in (("", t), (".gemini", two)) if y and said(y)[-1]]     # the answers that would change something
     tell = bool(yes)
     if kind != "close" and (p / f"{n}.plan").is_file():

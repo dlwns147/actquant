@@ -2,7 +2,7 @@
 """One Slurm job: you give the command, the image and the resources, the kit owns the rest of the job script (user 12-26, 12-27: the cluster's rule
 against jobs on the login servers' disks was broken five times, first by each investigation's own job script, then by the kit's).
 
-  kjob [sbatch options] [--image NAME[=TAR]] [--mount SRC:DST]... [--env K[=V]]... [--out FOLDER] [--root] -- <command>
+  kjob [sbatch options] [--image NAME[=TAR]] [--mount SRC:DST]... [--env K[=V]]... [--out FOLDER] [--root] [--cores N] -- <command>
 
 The job does not touch the disk the project is on. It sees a COPY of the project, brought up to date when you submit, READ-ONLY and at the project's own path, so
 paths in your programs stay as they are. The code/ folders of the investigations it names stay as they were when you submitted; other files follow later submissions. It may write
@@ -16,6 +16,8 @@ paths in your programs stay as they are. The code/ folders of the investigations
 A write elsewhere fails at once with "Read-only file system". What the command prints is the job's log, live in runs/rK/ unless -o says.
 Other folders of the project's disk: files and folders under 3 GB that the command or the scripts it starts name in full are copied too; any other one with
 --mount SRC:DST (SRC:SRC keeps its path). Keys (.ssh) are never copied.
+Cores: a job with GPUs gets 2 a GPU (or the smaller number you ask with -c). A larger -c is not taken: it was copied from script to script while the work kept one core busy (12-31), and cores held for
+nothing leave GPUs of the node empty for others. Work that keeps more busy (several data loaders, several servers on one card) asks with --cores N. A job without a GPU gets the -c you give.
 --image: docker, one container (as you; --root: as root), GPUs, cores and shared memory set; the project and the storage at their own
 paths, --mount for other names (read-only outside the storage). Without --image: the node itself, every folder at its own path. One word after -- is a shell line, several are argv.
 --work (cpu_job.sh, no image): the copy may be written; the files the command made or changed come to the project when it ends, before the job leaves the queue
@@ -127,7 +129,7 @@ def main(a: list) -> int:
     k = a.index("--")
     given = a[:k]
     a, cmd = [*shlex.split(re.sub(r"^`|`$", "", disk.site("Job defaults"))), *a[:k]], a[k + 1:]
-    own: dict = {"image": "", "mount": [], "env": [], "out": "", "root": False, "work": False}
+    own: dict = {"image": "", "cores": "", "mount": [], "env": [], "out": "", "root": False, "work": False}
     rest, i = [], 0
     while i < len(a):
         n, eq, v = a[i].partition("=")
@@ -147,6 +149,10 @@ def main(a: list) -> int:
     o, n = sb.options(rest)
     if n < len(rest):
         return die(f"`{rest[n]}` is no option; the command goes after --")
+    try:
+        rest = cores(rest, o, own["cores"], own["work"])
+    except ValueError as x:
+        return die(str(x))
     if bad := {"wrap", "chdir", "ntasks", "n", "nodes", "N"} & {x for x, v in o.items() if v != "1"}:
         return die(f"{', '.join(sorted(bad))}: not with kjob (one command on one node)")
     base, run = sb.scratch(), os.environ.get("KIT_RUN_DIR", "")
@@ -206,6 +212,27 @@ def main(a: list) -> int:
     f.write_text(text)
     os.chdir(cwd)
     return subprocess.run([str(HERE / "sbatch"), *rest, "-N", "1", "-n", "1", str(f)], env={**os.environ, "KIT_ROOT": root, "KIT_JOB": "work" if own["work"] else "1", "KIT_JOB_DIR": j}).returncode
+
+
+def cores(rest: list, o: dict, asked: str, work: bool) -> list:
+    """The options with the job's cores set here: 2 a GPU, fewer when -c says so, more only by --cores (--work: cpu_job.sh has sized it)."""
+    if asked and not re.fullmatch(r"[1-9]\d*", asked):
+        raise ValueError(f"--cores {asked}: a number")
+    names = ("cpus-per-task", "cpus-per-gpu")
+    n = 0
+    for x in ("gres", "gpus", "gpus-per-node", "gpus-per-task"):       # gpu:2, gpu:a100:2, gpu | 2, a100:2
+        ks = [re.sub(r"\(.*", "", y).rpartition(":")[2] for y in o.get(x, "").split(",") if y and (x != "gres" or re.match(r"(gres[:/])?gpu\b", y))]
+        n = max(n, sum(int(k) if k.isdigit() else 1 for k in ks))       # two types in one option are two cards; two options say the same cards twice
+    if not asked and (work or not n):
+        return rest
+    c = o.get("cpus-per-task") or (int(o["cpus-per-gpu"]) * n if o.get("cpus-per-gpu", "").isdigit() else "")
+    use = int(asked) if asked else min(2 * n, int(c) if str(c).isdigit() else 2 * n)
+    if not asked and str(c).isdigit() and int(c) > use:
+        print(f"kjob: {use} cores for {n} GPU(s), not {c}: --cores {c} if the work really keeps more than {use} busy (kjob --help)", file=sys.stderr)
+    mem = re.fullmatch(r"(\d+)([KMGT]?)B?", o.get("mem-per-cpu", ""), re.I)
+    if mem and str(c).isdigit() and int(c) > use:                      # fewer cores, the same memory
+        return [*sb.drop(rest, len(rest), (*names, "mem-per-cpu")), f"--cpus-per-task={use}", f"--mem={int(mem[1]) * int(c)}{mem[2]}"]
+    return [*sb.drop(rest, len(rest), names), f"--cpus-per-task={use}"]
 
 
 def die(why: str) -> int:

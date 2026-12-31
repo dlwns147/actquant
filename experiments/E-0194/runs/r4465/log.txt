@@ -1,0 +1,23 @@
+QUEUED gs14 1798704903
+START 1798705034
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+[check] KV: coded() = win179.code(drv3.fq on the engine pack) bit for bit, K and V, 4 3 2 bit
+[check] state, backend triton: share of entries off step_quant.fit by > 1e-3: 8 bit 3.8e-06 (PW 16 steps: readout 2.4e-07, matrix 7.6e-06), 6 bit 0.0e+00 (PW 16 steps: readout 5.2e-06, matrix 1.2e-04), 4 bit 0.0e+00 (PW 16 steps: readout 6.4e-06, matrix 9.5e-07), 3 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 2 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00)
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:45,  4.05it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:04, 92.54it/s]Loading weights:  10%|▉         | 42/426 [00:00<00:03, 114.59it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:02, 138.64it/s]Loading weights:  21%|██        | 89/426 [00:00<00:02, 164.80it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:02, 157.27it/s]Loading weights:  31%|███       | 131/426 [00:00<00:01, 174.73it/s]Loading weights:  35%|███▌      | 150/426 [00:01<00:01, 167.99it/s]Loading weights:  40%|████      | 171/426 [00:01<00:01, 172.36it/s]Loading weights:  44%|████▍     | 189/426 [00:01<00:01, 170.62it/s]Loading weights:  49%|████▊     | 207/426 [00:01<00:01, 162.33it/s]Loading weights:  53%|█████▎    | 226/426 [00:01<00:01, 169.41it/s]Loading weights:  58%|█████▊    | 249/426 [00:01<00:00, 183.30it/s]Loading weights:  63%|██████▎   | 268/426 [00:01<00:00, 175.86it/s]Loading weights:  68%|██████▊   | 290/426 [00:01<00:00, 185.40it/s]Loading weights:  73%|███████▎  | 309/426 [00:01<00:00, 174.38it/s]Loading weights:  77%|███████▋  | 330/426 [00:02<00:00, 176.70it/s]Loading weights:  82%|████████▏ | 348/426 [00:02<00:00, 173.51it/s]Loading weights:  86%|████████▌ | 366/426 [00:02<00:00, 164.96it/s]Loading weights:  90%|█████████ | 385/426 [00:02<00:00, 171.44it/s]Loading weights:  96%|█████████▌| 410/426 [00:02<00:00, 191.34it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 161.92it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/actquant_rloop/E-0191/hfds/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297354 > 262144). Running this sequence through the model will result in indexing errors
+[data] wikitext2/test: 297,354 tokens -> 580 windows of 512; loaded 2 docs (1,024 tokens, seed 0)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[check] exact / exact against the unpatched model, first 2 windows: largest |NLL difference| 0.00e+00 (tolerance 1e-4)
+seed 0 KV 16 state 16: NLL 2.5265 (13s); KV blocks and state roundings = closed form
+seed 0 KV  2 state  2: NLL 2.6404 (54s); KV blocks and state roundings = closed form
+done: /SSD/actquant_rloop/E-0194/b/g356_smoke.jsonl
+g356_0 ok
+part g356_smoke rc 0
+EXIT 0 1798705176

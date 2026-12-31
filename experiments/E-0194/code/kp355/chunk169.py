@@ -26,6 +26,7 @@ def _pw_step(self, ctx):
     if CK['on'] and T > 1 and not ctx.prompt_end:
         if ctx.start: self.layers.pop(ctx.layer, None)
         if self.layers.get(ctx.layer) is None:
+            if os.environ.get('KX355') == 'state': return self.base.quantize(ctx.S_out, ctx.layer)      # the gate's control only: the rule before 12-31
             CK['exact355'] = CK.get('exact355', 0) + 1; n = CK.setdefault('np355', {}); n[ctx.layer] = n.get(ctx.layer, 0) + 1; return ctx.S_out      # step 355: the prompt's state goes on EXACT between its pieces, as in the model and in GGA+PW (2610.39931 B.4); it is coded once, at the prompt's end (_step below)
             if bool(ctx.hit.all()):
                 O = self.base.quantize(ctx.S_out, ctx.layer)
@@ -36,7 +37,7 @@ def _pw_step(self, ctx):
         x = ctx.S_out; y = _step(self, ctx); CK['ends355'] = CK.get('ends355', 0) + 1
         import sys
         d = sys.modules.get('d170'); n = CK.setdefault('np355', {}).pop(ctx.layer, 0)
-        if d is not None and ctx.layer in d.TC: assert d.TC[ctx.layer] == 1, ('encodes', d.TC[ctx.layer]); d.TC[ctx.layer] += n      # the counter goes on as the drivers want it (one a piece of 128: what joint138.py:235 sets for its exact rows)
+        if d is not None and ctx.layer in d.TC: assert d.TC[ctx.layer] == 1 or os.environ.get('KX355') == 'state', ('encodes', d.TC[ctx.layer]); d.TC[ctx.layer] += n      # the counter goes on as the drivers want it (one a piece of 128: what joint138.py:235 sets for its exact rows)
         if CK.get('see355'): CK['see355']('S', ctx.layer, x, y)
         return y
     return _step(self, ctx)

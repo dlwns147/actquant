@@ -60,6 +60,7 @@ def decode(P,l,k,r,h,ph,hn):
     return O
 def fold(X,l,r,h,cnt,tt,M,gid):
     """fill300.pending of the items; cnt pending writes, tt = TT of the row, gid = the old call an item belonged to (all host)"""
+    if not len(cnt) or not int(cnt.max()): return M      # as fill300.pending: before the first step X.Hk is not set and nothing waits (r4446)
     F=X.F[l];Hk=X.Hk;fk=F['fk'][:F['fn'].shape[0]*8*Hk*KD].view(-1,8,Hk,KD);dev=M.device
     for age in range(int(cnt.max()) if len(cnt) else 0,0,-1):
         z=np.nonzero(cnt>=age)[0];g=gid[z];c=[0,*(np.flatnonzero(g[1:]!=g[:-1])+1).tolist(),len(z)];runs=list(zip(c[:-1],c[1:]));zt=L_(z,dev);hs,rs=h[zt],r[zt];p=L_((tt[z]-age)%8,dev)

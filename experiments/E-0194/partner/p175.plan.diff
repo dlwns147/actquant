@@ -1,0 +1,11 @@
+--- p174.plan
++++ p175.plan
+@@ -105,7 +105,7 @@
+ - KV code: Hadamard + KIVI min / max, groups of 128, 4 / 3 / 2 bit, random signs | the user's KIVI; signs ours, user agreed, in all arms | rivals' own KV codes are not used
+ - State codec: FP8 write queue of 8 (PW) in EVERY arm (user 12-27 20:57, 12-28 08:28; missing in U until 12-28, this line did not say so), widths 8 to 2 | GGA+PW 2610.39931 | write correction b, c (clip .5, lambda .05) and quad phase ours: in Y, Z, C, D, Q, R, M; not in N, G. Clip and lambda inherited, OPEN (c145)
+ - Added forgetting: none in Y, Z, C, D, N; U8a + A2F in Q, R, M; U8h in P | hand-found, the user calls it heuristic | to be replaced by kappa 2 (2611.40077) in both arms, step 193
+-- PM-KVQ (P, M, C, N): 4 > 3 > 2, whole layers | widths from the user (paper 16 > 8 > 4 > 2) | sensitivity as in the port; learned K scaling left out; state is not part of their method
++- PM-KVQ (P, M, C, N): 4 > 3 > 2, whole layers | widths from the user (paper 16 > 8 > 4 > 2) | NO sensitivity and NO integer program in the port (audit 12-31; every layer ends at 2 bit); learned K scaling left out; state is not part of their method
+ - GGA+PW (G, D): its cost and DP at the bytes left beside 2-bit KV; .50: all heads 2 bit | paper has no KV; the user: fill the memory | D adds our write correction
+ - 2611.38968 (S; U before, without PW, withdrawn): one state width and one KV width, least loss of its own grid that fits WITH PW: .50 state 2 bit at all lengths and .60 N16 state 8 bit = arm G's plans exactly; .60 N4 4 bit, N8 6 bit | its rule on OUR menu (user) | error feedback left out: with it the state takes 18 bit a value or more, over the unquantized 16; its grid losses were measured without PW
+ - Metric: right by a natural end before the cap or the target length; no forced end | user | an answer found but not ended counts wrong: told beside (held189.py, one length: reach190.py)

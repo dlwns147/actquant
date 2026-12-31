@@ -22,7 +22,7 @@ import disk  # noqa: E402
 ARG = set("aAbcdDeiJLMmnNopqStCFwxBGs") - set("s")          # short options that take a value
 FLAG = {"contiguous", "exclusive", "get-user-env", "help", "hold", "ignore-pbs", "no-kill", "nice", "no-requeue", "overcommit", "oversubscribe", "parsable", "propagate",
         "quiet", "reboot", "requeue", "resv-ports", "spread-job", "test-only", "usage", "use-min-nodes", "verbose", "version", "wait", "oom-kill-step"}   # long ones with none (or only `=value`)
-SHORT = {"o": "output", "e": "error", "J": "job-name", "D": "chdir", "h": "help", "V": "version"}
+SHORT = {"o": "output", "e": "error", "c": "cpus-per-task", "G": "gpus", "t": "time", "J": "job-name", "D": "chdir", "h": "help", "V": "version"}
 
 
 def options(a: list) -> tuple:
@@ -193,18 +193,18 @@ def main(a: list) -> None:
     sys.exit(rc)
 
 
-def drop(a: list, i: int) -> list:
-    """The options without --output / --error / --wrap (they are given anew); everything else as it was."""
+def drop(a: list, i: int, names: tuple = ("output", "error", "wrap")) -> list:
+    """The options without these (they are given anew); everything else as it was."""
     out, k = [], 0
     while k < i:
         o, _ = options(a[k:k + 1])
         name = next(iter(o), "")
         takes = a[k].startswith("--") and "=" not in a[k] and name not in FLAG or bool(re.fullmatch(r"-[a-zA-Z]*", a[k])) and a[k][-1:] in ARG and not any(c in ARG for c in a[k][1:-1])
         n = 2 if takes else 1
-        if not {"output", "error", "wrap"} & set(o):
+        if not set(names) & set(o):
             out += a[k:k + n]
         elif not a[k].startswith("--"):                          # -Ho log: the flags before it stay
-            c = next(j for j, x in enumerate(a[k]) if x in "oe")
+            c = next(j for j, x in enumerate(a[k]) if SHORT.get(x) in names)
             out += [a[k][:c]] if c > 1 else []
         k += n
     return out

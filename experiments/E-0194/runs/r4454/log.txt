@@ -1,0 +1,149 @@
+QUEUED gs14 1798703444
+START 1798703455
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 3 slots x 6144 tokens, pages (17536, 8768) = 0.075 GiB (the most the 3 hungriest rows can hold together) in place of 0.6 GiB BF16
+[refill] 3 rows in 3 slots: 5119 steps, occupancy 0.999, 15351 tokens, 113 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 15348 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 3
+[pkv179k] pools 77.1 MiB for 3 rows (25.69 a row), least free pages (code, side) [128, 64] of [17536, 8768]; held now 76.5 MiB; beside it table 0.21, exact first tokens 0.03 MiB; BF16 arenas would be 576 MiB
+[p163] packed store, 3 rows x 6144 tokens: allocated before the slice 9.71, peak from there on 10.38 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.38 GiB (weights in it) | ledger: largest row 40884576 B, the 3 largest rows together 0.11 GiB | allocated: KV pages 0.08 GiB, two rings of 256 0.02 (ledger 0.01), tables 0.000, engine arena left 0.002
+[j107] check pkv179k new K block: pages = its codes: 40 times, largest relative error 0.00e+00, bit for bit 40
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 6 times; ALL CHECKS PASS
+[mk179] q179yg60G_pk.jsonl: bytes and widths = the formula at all 15348 row-tokens, never over the cap; 0 of 3 rows ended by full memory, each at the last token that fits: PASS
+q179yg60G complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== gate q179yg60G
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+p0.pt: 839 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0177 largest 0.0272 | model against itself in pieces: largest 0.0376 | PASS
+  V: engine against the model: median 0.0200 largest 0.0252 | model against itself in pieces: largest 0.0389 | PASS
+  O: engine against the model: median 0.0127 largest 0.0198 | model against itself in pieces: largest 0.0244 | PASS
+  S: engine against the model: median 0.0138 largest 0.0353 | model against itself in pieces: largest 0.0425 | PASS
+  state after its coding against exact: median 0.0745
+p1.pt: 772 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0241 largest 0.0430 | model against itself in pieces: largest 0.0677 | PASS
+  V: engine against the model: median 0.0239 largest 0.0384 | model against itself in pieces: largest 0.0594 | PASS
+  O: engine against the model: median 0.0122 largest 0.0187 | model against itself in pieces: largest 0.0269 | PASS
+  S: engine against the model: median 0.0139 largest 0.0473 | model against itself in pieces: largest 0.0597 | PASS
+  state after its coding against exact: median 0.0747
+p2.pt: 703 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0213 largest 0.0364 | model against itself in pieces: largest 0.0670 | PASS
+  V: engine against the model: median 0.0215 largest 0.0356 | model against itself in pieces: largest 0.0664 | PASS
+  O: engine against the model: median 0.0132 largest 0.0139 | model against itself in pieces: largest 0.0178 | PASS
+  S: engine against the model: median 0.0149 largest 0.0378 | model against itself in pieces: largest 0.0509 | PASS
+  state after its coding against exact: median 0.0754
+codes: 16 tensors (rotated values, the arm's own widths) against the user's fake_quant, largest relative difference 0.02899 | FAIL
+[gate355] FAIL
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 3 slots x 21504 tokens, pages (52224, 26112) = 0.224 GiB (the most the 3 hungriest rows can hold together) in place of 2.0 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 3 rows in 3 slots: 10880 steps, occupancy 1.000, 32643 tokens, 89 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 32640 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 3 of 3
+[pkv179k] pools 229.5 MiB for 3 rows (76.50 a row), least free pages (code, side) [0, 0] of [52224, 26112]; held now 229.5 MiB; beside it table 0.74, exact first tokens 0.03 MiB; BF16 arenas would be 2016 MiB
+[p163] packed store, 3 rows x 21504 tokens: allocated before the slice 10.00, peak from there on 12.40 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 12.40 GiB (weights in it) | ledger: largest row 90722400 B, the 3 largest rows together 0.25 GiB | allocated: KV pages 0.22 GiB, two rings of 256 0.02 (ledger 0.01), tables 0.001, engine arena left 0.002
+[s207] 7761 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 7761]; queue entries written out at steps 28245; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 0 / 3; folds of single heads in the graph 2781399; pending writes folded at width steps 28245
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 27 times, largest relative error 0.00e+00, bit for bit 27
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 26 times, largest relative error 0.00e+00, bit for bit 26
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 29 times, largest relative error 0.00e+00, bit for bit 29
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 21 times, largest relative error 0.00e+00, bit for bit 21
+[j107] check pkv179k new K block: pages = its codes: 85 times, largest relative error 0.00e+00, bit for bit 85
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 15 times; ALL CHECKS PASS
+[verify207] q179ygk1G: bytes (264 B a queue entry charged) and KV widths = the table at all 32640 row-tokens, never over the cap; 7761 steps of heads over (bits, K) as in the table; 3 of 3 rows ended by full memory: PASS
+[verify300] q179ygk1G: rows each / fill 0 / 3 as the spec says, 2781399 folds: PASS
+q179ygk1G complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== gate q179ygk1G
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+p0.pt: 6655 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0193 largest 0.0305 | model against itself in pieces: median 0.0323 largest 0.0497 | PASS
+  V: engine against the model: median 0.0202 largest 0.0236 | model against itself in pieces: median 0.0339 largest 0.0410 | PASS
+  O: engine against the model: median 0.0127 largest 0.0230 | model against itself in pieces: median 0.0176 largest 0.0217 | PASS
+  S: engine against the model: median 0.0129 largest 0.0246 | model against itself in pieces: median 0.0176 largest 0.0408 | PASS
+  state after its coding against exact: median 0.0055
+p1.pt: 6655 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0194 largest 0.0321 | model against itself in pieces: median 0.0305 largest 0.0477 | PASS
+  V: engine against the model: median 0.0212 largest 0.0229 | model against itself in pieces: median 0.0330 largest 0.0375 | PASS
+  O: engine against the model: median 0.0104 largest 0.0218 | model against itself in pieces: median 0.0151 largest 0.0222 | PASS
+  S: engine against the model: median 0.0130 largest 0.0269 | model against itself in pieces: median 0.0175 largest 0.0351 | PASS
+  state after its coding against exact: median 0.0055
+p2.pt: 6655 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0205 largest 0.0328 | model against itself in pieces: median 0.0325 largest 0.0501 | PASS
+  V: engine against the model: median 0.0206 largest 0.0250 | model against itself in pieces: median 0.0351 largest 0.0385 | PASS
+  O: engine against the model: median 0.0140 largest 0.0217 | model against itself in pieces: median 0.0149 largest 0.0233 | PASS
+  S: engine against the model: median 0.0141 largest 0.0280 | model against itself in pieces: median 0.0173 largest 0.0415 | PASS
+  state after its coding against exact: median 0.0055
+codes: 16 tensors at [4] bit against the user's fake_quant: error to the exact values, ours / theirs 0.9998 to 1.0002; difference to their FP32 form at most 0.0059, their BF16 form to it 0.0555 | PASS
+[gate355] PASS
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 3 slots x 21504 tokens, pages (52224, 24768) = 0.223 GiB (the most the 3 hungriest rows can hold together) in place of 2.0 GiB BF16
+[refill] 3 rows in 3 slots: 9984 steps, occupancy 1.000, 29955 tokens, 107 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 29952 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 3 of 3
+[pkv179k] pools 228.2 MiB for 3 rows (76.06 a row), least free pages (code, side) [0, 0] of [52224, 24768]; held now 217.7 MiB; beside it table 0.74, exact first tokens 0.09 MiB; BF16 arenas would be 2016 MiB
+[p163] packed store, 3 rows x 21504 tokens: allocated before the slice 9.86, peak from there on 11.50 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.50 GiB (weights in it) | ledger: largest row 90327648 B, the 3 largest rows together 0.25 GiB | allocated: KV pages 0.22 GiB, two rings of 256 0.02 (ledger 0.01), tables 0.001, engine arena left 0.002
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k new K block: pages = its codes: 78 times, largest relative error 0.00e+00, bit for bit 78
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 15 times; ALL CHECKS PASS
+[mk179] q179ygk1H_pk.jsonl: bytes and widths = the formula at all 29952 row-tokens, never over the cap; 3 of 3 rows ended by full memory, each at the last token that fits: PASS
+q179ygk1H complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== gate q179ygk1H
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+p0.pt: 6655 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0193 largest 0.0305 | model against itself in pieces: median 0.0323 largest 0.0497 | PASS
+  V: engine against the model: median 0.0202 largest 0.0236 | model against itself in pieces: median 0.0339 largest 0.0410 | PASS
+  O: engine against the model: median 0.0127 largest 0.0230 | model against itself in pieces: median 0.0176 largest 0.0217 | PASS
+  S: engine against the model: median 0.0129 largest 0.0246 | model against itself in pieces: median 0.0176 largest 0.0408 | PASS
+  state after its coding against exact: median 0.0785
+p1.pt: 6655 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0194 largest 0.0321 | model against itself in pieces: median 0.0305 largest 0.0477 | PASS
+  V: engine against the model: median 0.0212 largest 0.0229 | model against itself in pieces: median 0.0330 largest 0.0375 | PASS
+  O: engine against the model: median 0.0104 largest 0.0218 | model against itself in pieces: median 0.0151 largest 0.0222 | PASS
+  S: engine against the model: median 0.0130 largest 0.0269 | model against itself in pieces: median 0.0175 largest 0.0351 | PASS
+  state after its coding against exact: median 0.0800
+p2.pt: 6655 tokens; layers K 8, state 24 (model 24)
+  K: engine against the model: median 0.0205 largest 0.0328 | model against itself in pieces: median 0.0325 largest 0.0501 | PASS
+  V: engine against the model: median 0.0206 largest 0.0250 | model against itself in pieces: median 0.0351 largest 0.0385 | PASS
+  O: engine against the model: median 0.0140 largest 0.0217 | model against itself in pieces: median 0.0149 largest 0.0233 | PASS
+  S: engine against the model: median 0.0141 largest 0.0280 | model against itself in pieces: median 0.0173 largest 0.0415 | PASS
+  state after its coding against exact: median 0.0794
+codes: 16 tensors at [4] bit against the user's fake_quant: error to the exact values, ours / theirs 0.9998 to 1.0002; difference to their FP32 form at most 0.0059, their BF16 form to it 0.0555 | PASS
+[gate355] PASS
+g355 FAIL
+part g355_b rc 1
+EXIT 1 1798704404

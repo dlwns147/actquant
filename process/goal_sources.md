@@ -479,3 +479,7 @@
 - 2026-12-31 16:29 (user): "K 평균 빼기 qwen2.5 쪽 에서 실제 압축 캐시 사용시 fake 보다 현저하게 성능이 떨어져서 넣은 거임 PM-KVQ의 K 스케일 학습, PM-KVQ의 K 스케일, 2611.38968의 오차 보정과 손실표은 뭐지? 최근 KV 창은 원본처럼 반영된거지?" [fact from the user: key mean subtraction in KIVIDynamicCache was added because the REAL packed cache was clearly worse than the fake one on Qwen2.5]
 - 2026-12-31 16:29 (user, DIRECTION): "K 평균 빼기 qwen2.5 쪽 에서 실제 압축 캐시 사용시 fake 보다 현저하게 성능이 떨어져서 넣은 거라 확인하고 근본적인 해결책 있으면 안넣어도됨"
 - 2026-12-31 16:29 (user): "K 평균 빼기 qwen2.5 쪽 에서 실제 압축 캐시 사용시 fake 보다 현저하게 성능이 떨어져서 넣은 거임 PM-KVQ의 K 스케일 학습, PM-KVQ의 K 스케일, 2611.38968의 오차 보정과 손실표은 뭐지? 최근 KV 창은 원본처럼 반영된거지?"; 16:31 "K 평균 빼기 ... 넣은 거라 확인하고 근본적인 해결책 있으면 안넣어도됨" -> answered 16:4x: cause measured (step 354), FP32 scores are the cure, not put in.
+- 2026-12-31 16:47 (user, DIRECTION): "1. PM-KVQ의 K 스케일 <- 차이가 있나? 통일해서 넣거나 안넣거나로 결정하면 될거 같은데 2. 2611.38968 는 그거만의 방법에 사용하는 걸 말하는 건가? PW 를 반영해서 넣으면 되지 않나?" -> told: K scale OUT in every arm (KIVI's K min / max is a channel's own, so a channel scale leaves the codes as they are); owed: loss grid of 2611.38968 measured again with PW and the codec that is run, then its picks at every cap.
+- 2026-12-31 16:59 (user): "convolution 상태가 머지 이게  어디서 나온거임?" -> answered: causal conv (kernel 4) before the delta rule, last 3 tokens of q, k, v; 1,179,648 B a text = two 2-bit KV blocks; not quantised, not charged, equal in all arms.
+- 2026-12-31 17:11 (user): "PM-KVQ의 K 스케일 왜 뺴기로 했는데? 왜 K에만 이게 들어가 있지? rotation 으로 상쇄되는 부분인가?"
+- 2026-12-31 17:2x (user, FIRST): "그니까 왜 K 평균 빼기를 해야하는 근본적인 원인과 그에 대한 해결책을 제안해야지"

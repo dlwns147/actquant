@@ -1,0 +1,27 @@
+U ucd318 right of 720 53.9 quarters [89.7, 63.4, 38.7, 23.9] tokens 12333 last line 702 form breaks 10
+G q179kr1G right of 720 47.6 quarters [86.6, 59.9, 33.8, 10.3] tokens 10881 last line 633 form breaks 9
+N q179kr1N right of 720 40.4 quarters [86.3, 54.3, 21.0, 0.0] tokens 8961 last line 509 form breaks 34
+A q179kr1A right of 720 37.7 quarters [83.7, 48.1, 16.8, 2.2] tokens 10369 last line 544 form breaks 63
+H q179kr1H right of 720 42.0 quarters [86.5, 55.2, 23.4, 3.1] tokens 9967 last line 545 form breaks 51
+I q179kr1I right of 720 42.1 quarters [85.0, 55.7, 25.2, 2.6] tokens 9715 last line 543 form breaks 45
+Go q179kd1G right of 720 48.0 quarters [85.9, 60.3, 34.8, 11.2] tokens 10881 last line 628 form breaks 10
+No q179kd1N right of 720 39.9 quarters [85.5, 54.1, 19.9, 0.0] tokens 8961 last line 505 form breaks 40
+Ao q179kd1A right of 720 36.6 quarters [84.2, 46.7, 13.4, 1.9] tokens 10364 last line 532 form breaks 73
+Ho q179kd1H right of 720 43.2 quarters [85.9, 58.0, 25.6, 3.2] tokens 9974 last line 551 form breaks 48
+Io q179kd1I right of 720 42.7 quarters [87.4, 57.1, 24.3, 2.2] tokens 9727 last line 541 form breaks 43
+Gp q179kp1G right of 720 47.2 quarters [86.1, 59.2, 33.0, 10.4] tokens 10881 last line 623 form breaks 12
+Hp q179kp1H right of 720 42.8 quarters [86.0, 58.9, 23.6, 2.8] tokens 9985 last line 551 form breaks 50
+G - N all lines +7.24 [4.82, 9.65] | lines both wrote +4.80 [1.83, 7.78] fresh errors -3.97 [-6.37, -2.09]
+G - A all lines +9.97 [7.28, 12.64] | lines both wrote +8.42 [5.49, 11.28] fresh errors -6.34 [-9.13, -3.28]
+G - H all lines +5.60 [2.93, 8.22] | lines both wrote +2.99 [0.22, 5.60] fresh errors -2.63 [-5.50, 0.36]
+G - I all lines +5.53 [3.10, 7.99] | lines both wrote +3.56 [0.86, 6.28] fresh errors -3.98 [-6.74, -1.75]
+U - G lines both wrote +4.39 [1.72, 7.17]
+FROZEN (1) best rival I LEAD SHOWN | lines both wrote +2.99 [0.22, 5.60]
+FROZEN (2) lead new - old, best rival each +0.67 [-2.62, 4.03] same rival +0.23 [-2.88, 3.40]
+G new - old all -0.39 [-2.36, 1.60] both wrote -0.99 [-2.81, 0.81]
+N new - old all +0.53 [-1.15, 2.30] both wrote +0.55 [-1.78, 2.97]
+A new - old all +1.11 [-0.59, 2.86] both wrote +1.11 [-0.85, 3.13]
+H new - old all -1.13 [-3.17, 0.97] both wrote -1.00 [-3.40, 1.48]
+I new - old all -0.62 [-2.69, 1.44] both wrote -1.17 [-3.45, 1.07]
+G KV exact alone - old -0.86 [-2.70, 1.13] | state exact on top +0.47 [-1.40, 2.30]
+H KV exact alone - old -0.34 [-2.21, 1.57] | state exact on top -0.80 [-2.67, 1.08]

@@ -701,7 +701,7 @@ def check() -> int:
     out = part("inbox", [py, str(HERE / "issue.py"), "list"], 60) if not __import__("os").environ.get("KIT_NO_INBOX") else ""
     lines += [f"INBOX {ln}" for ln in out.splitlines() if ln.strip()]
     lines += [ln for ln in part("checks owed", [py, str(HERE / "lab.py"), "pending"], 60).splitlines() if ln.startswith("CHECK ")]
-    lines += lab.recent_ends(3) + lab.idle_gpus() + lab.slow_gpus() + (idle := idle_line()) + spare(probe, idle) + lab.told()
+    lines += lab.recent_ends(3) + lab.idle_gpus() + lab.gpu_losses() + (idle := idle_line()) + spare(probe, idle) + lab.told()
     return maintain(lines, gpu)
 
 
@@ -831,7 +831,7 @@ def maintain(lines: list, gpu: str = "") -> int:
             m = re.match(r"ENDED (\d\d-\d\d \d\d:\d\d) ", ln)
             if m and ln not in act and cut < time.mktime(time.strptime(f"{time.strftime('%Y')}-{m.group(1)}", "%Y-%m-%d %H:%M")) < cut + 4 * 3600:       # ahead of now: last year's
                 act.append(ln)
-        order = ("REVIEW", "TOLD", "CHECK ", "KIT RULES", "KIT TO DO", "GPU IDLE", "GPU SLOW", "ENDED", "IDLE", "MAINT")
+        order = ("REVIEW", "TOLD", "CHECK ", "KIT RULES", "KIT TO DO", "GPU IDLE", "GPU LOSS", "ENDED", "IDLE", "MAINT")
         act.sort(key=lambda x: next((i for i, k in enumerate(order) if x.startswith(k)), len(order)))
         tmp = Path(f"process/check_news.txt.tmp{os.getpid()}")   # whole or nothing: hooks/status-hook.py reads it at any tool call
         tmp.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} hourly check\n" + "".join(ln + "\n" for ln in act + out))

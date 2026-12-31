@@ -123,10 +123,15 @@ def work(host: str, after: float) -> tuple:
     return (r["t"], readings(r["out"])) if r["t"] > after else (0, {})
 
 
+def there(host: str) -> list:
+    """The words that run a bash script on one of our servers with our stdin (its ssh line without -n)."""
+    s = next(x for x in servers()[0] if x["host"] == host)["ssh"]
+    return ["bash", "-c", re.sub(r"\s-n(?=\s)", "", s, count=1) + ' "$(printf "bash -c %q" "$1")"', "x"]
+
+
 def tally(run: Path, t: float, seen: dict) -> None:
     """Adds one look to runs/rK/gpu_use.json. seen: {place: {card: readings}}, place = the server or the Slurm job. Per place and clock hour, each card one count a look:
-    [looks, sum of utilization, looks that did nothing, looks that were slow, looks with power told, sum of its share]; slow = at work, but under 40 % and under half of the power.
-    `slow`: the spells of 15 minutes and more (card, since, until): the first one among runs launched together is told, once (lab.slow_card).."""
+    [looks, sum of utilization, looks that did nothing, looks that were slow, looks with power told, sum of its share]; slow = at work, but under 40 % and under half of the power."""
     f = run / "gpu_use.json"
     try:
         rec = json.loads(f.read_text())
@@ -134,7 +139,7 @@ def tally(run: Path, t: float, seen: dict) -> None:
         rec = {}
     hour = time.strftime("%Y-%m-%d %H", time.localtime(t))
     for place, cards in seen.items():
-        r = rec.setdefault(place, {"hours": {}, "now": {}, "slow": []})
+        r = rec.setdefault(place, {"hours": {}})
         for i, v in cards.items():
             u, w = sum(x for x, _ in v) / len(v), [x for _, x in v if x is not None]
             w = sum(w) / len(w) if w else None
@@ -142,24 +147,124 @@ def tally(run: Path, t: float, seen: dict) -> None:
             h = r["hours"].setdefault(hour, [0, 0, 0, 0, 0, 0])
             for k, x in enumerate((1, u, not u, slow, w is not None, w or 0)):
                 h[k] = round(h[k] + x, 2)
-            k, o = str(i), r["now"].get(str(i))
-            if not slow:
-                r["now"].pop(k, None)
-                continue
-            if not o or t - o[1] > 3.5 * LOOK:
-                o = [t, t]
-            r["now"][k] = [o[0], t]
-            if t - o[0] >= 3 * LOOK:
-                r["slow"] = [x for x in r["slow"] if x[:2] != [k, int(o[0])]] + [[k, int(o[0]), int(t)]]
     tmp = run / f"gpu_use.json.{os.getpid()}"
     tmp.write_text(json.dumps(rec) + "\n")
     os.replace(tmp, f)
 
 
+SPY = "286a9ab113d255ffc10bf7e7fe2ae78c82d0dedb95259888e72935cdbd8f41d2"       # one static program that reads the stack of a running Python program without stopping it
+LOW, TOP = 85, 3
+SAMPLE = r"""set -u; S=$(mktemp) && cat > "$S" && chmod 755 "$S" || exit 3; trap 'rm -f "$S" "$S".*' EXIT; p=
+for q in $(nvidia-smi -i @CARD@ --query-compute-apps=pid --format=csv,noheader); do a=$(ps -o etimes= -p "$q") && [ "$a" -le @AGE@ ] && { p=$q; break; }; done
+[ -n "$p" ] || { echo "no program of this run on the card"; exit 3; }
+A="record -d 10 -r 20 -f raw --full-filenames --threads --nonblocking -o /dev/stdout"
+timeout 12 nvidia-smi -i @CARD@ --query-gpu=utilization.gpu --format=csv,noheader,nounits -l 1 > "$S.u" 2> /dev/null &
+timeout 25 "$S" $A -p "$p" > "$S.o" 2> "$S.e"
+if ! [ -s "$S.o" ] && id=$(grep -oE '[0-9a-f]{64}' "/proc/$p/cgroup" | head -1) && [ -n "$id" ]; then      # another user's process or a container: from beside it, in its process space alone
+  n=$(awk '/^NSpid/ {print $NF}' "/proc/$p/status"); timeout 12 nvidia-smi -i @CARD@ --query-gpu=utilization.gpu --format=csv,noheader,nounits -l 1 > "$S.u" 2> /dev/null &
+  timeout 40 docker run --rm -i --name "@USER@_look_$$" --pid "container:$id" --cap-add SYS_PTRACE --network none --user 0 --entrypoint sh "$(docker inspect -f '{{.Config.Image}}' "$id")" \
+    -c "cat > /tmp/s && chmod 755 /tmp/s && timeout 25 /tmp/s $A -p $n" < "$S" > "$S.o" 2> "$S.e"
+fi
+wait; echo "util $(awk '/^[0-9]/ {s += $1; n++} END {print n ? s / n : ""}' "$S.u")"; cat "$S.o"; [ -s "$S.o" ] || { tail -c 300 "$S.e"; exit 3; }"""
+
+
+def spy() -> Path:
+    """The program that reads stacks, fetched once a machine (its checksum is fixed here)."""
+    import hashlib
+    import io
+    import urllib.request
+    import zipfile
+    f = Path(os.environ.get("KIT_SPY") or Path.home() / ".cache" / "rloop" / "py-spy-0.4.4")
+    if not f.is_file():
+        with urllib.request.urlopen("https://pypi.org/pypi/py-spy/0.4.4/json", timeout=30) as r:
+            u = next(x["url"] for x in json.load(r)["urls"] if x["digests"]["sha256"] == SPY)
+        with urllib.request.urlopen(u, timeout=60) as r:
+            b = r.read()
+        if hashlib.sha256(b).hexdigest() != SPY:
+            raise ValueError("py-spy: not the file it should be")
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            b = z.read(next(n for n in z.namelist() if n.endswith("/scripts/py-spy")))
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_name(f"{f.name}.{os.getpid()}")
+        tmp.write_bytes(b)
+        tmp.chmod(0o755)
+        os.replace(tmp, f)
+    return f
+
+
+def frames(text: str) -> tuple:
+    """(samples, [[share, "function (file:line) -> what it called"]]) of raw stacks: the deepest frame of the program's own code, and the library call in it. The main thread alone: helpers (loaders, pinning) would drown it."""
+    lib, n, by = re.compile(r"site-packages|dist-packages|/lib(?:64)?/python3|<frozen|<string>"), 0, {}
+    rows = [ln for ln in text.splitlines() if ln.startswith("thread (")]
+    for ln in [x for x in rows if "MainThread" in x.split(";")[0]] or rows:
+        if not (m := re.fullmatch(r"(.*\S) (\d+)", ln)) or "(" not in m[1]:
+            continue
+        s = m[1].split(";")[1:]
+        n += int(m[2])
+        i = next((i for i in range(len(s) - 1, -1, -1) if "(" in s[i] and not lib.search(s[i])), None)
+        own = "library code only" if i is None else re.sub(r"\((?:[^()]*/)?([^/()]+)\)$", r"(\1)", s[i])
+        k = own + (f" -> {s[i + 1].split(' (')[0]}" if i is not None and i + 1 < len(s) else "")
+        by[k] = by.get(k, 0) + int(m[2])
+    return n, [[round(100 * v / n), k] for k, v in sorted(by.items(), key=lambda x: -x[1])[:TOP]]
+
+
+def stack(run: Path, cards: dict, cmd: list, since: float) -> None:
+    """A look at a run that must never be its end: whatever fails in it is let go."""
+    try:
+        look_in(run, cards, cmd, max(1, time.time() - since))
+    except Exception:                                         # noqa: BLE001
+        pass
+
+
+def look_in(run: Path, cards: dict, cmd: list, age: float) -> None:
+    """Where a program spends its time while its card is not busy: once a day a program (a second try when the first gave nothing), at the first look under LOW %, ten seconds of its stacks into
+    experiments/E-NNNN/gpu_stacks/<program>.<day>.<try>.json. Told in the end of that run and in GPU LOSS (lab.stacks), so that a slow program is not run dozens of times unmeasured (12-31). `cards`:
+    {index: readings}; `cmd`: what runs a script where the card is, its stdin passed on. `age`: how long the run has had the card: a process older than that is not its own. At most a minute and a half."""
+    import getpass
+
+    import lab
+    u = {i: sum(x for x, _ in v) / len(v) for i, v in cards.items()}
+    if os.environ.get("KIT_NO_STACK") or not u or min(u.values()) >= LOW:
+        return
+    d, rid, i = run.parent.parent, f"{run.parent.parent.name}-{run.name}", min(u, key=u.get)
+    to = d / "gpu_stacks"
+    to.mkdir(exist_ok=True)
+    for k in (1, 2):
+        f = to / f"{lab.program(lab.runs(d).get(rid, {}))}.{time.strftime('%m%d')}.{k}.json"
+        try:
+            f.open("x").close()                               # the claim
+            break
+        except FileExistsError:
+            try:
+                r = json.loads(f.read_text())
+            except ValueError:
+                return                                        # another run is at it
+            if r.get("top") and r["util"] < LOW:              # the card had recovered while it looked: tried again
+                return
+    else:
+        return
+    r = {"run": rid, "t": int(time.time())}
+    try:
+        s = SAMPLE.replace("@CARD@", str(int(i))).replace("@AGE@", str(int(age))).replace("@USER@", getpass.getuser())
+        with spy().open("rb") as b:
+            c = subprocess.run([*cmd, s], stdin=b, capture_output=True, text=True, timeout=90)
+        head, _, rest = c.stdout.partition("\n")
+        n, top = frames(rest) if head.startswith("util ") else (0, [])
+        r.update({"util": round(float(head[5:])), "samples": n, "top": top} if top and head[5:].strip() else {"why": (c.stdout + c.stderr).strip()[-300:] or f"rc {c.returncode}"})
+    except Exception as x:                                    # noqa: BLE001  a look at a run, never its end
+        r["why"] = str(x)[-300:]
+    f.write_text(json.dumps(r) + "\n")
+
+
+def lost(looks: float, util: float) -> float:
+    """Card-hours in which the cards did nothing: held, less the share they worked."""
+    return (looks - util / 100) * LOOK / 3600
+
+
 def use(hours: float) -> list:
     """The table of the project in the folder we are in, from the runs' records."""
     import lab
-    cut, rows, slow, blind = time.time() - hours * 3600, {}, [], {}
+    cut, rows, by, blind = time.time() - hours * 3600, {}, {}, {}
     first = time.strftime("%Y-%m-%d %H", time.localtime(cut))
     for d in sorted(Path("experiments").glob("E-*")):
         for rid, x in lab.runs(d).items():
@@ -177,14 +282,13 @@ def use(hours: float) -> list:
                 w = "Slurm" if place.isdigit() else place
                 for h, v in r["hours"].items():
                     if h >= first:
-                        a = rows.setdefault((d.name, w), [0] * 6)
-                        a[:] = [p + q for p, q in zip(a, v)]
-                slow += [(s, e, f"{rid} on {w}{'' if w == 'Slurm' else f' card {i}'}") for i, s, e in r["slow"] if e > cut]
+                        for a in (rows.setdefault((d.name, w), [0] * 6), by.setdefault((d.name, lab.program(x)), [0] * 6)):
+                            a[:] = [p + q for p, q in zip(a, v)]
     out = [f"GPU use, last {hours:g} h: the cards our runs held, one look every {LOOK / 60:g} min (runs of a few minutes, arrays and jobs on several nodes are not seen). "
            "Slow = at work, but under 40 % utilization and half of the power; loading, CPU phases and latency measurements can be right as they are."]
     for (e, w), (n, u, z, s, k, p) in sorted(rows.items(), key=lambda x: -x[1][0]):
-        out.append(f"{e} {w}: {n * LOOK / 3600:.1f} card-hours seen, mean utilization {u / n:.0f} %{f', power {100 * p / k:.0f} %' if k else ''}; did nothing {100 * z / n:.0f} %, slow {100 * s / n:.0f} % of them")
-    out += [f"slow spell {time.strftime('%m-%d %H:%M', time.localtime(s))} to {time.strftime('%m-%d %H:%M', time.localtime(e))}: {what}" for s, e, what in sorted(slow)]
+        out.append(f"{e} {w}: {n * LOOK / 3600:.1f} card-hours seen, mean utilization {u / n:.0f} %{f', power {100 * p / k:.0f} %' if k else ''}; did nothing {100 * z / n:.0f} %, slow {100 * s / n:.0f} % of them; {lost(n, u):.1f} card-hours lost")
+    out += [f"lost most: {e} {w}: {lost(*v[:2]):.1f} of {v[0] * LOOK / 3600:.1f} card-hours, utilization {v[1] / v[0]:.0f} %" for (e, w), v in sorted(by.items(), key=lambda x: -lost(*x[1][:2]))[:8] if lost(*v[:2]) >= 1]
     out += ["no look on record: " + ", ".join(f"{e} {n} run(s)" for e, n in sorted(blind.items()))] if blind else []
     return out if rows or blind else out[:1] + ["nothing on record"]
 

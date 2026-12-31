@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14c.sh 6 k360.sh rq360s_h1r7 rq360s_nemo4b

@@ -90,6 +90,7 @@ def code(x,role,w,first=False):
     if first: z=x.clone();z[:,0]=0 if role=='V' else z[:,1]
     y=g['FQ'](z.contiguous(),role,w).to(BF)
     if first: y[:,0]=x[:,0]
+    if getattr(S,'seeC',None): S.seeC(x,y,role,w,first)
     return y
 def lowered(x,role,w,first=False):
     """stored values of w + 1 bit -> w bit; = down1 of ref172.py"""
@@ -105,7 +106,6 @@ def join(i,r,role,X,p,j,chk):
     J=g['J'];t=X.shape[1];assert t==128*(p//128);w=w0(J.rows[r]);d=nv(p)
     if role=='K': Y=code(X,'K',w,j=='PMK')
     else: Y=X.clone();Y[:,:d]=code(X[:,:d],'V',w,j=='PMK')
-    if getattr(S,'see355',None): S.see355('C',i,role,X,Y,w,d,j)
     g['oput'](i,r,role,0,Y)
     if g['CHK']:
         a,b=WR()
