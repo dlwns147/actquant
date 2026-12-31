@@ -50,3 +50,8 @@ GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
 [j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
 [j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
 [j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 1833 times; ALL CHECKS PASS
+[mk179] q179v60T1_pk.jsonl: bytes and widths = the formula at all 3776882 row-tokens, never over the cap; 0 of 200 rows ended by full memory, each at the last token that fits: PASS
+q179v60T1 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179v60T1 rc 0
+EXIT 0 1798735709

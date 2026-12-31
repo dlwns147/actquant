@@ -1,0 +1,23 @@
+QUEUED gs14 1798738317
+START 1798738328
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:21,  5.19it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:03, 107.25it/s]Loading weights:  11%|█         | 45/426 [00:00<00:02, 132.77it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:02, 153.64it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 171.03it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:01, 165.77it/s]Loading weights:  31%|███       | 131/426 [00:00<00:01, 176.53it/s]Loading weights:  35%|███▌      | 150/426 [00:00<00:01, 178.99it/s]Loading weights:  40%|████      | 171/426 [00:01<00:01, 183.07it/s]Loading weights:  45%|████▍     | 190/426 [00:01<00:01, 181.90it/s]Loading weights:  49%|████▉     | 209/426 [00:01<00:01, 174.74it/s]Loading weights:  55%|█████▍ 
+model 7 s; 1 texts, 8 draws
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+cnt_004_U prompt 6655 tokens 3065 [gate] own whole forward against price pass, KL a token 3.3e-07
+[compile] compiled = eager but for 1.6e-04 of the values at most (23 s)
+[zero] nothing coded, 270 writes: read error / that of 8-bit nearest 7.0e-06, price / its price 4.4e-11 (largest of all slots, both rules)
+[read] exact recurrence against the module, largest of the layers 1.4e-05
+[time] cnt_004_U: forward, 8 backward 37 s, compile and zero check 27 s, replay 48 s | peak GB 30.1, then 12.1
+  cnt_004_U once in 9: nearest, nats a token 0.000 0.000 0.001 0.001 0.002 | stochastic / nearest at 8 6 4 3 2 bit: coherent 0.958 0.871 0.843 1.597 1.765, folds apart 0.525 0.727 1.023 1.502 1.787
+  cnt_004_U every write: nearest, nats a token 0.000 0.000 0.001 0.002 0.004 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.000 1.274 3.984 3.031 1.898, folds apart 0.873 1.058 4.384 3.506 2.297, writes apart 0.957 1.167 4.605 3.867 2.102
+[300] layers [2, 11, 20], 1024 tokens, 8 6 4 3 2 bit (2 bit: dither against none, not comparable). READ ERRORS price300 - ours with v's FP8 scale unrounded as there, relative: first 9 reads [0.0, 0.0, 0.0001, 0.0, 1.5285], first 90 [0.0642, 0.0915, 0.0186, 0.0006, 2.4408] | ours started 1e-6 away: [0.0027, 0.0536, 0.0308, 0.0023, 0.0], [0.158, 0.0692, 0.0299, 0.0897, 0.0002] | size price300 / ours [0.9931, 0.99, 0.9972, 1.0057, 1.6681]
+      POOLED PRICE price300 / ours [1.021, 0.995, 0.88, 0.961, 1.145], / ours unrounded [1.004, 1.027, 0.962, 0.99, 1.126], noise run / ours unrounded [1.014, 0.988, 1.001, 1.011, 1.0], rank over 96 heads [0.993, 0.995, 0.997, 0.997, 0.929] | RSR on / off in price300 [0.63, 0.637, 0.732, 0.87, 0.912] | 55 s
+POOLED once in 9 stochastic / nearest: coherent 0.958 0.871 0.843 1.597 1.765 | folds apart 0.525 0.727 1.023 1.502 1.787
+POOLED every write stochastic / nearest: coherent 1.000 1.274 3.984 3.031 1.898 | folds apart 0.873 1.058 4.384 3.506 2.297
+[price380] DONE 175 s
+part pr380_q35_s rc 0
+EXIT 0 1798738518

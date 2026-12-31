@@ -1,0 +1,16 @@
+r50 Op - N: +38.2 [31.0, 45.5] = by N's own length limit +3.2 [-3.5, 10.0] (28.2 against 25.0) + longer reach +35.0 [29.0, 41.2] | median limit 2632 tokens, offset 1
+r50 Op - A: +15.5 [8.5, 22.5] = by A's own length limit +7.2 [0.5, 14.0] (55.0 against 47.8) + longer reach +8.2 [5.0, 12.0] | median limit 4040 tokens, offset 1
+r50 Op - H: +13.2 [5.5, 20.8] = by H's own length limit -0.2 [-7.5, 7.0] (49.8 against 50.0) + longer reach +13.5 [9.5, 18.0] | median limit 3656 tokens, offset 1
+r50 Op - I: +20.5 [13.0, 28.0] = by I's own length limit +2.0 [-5.2, 9.2] (44.8 against 42.8) + longer reach +18.5 [13.8, 23.8] | median limit 3400 tokens, offset 1
+r50 X - N: +35.8 [28.2, 43.2] = by N's own length limit +1.8 [-5.2, 8.2] (26.8 against 25.0) + longer reach +34.0 [28.2, 40.0] | median limit 2632 tokens, offset 1
+r50 X - A: +13.0 [5.5, 20.2] = by A's own length limit +5.5 [-1.8, 12.5] (53.2 against 47.8) + longer reach +7.5 [4.5, 10.8] | median limit 4040 tokens, offset 1
+r50 X - H: +10.8 [3.5, 18.2] = by H's own length limit -5.8 [-13.0, 1.5] (44.2 against 50.0) + longer reach +16.5 [12.2, 21.0] | median limit 3656 tokens, offset 1
+r50 X - I: +18.0 [10.0, 25.8] = by I's own length limit -2.5 [-10.2, 5.2] (40.2 against 42.8) + longer reach +20.5 [15.8, 25.5] | median limit 3400 tokens, offset 1
+u50 Op - N: +20.5 [13.2, 28.0] = by N's own length limit +5.8 [-0.8, 12.2] (41.0 against 35.2) + longer reach +14.8 [10.2, 19.8] | median limit 9398 tokens, offset 1
+u50 Op - A: +13.2 [6.0, 20.5] = by A's own length limit +9.0 [1.8, 16.2] (51.5 against 42.5) + longer reach +4.2 [2.0, 7.0] | median limit 10678 tokens, offset 1
+u50 Op - H: +7.5 [0.5, 14.2] = by H's own length limit +0.8 [-6.0, 7.2] (49.0 against 48.2) + longer reach +6.8 [3.8, 10.0] | median limit 10422 tokens, offset 1
+u50 Op - I: +12.5 [5.5, 19.5] = by I's own length limit +4.8 [-2.0, 11.5] (48.0 against 43.2) + longer reach +7.8 [4.5, 11.2] | median limit 10038 tokens, offset 1
+u50 X - N: +25.2 [18.0, 33.0] = by N's own length limit +6.2 [-0.5, 13.2] (41.5 against 35.2) + longer reach +19.0 [14.0, 24.2] | median limit 9398 tokens, offset 1
+u50 X - A: +18.0 [10.8, 25.2] = by A's own length limit +13.8 [7.0, 20.5] (56.2 against 42.5) + longer reach +4.2 [2.0, 6.8] | median limit 10678 tokens, offset 1
+u50 X - H: +12.2 [5.8, 18.8] = by H's own length limit +4.8 [-1.5, 10.8] (53.0 against 48.2) + longer reach +7.5 [4.2, 11.0] | median limit 10422 tokens, offset 1
+u50 X - I: +17.2 [10.0, 24.2] = by I's own length limit +4.2 [-2.5, 10.8] (47.5 against 43.2) + longer reach +13.0 [8.8, 17.5] | median limit 10038 tokens, offset 1

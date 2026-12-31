@@ -1,0 +1,38 @@
+QUEUED gs14 1798738534
+START 1798738807
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:21,  5.23it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:03, 101.93it/s]Loading weights:  11%|█         | 45/426 [00:00<00:02, 132.47it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:02, 153.02it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 175.57it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:01, 166.74it/s]Loading weights:  31%|███       | 131/426 [00:00<00:01, 184.07it/s]Loading weights:  35%|███▌      | 151/426 [00:00<00:01, 172.16it/s]Loading weights:  40%|████      | 172/426 [00:01<00:01, 176.83it/s]Loading weights:  46%|████▌     | 195/426 [00:01<00:01, 189.74it/s]Loading weights:  50%|█████     | 215/426 [00:01<00:01, 179.28it/s]Loading weights:  56%|█████▌ 
+model 8 s; 4 texts, 8 draws
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+bbeh|265 prompt 3255 tokens 3065 [gate] own whole forward against price pass, KL a token 1.1e-04
+[compile] compiled = eager but for 1.1e-04 of the values at most (2 s)
+[zero] nothing coded, 270 writes: read error / that of 8-bit nearest 9.5e-06, price / its price 8.2e-11 (largest of all slots, both rules)
+[read] exact recurrence against the module, largest of the layers 1.2e-05
+[time] bbeh|265: forward, 8 backward 31 s, compile and zero check 7 s, replay 48 s | peak GB 30.0, then 12.1
+  bbeh|265 once in 9: nearest, nats a token 0.000 0.001 0.007 0.018 0.040 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.095 1.212 1.741 2.158 2.433, folds apart 1.009 0.964 1.238 1.323 1.391
+  bbeh|265 every write: nearest, nats a token 0.001 0.006 0.015 2.317 274.047 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.216 1.264 6.128 0.043 0.001, folds apart 0.987 1.022 3.881 0.048 0.001, writes apart 1.132 1.265 4.139 0.042 0.001
+[300] layers [2, 11, 20], 1024 tokens, 8 6 4 3 2 bit (2 bit: dither against none, not comparable). READ ERRORS price300 - ours with v's FP8 scale unrounded as there, relative: first 9 reads [0.0, 0.0, 0.0, 0.0, 1.6949], first 90 [0.0834, 0.0225, 0.0043, 0.0196, 2.1893] | ours started 1e-6 away: [0.0076, 0.0049, 0.0025, 0.0002, 0.0002], [0.1318, 0.0327, 0.02, 0.0042, 0.0] | size price300 / ours [1.009, 1.0013, 0.9707, 1.0022, 1.9465]
+      POOLED PRICE price300 / ours [0.988, 0.824, 1.314, 0.951, 1.002], / ours unrounded [1.025, 1.011, 1.143, 1.043, 0.911], noise run / ours unrounded [1.02, 1.058, 0.984, 0.995, 1.0], rank over 96 heads [0.987, 0.99, 0.99, 0.994, 0.952] | RSR on / off in price300 [0.799, 0.77, 0.55, 0.832, 0.721] | 55 s
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+math|ds182a|26769 prompt 77 tokens 3067 [gate] own whole forward against price pass, KL a token 2.3e-04
+[read] exact recurrence against the module, largest of the layers 9.5e-06
+[time] math|ds182a|26769: forward, 8 backward 27 s, compile and zero check 0 s, replay 48 s | peak GB 30.0, then 11.9
+  math|ds182a|26769 once in 9: nearest, nats a token 0.000 0.001 0.009 0.022 0.062 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.546 1.503 2.117 2.773 1.841, folds apart 1.556 1.461 1.858 2.202 1.812
+  math|ds182a|26769 every write: nearest, nats a token 0.001 0.005 0.018 0.029 0.060 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.511 2.221 5.416 4.269 2.866, folds apart 1.596 2.084 4.980 4.268 2.509, writes apart 1.618 2.157 5.572 4.964 2.516
+kor|logic|51 prompt 667 tokens 3069 [gate] own whole forward against price pass, KL a token 4.0e-04
+[read] exact recurrence against the module, largest of the layers 9.1e-06
+[time] kor|logic|51: forward, 8 backward 28 s, compile and zero check 0 s, replay 48 s | peak GB 30.0, then 11.9
+  kor|logic|51 once in 9: nearest, nats a token 0.000 0.003 0.017 0.034 0.147 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.653 1.686 2.549 3.062 1.906, folds apart 1.517 1.598 2.352 2.743 1.974
+  kor|logic|51 every write: nearest, nats a token 0.002 0.009 0.033 0.051 2.985 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.552 2.596 5.832 5.170 0.139, folds apart 1.461 2.153 4.383 4.924 0.155, writes apart 1.564 2.061 4.314 4.927 0.139
+cnt_005_U prompt 6655 tokens 3065 [gate] own whole forward against price pass, KL a token 5.5e-06
+[read] exact recurrence against the module, largest of the layers 1.3e-05
+[time] cnt_005_U: forward, 8 backward 33 s, compile and zero check 0 s, replay 48 s | peak GB 30.2, then 11.9
+  cnt_005_U once in 9: nearest, nats a token 0.000 0.000 0.001 0.004 0.010 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.343 0.867 1.529 1.459 1.459, folds apart 1.295 1.153 1.070 1.532 1.735
+  cnt_005_U every write: nearest, nats a token 0.000 0.001 0.003 0.005 0.010 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.559 1.929 3.110 3.965 2.355, folds apart 1.626 1.813 3.497 3.946 2.484, writes apart 1.646 1.740 3.887 4.310 2.742
+POOLED once in 9 stochastic / nearest: coherent 1.463 1.497 2.231 2.689 1.955 | folds apart 1.347 1.326 1.803 2.082 1.768
+POOLED every write stochastic / nearest: coherent 1.448 2.105 5.676 0.212 0.003 | folds apart 1.292 1.680 4.311 0.186 0.004
+[price380] DONE 383 s

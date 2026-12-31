@@ -1,0 +1,3 @@
+e179v60T: 1 of 400 ended inside the thinking
+e179v60F: 0 of 400 ended inside the thinking, nothing to run
+60 v T: end rule not run (1 texts): gr179a.sh end 60 v T, then run179w.sh e179v60T
