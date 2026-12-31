@@ -68,4 +68,58 @@ cp: warning: behavior of -n is non-portable and may change in future; use --upda
 [verify179] q179p8O381_n: bytes and widths = the table at all 5416 row-tokens, never over the cap; 0 of 3 rows ended by full memory: PASS
 q179p8O381_n complete
 q179p8O381_n FAIL: the exact prompt rule was not at work
-[time] {"spec": "q179p8O381_n", "script": "k365oc.sh", "rc": 1, "seconds": 81.7, "busy": {"all": 64.0, "load": 3.9, "prompts": 6.0, "steps": 78.8, "end": 23.5}, "samples": {"load": 13, "prompts": 1, "steps": 62, "end": 2}, "t346": {"old": false, "sync": false, "prompt_s": 0.8, "state_cuts_s": 1.72, "kv_cuts_s": 0.54, "checks_s": 0.02, "leave_s": 49.77, "steps_s": 1.45, "rest_s": 3.43, "record_s": 8.83, "steps": 2047, "after_first_prompts_s": 
+[time] {"spec": "q179p8O381_n", "script": "k365oc.sh", "rc": 1, "seconds": 81.7, "busy": {"all": 64.0, "load": 3.9, "prompts": 6.0, "steps": 78.8, "end": 23.5}, "samples": {"load": 13, "prompts": 1, "steps": 62, "end": 2}, "t346": {"old": false, "sync": false, "prompt_s": 0.8, "state_cuts_s": 1.72, "kv_cuts_s": 0.54, "checks_s": 0.02, "leave_s": 49.77, "steps_s": 1.45, "rest_s": 3.43, "record_s": 8.83, "steps": 2047, "after_first_prompts_s": 56.86, "steps_per_s": 36.0, "cuts_s": 2.28, "all_s": 57.73, "calls": {"prompt": 6, "step": 2047, "leave": 2047, "record": 74, "kv": 84, "state": 9, "checks": 33}}}
+[cmp] q179p8O381_o q179p8O381_n: 3 rows, 5419 tokens, 10 files ['.jsonl', '.jsonl.c346.json', '.jsonl.cmp.npz', '.jsonl.j107.npz', '.jsonl.loss.npz', '.jsonl.ph.npz', '.jsonl.rsr.npz', '.jsonl.s159.npz', '.jsonl.u164.npz', '.jsonl.w179.npz'], 71 log lines: NOT the same [('log lines', 71, 71, [('[j107] check state heads left alone at a conversion, and all other rows = before; the other stores not written, bytes: # times, largest relative error 0.00e+00, bit for bit 5\n', '[j107] check state heads left alone at a conversion, and all other rows = before; the other stores not written, bytes: # times, largest relative error 0.00e+00, bit for bit 8\n')])]; peak memory [11589650944, 11589703168]
+cmp381 q179p8O381_o q179p8O381_n DIFFERENT
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== q179t8Op381_o k371.sh, at 428 s
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 3072 tokens, pages (553902, 143744) = 2.250 GiB (the most the 100 hungriest rows can hold together) in place of 9.4 GiB BF16
+[refill] 100 rows in 100 slots: 2303 steps, occupancy 0.952, 219355 tokens, 924 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 218459 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 100
+[pkv179k] pools 2304.1 MiB for 100 rows (23.04 a row), least free pages (code, side) [17856, 5568] of [553902, 143744]; held now 2228.9 MiB; beside it table 3.54, exact first tokens 0.03 MiB; BF16 arenas would be 9600 MiB
+[p163] packed store, 100 rows x 3072 tokens: allocated before the slice 15.58, peak from there on 24.42 GiB (model load 21.62)
+[pkv179k] memory: torch peak from the decode slice on 24.42 GiB (weights in it) | ledger: largest row 40883296 B, the 100 largest rows together 3.70 GiB | allocated: KV pages 2.25 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.003, engine arena left 0.079
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 96 times; ALL CHECKS PASS
+[verify179] q179t8Op381_o: bytes and widths = the table at all 219255 row-tokens, never over the cap; 0 of 100 rows ended by full memory: PASS
+q179t8Op381_o complete
+[time] {"spec": "q179t8Op381_o", "script": "k371.sh", "rc": 0, "seconds": 257.8, "busy": {"all": 62.4, "load": 10.5, "prompts": 31.5, "steps": 72.5, "end": 23.0}, "samples": {"load": 16, "prompts": 32, "steps": 193, "end": 3}, "t346": {"old": false, "sync": false, "prompt_s": 33.35, "state_cuts_s": 39.93, "kv_cuts_s": 2.53, "checks_s": 1.79, "leave_s": 134.84, "steps_s": 14.51, "rest_s": 11.46, "record_s": 0.0, "steps": 2303, "after_first_prompts_s": 204.64, "steps_per_s": 11.25, "cuts_s": 44.24, "all_s": 238.41, "calls": {"prompt": 200, "step": 2303, "leave": 2303, "kv": 3422, "checks": 3168, "state": 257}}}
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== q179t8Op381_n k371c.sh, at 686 s
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 3072 tokens, pages (553902, 143744) = 2.250 GiB (the most the 100 hungriest rows can hold together) in place of 9.4 GiB BF16
+[refill] 100 rows in 100 slots: 2303 steps, occupancy 0.952, 219355 tokens, 1067 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 218459 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 100
+[pkv179k] pools 2304.1 MiB for 100 rows (23.04 a row), least free pages (code, side) [17856, 5568] of [553902, 143744]; held now 2228.9 MiB; beside it table 3.54, exact first tokens 0.03 MiB; BF16 arenas would be 9600 MiB
+[p163] packed store, 100 rows x 3072 tokens: allocated before the slice 15.58, peak from there on 24.87 GiB (model load 21.62)
+[pkv179k] memory: torch peak from the decode slice on 24.87 GiB (weights in it) | ledger: largest row 40883296 B, the 100 largest rows together 3.70 GiB | allocated: KV pages 2.25 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.003, engine arena left 0.079
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 96 times; ALL CHECKS PASS
+[verify179] q179t8Op381_n: bytes and widths = the table at all 219255 row-tokens, never over the cap; 0 of 100 rows ended by full memory: PASS
+q179t8Op381_n complete
+[time] {"spec": "q179t8Op381_n", "script": "k371c.sh", "rc": 0, "seconds": 224.1, "busy": {"all": 68.6, "load": 6.4, "prompts": 30.8, "steps": 82.6, "end": 1.0}, "samples": {"load": 14, "prompts": 31, "steps": 160, "end": 3}, "t346": {"old": false, "sync": false, "prompt_s": 33.28, "state_cuts_s": 8.19, "kv_cuts_s": 2.51, "checks_s": 1.77, "leave_s": 134.85, "steps_s": 14.44, "rest_s": 11.41, "record_s": 0.0, "steps": 2303, "after_first_prompts_s": 172.76, "steps_per_s": 13.33, "cuts_s": 12.48, "all_s": 206.46, "calls": {"prompt": 200, "step": 2303, "leave": 2303, "kv": 3422, "checks": 3168, "state": 257}}}
+[cmp] q179t8Op381_o q179t8Op381_n: 100 rows, 219355 tokens, 9 files ['.jsonl', '.jsonl.cmp.npz', '.jsonl.j107.npz', '.jsonl.loss.npz', '.jsonl.ph.npz', '.jsonl.rsr.npz', '.jsonl.s159.npz', '.jsonl.u164.npz', '.jsonl.w179.npz'], 1696 log lines: NOT the same [('log lines', 1696, 1696, [('[d371] end: launches 824, at 2 bit 192, with a dither 0, with read-shaped rounding 0, by other kernels 0; codes changed by read-shaped rounding, stores 8 bit, A2, [6, 4, 3, 2]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], by the correction [0.0, 0.0, 0.0, 0.0, 0.0]; encodes in torch or by fit_parts 6512, at cuts together #; plain codec: True\n', '[d371] end: launches 824, at 2 bit 192, with a dither 0, with read-shaped rounding 0, by other kernels 0; codes changed by read-shaped rounding, stores 8 bit, A2, [6, 4, 3, 2]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], by the correction [0.0, 0.0, 0.0, 0.0, 0.0]; encodes in torch or by fit_parts 3582, at cuts together #; plain codec: True\n')])]; peak memory [26216332800, 26701347328]
+cmp381 q179t8Op381_o q179t8Op381_n DIFFERENT
+== all runs done after 910 s
+PARITY FAIL
+[cuts] q179t8Op381_o: 39.93 s in state cuts, 257 events, 155.4 ms an event
+[cuts] q179t8Op381_n: 8.19 s in state cuts, 257 events, 31.9 ms an event
+[cuts] [cut381] end: changed ['cut365']; events 257, heads 52678, pieces 502, uploads 759, waits for the card 257, fits 1616 (asked the card for the width 0); ms an event: host until all is launched 20.3, wait at the end 0.1, books 0.1, slowest after the 3rd 67.6; card from first to last launch 31.2; full checks 24, 121.2 ms each
+STATE CUTS 155.4 -> 31.9 ms an event, x 4.88; target 40 ms met
+[speed]                            without      with
+[speed] prompt_s                      33.4      33.3
+[speed] state_cuts_s                  39.9       8.2
+[speed] kv_cuts_s                      2.5       2.5
+[speed] checks_s                       1.8       1.8
+[speed] leave_s                      134.8     134.8
+[speed] steps_s                       14.5      14.4
+[speed] rest_s                        11.5      11.4
+[speed] after_first_prompts_s        204.6     172.8
+[speed] all_s                        238.4     206.5
+[speed] whole script, s              257.8     224.1
+[speed] card busy %, all              62.4      68.6
+[speed] card busy %, prompts          31.5      30.8
+[speed] card busy %, steps            72.5      82.6
+SPEED x 1.155 (prompts and steps, model load left out); steps alone x 1.185, 88.9 -> 75.0 ms a step over 2303 steps
+t381 FAIL
+part t381 rc 1
+EXIT 1 1798739458

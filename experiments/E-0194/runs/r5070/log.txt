@@ -40,3 +40,5 @@ Traceback (most recent call last):
     assert bad is None,(bad,'the file is written, the check failed')
            ^^^^^^^^^^^
 AssertionError: ('price300 and hy373 are not the same code at [8, 3] bit', 'the file is written, the check failed')
+part pr380_q35_0 rc 1
+EXIT 1 1798739306

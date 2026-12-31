@@ -106,3 +106,15 @@
 {"t": "2027-01-01 02:31", "over": [47], "done": "16K .50 split told (r4963); at .60 no arm ends by full memory at 8K, 16K, so reach has no part"}
 {"n": 65, "t": "2027-01-01 02:32", "from": "p184", "what": "step 380: the predictor must choose among THREE roundings (nearest, stochastic, read-shaped) and is graded on Qwen's 6 / 4 / 3 bit cells where read-shaped wins (.58 .51 .52), with the owed 63 controls; pass only if right in more cells than always-nearest; then a fresh mixed-winner model, before any credit"}
 {"n": 66, "t": "2027-01-01 02:32", "from": "p184", "what": "reach376.py split for Op at 16K .50 with the first reading of that cell; a lead inside the rival's limit there = look at allocation quality apart, none = how simply the same reach is had"}
+{"t": "2027-01-01 02:51", "over": [64], "done": "r5069: 155 -> 32 ms an event at equal bytes; k371c.sh (arm Op) from now on"}
+{"t": "2027-01-01 03:04", "over": [63], "dropped": "round i29: the rounding predictor is closed; no claim is made from it"}
+{"t": "2027-01-01 03:04", "over": [65], "dropped": "round i29: the rounding predictor is closed; no claim is made from it"}
+{"t": "2027-01-01 03:04", "over": [1], "dropped": "the once-in-9 write rule and arm G left the method (step 376); no price claimed on counters"}
+{"t": "2027-01-01 03:04", "over": [5], "dropped": "the once-in-9 write rule and arm G left the method (step 376); no price claimed on counters"}
+{"t": "2027-01-01 03:04", "over": [45], "dropped": "round i29 closed the rounding line; no claim rests on it"}
+{"t": "2027-01-01 03:04", "over": [46], "dropped": "round i29 closed the rounding line; no claim rests on it"}
+{"t": "2027-01-01 03:04", "over": [48], "dropped": "round i29 closed the rounding line; no claim rests on it"}
+{"t": "2027-01-01 03:04", "over": [53], "dropped": "round i29 closed the rounding line; no claim rests on it"}
+{"n": 67, "t": "2027-01-01 03:35", "from": "p185", "what": "if Op leads Og (step 383): arm with Op's width transitions held and heads assigned by GGA's cost (mk363q.py:27-40), before the lead is credited to head ORDER"}
+{"n": 68, "t": "2027-01-01 03:35", "from": "p185", "what": "step 383 and the 16K Op cell told on both sides of the 5-bit form's length limit (reach376.py with lead Op and rival Og too)"}
+{"t": "2027-01-01 03:46", "over": [33], "done": "r4985, r4987: forked, coupled, identical duplicate; +0.5 [-5.0, 6.0], not decided; more draws only after step 383"}

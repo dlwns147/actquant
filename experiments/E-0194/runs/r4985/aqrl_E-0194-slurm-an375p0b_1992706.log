@@ -1,1 +1,19 @@
-/data-store1/leesangjun/kit_jobs/job/0101-010728-36b4fd7b/log/aqrl_E-0194-slurm-an375p0b_1992706.log
+slurmstepd-n106: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n106: error: Setting TMPDIR to /tmp
+part375: 1 couples whole, 7 branches of unfinished ones set aside
+[hy375] 8606 s: couples waiting 0 of 97, rows in work 19 of 21, column 16644
+[hy375] 8667 s: couples waiting 0 of 97, rows in work 15 of 21, column 16003
+[hy375] 8727 s: couples waiting 0 of 97, rows in work 12 of 21, column 16660
+[hy375] 8787 s: couples waiting 0 of 97, rows in work 9 of 21, column 15790
+[hy375] 8847 s: couples waiting 0 of 97, rows in work 9 of 21, column 16474
+[hy375] 8908 s: couples waiting 0 of 97, rows in work 7 of 21, column 17158
+[hy375] 8968 s: couples waiting 0 of 97, rows in work 5 of 21, column 16836
+[hy375] 9029 s: couples waiting 0 of 97, rows in work 3 of 21, column 14219
+[hy375] 9089 s: couples waiting 0 of 97, rows in work 3 of 21, column 14975
+[hy375] 9149 s: couples waiting 0 of 97, rows in work 3 of 21, column 15713
+[hy375] 9210 s: couples waiting 0 of 97, rows in work 3 of 21, column 16442
+[hy375] 9270 s: couples waiting 0 of 97, rows in work 1 of 21, column 17153
+21 rows, 89370 steps, 0.0929 s a step, rows in work 0.90 of all, graphs made 209, steps played 89368, peak GB 70.3
+[hy375] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

@@ -1,1 +1,44 @@
 QUEUED gs14 1798738534
+START 1798739360
+  outputs = func(self, *args, **kwargs)
+bbeh|403 prompt 3949 tokens 3067 [gate] own whole forward against price pass, KL a token 2.5e-04
+[compile] compiled = eager but for 1.4e-04 of the values at most (2 s)
+[zero] nothing coded, 270 writes: read error / that of 8-bit nearest 1.8e-05, price / its price 4.8e-11 (largest of all slots, both rules)
+[read] exact recurrence against the module, largest of the layers 1.1e-05
+[time] bbeh|403: forward, 8 backward 33 s, compile and zero check 6 s, replay 48 s | peak GB 30.0, then 12.1
+  bbeh|403 once in 9: nearest, nats a token 0.000 0.002 0.011 0.023 0.073 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.541 1.530 2.219 2.815 1.932, folds apart 1.755 1.252 1.599 2.175 1.716
+  bbeh|403 every write: nearest, nats a token 0.001 0.007 0.021 584126.782 476122.864 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.456 2.182 6.002 0.000 0.000, folds apart 1.477 1.800 4.515 0.000 0.000, writes apart 1.477 1.863 4.622 0.000 0.000
+[300] layers [2, 11, 20], 1024 tokens, 8 6 4 3 2 bit (2 bit: dither against none, not comparable). READ ERRORS price300 - ours with v's FP8 scale unrounded as there, relative: first 9 reads [0.0, 0.0001, 0.0, 0.0, 1.5456], first 90 [0.0811, 0.0386, 0.0065, 0.0089, 2.3572] | ours started 1e-6 away: [0.0052, 0.0067, 0.0089, 0.0004, 0.0], [0.0973, 0.0862, 0.0331, 0.0042, 0.0021] | size price300 / ours [1.0413, 1.0002, 1.007, 0.996, 2.017]
+      POOLED PRICE price300 / ours [0.796, 0.741, 1.069, 1.032, 0.643], / ours unrounded [0.958, 0.912, 1.203, 1.185, 0.744], noise run / ours unrounded [0.975, 0.99, 0.991, 0.999, 1.0], rank over 96 heads [0.994, 0.993, 0.993, 0.994, 0.96] | RSR on / off in price300 [0.752, 0.565, 0.626, 0.684, 1.419] | 55 s
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+math|ds182a|29568 prompt 145 tokens 3071 [gate] own whole forward against price pass, KL a token 3.4e-04
+[read] exact recurrence against the module, largest of the layers 8.2e-06
+[time] math|ds182a|29568: forward, 8 backward 28 s, compile and zero check 0 s, replay 48 s | peak GB 30.0, then 11.9
+  math|ds182a|29568 once in 9: nearest, nats a token 0.001 0.011 0.102 0.241 0.576 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.024 1.633 2.063 1.710 1.052, folds apart 1.135 1.116 1.866 1.360 0.766
+  math|ds182a|29568 every write: nearest, nats a token 0.009 0.059 0.188 0.382 0.889 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.940 1.491 6.022 2.885 1.784, folds apart 1.300 1.700 5.787 2.376 1.771, writes apart 1.433 1.030 3.707 2.062 1.383
+kor|logic|54 prompt 625 tokens 3071 [gate] own whole forward against price pass, KL a token 4.7e-04
+[read] exact recurrence against the module, largest of the layers 8.5e-06
+[time] kor|logic|54: forward, 8 backward 28 s, compile and zero check 0 s, replay 48 s | peak GB 30.0, then 11.9
+  kor|logic|54 once in 9: nearest, nats a token 0.001 0.005 0.040 0.111 0.287 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.172 2.486 1.876 2.390 1.553, folds apart 1.522 1.006 1.552 0.955 0.561
+  kor|logic|54 every write: nearest, nats a token 0.003 0.025 0.149 0.145 243.724 | stochastic / nearest at 8 6 4 3 2 bit: coherent 2.120 2.354 5.657 6.400 0.003, folds apart 2.019 1.304 7.093 2.288 0.001, writes apart 2.307 1.284 6.629 2.487 0.001
+cnt_006_U prompt 6655 tokens 3065 [gate] own whole forward against price pass, KL a token 1.9e-05
+[read] exact recurrence against the module, largest of the layers 1.3e-05
+[time] cnt_006_U: forward, 8 backward 33 s, compile and zero check 0 s, replay 48 s | peak GB 30.2, then 11.9
+  cnt_006_U once in 9: nearest, nats a token 0.000 0.000 0.002 0.004 0.010 | stochastic / nearest at 8 6 4 3 2 bit: coherent 0.879 0.939 1.070 2.319 1.704, folds apart 0.687 0.767 0.996 1.495 1.814
+  cnt_006_U every write: nearest, nats a token 0.000 0.001 0.005 0.008 0.011 | stochastic / nearest at 8 6 4 3 2 bit: coherent 1.097 1.215 5.275 4.505 2.704, folds apart 1.185 1.335 3.643 3.163 2.159, writes apart 1.238 1.559 3.881 3.712 2.149
+POOLED once in 9 stochastic / nearest: coherent 1.110 1.860 2.011 1.984 1.279 | folds apart 1.278 1.069 1.714 1.187 0.702
+POOLED every write stochastic / nearest: coherent 1.924 1.772 5.861 0.000 0.000 | folds apart 1.526 1.532 6.274 0.000 0.000
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price380.py", line 172, in <module>
+    if __name__=='__main__': dict(price=lambda:price(sys.argv[2]),test=test)[sys.argv[1]]()
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price380.py", line 172, in <lambda>
+    if __name__=='__main__': dict(price=lambda:price(sys.argv[2]),test=test)[sys.argv[1]]()
+                                               ^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/price380.py", line 151, in price
+    assert bad is None,(bad,'the file is written, the check failed')
+           ^^^^^^^^^^^
+AssertionError: ('price300 and hy373 are not the same code at [8] bit', 'the file is written, the check failed')
+part pr380_q35_2 rc 1
+EXIT 1 1798739875

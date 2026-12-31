@@ -36,3 +36,5 @@ cnt_005_U prompt 6655 tokens 3065 [gate] own whole forward against price pass, K
 POOLED once in 9 stochastic / nearest: coherent 1.463 1.497 2.231 2.689 1.955 | folds apart 1.347 1.326 1.803 2.082 1.768
 POOLED every write stochastic / nearest: coherent 1.448 2.105 5.676 0.212 0.003 | folds apart 1.292 1.680 4.311 0.186 0.004
 [price380] DONE 383 s
+part pr380_q35_1 rc 0
+EXIT 0 1798739330
