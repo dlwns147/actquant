@@ -7266,3 +7266,82 @@ DESIGN step 293. a_mid = X's own queue at N8 .50 where half of the state bytes i
 - 2026-12-31 17:42 run E-0194-r4494 started (1 GPU x 0.5 h, code taken when it starts): step 360 Nemotron text 7: 8-bit matrix code taken apart (mk360.py)
 - 2026-12-31 17:45 result r4472: step 359 (user: root cause and cure of K mean subtraction), Qwen2.5-7B, the user's REAL packed cache, 8 texts x 256 steps, KL to the fake path: BF16 4 bit: as now (km) .0024, no km .0574, no km + FP32 scores .0007; BF16 2 bit .0170 / .2020 / .0030; FP16 4 bit .00024 / NaN (score inf) / .00002. FP32 scores WITH km .0022, .0166, .00025: so FP32 scores alone close the gap in 3 of 3 settings, 8 of 8 texts, and km is then no help. Cause: |q.K| up to 1.5e5, BF16 step 512 to 1,024 there, FP16 overflows; with km 1,400 to 1,800. NLL 1.2960 against fake 1.2958 (4 bit), 1.3473 / 1.3476 (2 bit). One model, given texts, no answers, speed not measured
 - 2026-12-31 17:45 owed 41 done: step 359, r4472: FP32 scores alone close the gap on the real packed cache (KL to fake .0007 / .0030 / .00002 against .0024 / .0170 / .00024 with km); centering not needed
+- 2026-12-31 17:46 17:5x freed space so that runs may start (49 GB left, 50 asked): removed Falcon-H1-1.5B-Deep-Instruct, fetched by me 12-31 02:37, failed its gate (r4115), no open step reads it; revision b6648636, can be fetched again. r4477, r4478 (parity of arm X's driver) rc 1: tokens same with and without the fast path, but the 3 rows are maths prompts of 37 to 50 tokens, so the exact prompt rule had nothing to do and the runner refused them, rightly: again on puzzle rows
+- 2026-12-31 17:49 run E-0194-r4495 started (1 GPU x 0.6 h, code taken when it starts): step 360 (hy362.py) h1r7_1: 8-bit matrix code taken apart
+- 2026-12-31 17:49 run E-0194-r4496 started (1 GPU x 0.6 h, code taken when it starts): step 360 (hy362.py) h1r7_2: 8-bit matrix code taken apart
+- 2026-12-31 17:49 run E-0194-r4497 started (1 GPU x 0.6 h, code taken when it starts): step 360 (hy362.py) h1r7_3: 8-bit matrix code taken apart
+- 2026-12-31 17:49 run E-0194-r4498 started (1 GPU x 0.6 h, code taken when it starts): step 360 (hy362.py) h1r7_0: 8-bit matrix code taken apart
+- 2026-12-31 17:49 run E-0194-r4499 started (1 GPU x 0.6 h, code taken when it starts): step 360 (hy362.py) h1r7_4: 8-bit matrix code taken apart
+- 2026-12-31 17:49 run E-0194-r4500 started (1 GPU x 0.6 h, code taken when it starts): step 360 (hy362.py) h1r7_5: 8-bit matrix code taken apart
+- 2026-12-31 17:49 run E-0194-r4501 started (1 GPU x 0.3 h, code taken when it starts): step 361: parity of arm X's driver, 3 puzzle prompts of 700+ tokens, xs2
+- 2026-12-31 17:50 run E-0194-r4502 started (1 GPU x 0.3 h, code taken when it starts): step 361: parity of arm X's driver, 3 puzzle prompts of 700+ tokens, xf2
+- 2026-12-31 17:50 run E-0194-r4503 started (1 GPU x 0.6 h, code taken when it starts): step 360 (hy362.py) h1r7_6
+- 2026-12-31 17:50 run E-0194-r4504 started (1 GPU x 0.6 h, code taken when it starts): step 360 (hy362.py) h1r7_7
+- 2026-12-31 17:50 run E-0194-r4505 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, N0
+- 2026-12-31 17:50 run E-0194-r4506 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, N1
+- 2026-12-31 17:50 run E-0194-r4507 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, I0
+- 2026-12-31 17:50 run E-0194-r4508 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, I1
+- 2026-12-31 17:50 run E-0194-r4509 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, H0
+- 2026-12-31 17:50 run E-0194-r4510 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, H1
+- 2026-12-31 17:50 run E-0194-r4511 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, A0
+- 2026-12-31 17:50 run E-0194-r4512 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, A1
+- 2026-12-31 17:50 run E-0194-r4513 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, G0
+- 2026-12-31 17:50 run E-0194-r4514 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .50 again with the exact prompt, G1
+- 2026-12-31 17:50 run E-0194-r4515 started (1 GPU x 0.5 h, code taken when it starts): step 360 (hy362.py) Nemotron text 1
+- 2026-12-31 17:50 run E-0194-r4516 started (1 GPU x 0.5 h, code taken when it starts): step 360 (hy362.py) Nemotron text 3
+- 2026-12-31 17:50 run E-0194-r4517 started (1 GPU x 0.5 h, code taken when it starts): step 360 (hy362.py) Nemotron text 5
+- 2026-12-31 17:50 run E-0194-r4518 started (1 GPU x 0.5 h, code taken when it starts): step 360 (hy362.py) Nemotron text 7
+- 2026-12-31 17:51 run E-0194-r4519 started (1 GPU x 0.5 h, code taken when it starts): step 360 (hy362.py) Nemotron text 0
+- 2026-12-31 17:51 run E-0194-r4520 started (1 GPU x 0.5 h, code taken when it starts): step 360 (hy362.py) Nemotron text 2
+- 2026-12-31 17:51 run E-0194-r4521 started (1 GPU x 0.5 h, code taken when it starts): step 360 (hy362.py) Nemotron text 4
+- 2026-12-31 17:51 run E-0194-r4522 started (1 GPU x 0.5 h, code taken when it starts): step 360 (hy362.py) Nemotron text 6
+- 2026-12-31 17:51 result r4467: step 355 (1)(2), counters .60, prompt run exact in every arm (r4467 to r4471; read355_60.txt): G 50.9 right of 720, N 46.4, A 39.4, H 45.3, I 45.8, uncompressed 53.9. G - N +4.5 [2.0, 7.0], - A +11.4 [8.8, 14.1], - H +5.6 [2.4, 8.6], - I +5.1 [2.3, 7.8] (simultaneous); lines both wrote, best rival N +3.0 [0.6, 5.4] (step 342: +1.7, not shown). LEAD SHOWN over all four; change of the lead by the prompt rule +0.8 [-1.7, 3.5], none shown. REPLACES step 342. Write rule still differs (question 4)
+- 2026-12-31 17:51 17:5x parked 16 price tables (pr322l_*, pr322b_*, pr322lB_*) to /login2-data/leesangjun/SJ/actquant/rloop_parked/E-0194_b (md5 checked, link left; nothing deleted) and joined identical copies by hard link: /data-store1 now about 60 GB free. A Slurm job can not follow these links
+- 2026-12-31 17:51 hourly check 17:5x: kit item 48037fd does not apply here (no process/gemini_partner.py), line removed. r4465 to r4471, r4472 read and recorded; r4479 to r4494 withdrawn by me before start (FP16 scale fault of b16), sent again as r4495 to r4500, r4503, r4504 (H1R) and the Nemotron eight; r4477, r4478 sent again on long prompts as r4501, r4502. No open decision changes beside what is written
+- 2026-12-31 18:02 result r4473: step 356 (user), loss table of 2611.38968 again WITH the PW queue, arm S's codecs and exact prompt, 24 cells x 3 seeds (r4473 to r4475, pick356.txt): state 4 bit costs +.006 [.003, .010] nats a token (old, no PW: +.906), 2 bit +.068 (2.332), KV 2 bit +.029 (.274), both 2 bit +.097 (3.017). PICKS UNCHANGED at every cap and length: .60 (KV, state) = (2,4), (2,6), (2,8) at 4K, 8K, 16K; .70 (2,8); .80 (3,6), (3,6), (3,8); .50 none fits, all 2 bit reaches farthest. At .60 and .70 neighbouring picks differ by .000 to .009
+- 2026-12-31 18:02 owed 39 done: step 356: with PW the table falls by 1 to 2 orders, picks the same at all caps; S rows are run again for the prompt rule only (step 361)
+- 2026-12-31 18:02 run E-0194-r4523 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60S0
+- 2026-12-31 18:02 run E-0194-r4524 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60S1
+- 2026-12-31 18:02 run E-0194-r4525 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60N0
+- 2026-12-31 18:02 run E-0194-r4526 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60N1
+- 2026-12-31 18:02 run E-0194-r4527 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60I0
+- 2026-12-31 18:02 run E-0194-r4528 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60I1
+- 2026-12-31 18:02 run E-0194-r4529 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60H0
+- 2026-12-31 18:02 run E-0194-r4530 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60H1
+- 2026-12-31 18:02 run E-0194-r4531 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60A0
+- 2026-12-31 18:02 run E-0194-r4532 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table N4 .60 again with the exact prompt, r60A1
+- 2026-12-31 18:05 r4501, r4502 rc 0: arm X's driver (joint187) with the fast path = without it, bit for bit, on 3 puzzle prompts of 703 to 709 tokens under the exact prompt rule (all generated ids, all measured state errors); k361.sh cleared. X at N4 .50, .60 sent, then N8
+- 2026-12-31 18:05 run E-0194-r4533 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table again with the exact prompt, r50X0
+- 2026-12-31 18:05 run E-0194-r4534 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table again with the exact prompt, r50X1
+- 2026-12-31 18:05 run E-0194-r4535 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table again with the exact prompt, r60X0
+- 2026-12-31 18:05 run E-0194-r4536 started (1 GPU x 0.4 h, code taken when it starts): step 361: main table again with the exact prompt, r60X1
+- 2026-12-31 18:05 run E-0194-r4537 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50X0
+- 2026-12-31 18:06 run E-0194-r4538 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50X1
+- 2026-12-31 18:06 run E-0194-r4539 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50N0
+- 2026-12-31 18:06 run E-0194-r4540 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50N1
+- 2026-12-31 18:06 run E-0194-r4541 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50I0
+- 2026-12-31 18:06 run E-0194-r4542 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50I1
+- 2026-12-31 18:06 run E-0194-r4543 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50H0
+- 2026-12-31 18:06 run E-0194-r4544 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50H1
+- 2026-12-31 18:06 run E-0194-r4545 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50A0
+- 2026-12-31 18:06 run E-0194-r4546 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50A1
+- 2026-12-31 18:06 run E-0194-r4547 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50G0
+- 2026-12-31 18:06 run E-0194-r4548 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u50G1
+- 2026-12-31 18:06 run E-0194-r4549 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60X0
+- 2026-12-31 18:06 run E-0194-r4550 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60X1
+- 2026-12-31 18:06 run E-0194-r4551 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60N0
+- 2026-12-31 18:06 run E-0194-r4552 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60N1
+- 2026-12-31 18:06 run E-0194-r4553 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60I0
+- 2026-12-31 18:06 run E-0194-r4554 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60I1
+- 2026-12-31 18:06 run E-0194-r4555 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60H0
+- 2026-12-31 18:06 run E-0194-r4556 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60H1
+- 2026-12-31 18:06 run E-0194-r4557 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60A0
+- 2026-12-31 18:07 run E-0194-r4558 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60A1
+- 2026-12-31 18:07 run E-0194-r4559 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60G0
+- 2026-12-31 18:07 run E-0194-r4560 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60G1
+- 2026-12-31 18:07 run E-0194-r4561 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60S0
+- 2026-12-31 18:07 run E-0194-r4562 started (1 GPU x 0.7 h, code taken when it starts): step 361: main table 8K again with the exact prompt, u60S1
+- 2026-12-31 18:17 p176 read whole, TAKEN: (1) read362.py changed before any main output of step 360 existed: rule 0 now blocks every verdict and promotion; build-up is said only if fresh helps AND rs16's KL grows again inside its 144-token cycle (before a reset less after it, over B, lower end above 0), else 'other layers or attention'; width alone = b10 / fs; a twin level with B is no longer read as independent noise; share of the state error by layer and head is printed. Smoke of the reader on r4476's Nemotron text: 9 of 2,016 heads hold 90 % of B's state error, layers 2, 3, 0, 1 (600 tokens, one text, no reading). (2) N4 .60 static +7.5 = 87 newly finished right, 57 lost, 1 / 1 where both finish (split361.py): this split goes beside every row of step 361. (3) .50 counters, lines both wrote, G - H is +2.99 [-0.15, 5.92] at four rivals at once (.625 %): the [0.2, 5.6] told to the user is corrected, NOT SHOWN; .60 stays shown (+2.97 [0.32, 5.64]); all-line leads stay at both caps (read355c_1.txt, read355c_6.txt); same correction not carried back to rows of read340 / 342, which are replaced. Recall slips before the first program failure are p176's count, not recomputed by me. (4) step 359 and the PW grid carry no published parity: agreed, reference tests stay owed. NOT taken: nothing.
+- 2026-12-31 18:17 owed 37 done: p176: slips before the first program failure of either arm 1,929 / 2,102 over 42,026 lines (.50, G / H), 2,183 / 2,626 over 46,331 (.60, G / N): content lead not only carried failures; count by the partner
+- 2026-12-31 18:17 owed 42 (from p176): how concentrated the matrix-code error is by layer and head on H1R and Nemotron (read362.py line 'state error of B'), before a remedy for all heads is chosen
+- 2026-12-31 18:17 owed 43 (from p176): reference tests that run the ORIGINAL code for GGA+PW, PM-KVQ, 2611.38968 (where code is public), before any row is called the published method

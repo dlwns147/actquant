@@ -38,3 +38,8 @@ seed 0 KV  2 state  8: NLL 2.4947 (65s); KV blocks and state roundings = closed 
 seed 0 KV  2 state  6: NLL 2.4951 (72s); KV blocks and state roundings = closed form
 seed 0 KV  2 state  4: NLL 2.5017 (100s); KV blocks and state roundings = closed form
 seed 0 KV  2 state  3: NLL 2.5107 (80s); KV blocks and state roundings = closed form
+seed 0 KV  2 state  2: NLL 2.5859 (80s); KV blocks and state roundings = closed form
+done: /SSD/actquant_rloop/E-0194/b/g356_0.jsonl
+g356_0 ok
+part g356_0 rc 0
+EXIT 0 1798706855

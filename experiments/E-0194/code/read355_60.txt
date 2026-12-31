@@ -1,0 +1,23 @@
+U ucd318 right of 720 53.9 quarters [89.7, 63.4, 38.7, 23.9] tokens 12333 last line 702 form breaks 10
+G q179kr6G right of 720 50.9 quarters [86.5, 60.7, 37.0, 19.4] tokens 12314 last line 703 form breaks 11
+N q179kr6N right of 720 46.4 quarters [86.6, 60.9, 30.1, 7.9] tokens 12267 last line 645 form breaks 72
+A q179kr6A right of 720 39.4 quarters [83.3, 49.0, 20.8, 4.7] tokens 12796 last line 613 form breaks 77
+H q179kr6H right of 720 45.3 quarters [86.5, 58.4, 28.8, 7.5] tokens 12526 last line 623 form breaks 77
+I q179kr6I right of 720 45.8 quarters [85.0, 59.3, 31.2, 7.8] tokens 12445 last line 628 form breaks 78
+Go q179kd6G right of 720 50.4 quarters [85.8, 59.9, 35.8, 20.2] tokens 12258 last line 697 form breaks 9
+No q179kd6N right of 720 45.1 quarters [85.6, 58.3, 28.5, 8.2] tokens 12314 last line 638 form breaks 75
+Ao q179kd6A right of 720 39.3 quarters [84.1, 49.6, 19.0, 4.5] tokens 12801 last line 615 form breaks 82
+Ho q179kd6H right of 720 46.0 quarters [86.0, 59.9, 30.8, 7.4] tokens 12579 last line 628 form breaks 76
+Io q179kd6I right of 720 46.8 quarters [87.5, 60.8, 30.6, 8.1] tokens 12363 last line 642 form breaks 72
+G - N all lines +4.49 [1.97, 6.97] | lines both wrote +2.97 [0.58, 5.38] fresh errors -7.52 [-10.51, -4.92]
+G - A all lines +11.43 [8.78, 14.14] | lines both wrote +8.85 [5.66, 11.73] fresh errors -5.97 [-8.83, -3.00]
+G - H all lines +5.56 [2.40, 8.58] | lines both wrote +3.14 [0.49, 5.73] fresh errors -5.75 [-9.06, -2.49]
+G - I all lines +5.06 [2.33, 7.75] | lines both wrote +3.03 [0.62, 5.49] fresh errors -6.69 [-9.94, -3.89]
+U - G lines both wrote +2.62 [-0.09, 5.44]
+FROZEN (1) best rival N LEAD SHOWN | lines both wrote +2.97 [0.58, 5.38]
+FROZEN (2) lead new - old, best rival each +0.83 [-1.73, 3.46] same rival -0.79 [-3.12, 1.62]
+G new - old all +0.43 [-1.51, 2.39] both wrote +0.09 [-1.54, 1.69]
+N new - old all +1.23 [-0.72, 3.22] both wrote +1.16 [-0.90, 3.27]
+A new - old all +0.13 [-1.68, 1.91] both wrote +1.05 [-0.79, 2.92]
+H new - old all -0.69 [-2.94, 1.58] both wrote +0.38 [-1.84, 2.66]
+I new - old all -0.96 [-3.28, 1.28] both wrote -1.11 [-3.34, 0.98]

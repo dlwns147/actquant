@@ -1,0 +1,1 @@
+{"run": "E-0194-r4496", "t": 1798707123, "util": 69, "samples": 167, "top": [[28, "replay (hy362.py:247) -> Module._wrapped_call_impl"], [19, "<lambda> (hyb322c.py:10)"], [11, "step_scan (hy362.py:103)"]]}

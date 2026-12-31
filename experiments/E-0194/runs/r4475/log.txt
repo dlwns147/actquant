@@ -24,3 +24,22 @@ seed 2 KV 16 state  2: NLL 2.4427 (33s); KV blocks and state roundings = closed 
 seed 2 KV  4 state 16: NLL 2.3881 (74s); KV blocks and state roundings = closed form
 seed 2 KV  4 state  8: NLL 2.3886 (83s); KV blocks and state roundings = closed form
 seed 2 KV  4 state  6: NLL 2.3895 (78s); KV blocks and state roundings = closed form
+seed 2 KV  4 state  4: NLL 2.3972 (71s); KV blocks and state roundings = closed form
+seed 2 KV  4 state  3: NLL 2.4051 (61s); KV blocks and state roundings = closed form
+seed 2 KV  4 state  2: NLL 2.4451 (60s); KV blocks and state roundings = closed form
+seed 2 KV  3 state 16: NLL 2.3888 (38s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  8: NLL 2.3887 (65s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  6: NLL 2.3921 (65s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  4: NLL 2.3983 (67s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  3: NLL 2.4055 (65s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  2: NLL 2.4515 (64s); KV blocks and state roundings = closed form
+seed 2 KV  2 state 16: NLL 2.4216 (39s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  8: NLL 2.4203 (66s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  6: NLL 2.4227 (66s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  4: NLL 2.4302 (60s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  3: NLL 2.4396 (57s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  2: NLL 2.4754 (60s); KV blocks and state roundings = closed form
+done: /SSD/actquant_rloop/E-0194/b/g356_2.jsonl
+g356_2 ok
+part g356_2 rc 0
+EXIT 0 1798707711
