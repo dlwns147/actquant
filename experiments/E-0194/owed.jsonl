@@ -85,3 +85,8 @@
 {"n": 56, "t": "2026-12-31 22:03", "from": "review 1231-2145 B1", "what": "B1: arm O (joint199, b = c = 0) built with the fast path and in line at both caps (r4843, r4866, parity first); rule (1) of mk369.py replaced before any output by mk370.py: credit to allocation only if O passes all three readings; integer program cannot change the counter rivals (room368c.txt); owed until read"}
 {"n": 57, "t": "2026-12-31 22:21", "from": "p180", "what": "arm O plain (nearest, no dither, no read-shaped rounding, no correction) on O's schedule at .50 and .60 of the counters, before any content gain is credited to allocation; and the same control for arm X in the main table before its lead is called allocation"}
 {"n": 58, "t": "2026-12-31 22:21", "from": "p180", "what": "2611.38968 at 16K .80: measured memory with its FP32 scale and zero (8 B a row) and the KV 2 / state 8 alternative told beside the row, before that cell is told"}
+{"t": "2026-12-31 22:48", "over": [55], "done": "read .50 and .60: X leads all four in all three readings at both caps (read370_50.txt, read370_60.txt)"}
+{"t": "2026-12-31 22:48", "over": [56], "done": "O passes at .50, not at .60 (against the 8- and 6-bit forms); O plain waits (step 372)"}
+{"t": "2026-12-31 23:20", "over": [51], "done": "DS / CS .835 [.772, .963] under stochastic rounding everywhere (read374.txt); KL only"}
+{"n": 59, "t": "2026-12-31 23:27", "from": "p181", "what": "every KV / state fault of the .50 B runs (u50B0, u50B1, v50B0, v50B1) shown to lie in dead (nan) texts, before the 2611.38968 rows at .50 are told as final"}
+{"n": 60, "t": "2026-12-31 23:27", "from": "p181", "what": "read373: collapse counted apart, no ratio from an arm with nan KL inside a text (done in code), before the rounding verdict"}

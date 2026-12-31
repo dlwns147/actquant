@@ -1,0 +1,57 @@
+QUEUED gs14 1798725498
+START 1798725750
+[t371u] on record in t371.log: test371 cmp PASS
+NVIDIA L40S
+[d371] arm O plain: nearest level at every width, no dither at 2 bit, read-shaped rounding off (lam 0), in writes, cuts and prompt ends
+[plans] row weights of U8, V178w*, G79g4..6 the same, bit for bit: True
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[fixed] all 8 bit = arm N: 24 rows, 60 writes, heads by width {8: 32}: bytes that differ from the rival's store 0 of 902283264 {}; codes changed by read-shaped rounding [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] (3 s)
+[control] all 8 bit = arm N: the same write by arm O's launches (dither at 2 bit, lam 32): share of code bytes that differ, by width {8: 0.159}
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[fixed] G79g4 layer 0: 24 rows, 60 writes, heads by width {2: 8, 3: 2, 4: 1, 6: 3, 8: 18}: bytes that differ from the rival's store 0 of 707395584 {}; codes changed by read-shaped rounding [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] (2 s)
+[control] G79g4 layer 0: the same write by arm O's launches (dither at 2 bit, lam 32): share of code bytes that differ, by width {2: 0.744, 3: 0.148, 4: 0.202, 6: 0.208, 8: 0.159}
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[fixed] G79g5 layer 1: 24 rows, 60 writes, heads by width {2: 10, 3: 4, 4: 4, 6: 4, 8: 10}: bytes that differ from the rival's store 0 of 601706496 {}; codes changed by read-shaped rounding [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] (2 s)
+[control] G79g5 layer 1: the same write by arm O's launches (dither at 2 bit, lam 32): share of code bytes that differ, by width {2: 0.742, 3: 0.163, 4: 0.196, 6: 0.207, 8: 0.158}
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[cuts] 16 rows, 12 writes, 1035 heads cut, from > to {(8, 6): 150, (8, 4): 123, (8, 3): 101, (8, 2): 133, (6, 4): 72, (6, 3): 33, (6, 2): 36, (4, 3): 99, (4, 2): 78, (3, 2): 210}: stored levels that are not the nearest to the old stored matrix on the stored scales 0 of 16957440 (ties met 252); heads with a scale one FP16 step off the torch fit's 21, further off 0 values (row scales from the old matrix, column scales from it and the stored row scales); told only, levels that differ when the torch fit runs through on its own row scales 1662; encode of cut365.py against state179.convert 0 bytes; queue bytes changed 0; kernel decode != torch decode in the next write 0 values; control, 2-bit bytes the dithered encode would change 1362450; failures [] (7 s)
+[d371] launches of the test {'launches': 3316, 'two_bit': 634, 'dither': 0, 'rsr': 0, 'fits': 1106, 'cuts': 413, 'phase': 1402}
+{'weights': 'PASS', 'N': 'PASS', 'G79g4': 'PASS', 'G79g5': 'PASS', 'cuts': 'PASS', 'launches': 'PASS'}
+test371 unit PASS
+t371b PASS
+part t371b rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 21504 tokens, pages (1740800, 870400) = 7.471 GiB (the most the 100 hungriest rows can hold together) in place of 65.6 GiB BF16
+[refill] 100 rows in 100 slots: 10880 steps, occupancy 0.999, 1087311 tokens, 816 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 1087211 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 97 of 100
+[pkv179k] pools 7650.0 MiB for 100 rows (76.50 a row), least free pages (code, side) [640, 320] of [1740800, 870400]; held now 7647.2 MiB; beside it table 24.63, exact first tokens 0.03 MiB; BF16 arenas would be 67200 MiB
+[p163] packed store, 100 rows x 21504 tokens: allocated before the slice 20.82, peak from there on 30.87 GiB (model load 26.87)
+[pkv179k] memory: torch peak from the decode slice on 30.87 GiB (weights in it) | ledger: largest row 90726240 B, the 100 largest rows together 8.45 GiB | allocated: KV pages 7.47 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.024, engine arena left 0.079
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 30 times, largest relative error 0.00e+00, bit for bit 30
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 27 times, largest relative error 0.00e+00, bit for bit 27
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 27 times, largest relative error 0.00e+00, bit for bit 27
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 20 times, largest relative error 0.00e+00, bit for bit 20
+[j107] check pkv179k new K block: pages = its codes: 85 times, largest relative error 0.00e+00, bit for bit 85
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 500 times; ALL CHECKS PASS
+[verify179] q179kr1Op: bytes and widths = the table at all 1087211 row-tokens, never over the cap; 97 of 100 rows ended by full memory: PASS
+q179kr1Op complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179kr1Op rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)

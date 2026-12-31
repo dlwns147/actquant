@@ -1,1 +1,49 @@
 QUEUED gs14 1798724516
+START 1798724982
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 14336 tokens, pages (1230208, 615104) = 5.279 GiB (the most the 100 hungriest rows can hold together) in place of 43.8 GiB BF16
+[refill] 200 rows in 100 slots: 13109 steps, occupancy 0.382, 501454 tokens, 684 tokens/s; prompts of refills 30 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 497039 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 22 of 200
+[pkv179k] pools 5406.2 MiB for 100 rows (54.06 a row), least free pages (code, side) [768128, 384064] of [1230208, 615104]; held now 2030.6 MiB; beside it table 16.43, exact first tokens 0.03 MiB; BF16 arenas would be 44800 MiB
+[p163] packed store, 200 rows x 14336 tokens: allocated before the slice 14.93, peak from there on 22.30 GiB (model load 20.16)
+[pkv179k] memory: torch peak from the decode slice on 22.30 GiB (weights in it) | ledger: largest row 67158112 B, the 100 largest rows together 2.92 GiB | allocated: KV pages 5.28 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.016, engine arena left 0.079
+[j107] check pkv179k new K block: pages = its codes: 89 times, largest relative error 0.00e+00, bit for bit 56
+[pkv179k] pools 5406.2 MiB for 100 rows (54.06 a row), least free pages (code, side) [768128, 384064] of [1230208, 615104]; held now 2030.6 MiB; beside it table 16.43, exact first tokens 0.03 MiB; BF16 arenas would be 44800 MiB
+[p163] packed store, 200 rows x 14336 tokens: allocated before the slice 14.93, peak from there on 22.30 GiB (model load 20.16)
+[pkv179k] memory: torch peak from the decode slice on 22.30 GiB (weights in it) | ledger: largest row 67158112 B, the 100 largest rows together 2.92 GiB | allocated: KV pages 5.28 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.016, engine arena left 0.079
+[cmp191] ZERO: head-writes 384963072; percentiles 50 95 100 over heads: guard share [0.0, 0.0, 0.0], codes changed before RSR [0.0, 0.0, 0.0]; share of the correction let through by the grid, percentiles 5 50 95 None
+[j107] SPs: rows 200, largest ledger 67158112 B (budget 62316592 to 67625008; largest share 0.9931), first 2-bit block 827 [128, 1243], 2-bit blocks at the end 13 [2, 98] of 13 [2, 98]
+[j107] check pkv179k new K block: pages = its codes: 89 times, largest relative error 0.00e+00, bit for bit 56
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 178 times; FAIL (output written), 110: [('stored blocks', 98, 48, 48), ('stored blocks', 34, 48, 48), ('stored blocks', 72, 48, 48), ('stored blocks', 68, 48, 48), ('stored blocks', 83, 48, 48), ('stored blocks', 97, 48, 48)]
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kivi358.py", line 40, in <module>
+    K355.g=os.environ.get('G353');sys.argv=([os.path.join(K355.h,K355.g)] if K355.g else [])+sys.argv[1:];K355.f=sys.argv[0] if K355.g else os.path.join(K355.h,sys.argv[0]);sys.argv[0]=K355.f;__file__=K355.f;exec(compile(open(K355.f).read(),K355.f,'exec'),globals())
+                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 334, in main
+  File "refill162c(joint367.py)", line 272, in finish
+AssertionError
+[k367] prompts coded by hybridquant: 200 (24 layers each, = fake_quant bit for bit); 13109 steps, looked at 63 times, 248 rows: stored = fake_quant of the coded matrix unless a FAULT is told above
+[d170] DM 0 joins {"rows": 200, "layers_checked": 4800} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k355] prompt attention passes on exact K and V: 1600; state pieces carried on exact: 18576, coded at a prompt's end: 4800
+q179u50B0 FAIL
+q179u50B0 FAIL
+tar: E-0191/logs/q179u50B0.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179u50B0 rc 1
+EXIT 1 1798725739

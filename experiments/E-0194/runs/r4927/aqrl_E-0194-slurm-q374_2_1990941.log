@@ -1,0 +1,15 @@
+slurmstepd-n110: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n110: error: Setting TMPDIR to /tmp
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+batch 0 ['math|mathtrain|intermediate_algebra|1200', 'math|mathtrain|intermediate_algebra|1194', 'zebra|zebra|e140-6x3-529'] KV and state 27.9 GB of 57 free after 8 kept back
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+batch of 3 texts, 21 rows, graph: set up 3 s, 0.0637 s a step, 0.0212 s a step and text; graphs made 17, steps played 8189 of 8192; peak GB 44.7
+math|mathtrain|intermediate_algebra|1200 prompt 164 tokens 8192 524 s KL sum {'exact': 0.0, 'SS': 27.31999969482422, 'DS': 26.170000076293945, 'CS': 35.61000061035156, 'GS': 56.15999984741211, 'DS+': 33.599998474121094, 'CS+': 30.399999618530273} peak GB 44.7
+math|mathtrain|intermediate_algebra|1194 prompt 221 tokens 8192 524 s KL sum {'exact': 0.0, 'SS': 21.729999542236328, 'DS': 26.040000915527344, 'CS': 22.299999237060547, 'GS': 42.209999084472656, 'DS+': 23.299999237060547, 'CS+': 21.18000030517578} peak GB 44.7
+zebra|zebra|e140-6x3-529 prompt 1158 tokens 8192 524 s KL sum {'exact': 0.0, 'SS': 245.80999755859375, 'DS': 240.30999755859375, 'CS': 333.2200012207031, 'GS': 393.20001220703125, 'DS+': 260.1700134277344, 'CS+': 330.0299987792969} peak GB 44.7
+[hy372] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

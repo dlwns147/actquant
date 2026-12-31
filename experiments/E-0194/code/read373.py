@@ -10,7 +10,11 @@ for i in I:
     z=np.load(f);n=json.loads(str(z['names'][0]));N=N or n;assert n==N;Z.append(z['kl'][0].astype(float));ids.append(str(z['rids'][0]));ref.append(float(np.nanmean(z['ref'][0])));r=os.path.join(D,f'rq373r_{i}.jsonl.kl.npz')
 if miss: print('MISSING texts',miss,'- no verdict from a part')
 if not Z: sys.exit('nothing to read')
-X=np.stack([np.nansum(z,1) for z in Z]);T=[int(np.isfinite(z[1]).sum()) for z in Z];ix={n:i for i,n in enumerate(N)};n=len(X);W=np.random.default_rng(0).multinomial(n,[1/n]*n,20000);S=W@X
+DEAD={N[k]:[ids[t] for t,z in enumerate(Z) if (np.isfinite(z[0])&~np.isfinite(z[k])).any()] for k in range(len(N))};DEAD={a:v for a,v in DEAD.items() if v};print('COLLAPSED (KL not finite inside the text; p181): an arm here has no ratio, its cells read nan:',DEAD or 'none')
+for k,a in enumerate(N):
+    if a in DEAD:
+        for z in Z: z[k]=np.where(np.isfinite(z[0]),np.nan,np.nan)
+X=np.stack([np.where([N[k] in DEAD for k in range(len(N))],np.nan,np.nansum(z,1)) for z in Z]);T=[int(np.isfinite(z[1]).sum()) for z in Z];ix={n:i for i,n in enumerate(N)};n=len(X);W=np.random.default_rng(0).multinomial(n,[1/n]*n,20000);S=W@X
 print(n,'texts; exact row against the model itself, mean KL',np.round(ref,5).tolist(),'\nm nats a token, all texts');wd=(8,6,4,3,2);sm=1e3/sum(T)
 for r in '19': print(' ','every write' if r=='1' else 'once in 9  ',{a:round(float(X[:,ix[a]].sum()*sm),3) for a in N if a.endswith('/'+r)})
 def table(title,cells):

@@ -391,4 +391,61 @@ GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
 GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
-G
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 3 slots x 3072 tokens, pages (11580, 3840) = 0.048 GiB (the most the 3 hungriest rows can hold together) in place of 0.3 GiB BF16
+[refill] 3 rows in 3 slots: 2559 steps, occupancy 1.000, 7680 tokens, 64 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 7425 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 3
+[pkv179k] pools 49.0 MiB for 3 rows (16.33 a row), least free pages (code, side) [0, 0] of [11580, 3840]; held now 49.0 MiB; beside it table 0.11, exact first tokens 0.03 MiB; BF16 arenas would be 288 MiB
+[p163] packed store, 3 rows x 3072 tokens: allocated before the slice 9.81, peak from there on 10.85 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.85 GiB (weights in it) | ledger: largest row 31121248 B, the 3 largest rows together 0.09 GiB | allocated: KV pages 0.05 GiB, two rings of 256 0.02 (ledger 0.01), tables 0.000, engine arena left 0.002
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 3 times, largest relative error 0.00e+00, bit for bit 3
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 7 times, largest relative error 0.00e+00, bit for bit 7
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 7 times, largest relative error 0.00e+00, bit for bit 7
+[j107] check pkv179k new K block: pages = its codes: 20 times, largest relative error 0.00e+00, bit for bit 20
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 3 times; ALL CHECKS PASS
+[verify179] q179xs1Op: bytes and widths = the table at all 7677 row-tokens, never over the cap; 0 of 3 rows ended by full memory: PASS
+q179xs1Op complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+[t371] q179xs1Op rc 0 after 174 s
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 3 slots x 3072 tokens, pages (11580, 3840) = 0.048 GiB (the most the 3 hungriest rows can hold together) in place of 0.3 GiB BF16
+[refill] 3 rows in 3 slots: 2559 steps, occupancy 1.000, 7680 tokens, 83 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 7425 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 3
+[pkv179k] pools 49.0 MiB for 3 rows (16.33 a row), least free pages (code, side) [0, 0] of [11580, 3840]; held now 49.0 MiB; beside it table 0.11, exact first tokens 0.03 MiB; BF16 arenas would be 288 MiB
+[p163] packed store, 3 rows x 3072 tokens: allocated before the slice 9.81, peak from there on 10.84 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 10.84 GiB (weights in it) | ledger: largest row 31121248 B, the 3 largest rows together 0.09 GiB | allocated: KV pages 0.05 GiB, two rings of 256 0.02 (ledger 0.01), tables 0.000, engine arena left 0.002
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 3 times, largest relative error 0.00e+00, bit for bit 3
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 7 times, largest relative error 0.00e+00, bit for bit 7
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 7 times, largest relative error 0.00e+00, bit for bit 7
+[j107] check pkv179k new K block: pages = its codes: 20 times, largest relative error 0.00e+00, bit for bit 20
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 3 times; ALL CHECKS PASS
+[verify179] q179xf1Op: bytes and widths = the table at all 7677 row-tokens, never over the cap; 0 of 3 rows ended by full memory: PASS
+q179xf1Op complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+[t371] q179xf1Op rc 0 after 282 s
+[cmp] 3 rows, 7680 tokens: the same; records of stored bytes at 100 steps, 5000 sums, that differ 0 []
+[log] q179xs1Op ['[br190] rsr: 3 rows, 4476 writes, codes changed 0.0000, error energy x 1.000'] [d371] end: launches 824, at 2 bit 192, with a dither 0, with read-shaped rounding 0, by other kernels 0; codes changed by read-shaped rounding, stores 8 bit, A2, [6, 4, 3, 2]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], by the correction [0.0, 0.0, 0.0, 0.0, 0.0]; encodes in torch or by fit_parts 1605, at cuts together 0; plain codec: True PASS
+[log] q179xf1Op ['[br190] rsr: 3 rows, 4476 writes, codes changed 0.0000, error energy x 1.000'] [d371] end: launches 824, at 2 bit 192, with a dither 0, with read-shaped rounding 0, by other kernels 0; codes changed by read-shaped rounding, stores 8 bit, A2, [6, 4, 3, 2]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], by the correction [0.0, 0.0, 0.0, 0.0, 0.0]; encodes in torch or by fit_parts 1605, at cuts together 1533; plain codec: True PASS
+test371 cmp PASS
+t371 FAIL
+part t371 rc 1
+c372: no parity PASS, q179kr1Op not run
+tar: E-0191/logs/q179kr1Op.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179kr1Op rc 3
+c372: no parity PASS, q179kr6Op not run
+tar: E-0191/logs/q179kr6Op.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179kr6Op rc 3
+EXIT 1 1798724910

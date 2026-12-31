@@ -1,1 +1,289 @@
-/data-store1/leesangjun/kit_jobs/job/1231-223558-7517240b/log/aqrl_E-0194-slurm-t372b_1990205.log
+slurmstepd-n109: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n109: error: Setting TMPDIR to /tmp
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0.0
+[hy363] DONE
+falcon_h1 sto mean KL [[0.0, 0.0010000000474974513, 9.999999747378752e-05, 0.0010999999940395355, 0.0003000000142492354]]
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, safe: set up 0 s, 0.0041 s a step, 0.0041 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 sto: safe = old bit for bit, largest |d| 0.0 bar 0.0
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, fast: set up 0 s, 0.0037 s a step, 0.0037 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 sto fast one text: median arm 0.00029 bar 0.003
+  ok   falcon_h1 sto fast one text: worst arm 0.0012 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, graph: set up 0 s, 0.0037 s a step, 0.0037 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 sto graph one text: median arm 0.00028 bar 0.003
+  ok   falcon_h1 sto graph one text: worst arm 0.0011 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, graph: set up 0 s, 0.0037 s a step, 0.0037 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0
+[hy372] DONE
+  other draws: KL sum new / old by arm [1.0, 1.0, 1.0, 1.0]
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.25999999046325684, 'q1': 0.20000000298023224, 'q2': 0.14000000059604645, 'int': 0.10999999940395355, 'nx': 0.0, 'rs': 0.0, 'wq': 0.0} peak GB 0.0
+[hy363] DONE
+falcon_h1 near mean KL [[0.0, 0.0010999999940395355, 0.0008999999845400453, 0.0006000000284984708, 0.0005000000237487257, 0.0, 0.0, 0.0]]
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, safe: set up 0 s, 0.0044 s a step, 0.0044 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.25999999046325684, 'q1': 0.20000000298023224, 'q2': 0.14000000059604645, 'int': 0.10999999940395355, 'nx': 0.0, 'rs': 0.0, 'wq': 0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 near: safe = old bit for bit, largest |d| 0.0 bar 0.0
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, fast: set up 0 s, 0.0040 s a step, 0.0040 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.25999999046325684, 'q1': 0.20000000298023224, 'q2': 0.14000000059604645, 'int': 0.10999999940395355, 'nx': -0.0, 'rs': -0.0, 'wq': -0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 near fast one text: median arm 0.00026 bar 0.003
+  ok   falcon_h1 near fast one text: worst arm 0.0013 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, graph: set up 0 s, 0.0040 s a step, 0.0040 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.25999999046325684, 'q1': 0.20000000298023224, 'q2': 0.14000000059604645, 'int': 0.10999999940395355, 'nx': 0.0, 'rs': 0.0, 'wq': -0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 near graph one text: median arm 0.00025 bar 0.003
+  ok   falcon_h1 near graph one text: worst arm 0.0013 bar 0.05
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': -0.0, 'b': -0.0} peak GB 0.0
+[hy363] DONE
+batch 0 ['t1'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 3 rows, safe: set up 0 s, 0.0035 s a step, 0.0035 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': -0.0, 'b': -0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 al, open, fix: safe = old, largest |d| 0.0 bar 0.0
+batch 0 ['t1'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 3 rows, fast: set up 0 s, 0.0032 s a step, 0.0032 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': 0.0, 'b': 0.0} peak GB 0
+[hy372] DONE
+  NOT TESTED falcon_h1 al, open, fix fast: no arm of this tiny model has a KL above 0 (its state hardly reaches the logits); the card part tests it on the real model
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.09000000357627869, 'q1': 0.10000000149011612, 'q2': 0.1599999964237213, 'int': 0.10999999940395355, 'nx': -0.0} peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.1899999976158142, 'q1': 0.1899999976158142, 'q2': 0.11999999731779099, 'int': 0.10000000149011612} peak GB 0.0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.10000000149011612, 'q1': 0.12999999523162842, 'q2': 0.05999999865889549} peak GB 0.0
+[hy363] DONE
+batch 0 ['t1', 't2', 't0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 3 texts, 15 rows, safe: set up 0 s, 0.0058 s a step, 0.0019 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.1899999976158142, 'q1': 0.1899999976158142, 'q2': 0.11999999731779099, 'int': 0.10000000149011612} peak GB 0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.10000000149011612, 'q1': 0.12999999523162842, 'q2': 0.05999999865889549} peak GB 0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.09000000357627869, 'q1': 0.10000000149011612, 'q2': 0.1599999964237213, 'int': 0.10999999940395355, 'nx': 0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 three texts in one batch, safe: median arm 0.00016 bar 0.003
+  ok   falcon_h1 three texts in one batch, safe: worst arm 0.0013 bar 0.05
+batch 0 ['t1', 't2', 't0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 3 texts, 15 rows, fast: set up 0 s, 0.0044 s a step, 0.0015 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.1899999976158142, 'q1': 0.1899999976158142, 'q2': 0.11999999731779099, 'int': 0.10000000149011612} peak GB 0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.10000000149011612, 'q1': 0.12999999523162842, 'q2': 0.05999999865889549} peak GB 0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.09000000357627869, 'q1': 0.10000000149011612, 'q2': 0.1599999964237213, 'int': 0.10999999940395355, 'nx': 0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 three texts in one batch, fast: median arm 0.00023 bar 0.003
+  ok   falcon_h1 three texts in one batch, fast: worst arm 0.0013 bar 0.05
+batch 0 ['t1', 't2', 't0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 3 texts, 15 rows, graph: set up 0 s, 0.0045 s a step, 0.0015 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.1899999976158142, 'q1': 0.1899999976158142, 'q2': 0.11999999731779099, 'int': 0.10000000149011612} peak GB 0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.10000000149011612, 'q1': 0.12999999523162842, 'q2': 0.05999999865889549} peak GB 0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.09000000357627869, 'q1': 0.10000000149011612, 'q2': 0.1599999964237213, 'int': 0.10999999940395355, 'nx': 0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 three texts in one batch, graph: median arm 0.00024 bar 0.003
+  ok   falcon_h1 three texts in one batch, graph: worst arm 0.0013 bar 0.05
+batch 0 ['t1', 't2'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 2 texts, 9 rows, graph: set up 0 s, 0.0038 s a step, 0.0019 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.1899999976158142, 'q1': 0.1899999976158142, 'q2': 0.11999999731779099, 'int': 0.10000000149011612} peak GB 0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.10000000149011612, 'q1': 0.12999999523162842, 'q2': 0.05999999865889549} peak GB 0
+batch 1 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 6 rows, graph: set up 0 s, 0.0039 s a step, 0.0039 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.09000000357627869, 'q1': 0.10000000149011612, 'q2': 0.1599999964237213, 'int': 0.10999999940395355, 'nx': 0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 three SPECs put together, two texts a batch: median arm 0.00022 bar 0.003
+  ok   falcon_h1 three SPECs put together, two texts a batch: worst arm 0.0013 bar 0.05
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.029999999329447746, 'q2': 0.009999999776482582, 'q3': 0.009999999776482582} peak GB 0.0
+[hy363] DONE
+nemotron_h sto mean KL [[0.0, 0.00019999999494757503, 9.999999747378752e-05, 9.999999747378752e-05, 0.0]]
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, safe: set up 0 s, 0.0039 s a step, 0.0039 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.029999999329447746, 'q2': 0.009999999776482582, 'q3': 0.009999999776482582} peak GB 0
+[hy372] DONE
+  ok   nemotron_h sto: safe = old bit for bit, largest |d| 0.0 bar 0.0
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, fast: set up 0 s, 0.0035 s a step, 0.0035 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.029999999329447746, 'q2': 0.009999999776482582, 'q3': 0.009999999776482582} peak GB 0
+[hy372] DONE
+  ok   nemotron_h sto fast one text: median arm 0.00099 bar 0.003
+  ok   nemotron_h sto fast one text: worst arm 0.0011 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, graph: set up 0 s, 0.0035 s a step, 0.0035 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.029999999329447746, 'q2': 0.009999999776482582, 'q3': 0.009999999776482582} peak GB 0
+[hy372] DONE
+  ok   nemotron_h sto graph one text: median arm 0.00092 bar 0.003
+  ok   nemotron_h sto graph one text: worst arm 0.001 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, graph: set up 0 s, 0.0036 s a step, 0.0036 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.029999999329447746, 'q2': 0.009999999776482582, 'q3': 0.009999999776482582} peak GB 0
+[hy372] DONE
+  other draws: KL sum new / old by arm [1.0, 1.0, 1.0, 1.0]
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.009999999776482582, 'q2': 0.03999999910593033, 'int': 0.019999999552965164, 'nx': -0.0, 'rs': -0.0, 'wq': -0.0} peak GB 0.0
+[hy363] DONE
+nemotron_h near mean KL [[0.0, 9.999999747378752e-05, 0.0, 0.00019999999494757503, 9.999999747378752e-05, -0.0, -0.0, -0.0]]
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, safe: set up 0 s, 0.0043 s a step, 0.0043 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.009999999776482582, 'q2': 0.03999999910593033, 'int': 0.019999999552965164, 'nx': -0.0, 'rs': -0.0, 'wq': -0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h near: safe = old bit for bit, largest |d| 0.0 bar 0.0
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, fast: set up 0 s, 0.0038 s a step, 0.0038 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.009999999776482582, 'q2': 0.03999999910593033, 'int': 0.019999999552965164, 'nx': -0.0, 'rs': -0.0, 'wq': 0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h near fast one text: median arm 0.001 bar 0.003
+  ok   nemotron_h near fast one text: worst arm 0.0012 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, graph: set up 0 s, 0.0039 s a step, 0.0039 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.029999999329447746, 'q1': 0.009999999776482582, 'q2': 0.03999999910593033, 'int': 0.019999999552965164, 'nx': -0.0, 'rs': 0.0, 'wq': 0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h near graph one text: median arm 0.00097 bar 0.003
+  ok   nemotron_h near graph one text: worst arm 0.0011 bar 0.05
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': -0.0, 'b': 0.0} peak GB 0.0
+[hy363] DONE
+batch 0 ['t1'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 3 rows, safe: set up 0 s, 0.0032 s a step, 0.0032 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': -0.0, 'b': 0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h al, open, fix: safe = old, largest |d| 0.0 bar 0.0
+batch 0 ['t1'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 3 rows, fast: set up 0 s, 0.0029 s a step, 0.0029 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': 0.0, 'b': -0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h al, open, fix fast: median arm 0.0011 bar 0.003
+  ok   nemotron_h al, open, fix fast: worst arm 0.0011 bar 0.05
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.0, 'q2': 0.019999999552965164, 'int': 0.019999999552965164, 'nx': -0.0} peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.029999999329447746, 'q2': 0.019999999552965164, 'int': 0.019999999552965164} peak GB 0.0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.009999999776482582, 'q1': 0.019999999552965164, 'q2': 0.019999999552965164} peak GB 0.0
+[hy363] DONE
+batch 0 ['t1', 't2', 't0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 3 texts, 15 rows, safe: set up 0 s, 0.0059 s a step, 0.0020 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.029999999329447746, 'q2': 0.019999999552965164, 'int': 0.019999999552965164} peak GB 0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.009999999776482582, 'q1': 0.019999999552965164, 'q2': 0.019999999552965164} peak GB 0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.0, 'q2': 0.019999999552965164, 'int': 0.019999999552965164, 'nx': -0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h three texts in one batch, safe: median arm 0.0011 bar 0.003
+  ok   nemotron_h three texts in one batch, safe: worst arm 0.0013 bar 0.05
+batch 0 ['t1', 't2', 't0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 3 texts, 15 rows, fast: set up 0 s, 0.0044 s a step, 0.0015 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.029999999329447746, 'q2': 0.019999999552965164, 'int': 0.019999999552965164} peak GB 0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.009999999776482582, 'q1': 0.019999999552965164, 'q2': 0.019999999552965164} peak GB 0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.0, 'q2': 0.019999999552965164, 'int': 0.019999999552965164, 'nx': -0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h three texts in one batch, fast: median arm 0.0011 bar 0.003
+  ok   nemotron_h three texts in one batch, fast: worst arm 0.0016 bar 0.05
+batch 0 ['t1', 't2', 't0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 3 texts, 15 rows, graph: set up 0 s, 0.0045 s a step, 0.0015 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.029999999329447746, 'q2': 0.019999999552965164, 'int': 0.019999999552965164} peak GB 0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.009999999776482582, 'q1': 0.019999999552965164, 'q2': 0.019999999552965164} peak GB 0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.0, 'q2': 0.019999999552965164, 'int': 0.019999999552965164, 'nx': 0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h three texts in one batch, graph: median arm 0.0011 bar 0.003
+  ok   nemotron_h three texts in one batch, graph: worst arm 0.0014 bar 0.05
+batch 0 ['t1', 't2'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 2 texts, 9 rows, graph: set up 0 s, 0.0037 s a step, 0.0019 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.029999999329447746, 'q2': 0.019999999552965164, 'int': 0.019999999552965164} peak GB 0
+t2 prompt 150 tokens 170 1 s KL sum {'exact': 0.0, 'q0': 0.009999999776482582, 'q1': 0.019999999552965164, 'q2': 0.019999999552965164} peak GB 0
+batch 1 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 6 rows, graph: set up 0 s, 0.0037 s a step, 0.0037 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.019999999552965164, 'q1': 0.0, 'q2': 0.019999999552965164, 'int': 0.019999999552965164, 'nx': 0.0} peak GB 0
+[hy372] DONE
+  ok   nemotron_h three SPECs put together, two texts a batch: median arm 0.0011 bar 0.003
+  ok   nemotron_h three SPECs put together, two texts a batch: worst arm 0.0012 bar 0.05
+PASS cpu: 40 bars
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+loaded 7 s NVIDIA A100-SXM4-80GB torch 2.11.0+cu128
+
+(a) one text, 512 tokens
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|73 prompt 7476 tokens 512 108 s KL sum {'exact': 0.0, 'SP': 0.23999999463558197, 'SS': 0.3400000035762787, 'SB': 0.20000000298023224, 'GB': 0.23999999463558197, 'GC': 1.0099999904632568, 'SC': 0.6499999761581421} peak GB 28.2
+[hy363] DONE
+cnt|73 prompt 7476 tokens 64 16 s KL sum {'exact': 0.0, 'SP': 0.23999999463558197, 'SS': 0.3400000035762787, 'SB': 0.20000000298023224, 'GB': 0.23999999463558197, 'GC': 1.0099999904632568, 'SC': 0.6499999761581421} peak GB 28.2
+[hy363] DONE
+old program repeats itself bit for bit on 64 tokens: True
+batch 0 ['cnt|73'] KV and state 8.1 GB of 56 free after 8 kept back
+batch of 1 texts, 7 rows, safe: set up 3 s, 0.1680 s a step, 0.1680 s a step and text; graphs made 0, steps played 0 of 512; peak GB 28.2
+cnt|73 prompt 7476 tokens 512 89 s KL sum {'exact': 0.0, 'SP': 0.23999999463558197, 'SS': 0.3400000035762787, 'SB': 0.20000000298023224, 'GB': 0.23999999463558197, 'GC': 1.0099999904632568, 'SC': 0.6499999761581421} peak GB 28.2
+[hy372] DONE
+safe against old: largest |d| by arm [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] first token that differs None
+  ok   (a) safe = old bit for bit, largest |d| 0.0 bar 0.0
+batch 0 ['cnt|73'] KV and state 8.1 GB of 57 free after 8 kept back
+batch of 1 texts, 7 rows, fast: set up 3 s, 0.1144 s a step, 0.1144 s a step and text; graphs made 0, steps played 0 of 512; peak GB 28.2
+cnt|73 prompt 7476 tokens 512 61 s KL sum {'exact': 0.0, 'SP': 0.3799999952316284, 'SS': 0.3499999940395355, 'SB': 0.47999998927116394, 'GB': 0.49000000953674316, 'GC': 1.2599999904632568, 'SC': 0.75} peak GB 28.2
+[hy372] DONE
+batch 0 ['cnt|73'] KV and state 8.1 GB of 57 free after 8 kept back
+batch of 1 texts, 7 rows, graph: set up 3 s, 0.0440 s a step, 0.0440 s a step and text; graphs made 2, steps played 509 of 512; peak GB 28.2
+cnt|73 prompt 7476 tokens 512 25 s KL sum {'exact': 0.0, 'SP': 0.38999998569488525, 'SS': 0.3499999940395355, 'SB': 0.4300000071525574, 'GB': 0.33000001311302185, 'GC': 1.149999976158142, 'SC': 0.6600000262260437} peak GB 28.2
+[hy372] DONE
+  KL sum old    {'SP': 0.2409999966621399, 'SS': 0.3409999907016754, 'SB': 0.20399999618530273, 'GB': 0.24199999868869781, 'GC': 1.0099999904632568, 'SC': 0.6539999842643738}
+  KL sum fast   {'SP': 0.3779999911785126, 'SS': 0.34599998593330383, 'SB': 0.4819999933242798, 'GB': 0.49000000953674316, 'GC': 1.25600004196167, 'SC': 0.7480000257492065}
+  KL sum graph  {'SP': 0.3889999985694885, 'SS': 0.34700000286102295, 'SB': 0.4350000023841858, 'GB': 0.3269999921321869, 'GC': 1.1519999504089355, 'SC': 0.6589999794960022}
+
+(b) nearest arms, three texts, 384 tokens
+cnt|73 prompt 7476 tokens 384 75 s KL sum {'exact': 0.0, 'SP': 0.23999999463558197, 'P4': 0.2800000011920929, 'P5': 0.30000001192092896, 'P6': 0.1899999976158142} peak GB 28.2
+kor|kor|logic|35 prompt 795 tokens 384 73 s KL sum {'exact': 0.0, 'SP': 0.41999998688697815, 'P4': 0.5600000023841858, 'P5': 0.44999998807907104, 'P6': 0.4000000059604645} peak GB 28.2
+math|mathtrain|intermediate_algebra|1200 prompt 164 tokens 384 73 s KL sum {'exact': 0.0, 'SP': 0.20999999344348907, 'P4': 0.3400000035762787, 'P5': 0.23000000417232513, 'P6': 0.2199999988079071} peak GB 28.2
+[hy363] DONE
+cnt|73 prompt 7476 tokens 384 76 s KL sum {'exact': 0.0, 'SP': 0.25, 'P4': 0.20000000298023224, 'P5': 0.17000000178813934, 'P6': 0.1599999964237213} peak GB 34.0
+kor|kor|logic|35 prompt 795 tokens 384 74 s KL sum {'exact': 0.0, 'SP': 0.38999998569488525, 'P4': 0.5899999737739563, 'P5': 0.44999998807907104, 'P6': 0.41999998688697815} peak GB 34.0
+math|mathtrain|intermediate_algebra|1200 prompt 164 tokens 384 74 s KL sum {'exact': 0.0, 'SP': 0.23000000417232513, 'P4': 0.4099999964237213, 'P5': 0.23999999463558197, 'P6': 0.23000000417232513} peak GB 34.0
+[hy363] DONE
+batch 0 ['math|mathtrain|intermediate_algebra|1200', 'kor|kor|logic|35', 'cnt|73'] KV and state 17.1 GB of 55 free after 8 kept back
+batch of 3 texts, 15 rows, graph: set up 4 s, 0.0578 s a step, 0.0193 s a step and text; graphs made 2, steps played 381 of 384; peak GB 38.4
+math|mathtrain|intermediate_algebra|1200 prompt 164 tokens 384 26 s KL sum {'exact': 0.0, 'SP': 0.20999999344348907, 'P4': 0.4300000071525574, 'P5': 0.20000000298023224, 'P6': 0.2199999988079071} peak GB 38.4
+kor|kor|logic|35 prompt 795 tokens 384 26 s KL sum {'exact': 0.0, 'SP': 0.4099999964237213, 'P4': 0.5299999713897705, 'P5': 0.4699999988079071, 'P6': 0.4399999976158142} peak GB 38.4
+cnt|73 prompt 7476 tokens 384 26 s KL sum {'exact': 0.0, 'SP': 0.3499999940395355, 'P4': 0.20000000298023224, 'P5': 0.20000000298023224, 'P6': 0.18000000715255737} peak GB 38.4
+[hy372] DONE
+texts in the last batch 3 
+  mean KL old [[0.0006300000241026282, 0.0007399999885819852, 0.0007800000021234155, 0.0004900000058114529], [0.0010900000343099236, 0.001449999981559813, 0.0011699999449774623, 0.0010499999625608325], [0.0005499999970197678, 0.0008999999845400453, 0.000590000010561198, 0.0005799999926239252]] 
+  s yardstick [[0.05858999863266945, 0.04520000144839287, 0.0771699994802475, 0.03424999862909317], [0.028999999165534973, 0.03519999980926514, 0.03451000154018402, 0.03655000030994415], [0.02928999997675419, 0.03407000005245209, 0.031449999660253525, 0.03158000111579895]] 
+  s new       [[0.12981000542640686, 0.045559998601675034, 0.07412000000476837, 0.0258799996227026], [0.03173999860882759, 0.030419999733567238, 0.034710001200437546, 0.039400000125169754], [0.03002000041306019, 0.032329998910427094, 0.02645999938249588, 0.026979999616742134]] 
+  mean |d| yardstick [[0.0002690000110305846, 0.0003420000139158219, 0.0005009999731555581, 0.000195999993593432], [0.0005520000122487545, 0.0008110000053420663, 0.0006840000278316438, 0.0006820000126026571], [0.00040499999886378646, 0.0006189999985508621, 0.0004560000088531524, 0.00044999999227002263]] new [[0.0005959999980404973, 0.00034500000765547156, 0.00048099999548867345, 0.00014800000644754618], [0.0006040000007487833, 0.000699999975040555, 0.0006880000000819564, 0.0007360000163316727], [0.0004149999876972288, 0.0005879999953322113, 0.00038400001358240843, 0.00038499999209307134]]
+  ok   (b) three texts really in one batch 3 bar 3
+  ok   (b) s new / yardstick, all pairs 1.106 bar 1.5
+  ok   (b) worst pair 2.216 bar 3
+  ok   (b) signed difference of the KL sum 0.00212 bar 0.07369
+  (a) fast s by arm {'SP': 0.08919999748468399, 'SS': 0.015549999661743641, 'SB': 0.19913999736309052, 'GB': 0.15891000628471375, 'GC': 0.12567000091075897, 'SC': 0.07875999808311462} yardstick text 0 0.0538
+  MISS (a) fast: mean s / yardstick 2.067 bar 1.5
+  MISS (a) fast: worst arm / yardstick 3.701 bar 3
+  (a) graph s by arm {'SP': 0.12835000455379486, 'SS': 0.018710000440478325, 'SB': 0.17285999655723572, 'GB': 0.08823999762535095, 'GC': 0.10103999823331833, 'SC': 0.0630199983716011} yardstick text 0 0.0538
+  MISS (a) graph: mean s / yardstick 1.773 bar 1.5
+  MISS (a) graph: worst arm / yardstick 3.213 bar 3
+
+(c) time
+seconds a token: old one text 0.2033 | safe 0.1680 | fast 0.1144 | graph 0.0440 (recording counted) | graph, three texts of 5 arms 0.0578 = 0.0193 a text
+  ok   (c) steps played as a graph, share 0.992 bar > .9
+  ok   (c) graph / old, one text 0.216 bar 0.5
+cnt|73 prompt 7476 tokens 99 28 s KL sum {'exact': 0.0, 'SP': 0.23999999463558197, 'SS': 0.3400000035762787, 'SB': 0.20000000298023224, 'GB': 0.23999999463558197, 'GC': 1.0099999904632568, 'SC': 0.6499999761581421} peak GB 38.4
+[hy363] DONE
+old: 0.2486 s a token with waits; of it {'model, the rest': 0.0816, 'step_att': 0.0593, 'step_scan': 0.0558, 'fold': 0.0289, 'put': 0.0196, 'setkv': 0.0003} loop itself 0.0031
+batch 0 ['cnt|73'] KV and state 7.7 GB of 56 free after 8 kept back
+batch of 1 texts, 7 rows, fast: set up 3 s, 0.1301 s a step, 0.1301 s a step and text; graphs made 0, steps played 0 of 99; peak GB 38.4
+cnt|73 prompt 7476 tokens 99 16 s KL sum {'exact': 0.0, 'SP': 0.36000001430511475, 'SS': 0.3400000035762787, 'SB': 0.4699999988079071, 'GB': 0.47999998927116394, 'GC': 1.25, 'SC': 0.7400000095367432} peak GB 38.4
+[hy372] DONE
+new, fast: 0.1301 s a token with waits; of it {'model, the rest': 0.0767, 'step_scan': 0.0294, 'step_att': 0.0192, 'fold': 0.0032, 'after': 0.0007, 'cuts': 0.0003, 'put': 0.0002, 'klrow': 0.0001} loop itself 0.0003
+
+stochastic arms, other draws (no bar)
+batch 0 ['cnt|73'] KV and state 8.1 GB of 56 free after 8 kept back
+batch of 1 texts, 7 rows, graph: set up 3 s, 0.0438 s a step, 0.0438 s a step and text; graphs made 2, steps played 509 of 512; peak GB 38.4
+cnt|73 prompt 7476 tokens 512 25 s KL sum {'exact': 0.0, 'SP': 0.38999998569488525, 'SS': 0.25999999046325684, 'SB': 0.3499999940395355, 'GB': 0.4000000059604645, 'GC': 1.3200000524520874, 'SC': 1.149999976158142} peak GB 38.4
+[hy372] DONE
+  KL sum old / new by arm {'SP': (0.24, 0.39), 'SS': (0.34, 0.26), 'SB': (0.2, 0.35), 'GB': (0.24, 0.4), 'GC': (1.01, 1.32), 'SC': (0.65, 1.15)}
+FAIL gpu: ['(a) fast: mean s / yardstick', '(a) fast: worst arm / yardstick', '(a) graph: mean s / yardstick', '(a) graph: worst arm / yardstick']
+FAIL test372
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

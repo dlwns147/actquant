@@ -1,0 +1,15 @@
+slurmstepd-n108: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n108: error: Setting TMPDIR to /tmp
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+batch 0 ['kor|kor|logic|27', 'kor|kor|logic|35', 'zebra|zebra|e140-5x3-86'] KV and state 27.6 GB of 57 free after 8 kept back
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+batch of 3 texts, 21 rows, graph: set up 2 s, 0.0634 s a step, 0.0211 s a step and text; graphs made 17, steps played 8189 of 8192; peak GB 44.5
+kor|kor|logic|27 prompt 683 tokens 8192 522 s KL sum {'exact': 0.0, 'SS': 109.16000366210938, 'DS': 134.88999938964844, 'CS': 132.55999755859375, 'GS': 180.49000549316406, 'DS+': 129.5500030517578, 'CS+': 141.6300048828125} peak GB 44.5
+kor|kor|logic|35 prompt 795 tokens 8192 522 s KL sum {'exact': 0.0, 'SS': 157.5, 'DS': 153.52000427246094, 'CS': 223.4199981689453, 'GS': 256.2799987792969, 'DS+': 166.4600067138672, 'CS+': 221.57000732421875} peak GB 44.5
+zebra|zebra|e140-5x3-86 prompt 1053 tokens 8192 522 s KL sum {'exact': 0.0, 'SS': 267.54998779296875, 'DS': 236.33999633789062, 'CS': 345.2699890136719, 'GS': 334.44000244140625, 'DS+': 262.1499938964844, 'CS+': 284.8999938964844} peak GB 44.5
+[hy372] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT
