@@ -1,0 +1,35 @@
+QUEUED gs14 1798678059
+START 1798678077
+TEST PASS
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+kor|kor|logic|68 prompt 490 NLL W 0.5392 A 0.5392 S 0.4557 | KL a token against W in quarters: A -6.53e-09 -1.13e-09 -4.85e-09 4.40e-09 | first 8 [0.0, -0.0, -0.0, 0.0, 0.0, 0.0, -0.0, -0.0] | S (512) -5.25e-10 -7.83e-09 -6.44e-09 -2.49e-09
+math|mathtrain|precalculus|543 prompt 118 NLL W 0.1296 A 0.1296 S 0.1545 | KL a token against W in quarters: A -2.07e-09 9.62e-10 3.10e-09 3.48e-09 | first 8 [-0.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, 0.0] | S (512) -2.43e-09 -4.27e-09 -3.66e-10 -7.64e-09
+Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 99/707 [00:00<00:00, 988.96it/s]Loading weights:  28%|██▊       | 198/707 [00:00<00:00, 922.39it/s]Loading weights:  43%|████▎     | 301/707 [00:00<00:00, 965.55it/s]Loading weights:  56%|█████▋    | 398/707 [00:00<00:00, 881.32it/s]Loading weights:  71%|███████   | 500/707 [00:00<00:00, 917.12it/s]Loading weights:  85%|████████▍ | 598/707 [00:00<00:00, 934.24it/s]Loading weights:  98%|█████████▊| 693/707 [00:00<00:00, 916.53it/s]Loading weights: 100%|██████████| 707/707 [00:00<00:00, 897.46it/s]
+falcon_h1 44 recurrent layers x 24 heads 128 x 64 | 44 attention layers
+[emb327] embedding factor 1.0
+kor|kor|logic|68 our patch, mode cap KL against W in quarters -3.06e-09 -7.98e-09 -2.60e-09 5.30e-10 first 8 [0.0, -0.0, -0.0, 0.0, 0.0, 0.0, -0.0, -0.0]
+kor|kor|logic|68 our patch, mode inj KL against W in quarters -3.06e-09 -7.98e-09 -2.60e-09 5.30e-10 first 8 [0.0, -0.0, -0.0, 0.0, 0.0, 0.0, -0.0, -0.0]
+math|mathtrain|precalculus|543 our patch, mode cap KL against W in quarters -1.98e-09 4.75e-10 3.03e-09 2.99e-10 first 8 [-0.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, 0.0]
+math|mathtrain|precalculus|543 our patch, mode inj KL against W in quarters -1.98e-09 4.75e-10 3.03e-09 2.99e-10 first 8 [-0.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, 0.0]
+[hy322] DONE
+tar: E-0191/logs/dx327_tinyr.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part dx327_tinyr rc 0
+TEST PASS
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `selective_state_update` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|54 prompt 6656 NLL W 0.0020 A 0.0020 S 0.0032 | KL a token against W in quarters: A 1.56e-09 -2.74e-10 -4.16e-10 -9.89e-10 | first 8 [0.0, -0.0, 0.0, -0.0, -0.0, -0.0, 0.0, -0.0] | S (512) 6.96e-10 2.48e-09 2.19e-09 1.19e-10
+kor|kor|logic|38 prompt 665 NLL W 0.5490 A 0.5490 S 0.5741 | KL a token against W in quarters: A 2.31e-09 2.48e-09 -1.02e-09 -1.42e-09 | first 8 [-0.0, 0.0, -0.0, 0.0, -0.0, 0.0, -0.0, 0.0] | S (512) 3.96e-09 -5.75e-09 1.01e-09 4.79e-09
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<02:57,  1.48it/s]Loading weights:   9%|▊         | 23/263 [00:00<00:06, 37.58it/s]Loading weights:  13%|█▎        | 34/263 [00:00<00:04, 51.16it/s]Loading weights:  17%|█▋        | 45/263 [00:01<00:04, 51.57it/s]Loading weights:  21%|██        | 54/263 [00:01<00:03, 57.36it/s]Loading weights:  24%|██▍       | 63/263 [00:01<00:03, 50.02it/s]Loading weights:  27%|██▋       | 70/263 [00:01<00:04, 43.10it/s]Loading weights:  31%|███       | 82/263 [00:01<00:03, 56.35it/s]Loading weights:  34%|███▍      | 90/263 [00:01<00:03, 55.86it/s]Loading weights:  37%|███▋      | 97/263 [00:02<00:03, 47.22it/s]Loading weights:  40%|███▉      | 105/263 [00:02<00:03, 42.65it/s]Loading weights:  43%|████▎     | 114/263 [00:02<00:03, 47.60it/s]Loading weights:  48%|████▊     | 126/263 [00:02<00:02, 52.80it/s]Loading weights:  51%|█████     | 134/263 [00:02<00:02, 57.98it/s]Loading weights:  54%|█████▎    | 141/263 [00:02<00:02, 55.39it/s]Loading weights:  58%|█████▊    | 152/263 [00:03<00:01, 58.79it/s]Loading weights:  62%|██████▏   | 163/263 [00:03<00:01, 62.70it/s]Loading weights:  65%|██████▍   | 170/263 [00:03<00:01, 58.73it/s]Loading weights:  68%|██████▊   | 180/263 [00:03<00:01, 62.08it/s]Loading weights:  75%|███████▍  | 196/263 [00:03<00:00, 73.75it/s]Loading weights:  78%|███████▊  | 205/263 [00:03<00:00, 68.05it/s]Loading weights:  84%|████████▍ | 221/263 [00:04<00:00, 84.41it/s]Loading weights:  87%|████████▋ | 230/263 [00:04<00:00, 66.93it/s]Loading weights:  92%|█████████▏| 243/263 [00:04<00:00, 65.45it/s]Loading weights:  97%|█████████▋| 255/263 [00:04<00:00, 52.74it/s]Loading weights: 100%|██████████| 263/263 [00:05<00:00, 39.41it/s]Loading weights: 100%|██████████| 263/263 [00:05<00:00, 50.95it/s]
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[emb327] embedding factor 1.0
+cnt|54 our patch, mode cap KL against W in quarters 1.56e-09 -2.74e-10 -4.16e-10 -2.20e-10 first 8 [0.0, -0.0, 0.0, -0.0, -0.0, -0.0, 0.0, -0.0]
+cnt|54 our patch, mode inj KL against W in quarters 1.56e-09 -2.74e-10 -4.16e-10 -2.20e-10 first 8 [0.0, -0.0, 0.0, -0.0, -0.0, -0.0, 0.0, -0.0]
+kor|kor|logic|38 our patch, mode cap KL against W in quarters 2.31e-09 2.48e-09 -1.02e-09 4.97e-10 first 8 [-0.0, 0.0, -0.0, 0.0, -0.0, 0.0, -0.0, 0.0]
+kor|kor|logic|38 our patch, mode inj KL against W in quarters 2.31e-09 2.48e-09 -1.02e-09 4.97e-10 first 8 [-0.0, 0.0, -0.0, 0.0, -0.0, 0.0, -0.0, 0.0]
+[hy322] DONE
+tar: E-0191/logs/dx327_nemo4b.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part dx327_nemo4b rc 0
+EXIT 0 1798678251

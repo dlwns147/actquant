@@ -1,0 +1,10 @@
+# Facts, 2026-12-31 10:0x (E-0194)
+- Falcon-H1 multiplies token embeddings by 5.657 only when handed input_ids. Our price passes hand it inputs_embeds. That pass was 7.0 (counters) and 10 to 12 (maths) nats a token from the model (r4323). With the factor put back: 1e-9 on both texts (r4324). Tiny-R (factor 1.0) and Nemotron (no factor): 1e-9 on 2 of 2 texts each (r4325); their results stand. Qwen has no factor.
+- WITHDRAWN on H1R: price level 3 to 20 x too high, saturation, steps 324 and 325, SP / G2 .624, the plans of SP, J, G2 and the GGA+PW widths of PM-KVQ's fixed states (P4 to P6); the answers r4317 to r4322 were ended unread.
+- Stands (KL on given texts, 8 unseen each, equal state bytes and KV cuts), head choice by the stored-path price (SP) against GGA+PW's own head cost: Nemotron-3-Nano-4B .779 [4K .50], .893 [4K .60], .881 [8K .50]; Qwen3.5-4B .756 [4K .50], .902 [8K .50]; Falcon-H1-Tiny-R-0.6B 1.100 [.998, 1.303] [4K .60]: no gain there.
+- One queue over state and KV against PM-KVQ on a fixed GGA+PW state, KL: Nemotron .19 to .44, Tiny-R .23 to .30.
+- No ANSWER result supports the head choice anywhere. Nemotron puzzles: uncompressed 39.2, ours (old price) 37.3, PM-KVQ on a 4-bit state 37.7: no room. Fresh large puzzles: uncompressed 3.9 %.
+- Qwen counters (own diagnostic, 720 lines, 100 new texts, .50): uncompressed 53.9, our queue G 48.0; uncompressed - G on common lines +3.8 [1.3, 6.7]; paired intervals about 1 point (Q - G +.05 [-.99, 1.09]).
+- W for that test is built (mkw330.py): G's schedule, KV cuts, state bytes at every token; heads in GGA+PW's order. 30 to 53 % of heads sit at another width between token 2,400 and 10,100; 11 to 13 % of the freed bytes sit elsewhere.
+- H1R uncompressed: puzzles 70.6 % right, 78 % end within 16,384; KOR logic 53.0 %, median 2,456 tokens. Four calibration items in each class: to be left out.
+- Three reviewers (blind, 09:45) each found the fault apart; they ask for: repaired H1R prices, queues, answers (two of three), and W against G on Qwen counters (one first, one as fallback).

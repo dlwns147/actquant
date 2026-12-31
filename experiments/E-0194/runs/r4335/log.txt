@@ -1,0 +1,35 @@
+QUEUED gs14 1798678892
+START 1798678902
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<02:42,  4.62it/s]Loading weights:   3%|▎         | 22/751 [00:00<00:08, 84.44it/s]Loading weights:   5%|▌         | 40/751 [00:00<00:06, 110.58it/s]Loading weights:   8%|▊         | 57/751 [00:00<00:05, 124.61it/s]Loading weights:  11%|█         | 79/751 [00:00<00:04, 148.64it/s]Loading weights:  13%|█▎        | 100/751 [00:00<00:03, 165.74it/s]Loading weights:  16%|█▌        | 120/751 [00:00<00:03, 174.51it/s]Loading weights:  19%|█▊        | 140/751 [00:00<00:03, 171.62it/s]Loading weights:  21%|██        | 158/751 [00:01<00:03, 165.26it/s]Loading weights:  23%|██▎       | 175/751 [00:01<00:03, 166.29it/s]Loading weights:  26%|██▌       | 193/751 [00:01<00:03, 160.48it/s]Loading weights:  29%|██▉       | 217/751 [00:01<00:03, 177.
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[emb327] embedding factor 5.656854249492381
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[gate] own pass against price pass, KL a token 5.15e-06
+cnt|28 0 prompt 7476 tokens 3072 ; forecast KL a token, whole state at {8: 1e-05, 6: 0.00017, 4: 0.00758, 3: 0.01204, 2: 0.20855} STORED {8: 3e-05, 6: 9e-05, 4: 0.00043, 3: 0.00058, 2: 0.06574} K {4: 3e-05, 3: 0.00017, 2: 0.00076} V {4: 1e-05, 3: 5e-05, 2: 0.00015}
+cnt|28 1 prompt 7476 tokens 3072 ; forecast KL a token, whole state at {8: 1e-05, 6: 0.00017, 4: 0.00758, 3: 0.01204, 2: 0.20855} STORED {8: 3e-05, 6: 9e-05, 4: 0.00043, 3: 0.00058, 2: 0.06574} K {4: 3e-05, 3: 0.00017, 2: 0.00076} V {4: 1e-05, 3: 5e-05, 2: 0.00015}
+cnt|28 2 prompt 7476 tokens 3072 ; forecast KL a token, whole state at {8: 2e-05, 6: 0.0004, 4: 0.01319, 3: 0.04219, 2: 0.6438} STORED {8: 8e-05, 6: 0.00023, 4: 0.00075, 3: 0.00095, 2: 0.20098} K {4: 5e-05, 3: 0.00026, 2: 0.0012} V {4: 2e-05, 3: 8e-05, 2: 0.00026}
+cnt|28 3 prompt 7476 tokens 3072 ; forecast KL a token, whole state at {8: 1e-05, 6: 0.00017, 4: 0.00564, 3: 0.0148, 2: 0.13557} STORED {8: 5e-05, 6: 0.00016, 4: 0.00049, 3: 0.00089, 2: 0.05353} K {4: 6e-05, 3: 0.00026, 2: 0.00129} V {4: 2e-05, 3: 7e-05, 2: 0.00031}
+cnt|28 4 prompt 7476 tokens 3072 ; forecast KL a token, whole state at {8: 1e-05, 6: 0.00017, 4: 0.00564, 3: 0.0148, 2: 0.13557} STORED {8: 5e-05, 6: 0.00016, 4: 0.00045, 3: 0.00066, 2: 0.05474} K {4: 4e-05, 3: 0.00021, 2: 0.00083} V {4: 1e-05, 3: 5e-05, 2: 0.00017}
+cnt|28 5 prompt 7476 tokens 3072 ; forecast KL a token, whole state at {8: 1e-05, 6: 0.00017, 4: 0.00564, 3: 0.01478, 2: 0.13536} STORED {8: 5e-05, 6: 0.00016, 4: 0.00044, 3: 0.00066, 2: 0.05538} K {4: 4e-05, 3: 0.00021, 2: 0.00083} V {4: 1e-05, 3: 5e-05, 2: 0.00017}
+cnt|28 6 prompt 7476 tokens 3072 ; forecast KL a token, whole state at {8: 7e-05, 6: 0.00133, 4: 0.05586, 3: 0.13562, 2: 1.64322} STORED {8: 0.00065, 6: 0.00129, 4: 0.00389, 3: 0.0049, 2: 0.48412} K {4: 0.00018, 3: 0.00087, 2: 0.00336} V {4: 6e-05, 3: 0.00027, 2: 0.00099}
+cnt|28 7 prompt 7476 tokens 3072 ; forecast KL a token, whole state at {8: 1e-05, 6: 0.00017, 4: 0.00564, 3: 0.0148, 2: 0.13557} STORED {8: 5e-05, 6: 0.00016, 4: 0.00046, 3: 0.00074, 2: 0.05454} K {4: 5e-05, 3: 0.00024, 2: 0.00094} V {4: 1e-05, 3: 6e-05, 2: 0.00021}
+[time] cnt|28 forward 26 s, 8 backward 96 s, replay 123 s, peak GB 41.2 then 41.2
+[gate] own pass against price pass, KL a token 6.65e-04
+kor|kor|logic|105 0 prompt 674 tokens 3072 ; forecast KL a token, whole state at {8: 0.00036, 6: 0.00684, 4: 0.35466, 3: 0.49951, 2: 20.10643} STORED {8: 0.00179, 6: 0.0072, 4: 0.01611, 3: 0.02533, 2: 15.53334} K {4: 0.0005, 3: 0.00257, 2: 0.01298} V {4: 0.00021, 3: 0.00067, 2: 0.00265}
+kor|kor|logic|105 1 prompt 674 tokens 3072 ; forecast KL a token, whole state at {8: 0.00043, 6: 0.0143, 4: 0.34392, 3: 0.70833, 2: 12.61022} STORED {8: 0.00628, 6: 0.01165, 4: 0.02424, 3: 0.03326, 2: 10.50937} K {4: 0.00058, 3: 0.00252, 2: 0.011} V {4: 0.00018, 3: 0.00088, 2: 0.00349}
+kor|kor|logic|105 2 prompt 674 tokens 3072 ; forecast KL a token, whole state at {8: 0.0004, 6: 0.00701, 4: 0.28143, 3: 0.48339, 2: 10.08121} STORED {8: 0.00216, 6: 0.00632, 4: 0.01663, 3: 0.02861, 2: 10.13595} K {4: 0.0005, 3: 0.0023, 2: 0.01104} V {4: 0.00018, 3: 0.00067, 2: 0.00301}
+kor|kor|logic|105 3 prompt 674 tokens 3072 ; forecast KL a token, whole state at {8: 0.00043, 6: 0.00751, 4: 0.49863, 3: 0.44627, 2: 13.32024} STORED {8: 0.00384, 6: 0.0092, 4: 0.02835, 3: 0.03896, 2: 13.33291} K {4: 0.0006, 3: 0.00244, 2: 0.01254} V {4: 0.0002, 3: 0.00072, 2: 0.00247}
+kor|kor|logic|105 4 prompt 674 tokens 3072 ; forecast KL a token, whole state at {8: 0.00041, 6: 0.0108, 4: 0.22886, 3: 0.4725, 2: 14.03778} STORED {8: 0.00138, 6: 0.00553, 4: 0.01873, 3: 0.0296, 2: 20.23497} K {4: 0.00054, 3: 0.00254, 2: 0.01176} V {4: 0.00018, 3: 0.00069, 2: 0.0025}
+kor|kor|logic|105 5 prompt 674 tokens 3072 ; forecast KL a token, whole state at {8: 0.00042, 6: 0.00824, 4: 0.28104, 3: 0.55203, 2: 10.84706} STORED {8: 0.00261, 6: 0.00624, 4: 0.01782, 3: 0.02782, 2: 13.90084} K {4: 0.00063, 3: 0.00291, 2: 0.0125} V {4: 0.0002, 3: 0.0007, 2: 0.00274}
+kor|kor|logic|105 6 prompt 674 tokens 3072 ; forecast KL a token, whole state at {8: 0.0004, 6: 0.00874, 4: 0.25181, 3: 0.42828, 2: 10.74891} STORED {8: 0.00328, 6: 0.00623, 4: 0.01505, 3: 0.02219, 2: 13.39447} K {4: 0.00046, 3: 0.0024, 2: 0.01012} V {4: 0.00021, 3: 0.00074, 2: 0.00288}
+kor|kor|logic|105 7 prompt 674 tokens 3072 ; forecast KL a token, whole state at {8: 0.00077, 6: 0.01381, 4: 0.48905, 3: 0.78509, 2: 21.37217} STORED {8: 0.00455, 6: 0.06207, 4: 0.0932, 3: 0.07931, 2: 273.28083} K {4: 0.0007, 3: 0.00337, 2: 0.0142} V {4: 0.00021, 3: 0.00073, 2: 0.00327}
+[time] kor|kor|logic|105 forward 21 s, 8 backward 57 s, replay 130 s, peak GB 41.2 then 41.2
+[hy322] DONE
+tar: E-0191/logs/pr328_h1r7_0.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part pr328_h1r7_0 rc 0
+EXIT 0 1798679414

@@ -1,0 +1,14 @@
+QUEUED gs14 1798679662
+START 1798679697
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   3%|▎         | 22/751 [00:00<00:03, 209.88it/s]Loading weights:   6%|▌         | 43/751 [00:00<00:03, 189.35it/s]Loading weights:   9%|▊         | 64/751 [00:00<00:03, 191.74it/s]Loading weights:  11%|█▏        | 86/751 [00:00<00:03, 200.54it/s]Loading weights:  14%|█▍        | 107/751 [00:00<00:03, 177.76it/s]Loading weights:  17%|█▋        | 126/751 [00:00<00:03, 173.00it/s]Loading weights:  20%|█▉        | 149/751 [00:00<00:03, 185.58it/s]Loading weights:  23%|██▎       | 171/751 [00:00<00:02, 194.17it/s]Loading weights:  25%|██▌       | 191/751 [00:01<00:03, 183.48it/s]Loading weights:  28%|██▊       | 210/751 [00:01<00:03, 166.77it/s]Loading weights:  31%|███       | 231/751 [00:01<00:02, 174.77it/s]Loading weights:  34%|███▍      | 255/751 [0
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|12 prompt 7476 tokens 8192 1569 s KL sum {'exact': 0.0, 'G2': 329.82000732421875, 'Gf': 355.8800048828125, 'P4': 95.69000244140625, 'P5': 103.4800033569336, 'P6': 97.94000244140625} peak GB 36.2
+[hy322] DONE
+part rq328_h1r7_a50_4y rc 0
+EXIT 0 1798681283
