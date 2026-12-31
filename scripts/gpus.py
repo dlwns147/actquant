@@ -126,7 +126,7 @@ def work(host: str, after: float) -> tuple:
 def tally(run: Path, t: float, seen: dict) -> None:
     """Adds one look to runs/rK/gpu_use.json. seen: {place: {card: readings}}, place = the server or the Slurm job. Per place and clock hour, each card one count a look:
     [looks, sum of utilization, looks that did nothing, looks that were slow, looks with power told, sum of its share]; slow = at work, but under 40 % and under half of the power.
-    `slow`: the spells of 15 minutes and more (card, since, until): what a notice would have said. It is a record only: nobody is told (12-30: judged from a day of it first)."""
+    `slow`: the spells of 15 minutes and more (card, since, until): the first one among runs launched together is told, once (lab.slow_card).."""
     f = run / "gpu_use.json"
     try:
         rec = json.loads(f.read_text())

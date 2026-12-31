@@ -1,0 +1,15 @@
+QUEUED gs14 1798676683
+START 1798676693
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<08:50,  1.41it/s]Loading weights:   5%|▍         | 36/751 [00:00<00:12, 57.56it/s]Loading weights:   7%|▋         | 53/751 [00:01<00:10, 66.17it/s]Loading weights:   9%|▉         | 66/751 [00:01<00:10, 63.83it/s]Loading weights:  10%|█         | 77/751 [00:01<00:12, 54.29it/s]Loading weights:  12%|█▏        | 89/751 [00:01<00:11, 59.07it/s]Loading weights:  13%|█▎        | 100/751 [00:01<00:09, 66.91it/s]Loading weights:  15%|█▍        | 109/751 [00:02<00:10, 59.24it/s]Loading weights:  16%|█▋        | 123/751 [00:02<00:09, 67.55it/s]Loading weights:  19%|█▊        | 139/751 [00:02<00:07, 80.71it/s]Loading weights:  20%|█▉        | 149/751 [00:02<00:07, 75.86it/s]Loading weights:  21%|██        | 158/751 [00:02<00:08, 70.81it/s]Loading w
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|28 prompt 7476 tokens 3072 428 s KL sum {'exact': 0.0, 's4|1': 2.5, 's3|1': 4.039999961853027} peak GB 37.3
+math|mathtrain|precalculus|543 prompt 190 tokens 3072 419 s KL sum {'exact': 0.0, 's4|1': 27.549999237060547, 's3|1': 60.25} peak GB 37.3
+[hy322] DONE
+part dx325_h1r7_0 rc 0
+EXIT 0 1798677564

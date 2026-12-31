@@ -161,7 +161,7 @@ window becomes it only when the lead has been gone for 10 minutes, or when the u
   wait to arm. What needs you comes by itself after a turn of yours, to one session (the project's lead, process/owner.json, until it is closed; a track's to its own; hooks/status-hook.py):
   `ENDED` (a run, partner turn, comparison with published work or ideas round ended: read it; before you choose more work, go back to every open decision, here or in another investigation, whose reason it changes (prompts/gap.md, what a result ends and what comes back), and to the Queue; then take the test that now decides most, or write what makes another choice better; runs launched within a minute of each other speak once, when the last has ended, a failure at once, and at the latest the hourly check says what is done), `REVIEW`, `CHECK`, `IDLE` (open investigations and
   nothing running for an hour: start the next step, or write in the notebook what it waits for; `IDLE GPUs <host>`: cards of ours empty for an hour beside the work that runs: start what is ready, or write what keeps them free; a question to the user keeps only the choice waiting, not its measurement), `GPU WAIT` (a run 6 h in line for a card), `GPU IDLE` (a Slurm job runs and its GPUs did nothing
-  for an hour: look inside; end it, or let it go on if it is at work without them), `MAINT` (a maintenance failure lasting
+  for an hour: look inside; end it, or let it go on if it is at work without them), `GPU SLOW` (a run used little of its card for 15 minutes; once for runs launched together, and again in their `ENDED`: before that code runs again repair what holds the card back, or write why it is right), `MAINT` (a maintenance failure lasting
   6 h), `KIT RULES` (CLAUDE.md lines the kit changed: they hold from now on), `KIT TO DO` (a kit step only you can do: do it, then
   delete its line in process/kit_todo.md). The hourly check runs by itself from cron (kit update, cleanup, commit / push of the records) and retries its own
   failures. An investigation's storage folders (`<storage>/E-NNNN/`, `E-NNNN_<name>/`, on every disk) are temporary, whatever lies in them: they go whole a day after its close. So
@@ -181,5 +181,5 @@ window becomes it only when the lead has been gone for 10 minutes, or when the u
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and about a
   third of the user's memory (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it.
 <!-- project:kit -->
-- Kit: 7b815b5
+- Kit: 38ccbc4
 <!-- /project:kit -->

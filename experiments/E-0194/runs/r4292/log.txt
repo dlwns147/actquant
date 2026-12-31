@@ -1,1 +1,67 @@
 QUEUED gs14 1798672911
+START 1798675028
+COMPILED 256 x 128, D 128: read kernel against torch: largest difference / largest value 1.2e-07 
+COMPILED 256 x 128, D 128: score kernel against torch: largest difference / largest value 5.3e-07 
+COMPILED 256 x 128, D 128: mix kernel against torch: largest difference / largest value 6.5e-07 
+COMPILED 256 x 128, D 128: put kernel against torch equal
+COMPILED 128 x 64, D 64: read kernel against torch: largest difference / largest value 9.0e-08 
+COMPILED 128 x 64, D 64: score kernel against torch: largest difference / largest value 4.5e-07 
+COMPILED 128 x 64, D 64: mix kernel against torch: largest difference / largest value 6.0e-07 
+COMPILED 128 x 64, D 64: put kernel against torch equal
+COMPILED kernels PASS
+PARITY uncompressed, 2 texts x 1024 tokens, KL a token: engine against the transformers forward ['4.3e-04', '4.6e-04'] | transformers step path against its forward ['4.6e-04', '5.6e-04'] | engine against the step path ['4.3e-04', '5.5e-04'] PASS
+PARITY plain gradual plans, events [1017, 1066] KL a token against exact: hy322n ['8.2e-03', '1.5e-02'] engine ['8.2e-03', '1.4e-02'] ratio [1.001, 0.901] | engine against hy322n ['1.9e-03', '2.6e-03'] first 64 tokens ['1.2e-03', '8.5e-04'] | hy322n against itself in another batch size ['1.9e-03', '2.1e-03'] | ledger [40159104.0, 39239552.0] sol322c [40159104.0, 39239552.0] 232 s PASS
+PARITY compiled gradual plans, events [1017, 1066] KL a token against exact: hy322n ['8.2e-03', '1.5e-02'] engine ['8.2e-03', '1.5e-02'] ratio [1.0, 0.987] | engine against hy322n ['2.2e-03', '2.5e-03'] first 64 tokens ['1.3e-03', '7.5e-04'] | hy322n against itself in another batch size ['1.9e-03', '2.1e-03'] | ledger [40159104.0, 39239552.0] sol322c [40159104.0, 39239552.0] 156 s PASS
+COMPILED model encode8 largest differences by output 0:codes 4.1e-06 1:half 9.8e-05 2:half 1.6e-05 
+COMPILED model encode6 largest differences by output 0:codes 1.1e-06 1:half 2.6e-05 2:half 1.1e-05 
+COMPILED model encode4 largest differences by output 0:codes 1.2e-06 1:half 4.1e-05 2:half 3.2e-05 
+COMPILED model encode3 largest differences by output 0:codes 6.4e-07 1:half 3.3e-05 2:half 1.3e-05 
+COMPILED model encode2 largest differences by output 0:codes 0.0e+00 1:half 1.2e-04 2:half 1.4e-05 
+COMPILED model lay_a largest differences by output 0:float 2.9e-03 1:half 1.7e-03 2:float 1.7e-03 3:half 2.3e-03 4:half 3.9e-03 5:float 7.6e-04 6:float 2.5e-04 7:float 8.9e-04 8:float 1.7e-04 9:float 2.4e-07 10:float 0.0e+00 11:float 1.3e-03 12:float 2.5e-04 13:float 1.3e-04 FAIL
+COMPILED model kernel read largest differences by output 0:float 1.3e-06 
+COMPILED model kernel score largest differences by output 0:float 9.3e-07 
+COMPILED model att_mid largest differences by output 0:float 4.9e-07 1:float 4.9e-07 
+COMPILED model kernel mix largest differences by output 0:float 1.1e-06 
+COMPILED model lay_b largest differences by output 0:half 7.4e-04 1:codes 2.1e-03 2:float 0.0e+00 3:float 0.0e+00 4:codes 5.9e-03 5:float 0.0e+00 
+COMPILED model head largest differences by output 0:float 2.9e-03 FAIL
+COMPILED model gather largest differences by output 0:float 0.0e+00 1:float 0.0e+00 2:float 0.0e+00 
+COMPILED model fold2 largest differences by output 0:float 8.3e-08 
+COMPILED model fold3 largest differences by output 0:float 7.4e-08 
+COMPILED model fold4 largest differences by output 0:float 1.1e-07 
+COMPILED model fold6 largest differences by output 0:float 8.4e-08 
+COMPILED model fold8 largest differences by output 0:float 8.3e-08 
+COMPILED model FAIL 18 functions
+SPEED eng323 rows 48 at 5500 cached tokens: 80.0 ms a step + draw 4.9 ms, 565 tok/s, 2366 GPU operations a step, GPU work 55.9 ms a step, busy 0.48 (profiled step 115.6 ms), admission 0.27 s a row; peak GB 21.1, model 14.9, a row 119 MB at room for 6100 tokens, its ledger 103 MB
+SPEED eng323 rows 96 at 5500 cached tokens: 90.3 ms a step + draw 4.9 ms, 1009 tok/s, 2454 GPU operations a step, GPU work 80.5 ms a step, busy 0.61 (profiled step 130.9 ms), admission 0.29 s a row; peak GB 31.6, model 20.2, a row 119 MB at room for 6100 tokens, its ledger 103 MB
+SPEED eng323 rows 128 at 5500 cached tokens: 99.5 ms a step + draw 7.4 ms, 1197 tok/s, 2491 GPU operations a step, GPU work 98.3 ms a step, busy 0.78 (profiled step 126.1 ms), admission 0.29 s a row; peak GB 40.3, model 25.5, a row 119 MB at room for 6100 tokens, its ledger 103 MB
+[eng322] 0 texts on file, 96 to run in 64 rows
+[eng322] 30 s, step 1, 128 tokens, 4 tok/s now, 4 mean, rows 64, waiting 32, cached tokens a row 1088, ledger MB a row 54.7, torch peak GB 33.5
+[eng322] 36 s, step 9, 640 tokens, 86 tok/s now, 18 mean, rows 64, waiting 32, cached tokens a row 1096, ledger MB a row 54.9, torch peak GB 33.5
+[eng322] 41 s, step 64, 4160 tokens, 695 tok/s now, 102 mean, rows 64, waiting 32, cached tokens a row 1151, ledger MB a row 55.5, torch peak GB 33.5
+[eng322] 46 s, step 118, 7616 tokens, 681 tok/s now, 166 mean, rows 64, waiting 32, cached tokens a row 1205, ledger MB a row 55.9, torch peak GB 33.5
+[eng322] 51 s, step 172, 11072 tokens, 682 tok/s now, 218 mean, rows 64, waiting 32, cached tokens a row 1259, ledger MB a row 56.8, torch peak GB 33.5
+[eng322] 56 s, step 226, 14528 tokens, 682 tok/s now, 260 mean, rows 64, waiting 32, cached tokens a row 1313, ledger MB a row 57.3, torch peak GB 33.5
+[eng322] 69 s, step 256, 16448 tokens, 148 tok/s now, 239 mean, rows 32, waiting 0, cached tokens a row 1128, ledger MB a row 55.2, torch peak GB 33.5
+[eng322] 74 s, step 313, 18272 tokens, 360 tok/s now, 247 mean, rows 32, waiting 0, cached tokens a row 1184, ledger MB a row 55.8, torch peak GB 33.5
+[eng322] 79 s, step 369, 20064 tokens, 358 tok/s now, 254 mean, rows 32, waiting 0, cached tokens a row 1240, ledger MB a row 56.4, torch peak GB 33.5
+[eng322] 84 s, step 425, 21856 tokens, 354 tok/s now, 260 mean, rows 32, waiting 0, cached tokens a row 1296, ledger MB a row 57.3, torch peak GB 33.5
+[eng322] 89 s, step 480, 23616 tokens, 352 tok/s now, 265 mean, rows 32, waiting 0, cached tokens a row 1352, ledger MB a row 57.7, torch peak GB 33.5
+[eng322] 92 s, step 510, 24576 tokens, 310 tok/s now, 267 mean, rows 32, waiting 0, cached tokens a row 0, ledger MB a row 42.4, torch peak GB 33.5
+SPEED serve 64 rows, 96 texts x 256 tokens first pass, with compiling : 92 s, 267 tok/s with prompts
+[eng322] 0 texts on file, 96 to run in 64 rows
+[eng322] 19 s, step 1, 128 tokens, 7 tok/s now, 7 mean, rows 64, waiting 32, cached tokens a row 1088, ledger MB a row 54.7, torch peak GB 33.5
+[eng322] 24 s, step 55, 3584 tokens, 690 tok/s now, 149 mean, rows 64, waiting 32, cached tokens a row 1142, ledger MB a row 55.4, torch peak GB 33.5
+[eng322] 29 s, step 109, 7040 tokens, 689 tok/s now, 243 mean, rows 64, waiting 32, cached tokens a row 1196, ledger MB a row 55.8, torch peak GB 33.5
+[eng322] 34 s, step 163, 10496 tokens, 691 tok/s now, 309 mean, rows 64, waiting 32, cached tokens a row 1250, ledger MB a row 56.7, torch peak GB 33.5
+[eng322] 39 s, step 217, 13952 tokens, 690 tok/s now, 358 mean, rows 64, waiting 32, cached tokens a row 1304, ledger MB a row 57.1, torch peak GB 33.5
+[eng322] 53 s, step 256, 16448 tokens, 181 tok/s now, 311 mean, rows 32, waiting 0, cached tokens a row 1128, ledger MB a row 55.2, torch peak GB 33.5
+[eng322] 58 s, step 313, 18272 tokens, 360 tok/s now, 316 mean, rows 32, waiting 0, cached tokens a row 1184, ledger MB a row 55.8, torch peak GB 33.5
+[eng322] 63 s, step 370, 20096 tokens, 361 tok/s now, 319 mean, rows 32, waiting 0, cached tokens a row 1242, ledger MB a row 56.4, torch peak GB 33.5
+[eng322] 68 s, step 427, 21920 tokens, 359 tok/s now, 322 mean, rows 32, waiting 0, cached tokens a row 1298, ledger MB a row 57.3, torch peak GB 33.5
+[eng322] 73 s, step 484, 23744 tokens, 362 tok/s now, 325 mean, rows 32, waiting 0, cached tokens a row 1356, ledger MB a row 57.7, torch peak GB 33.5
+[eng322] 76 s, step 510, 24576 tokens, 308 tok/s now, 324 mean, rows 32, waiting 0, cached tokens a row 0, ledger MB a row 42.4, torch peak GB 33.5
+SPEED serve 64 rows, 96 texts x 256 tokens second pass : 76 s, 324 tok/s with prompts
+FAIL gpu
+[eng323] DONE
+part eng323t_h1r7 rc 0
+EXIT 0 1798676797

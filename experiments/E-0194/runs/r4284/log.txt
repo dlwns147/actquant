@@ -1,2 +1,25 @@
 QUEUED gs14 1798672593
 START 1798672965
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:17,  9.69it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:09, 80.17it/s]Loading weights:   6%|▌         | 44/751 [00:00<00:05, 118.69it/s]Loading weights:  12%|█▏        | 89/751 [00:00<00:03, 216.84it/s]Loading weights:  16%|█▌        | 117/751 [00:00<00:02, 233.41it/s]Loading weights:  19%|█▉        | 143/751 [00:00<00:03, 200.91it/s]Loading weights:  22%|██▏       | 166/751 [00:00<00:02, 201.11it/s]Loading weights:  25%|██▌       | 188/751 [00:01<00:02, 205.55it/s]Loading weights:  28%|██▊       | 210/751 [00:01<00:03, 177.38it/s]Loading weights:  31%|███       | 234/751 [00:01<00:02, 188.94it/s]Loading weights:  34%|███▍      | 254/751 [00:01<00:02, 191.31it/s]Loading weights:  37%|███▋      | 276/751 [00
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|73 prompt 7476 tokens 8192 1567 s KL sum {'exact': 0.0, 'J': 348.0, 'SP': 274.9599914550781, 'SPf': 227.99000549316406, 'G2': 365.9700012207031, 'Gf': 519.510009765625} peak GB 36.2
+[hy322] DONE
+part rq323_h1r7_a50_0x rc 0
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:00, 12.46it/s]Loading weights:   3%|▎         | 22/751 [00:00<00:07, 94.88it/s]Loading weights:   5%|▌         | 40/751 [00:00<00:05, 119.99it/s]Loading weights:   9%|▊         | 64/751 [00:00<00:04, 154.33it/s]Loading weights:  11%|█         | 82/751 [00:00<00:04, 159.88it/s]Loading weights:  14%|█▎        | 103/751 [00:00<00:03, 174.50it/s]Loading weights:  16%|█▌        | 121/751 [00:00<00:03, 175.43it/s]Loading weights:  19%|█▊        | 139/751 [00:00<00:03, 166.75it/s]Loading weights:  23%|██▎       | 174/751 [00:01<00:02, 219.73it/s]Loading weights:  26%|██▋       | 199/751 [00:01<00:02, 226.03it/s]Loading weights:  30%|███       | 229/751 [00:01<00:02, 237.37it/s]Loading weights:  36%|███▌      | 270/751 [00:01<00:01, 
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|12 prompt 7476 tokens 8192 1588 s KL sum {'exact': 0.0, 'J': 656.72998046875, 'SP': 216.38999938964844, 'SPf': 235.0500030517578, 'G2': 392.94000244140625, 'Gf': 429.6600036621094} peak GB 36.2
+[hy322] DONE
+part rq323_h1r7_a50_4x rc 0
+EXIT 0 1798676155

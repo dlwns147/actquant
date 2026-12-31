@@ -1,0 +1,13 @@
+kor|kor|logic|68 4 bit: measured 0.01333 | open 0.0124 (0.93x) | closed 0.01284 (0.96x) | 3 bit measured 0.03426 open 0.03508 closed 0.03374 | L0 0.00152, L0-4 0.00229 / 0.00242, L5- 0.0103 / 0.0106
+   closed / open norm by layer (geometric mean) 1.00, smallest 0.77, cosine median 0.75
+   single heads, layers 0-4: sum 0.00235, dearest [((0, 5), 0.00113), ((0, 23), 0.000202), ((1, 14), 0.000152), ((1, 20), 0.000142)] | stored-path price / measured, sum 0.98, dearest measured head 1.04, rank 0.96
+math|mathtrain|precalculus|543 4 bit: measured 0.007289 | open 0.006857 (0.94x) | closed 0.007223 (0.99x) | 3 bit measured 0.01662 open 0.01783 closed 0.01782 | L0 0.000929, L0-4 0.000756 / 0.0007, L5- 0.00585 / 0.00588
+   closed / open norm by layer (geometric mean) 1.00, smallest 0.61, cosine median 0.79
+   single heads, layers 0-4: sum 0.001, dearest [((0, 5), 0.000546), ((1, 4), 8.41e-05), ((0, 23), 7.44e-05), ((1, 14), 4.61e-05)] | stored-path price / measured, sum 0.77, dearest measured head 0.69, rank 0.96
+zebra|zebra|e140-5x4-102 4 bit: measured 0.01499 | open 0.01461 (0.97x) | closed 0.01416 (0.94x) | 3 bit measured 0.03384 open 0.03057 closed 0.03314 | L0 0.00132, L0-4 0.00243 / 0.0025, L5- 0.013 / 0.0126
+   closed / open norm by layer (geometric mean) 1.01, smallest 0.94, cosine median 0.74
+   single heads, layers 0-4: sum 0.00231, dearest [((0, 5), 0.00103), ((0, 23), 0.000241), ((1, 14), 0.000224), ((1, 20), 0.000118)] | stored-path price / measured, sum 0.78, dearest measured head 0.60, rank 0.97
+kor|kor|logic|80 4 bit: measured 0.01617 | open 0.01497 (0.93x) | closed 0.01525 (0.94x) | 3 bit measured 0.03687 open 0.03547 closed 0.03836 | L0 0.00281, L0-4 0.00345 / 0.00337, L5- 0.0118 / 0.012
+   closed / open norm by layer (geometric mean) 1.01, smallest 0.91, cosine median 0.76
+   single heads, layers 0-4: sum 0.00327, dearest [((0, 5), 0.00196), ((0, 23), 0.000249), ((1, 14), 0.000175), ((1, 20), 0.000159)] | stored-path price / measured, sum 0.63, dearest measured head 0.42, rank 0.96
+FROZEN, 4 texts: (A) closed / measured in [.5, 2]: 4 (6 of 8 asked) | (B) closed within 1.5 of open, both >= 2 x measured: 0

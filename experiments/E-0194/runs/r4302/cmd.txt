@@ -1,0 +1,1 @@
+bash -c 'ssh -n -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14 true; bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14c.sh '"'"'{gpu}'"'"' k324h.sh pi324_tinyr_0'

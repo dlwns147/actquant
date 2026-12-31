@@ -1,0 +1,18 @@
+kor|kor|logic|105 
+  8 6 4 3 2 bit: measured 0.00346 0.0208 0.0418 0.0581 0.383 | injected 0.00658 0.0369 0.128 0.218 5.94 | injected with signs 0.0082 0.0413 0.13 0.166 1.23 | path price 0.00819 0.0418 0.13 0.171 1.55 | measured / price 0.423 0.498 0.321 0.34 0.247
+  4 bit D(a): one 0.0109 0.0976 1.08 8.41 59.7 | rest 0.0823 0.738 7.84 57.4 400 | all 0.00808 0.0894 0.796 8.42 59.6 394 floor 0 | one: D(1) / 100 D(.1) 0.552 | all / (one + rest) 0.857 | softmax KL of the linear shift / D(1) 4.12 (from .01 4.08)
+math|mathtrain|prealgebra|373 
+  8 6 4 3 2 bit: measured 0.00196 0.00808 0.0171 0.0353 0.253 | injected 0.00989 0.0307 0.0989 0.208 6.26 | injected with signs 0.00589 0.0319 0.0889 0.104 0.684 | path price 0.00588 0.0363 0.0891 0.1 0.677 | measured / price 0.333 0.223 0.192 0.352 0.374
+  4 bit D(a): one 0.0701 0.556 4 17.5 55.9 | rest 0.0716 0.622 6.15 44.3 360 | all 0.0186 0.192 1.47 10.7 55 304 floor 0 | one: D(1) / 100 D(.1) 0.140 | all / (one + rest) 0.731 | softmax KL of the linear shift / D(1) 15.8 (from .01 14.7)
+zebra|zebra|e140-5x3-28 
+  8 6 4 3 2 bit: measured 0.00669 0.0453 0.0784 0.0974 0.477 | injected 0.00593 0.0307 0.0879 0.164 5.36 | injected with signs 0.0057 0.03 0.0727 0.141 0.704 | path price 0.00571 0.0303 0.0738 0.148 0.53 | measured / price 1.17 1.49 1.06 0.656 0.899
+  4 bit D(a): one 0.0123 0.109 1.14 8.87 69.4 | rest 0.0507 0.45 4.97 35.3 258 | all 0.00553 0.0615 0.55 5.95 42.3 270 floor 0 | one: D(1) / 100 D(.1) 0.608 | all / (one + rest) 0.826 | softmax KL of the linear shift / D(1) 4.4 (from .01 4.39)
+kor|kor|logic|30 
+  8 6 4 3 2 bit: measured 0.00251 0.0109 0.0223 0.0368 0.361 | injected 0.009 0.0551 0.193 0.299 6.09 | injected with signs 0.012 0.0552 0.111 0.157 1.68 | path price 0.012 0.0543 0.13 0.161 1.58 | measured / price 0.209 0.2 0.171 0.228 0.229
+  4 bit D(a): one 0.0227 0.2 2.18 18.7 141 | rest 0.0866 0.765 8.04 60.2 436 | all 0.0115 0.126 1.1 11.5 84.5 594 floor 0 | one: D(1) / 100 D(.1) 0.644 | all / (one + rest) 1.030 | softmax KL of the linear shift / D(1) 4.07 (from .01 3.97)
+
+FROZEN, texts 4
+injection stands for the store: 1 of 4 (6 asked)
+one head bends (< .5): 1 | heads interact (one >= .5, all / parts < .5): 0
+linear shift, softmax KL in [.5, 2]: 0
+path price measured / forecast in [.5, 2] at 6, 4, 3 bit: 1 (6 asked) FAIL
