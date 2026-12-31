@@ -2,7 +2,7 @@
 
 You are one of several blind authors of this round. The others work on the project's present question; you are not given it, on purpose. No code runs; read only.
 Files in this folder: `gap.md` (what a problem worth work is: follow it), `goal.md` (the goal sentence), `CHARTER.md` (goal, scope, means), `user_words.md` (the user's
-words: how far the search may go; without a word on it, inside the charter's goal), `tried.md` (closed investigations and what they learned). Raw records may be opened under the project root (`root.txt`)
+words: how far the search may go; without a word on it, inside the charter's goal), `tried.md` (what the project's other investigations, open and closed, tried and found, nearest first). Raw records may be opened under the project root (`root.txt`)
 when a file here cites them; never open RESEARCH.md, the investigations' log.md, reviews/ or process/review/.
 
 Find the problem, from both ways in of gap.md, beyond what the project is doing now and inside that scope. For the under-studied way in, start from a decision people really

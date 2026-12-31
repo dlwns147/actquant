@@ -1,0 +1,14 @@
+slurmstepd-n80: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n80: error: Setting TMPDIR to /tmp
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   1%|          | 4/751 [00:00<00:19, 38.00it/s]Loading weights:   5%|▍         | 35/751 [00:00<00:03, 182.51it/s]Loading weights:  11%|█         | 80/751 [00:00<00:02, 290.65it/s]Loading weights:  17%|█▋        | 131/751 [00:00<00:01, 367.38it/s]Loading weights:  23%|██▎       | 175/751 [00:00<00:01, 384.94it/s]Loading weights:  28%|██▊       | 214/751 [00:00<00:01, 375.65it/s]Loading weights:  34%|███▍      | 259/751 [00:00<00:01, 371.30it/s]Loading weights:  41%|████▏     | 311/751 [00:00<00:01, 400.06it/s]Loading weights:  47%|████▋     | 354/751 [00:00<00:01, 396.99it/s]Loading weights:  53%|█████▎    | 398/751 [00:01<00:00, 409.04it/s]Loading weights:  59%|█████▉    | 446/751 [00:01<00:00, 422.91it/s]Loading weights:  65%|█�
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|12 prompt 7476 tokens 8192 2491 s KL sum {'exact': 0.0, 'SP': 248.77999877929688, 'SS': 139.9600067138672, 'SB': 175.9499969482422, 'GB': 202.72000122070312, 'GC': 192.16000366210938, 'SC': 173.24000549316406} peak GB 39.8
+[hy363] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

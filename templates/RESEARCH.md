@@ -1,4 +1,4 @@
-# RESEARCH.md — {project} (the project's state page; rewritten in place, never appended to; the Resume shows the first three sections whole)
+# RESEARCH.md — {project} (the project's state page; rewritten in place, never appended to; the Resume shows Now and Queue whole, Compare against at its end)
 
 Updated: {date}
 

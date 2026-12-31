@@ -952,7 +952,12 @@ def close(e: str, text: str) -> int:
     return 0
 
 
-def status(resume: bool = False) -> int:
+FIRST = 8                  # open lines of a plan the Resume gives whole
+REST_H = 48.0              # an investigation without a run or an entry for so long is one line in the Resume
+
+
+def status(resume: bool = False, of: str = "") -> int:
+    """of (the Resume): the tracks of this session, comma-separated, or "lead" (what no track has); the others' investigations are one line each. Empty: all."""
     import partner
     closed = closed_exps()
     shown = 0
@@ -968,19 +973,27 @@ def status(resume: bool = False) -> int:
         live = [r for r, x in rs.items() if run_state(x)[0] == "live"]
         cs = [f"{x['n']} {x['kind']}{' FAILED' if x.get('failed') else ' differs' if x['tell'] else ''}" for x in partner.turns(d)[-4:] if x['kind'] != 'join']
         tr = track_of(d.name)
+        shown += 1
+        other = bool(of) and (tr or "lead") not in of.split(",")
+        if resume and (other or not live and age > REST_H and not owed(d)):
+            print(f"{d.name}{f' [track {tr}]' if tr else ''}, {'another session has it' if other else f'at rest for {age / 24:.0f} days'}: {q.group(1) if q else '?'} ({d}: log.md, plan.md, results.jsonl)")
+            continue
         print(f"{d.name}{f' [track {tr}]' if tr else ''}: {q.group(1) if q else '?'}\n  GPU-h {round(used(d), 2):g} of {budget_of(d):g}; last entry {age:.1f} h ago; "
               f"runs {len(rs)} ({len(live)} open: {' '.join(live) or '-'}); results {len(jsonl(d / 'results.jsonl'))}; "
               f"partner: {'; '.join(cs) or '-'}")
-        if resume:                                     # after a compaction: what is undecided, and where the researcher stood, from the plan and the notebook themselves
-            o = re.search(r"^## Open decisions[^\n]*\n(.*?)(?=^## |^# |\Z)", (d / "plan.md").read_text(errors="replace") if (d / "plan.md").is_file() else "", re.M | re.S)
-            print("  Open decisions (plan.md):" + ("\n" + "\n".join(f"  {ln}" for ln in o.group(1).splitlines() if ln.strip()) if o else " no such section yet"))
+        if resume:                                     # after a compaction: what is decided and undecided now, what is owed, and where the researcher stood; what is over is named by its place
+            if x := next((x for x in reversed(jsonl(d / "decided.jsonl")) if x.get("round", "") is not None), None):
+                print(f"  Decided last ({x.get('t')}, {x.get('round') or 'the user'}): {partner.decision(x)}")
+            stand, over = partner.plan_lines((d / "plan.md").read_text(errors="replace") if (d / "plan.md").is_file() else "")
+            print("  Open decisions (plan.md" + (f"; {len(over)} settled or dropped lines only there" if over else "") + "):" + ("\n" + "\n".join(f"  {ln}" for x in stand[:FIRST] for ln in x.splitlines()) if stand else " none stands, or no such section yet"))
+            if stand[FIRST:]:                          # the plan has what comes next first
+                print(f"  {len(stand) - FIRST} further open lines, by their question only (whole: {d}/plan.md):\n" + "\n".join("  . " + " ".join(x.lstrip("-*| ").split("|")[0].split()) for x in stand[FIRST:]))
             if o := owed(d):
                 print("  Owed: taken and not done yet (`lab.py owe`):\n" + "\n".join(f"  {x}" for x in o))
-            for ln in [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")][-4:]:
-                print(f"  {ln}")
-            if res := jsonl(d / "results.jsonl")[-5:]:
-                print("  Last results (the partner may not have read them; all: results.jsonl):\n" + "\n".join(f"  * {x.get('t')} {x.get('run') or ''} {x.get('result')}" for x in res))
-        shown += 1
+            last = [x for x in t.split("## Notebook", 1)[-1].splitlines() if x.startswith("- ")][-4:]
+            print("\n".join(f"  {ln}" for ln in last))
+            if res := [x for x in jsonl(d / "results.jsonl")[-5:] if str(x.get("result")) not in "\n".join(last)]:
+                print("  Last results beside these (all: results.jsonl):\n" + "\n".join(f"  * {x.get('t')} {x.get('run') or ''} {x.get('result')}" for x in res))
     if not shown:
         print("no open investigation: `lab.py new \"<question>\" --goal \"<charter sentence>\" --budget <GPU-h>`")
     for e, c, v in owed_checks():
@@ -1025,6 +1038,7 @@ def angle_text(a: str) -> str:
 def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "") -> None:
     """What an author gets: frozen copies of the user's words, the charter, the facts, what was tried and the papers on file nearest to them, whole;
     the notebook never (Codex review 12-21: it anchors them on the researcher's favourite)."""
+    import partner
     d = exp(e)
     q, g = asked(d)
     res = (d / "results.jsonl").read_text(errors="replace") if (d / "results.jsonl").is_file() else "(none yet)\n"
@@ -1050,14 +1064,14 @@ def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "") -> Non
             with (p / dst).open("a") as f:                    # what the question is about, beside the investigation's own
                 f.write(f"\n\n# Facts given with the question ({now()})\n\n{facts}\n")
     if asks and (rows := jsonl(d / "decided.jsonl")):
-        (p / "decided.md").write_text("".join(f"- {x.get('t')} {x['covers'][0]} -> {x.get('take')}" + "".join(f" | after: {c}" for c in x.get("then", [])) + "\n" for x in rows))
+        (p / "decided.md").write_text("".join(f"- {x.get('t')} {partner.decision(x)}\n" for x in rows))
     if asks and (o := owed(d)):
         (p / "owed.md").write_text("# Taken before and not done yet (number, when, from whom)\n" + "\n".join(o) + "\n")
     if not problem:                                           # (12-29: two authors of a hand-written round offered a published method as new; it was on file)
         near(f"{q} {asks.replace(DECIDE, '')} {(p / 'facts.md').read_text(errors='replace') if (p / 'facts.md').is_file() else ''}", p / "near.md")
     (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
     (p / "gap.md").write_text((KIT / "prompts" / "gap.md").read_text())
-    subprocess.run([sys.executable, str(HERE / "tried.py"), str(p)], capture_output=True, timeout=120)   # failed / rejected / untested, nearest first
+    subprocess.run([sys.executable, str(HERE / "tried.py"), str(p), e], capture_output=True, timeout=120)   # failed / rejected / untested, nearest first
     tf = p / "tried.md"
     tf.write_text((tf.read_text(errors="replace") if tf.is_file() else "") + "\n## Closed lab investigations (what they learned)\n" + ("".join(known) or "(none)\n"))
     (p / "PROMPT.md").write_text(prompt)
@@ -1800,7 +1814,7 @@ def main(a: list) -> int:
         print("\n".join(brief()))
         return 0
     if c == "status":
-        return status("--resume" in r)
+        return status("--resume" in r, next((x[5:] for x in r if x.startswith("--of=")), ""))
     print(__doc__)
     return 1
 

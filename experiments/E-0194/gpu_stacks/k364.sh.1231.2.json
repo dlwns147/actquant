@@ -1,0 +1,1 @@
+{"run": "E-0194-r4679", "t": 1798714312, "why": "no program of this run on the card\nslurmstepd-n90: error: Unable to create TMPDIR [/login-scratch]: Permission denied\nslurmstepd-n90: error: Setting TMPDIR to /tmp\nsrun: error: n90: task 0: Exited with exit code 3"}

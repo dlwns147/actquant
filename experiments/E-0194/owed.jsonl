@@ -71,3 +71,8 @@
 {"t": "2026-12-31 18:56", "over": [42], "done": "H1R: 5 heads hold half, 56 of 1,056 hold 90 % of B's state error; Nemotron in read362.py nemo4b when its runs end"}
 {"n": 44, "t": "2026-12-31 19:05", "from": "step360", "what": "Nemotron: KL of the 8-bit state with the 3 heads that hold 90 % of the error kept exact, before 'a few heads carry the loss' is said"}
 {"n": 45, "t": "2026-12-31 19:13", "from": "k103", "what": "stochastic rounding chosen by decay (published mask, 2611.12127), same number of heads, before the choice by our price is credited; and free generation before any KL gain of a rounding is called a gain"}
+{"n": 46, "t": "2026-12-31 20:20", "from": "p178", "what": "Nemotron: E8 and n8 duplicated in one batch, then batch composition alone varied, before any close call there (8, 6, 2 bit; queue halves)"}
+{"n": 47, "t": "2026-12-31 20:20", "from": "p178", "what": "reach split (reach361.py) told with every main-table cell of step 361, N8 and N16 at .50 and .60; X behind inside the rival's length in all = work goes to the loss before the last cuts"}
+{"n": 48, "t": "2026-12-31 20:20", "from": "p178", "what": "H1R: decay-weighted cross terms of successive local errors on one shared input path, before 'errors build up through the recursion' is said without 'provisional'"}
+{"n": 49, "t": "2026-12-31 20:37", "from": "user-2035", "what": "PM-KVQ arms (N, A, H, I): per-layer sensitivity + integer program from the public code, per-layer end widths; which cells of .50 .60 .70 .80 change; those measured again, before .70 / .80 are told"}
+{"n": 50, "t": "2026-12-31 20:37", "from": "user-2035", "what": "2611.38968 rows (S): their own asymmetric state code with PW, in the loss grid and in the engine, picks again, S rows measured again"}

@@ -1,0 +1,14 @@
+slurmstepd-n80: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n80: error: Setting TMPDIR to /tmp
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<01:16,  9.85it/s]Loading weights:   0%|          | 2/751 [00:00<01:35,  7.84it/s]Loading weights:   5%|▍         | 37/751 [00:00<00:05, 137.97it/s]Loading weights:  11%|█         | 83/751 [00:00<00:02, 249.56it/s]Loading weights:  15%|█▍        | 110/751 [00:00<00:02, 246.24it/s]Loading weights:  21%|██        | 158/751 [00:00<00:01, 300.38it/s]Loading weights:  26%|██▌       | 193/751 [00:00<00:01, 304.85it/s]Loading weights:  32%|███▏      | 243/751 [00:00<00:01, 344.83it/s]Loading weights:  37%|███▋      | 278/751 [00:01<00:01, 345.12it/s]Loading weights:  43%|████▎     | 320/751 [00:01<00:01, 341.58it/s]Loading weights:  49%|████▊     | 366/751 [00:01<00:01, 367.72it/s]Loading weights:  54%|█████▍    | 40
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-5x3-86 prompt 1053 tokens 8192 2057 s KL sum {'exact': 0.0, 'P4': 470.19000244140625, 'P5': 492.69000244140625, 'P6': 499.82000732421875, 'P4s': 367.42999267578125, 'P5s': 324.54998779296875, 'P6s': 361.8299865722656, 'P4b': 328.67999267578125, 'P5b': 330.8699951171875, 'P6b': 381.04998779296875} peak GB 37.0
+[hy363] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

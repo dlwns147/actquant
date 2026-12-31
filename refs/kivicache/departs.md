@@ -11,7 +11,7 @@ Way of running meant: prefill with packing off (exact read), decode through the 
 | ends stored as BF16 max and min, step made in FP32 | ours | no; measured: error to exact equal to 4 digits (gate355 codes) |
 | scores FP32 to the softmax; K mean subtraction (km) left out | user 12-31 16:31 | yes (step 354) |
 | token 0 exact in PM-KVQ rows | the paper | yes, 12-31 table of c181 not told apart |
-| hybrids: V group = whole head (64 on Tiny-R); static 2, 3 bit blocks made by the 4 > 3 > 2 chain | inherited | static chain: OWED to tell |
+| hybrids: V group = whole head (64 on Tiny-R); static 2, 3 bit blocks made by the 4 > 3 > 2 chain | inherited | static chain: told 12-31 20:1x |
 Test: experiments/E-0194/code/gate355.py (prompt read, stored codes at 2 / 4 bit). DECODE tested against the original running, 12-31: refs/kivicache/test.py PASS, 48 cases (BF16, FP32; 4, 3, 2 bit; prompts 127 to 839; 300 single tokens), CPU; not covered: GPU kernels, driver splicing, width lowering, PM-KVQ rows, random signs.
 
 Found by the test, 12-31 (agent):

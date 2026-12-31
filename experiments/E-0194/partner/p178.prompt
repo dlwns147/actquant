@@ -1,0 +1,208 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's quotes in process/goal_sources.md alongside CHARTER.md. Compare the planned or implemented method, conditions and scope with the quote, and report a mismatch even if the plan, Queue and code agree. For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
+- New or changed code that a number rests on, and every new comparison also where no code changed: follow the path that produces the number, inherited functions included, and compare the plan's Settings with what the code does: report one that is missing, departs from its named source or was never chosen, when it could move the comparison. For ended runs and results, judge
+  apart whether the numbers are right, what the comparison isolates and whether the decision follows. That it agrees with the plan or is the same for every arm
+  does not make it valid. Where selection, omissions or limits could matter, count what is affected in each arm and whether that could change the conclusion.
+  Before a result is attributed to a method or model we rebuilt, open its test in the project's `refs/<name>/`: does it run the original itself, in the way of running meant, and the path that made the number? Say what it leaves out, what differs unexplained, and a difference the user has not been told. No such test: say what the name rests on.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; what does the evidence establish, on the recipe now in use, about how much any choice could still return over the strongest practical one, against M; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them. When what is built, claimed or called new is a method of the researcher's own that none of them covers (a remedy, design or procedure others would use if it worked; no measurement, control, cause or narrower form of one compared), write the line `method: <one plain sentence: what it observes, what it decides or changes from that, in which kind of system; no project names>` just before your last line: the comparison starts by itself.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again when it still matters and was not answered: "taken" is no answer while it is neither done nor in the list of what is owed (given at the end when there is one).
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-31 20:08)
+
+New or changed code behind a GPU run: E-0194-r4605 (0.8 GPU-h, code_at 0844c84aeeea), E-0194-r4535 (0.4 GPU-h, code_at a398ba4b80ca), E-0194-r4633 (0.5 GPU-h, code_at 4e465410c3bc), E-0194-r4634 (0.2 GPU-h, code_at e8cbd8d368b8), E-0194-r4635 (0.2 GPU-h, code_at c39219fcc1f1), E-0194-r4539 (0.7 GPU-h, code_at acfb6d480392), E-0194-r4649 (0.4 GPU-h, code_at 7041eb681cff), E-0194-r4651 (0.4 GPU-h, code_at 93b3e8e8cb26), E-0194-r4655 (0.2 GPU-h, code_at a38a65193b42), E-0194-r4664 (0.2 GPU-h, code_at ffa5883dc6d9), E-0194-r4668 (0.2 GPU-h, code_at 5e3518edd09c), E-0194-r4678 (0.2 GPU-h, code_at 6956cdc625e5), E-0194-r4541 (0.7 GPU-h, code_at b618ad3662d8), E-0194-r4680 (0.2 GPU-h, code_at 2d2c927d924c), E-0194-r4544 (0.7 GPU-h, code_at dcd8423deb8d), E-0194-r4686 (0.7 GPU-h, code_at c2d3444d17b1), E-0194-r4692 (1 GPU-h, code_at c5380c79136d), E-0194-r4694 (1 GPU-h, code_at 81d6ad3d68e9), E-0194-r4713 (1 GPU-h, code_at 718c539287b5), E-0194-r4548 (0.7 GPU-h, code_at 0d11ac6492b8), E-0194-r4552 (0.7 GPU-h, code_at 09e6971773cb). Read what ran at its code_at: `git show <code_at>:./experiments/E-0194/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/E-0194/code` (the same for another investigation's code/ that the command calls).
+
+Ended runs, read their raw outputs first:
+- E-0194-r4589 failed: step 363: (a) whole state held, nearest against stochastic, H1R text 1 | log experiments/E-0194/runs/r4589/log.txt
+- E-0194-r4590 failed: step 363: (a) whole state held, nearest against stochastic, H1R text 0 | log experiments/E-0194/runs/r4590/log.txt
+- E-0194-r4591 failed: step 363: (a) whole state held, nearest against stochastic, H1R text 2 | log experiments/E-0194/runs/r4591/log.txt
+- E-0194-r4592 failed: step 363: (a) whole state held, nearest against stochastic, H1R text 3 | log experiments/E-0194/runs/r4592/log.txt
+- E-0194-r4593 failed: step 363: (a) whole state held, nearest against stochastic, H1R text 4 | log experiments/E-0194/runs/r4593/log.txt
+- E-0194-r4594 failed: step 363: (a) whole state held, nearest against stochastic, H1R text 5 | log experiments/E-0194/runs/r4594/log.txt
+- E-0194-r4595 failed: step 363: (a) whole state held, nearest against stochastic, H1R text 6 | log experiments/E-0194/runs/r4595/log.txt
+- E-0194-r4596 failed: step 363: (a) whole state held, nearest against stochastic, H1R text 7 | log experiments/E-0194/runs/r4596/log.txt
+- E-0194-r4598 failed: step 363: (a) whole state held, nearest against stochastic, Nemotron text 1 | log experiments/E-0194/runs/r4598/log.txt
+- E-0194-r4599 failed: step 363: (a) whole state held, nearest against stochastic, Nemotron text 2 | log experiments/E-0194/runs/r4599/log.txt
+- E-0194-r4600 failed: step 363: (a) whole state held, nearest against stochastic, Nemotron text 3 | log experiments/E-0194/runs/r4600/log.txt
+- E-0194-r4601 failed: step 363: (a) whole state held, nearest against stochastic, Nemotron text 4 | log experiments/E-0194/runs/r4601/log.txt
+- E-0194-r4602 failed: step 363: (a) whole state held, nearest against stochastic, Nemotron text 5 | log experiments/E-0194/runs/r4602/log.txt
+- E-0194-r4603 failed: step 363: (a) whole state held, nearest against stochastic, Nemotron text 6 | log experiments/E-0194/runs/r4603/log.txt
+- E-0194-r4604 failed: step 363: (a) whole state held, nearest against stochastic, Nemotron text 7 | log experiments/E-0194/runs/r4604/log.txt
+- E-0194-r4583 failed: step 363: prices, H1R part 0, again on L40S / RTXPro6000 | log experiments/E-0194/runs/r4583/log.txt
+- E-0194-r4584 failed: step 363: prices, H1R part 3, again on L40S / RTXPro6000 | log experiments/E-0194/runs/r4584/log.txt
+- E-0194-r4585 failed: step 363: prices, H1R part 5, again on L40S / RTXPro6000 | log experiments/E-0194/runs/r4585/log.txt
+- E-0194-r4586 failed: step 363: prices, H1R part 6, again on L40S / RTXPro6000 | log experiments/E-0194/runs/r4586/log.txt
+- E-0194-r4587 failed: step 363: prices, H1R part 7, again on L40S / RTXPro6000 | log experiments/E-0194/runs/r4587/log.txt
+- E-0194-r4605 failed: step 363: (a) H1R texts 0, 1 side by side on one card (repair of the 69 % busy line) | log experiments/E-0194/runs/r4605/log.txt
+- E-0194-r4606 failed: step 363: (a) H1R texts 2, 3 side by side on one card (repair of the 69 % busy line) | log experiments/E-0194/runs/r4606/log.txt
+- E-0194-r4609 failed: step 363: (a) Nemotron texts 0, 1 side by side | log experiments/E-0194/runs/r4609/log.txt
+- E-0194-r4610 failed: step 363: (a) Nemotron texts 2, 3 side by side | log experiments/E-0194/runs/r4610/log.txt
+- E-0194-r4611 failed: step 363: (a) Nemotron texts 4, 5 side by side | log experiments/E-0194/runs/r4611/log.txt
+- E-0194-r4612 failed: step 363: (a) Nemotron texts 6, 7 side by side | log experiments/E-0194/runs/r4612/log.txt
+- E-0194-r4524 done: step 361: main table N4 .60 again with the exact prompt, r60S1 | log experiments/E-0194/runs/r4524/log.txt
+- E-0194-r4615 failed: step 363: prices, H1R part 3 (L40S would start tomorrow; A6000) | log experiments/E-0194/runs/r4615/log.txt
+- E-0194-r4616 failed: step 363: (a) Nemotron texts 2, 3 side by side (A6000) | log experiments/E-0194/runs/r4616/log.txt
+- E-0194-r4617 failed: step 363: prices, H1R part 7 (L40S would start tomorrow; A6000) | log experiments/E-0194/runs/r4617/log.txt
+- E-0194-r4578 done: step 363: prices of heads under both roundings, H1R part 4 | log experiments/E-0194/runs/r4578/log.txt
+- E-0194-r4620 failed: step 363: (a) Nemotron texts 6, 7 side by side (A6000) | log experiments/E-0194/runs/r4620/log.txt
+- E-0194-r4621 failed: step 363: (a) Nemotron text 1 (0 runs alone) | log experiments/E-0194/runs/r4621/log.txt
+- E-0194-r4576 done: step 363: prices of heads under both roundings, H1R part 2 | log experiments/E-0194/runs/r4576/log.txt
+- E-0194-r4597 failed: step 363: (a) whole state held, nearest against stochastic, Nemotron text 0 | log experiments/E-0194/runs/r4597/log.txt
+- E-0194-r4527 done: step 361: main table N4 .60 again with the exact prompt, r60I0 | log experiments/E-0194/runs/r4527/log.txt
+- E-0194-r4624 failed: step 363: prices, H1R part 3, again (n78 card CUDA cannot open) | log experiments/E-0194/runs/r4624/log.txt
+- E-0194-r4626 failed: step 363: (a) Nemotron texts 2, 3 side by side, again | log experiments/E-0194/runs/r4626/log.txt
+- E-0194-r4627 failed: step 363: (a) Nemotron texts 6, 7 side by side, again | log experiments/E-0194/runs/r4627/log.txt
+- E-0194-r4628 failed: step 363: (a) Nemotron texts 0, 1, again (24 GB was too small) | log experiments/E-0194/runs/r4628/log.txt
+- E-0194-r4528 done: step 361: main table N4 .60 again with the exact prompt, r60I1 | log experiments/E-0194/runs/r4528/log.txt
+- E-0194-r4632 failed: step 363: prices, H1R part 3, again | log experiments/E-0194/runs/r4632/log.txt
+- E-0194-r4529 done: step 361: main table N4 .60 again with the exact prompt, r60H0 | log experiments/E-0194/runs/r4529/log.txt
+- E-0194-r4530 done: step 361: main table N4 .60 again with the exact prompt, r60H1 | log experiments/E-0194/runs/r4530/log.txt
+- E-0194-r4625 done: step 363: prices, H1R part 7, again (n78 card CUDA cannot open) | log experiments/E-0194/runs/r4625/log.txt
+- E-0194-r4634 failed: step 363: GGA+PW head costs under stochastic rounding (p177: rivals must choose under the codec they run), part 1 | log experiments/E-0194/runs/r4634/log.txt
+- E-0194-r4614 done: step 363: prices, H1R part 5 (L40S would start tomorrow; A6000) | log experiments/E-0194/runs/r4614/log.txt
+- E-0194-r4613 done: step 363: prices, H1R part 0 (L40S would start tomorrow; A6000) | log experiments/E-0194/runs/r4613/log.txt
+- E-0194-r4618 done: step 363: prices, H1R part 6 (L40S would start tomorrow; A6000) | log experiments/E-0194/runs/r4618/log.txt
+- E-0194-r4635 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 0 | log experiments/E-0194/runs/r4635/log.txt
+- E-0194-r4636 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 2 | log experiments/E-0194/runs/r4636/log.txt
+- E-0194-r4637 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 3 | log experiments/E-0194/runs/r4637/log.txt
+- E-0194-r4531 done: step 361: main table N4 .60 again with the exact prompt, r60A0 | log experiments/E-0194/runs/r4531/log.txt
+- E-0194-r4639 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 5 | log experiments/E-0194/runs/r4639/log.txt
+- E-0194-r4640 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 6 | log experiments/E-0194/runs/r4640/log.txt
+- E-0194-r4642 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 4 | log experiments/E-0194/runs/r4642/log.txt
+- E-0194-r4532 done: step 361: main table N4 .60 again with the exact prompt, r60A1 | log experiments/E-0194/runs/r4532/log.txt
+- E-0194-r4641 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 1 | log experiments/E-0194/runs/r4641/log.txt
+- E-0194-r4644 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 7 | log experiments/E-0194/runs/r4644/log.txt
+- E-0194-r4643 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 1 | log experiments/E-0194/runs/r4643/log.txt
+- E-0194-r4645 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 0 | log experiments/E-0194/runs/r4645/log.txt
+- E-0194-r4646 failed: step 363: GGA+PW head costs under stochastic rounding, parts 0 2 3 on one card (n83, n90 ran clean) | log experiments/E-0194/runs/r4646/log.txt
+- E-0194-r4647 failed: step 363: the same, parts 4 to 7 | log experiments/E-0194/runs/r4647/log.txt
+- E-0194-r4633 done: step 363: prices, H1R part 3, again (n83 ran clean) | log experiments/E-0194/runs/r4633/log.txt
+- E-0194-r4650 failed: step 364: signed mean and fold to fold correlation of the state's rounding error, share of the update undone (p177), nemo4b, 2 texts, 3,000 tokens, shared card | log experiments/E-0194/runs/r4650/log.txt
+- E-0194-r4649 failed: step 364: signed mean and fold to fold correlation of the state's rounding error, share of the update undone (p177), h1r7, 2 texts, 3,000 tokens, shared card | log experiments/E-0194/runs/r4649/log.txt
+- E-0194-r4638 done: step 363: GGA+PW head costs under stochastic rounding (p177), part 1 | log experiments/E-0194/runs/r4638/log.txt
+- E-0194-r4619 done: step 363: (a) Nemotron texts 4, 5 side by side (A6000) | log experiments/E-0194/runs/r4619/log.txt
+- E-0194-r4648 failed: step 363: GGA+PW head costs under stochastic rounding, all parts but 1 on one card (A100) | log experiments/E-0194/runs/r4648/log.txt
+- E-0194-r4653 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 2 | log experiments/E-0194/runs/r4653/log.txt
+- E-0194-r4656 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 5 | log experiments/E-0194/runs/r4656/log.txt
+- E-0194-r4657 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 6 | log experiments/E-0194/runs/r4657/log.txt
+- E-0194-r4659 failed: step 363: step 364 on an A6000 | log experiments/E-0194/runs/r4659/log.txt
+- E-0194-r4660 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 6 | log experiments/E-0194/runs/r4660/log.txt
+- E-0194-r4661 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 5 | log experiments/E-0194/runs/r4661/log.txt
+- E-0194-r4662 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 2 | log experiments/E-0194/runs/r4662/log.txt
+- E-0194-r4663 failed: step 363: step 364 on an A6000 | log experiments/E-0194/runs/r4663/log.txt
+- E-0194-r4664 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 6 | log experiments/E-0194/runs/r4664/log.txt
+- E-0194-r4665 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 5 | log experiments/E-0194/runs/r4665/log.txt
+- E-0194-r4666 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 2 | log experiments/E-0194/runs/r4666/log.txt
+- E-0194-r4667 failed: step 363: step 364 on an A6000 | log experiments/E-0194/runs/r4667/log.txt
+- E-0194-r4668 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 6 | log experiments/E-0194/runs/r4668/log.txt
+- E-0194-r4669 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 5 | log experiments/E-0194/runs/r4669/log.txt
+- E-0194-r4670 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 2 | log experiments/E-0194/runs/r4670/log.txt
+- E-0194-r4671 failed: step 363: step 364 on an A6000 | log experiments/E-0194/runs/r4671/log.txt
+- E-0194-r4655 done: step 363: GGA+PW head costs under stochastic rounding (p177), part 4 | log experiments/E-0194/runs/r4655/log.txt
+- E-0194-r4652 done: step 363: GGA+PW head costs under stochastic rounding (p177), part 0 | log experiments/E-0194/runs/r4652/log.txt
+- E-0194-r4672 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 6 | log experiments/E-0194/runs/r4672/log.txt
+- E-0194-r4674 failed: step 363: step 364 on an A6000 | log experiments/E-0194/runs/r4674/log.txt
+- E-0194-r4654 done: step 363: GGA+PW head costs under stochastic rounding (p177), part 3 | log experiments/E-0194/runs/r4654/log.txt
+- E-0194-r4658 done: step 363: GGA+PW head costs under stochastic rounding (p177), part 7 | log experiments/E-0194/runs/r4658/log.txt
+- E-0194-r4676 failed: step 363: GGA+PW head costs under stochastic rounding (p177), part 6 | log experiments/E-0194/runs/r4676/log.txt
+- E-0194-r4677 failed: step 363: step 364 on an A6000 | log experiments/E-0194/runs/r4677/log.txt
+- E-0194-r4535 done: step 361: main table again with the exact prompt, r60X0 | log experiments/E-0194/runs/r4535/log.txt
+- E-0194-r4673 done: step 363: GGA+PW head costs under stochastic rounding (p177), part 5 | log experiments/E-0194/runs/r4673/log.txt
+- E-0194-r4533 done: step 361: main table again with the exact prompt, r50X0 | log experiments/E-0194/runs/r4533/log.txt
+- E-0194-r4675 done: step 363: GGA+PW head costs under stochastic rounding (p177), part 2 | log experiments/E-0194/runs/r4675/log.txt
+- E-0194-r4534 done: step 361: main table again with the exact prompt, r50X1 | log experiments/E-0194/runs/r4534/log.txt
+- E-0194-r4680 failed: step 361: end rule of 7 static texts at 4K .50, small, beside the run on card 4 | log experiments/E-0194/runs/r4680/log.txt
+- E-0194-r4536 done: step 361: main table again with the exact prompt, r60X1 | log experiments/E-0194/runs/r4536/log.txt
+- E-0194-r4539 done: step 361: main table 8K again with the exact prompt, u50N0 | log experiments/E-0194/runs/r4539/log.txt
+- E-0194-r4540 done: step 361: main table 8K again with the exact prompt, u50N1 | log experiments/E-0194/runs/r4540/log.txt
+- E-0194-r4678 done: step 363: GGA+PW head costs under stochastic rounding (p177), part 6 | log experiments/E-0194/runs/r4678/log.txt
+- E-0194-r4681 done: step 361: end rule of 7 static texts at 4K .50, small, beside the run on card 4 | log experiments/E-0194/runs/r4681/log.txt
+- E-0194-r4651 failed: step 363: step 364 again on an A100 (48 GB shared with a Qwen run was too small) | log experiments/E-0194/runs/r4651/log.txt
+- E-0194-r4629 done: step 363: (a) Nemotron texts 0, 1 side by side (A100: A6000 would start after 22:46) | log experiments/E-0194/runs/r4629/log.txt
+- E-0194-r4630 done: step 363: (a) Nemotron texts 2, 3 side by side (A100: A6000 would start after 22:46) | log experiments/E-0194/runs/r4630/log.txt
+- E-0194-r4679 done: step 363: step 364 statistics of successive fold errors (p177), copy on a 48 GB card | log experiments/E-0194/runs/r4679/log.txt
+- E-0194-r4693 failed: step 363: (c) real queues, text 0 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4693/log.txt
+- E-0194-r4691 failed: step 363: (c) real queues, text 1 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4691/log.txt
+- E-0194-r4690 failed: step 363: (c) real queues, text 1 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4690/log.txt
+- E-0194-r4696 failed: step 363: (c) real queues, text 5 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4696/log.txt
+- E-0194-r4697 failed: step 363: (c) real queues, text 3 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4697/log.txt
+- E-0194-r4695 failed: step 363: (c) real queues, text 4 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4695/log.txt
+- E-0194-r4699 failed: step 363: (c) real queues, text 5 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4699/log.txt
+- E-0194-r4631 done: step 363: (a) Nemotron texts 6, 7 side by side (A100: A6000 would start after 22:46) | log experiments/E-0194/runs/r4631/log.txt
+- E-0194-r4686 failed: step 363: (c) real queues under nearest / stochastic / chosen rounding, text 4, our arms and PM-KVQ side by side | log experiments/E-0194/runs/r4686/log.txt
+- E-0194-r4687 failed: step 363: (c) real queues under nearest / stochastic / chosen rounding, text 5, our arms and PM-KVQ side by side | log experiments/E-0194/runs/r4687/log.txt
+- E-0194-r4683 failed: step 363: (c) real queues under nearest / stochastic / chosen rounding, text 0, our arms and PM-KVQ side by side | log experiments/E-0194/runs/r4683/log.txt
+- E-0194-r4685 failed: step 363: (c) real queues under nearest / stochastic / chosen rounding, text 3, our arms and PM-KVQ side by side | log experiments/E-0194/runs/r4685/log.txt
+- E-0194-r4700 failed: step 363: (c) real queues, text 5 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4700/log.txt
+- E-0194-r4701 failed: step 363: (c) real queues, text 3 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4701/log.txt
+- E-0194-r4702 failed: step 363: (c) real queues, text 4 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4702/log.txt
+- E-0194-r4703 failed: step 363: (c) real queues, text 5 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4703/log.txt
+- E-0194-r4706 failed: step 363: (c) real queues, text 5 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4706/log.txt
+- E-0194-r4707 failed: step 363: (c) real queues, text 3 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4707/log.txt
+- E-0194-r4708 failed: step 363: (c) real queues, text 4 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4708/log.txt
+- E-0194-r4709 failed: step 363: (c) real queues, text 5 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4709/log.txt
+- E-0194-r4711 failed: step 363: (c) real queues, text 5 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4711/log.txt
+- E-0194-r4712 failed: step 363: (c) real queues, text 3 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4712/log.txt
+- E-0194-r4713 failed: step 363: (c) real queues, text 4 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4713/log.txt
+- E-0194-r4714 failed: step 363: (c) real queues, text 5 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4714/log.txt
+- E-0194-r4715 failed: step 363: (c) real queues, text 5 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4715/log.txt
+- E-0194-r4716 failed: step 363: (c) real queues, text 3 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4716/log.txt
+- E-0194-r4717 failed: step 363: (c) real queues, text 4 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4717/log.txt
+- E-0194-r4718 failed: step 363: (c) real queues, text 5 part a, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4718/log.txt
+- E-0194-r4542 done: step 361: main table 8K again with the exact prompt, u50I1 | log experiments/E-0194/runs/r4542/log.txt
+- E-0194-r4541 done: step 361: main table 8K again with the exact prompt, u50I0 | log experiments/E-0194/runs/r4541/log.txt
+- E-0194-r4543 done: step 361: main table 8K again with the exact prompt, u50H0 | log experiments/E-0194/runs/r4543/log.txt
+- E-0194-r4719 failed: step 363: (c) real queues, text 5 part b, on a 48 GB card (A100 queue starts only 23:15) | log experiments/E-0194/runs/r4719/log.txt
+- E-0194-r4537 done: step 361: main table 8K again with the exact prompt, u50X0 | log experiments/E-0194/runs/r4537/log.txt
+- E-0194-r4544 done: step 361: main table 8K again with the exact prompt, u50H1 | log experiments/E-0194/runs/r4544/log.txt
+- E-0194-r4546 done: step 361: main table 8K again with the exact prompt, u50A1 | log experiments/E-0194/runs/r4546/log.txt
+- E-0194-r4538 done: step 361: main table 8K again with the exact prompt, u50X1 | log experiments/E-0194/runs/r4538/log.txt
+
+5 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md, experiments/E-0194/partner/p54.md, experiments/E-0194/partner/p55.md, experiments/E-0194/partner/p56.md, experiments/E-0194/partner/p57.md, experiments/E-0194/partner/p58.md, experiments/E-0194/partner/p59.md, experiments/E-0194/partner/p60.md, experiments/E-0194/partner/p61.md, experiments/E-0194/partner/p62.md, experiments/E-0194/partner/p63.md, experiments/E-0194/partner/p64.md, experiments/E-0194/partner/p65.md, experiments/E-0194/partner/p66.md, experiments/E-0194/partner/p67.md, experiments/E-0194/partner/p68.md, experiments/E-0194/partner/p69.md, experiments/E-0194/partner/p70.md, experiments/E-0194/partner/p71.md, experiments/E-0194/partner/p72.md, experiments/E-0194/partner/p73.md, experiments/E-0194/partner/p74.md, experiments/E-0194/partner/p75.md, experiments/E-0194/partner/p76.md, experiments/E-0194/partner/p77.md, experiments/E-0194/partner/p78.md, experiments/E-0194/partner/p79.md, experiments/E-0194/partner/p80.md, experiments/E-0194/partner/p81.md, experiments/E-0194/partner/p82.md, experiments/E-0194/partner/p83.md, experiments/E-0194/partner/p84.md, experiments/E-0194/partner/p85.md, experiments/E-0194/partner/p86.md, experiments/E-0194/partner/p87.md, experiments/E-0194/partner/p88.md, experiments/E-0194/partner/p89.md, experiments/E-0194/partner/p90.md, experiments/E-0194/partner/p91.md, experiments/E-0194/partner/p92.md, experiments/E-0194/partner/p93.md, experiments/E-0194/partner/p94.md, experiments/E-0194/partner/p95.md, experiments/E-0194/partner/p96.md, experiments/E-0194/partner/p97.md, experiments/E-0194/partner/p98.md, experiments/E-0194/partner/p99.md, experiments/E-0194/partner/p100.md, experiments/E-0194/partner/p101.md, experiments/E-0194/partner/p102.md, experiments/E-0194/partner/p103.md, experiments/E-0194/partner/p104.md, experiments/E-0194/partner/p105.md, experiments/E-0194/partner/p106.md, experiments/E-0194/partner/p107.md, experiments/E-0194/partner/p108.md, experiments/E-0194/partner/p109.md, experiments/E-0194/partner/p110.md, experiments/E-0194/partner/p111.md, experiments/E-0194/partner/p112.md, experiments/E-0194/partner/p113.md, experiments/E-0194/partner/p114.md, experiments/E-0194/partner/p115.md, experiments/E-0194/partner/p116.md, experiments/E-0194/partner/p117.md, experiments/E-0194/partner/p118.md, experiments/E-0194/partner/p119.md, experiments/E-0194/partner/p120.md, experiments/E-0194/partner/p121.md, experiments/E-0194/partner/p122.md, experiments/E-0194/partner/p123.md, experiments/E-0194/partner/p124.md, experiments/E-0194/partner/p125.md, experiments/E-0194/partner/p126.md, experiments/E-0194/partner/p127.md, experiments/E-0194/partner/p128.md, experiments/E-0194/partner/p129.md, experiments/E-0194/partner/p130.md, experiments/E-0194/partner/p131.md, experiments/E-0194/partner/p132.md, experiments/E-0194/partner/p133.md, experiments/E-0194/partner/p134.md, experiments/E-0194/partner/p135.md, experiments/E-0194/partner/p136.md, experiments/E-0194/partner/p137.md, experiments/E-0194/partner/p138.md, experiments/E-0194/partner/p139.md, experiments/E-0194/partner/p140.md, experiments/E-0194/partner/p141.md, experiments/E-0194/partner/p142.md, experiments/E-0194/partner/p143.md, experiments/E-0194/partner/p144.md, experiments/E-0194/partner/p145.md, experiments/E-0194/partner/p146.md, experiments/E-0194/partner/p147.md, experiments/E-0194/partner/p148.md, experiments/E-0194/partner/p149.md, experiments/E-0194/partner/p150.md, experiments/E-0194/partner/p151.md, experiments/E-0194/partner/p152.md, experiments/E-0194/partner/p153.md, experiments/E-0194/partner/p154.md, experiments/E-0194/partner/p155.md, experiments/E-0194/partner/p156.md, experiments/E-0194/partner/p157.md, experiments/E-0194/partner/p158.md, experiments/E-0194/partner/p159.md, experiments/E-0194/partner/p160.md, experiments/E-0194/partner/p161.md, experiments/E-0194/partner/p162.md, experiments/E-0194/partner/p163.md, experiments/E-0194/partner/p164.md, experiments/E-0194/partner/p165.md, experiments/E-0194/partner/p166.md, experiments/E-0194/partner/p167.md, experiments/E-0194/partner/p168.md, experiments/E-0194/partner/p169.md, experiments/E-0194/partner/p170.md, experiments/E-0194/partner/p171.md, experiments/E-0194/partner/p172.md, experiments/E-0194/partner/p173.md, experiments/E-0194/partner/p174.md, experiments/E-0194/partner/p175.md, experiments/E-0194/partner/p176.md, experiments/E-0194/partner/p177.md
+
+What the work does now was decided before it began (experiments/E-0194/decided.jsonl, last row; their answers: experiments/E-0194/ideas/i26/). Say it when the runs do something else than was decided.
+
+Taken from earlier answers and reviews and not done yet:
+- 1 (2026-12-30 19:47, from i14): rivals N, A, H, I under the fill write rule on the counters .50 (question 4 to the user), before any gain of G is credited to the choice
+- 2 (2026-12-30 19:47, from i14): equal MEASURED peak: engine must free the old write queue beside the fill ring, before G is called better at equal memory
+- 5 (2026-12-30 19:47, from i16): content prices tested on NEW counter texts, not the 100 of step 305 b, before a new price is credited
+- 8 (2026-12-30 20:52, from k97): rival: static split with PACE's write periods + GGA head costs + progressive KV at the same cap, and our allocator with the period fixed at 9, before (bits, slots) is credited
+- 12 (2026-12-30 21:59, from review 1230-2145 B3): B3: replays are told as provisional; physical reuse of freed slots, pending writes in transitions and measured peak are owed before any equal-memory claim
+- 13 (2026-12-30 21:59, from review-1230-2145): physical reuse of freed queue slots (ring shrinks, transitional writes and metadata charged), measured peak and tok/s beside G, before any equal-memory claim of (bits, slots)
+- 19 (2026-12-31 01:18, from p160): --then of i18 'KV share >= .70 -> KV timing next' needs a new decide round first (step 308: KV price x 16, no answers)
+- 22 (2026-12-31 05:51, from i20): read QBitDelta (Research Square rs-12098009: query- and retention-aware head bits, KL -66 % against uniform 4 bit) and FisherQuant 2612.33476 whole, before the stored-path price is called ours
+- 25 (2026-12-31 06:31, from p165): marginal cuts measured from the same already lowered prefix (KV and state bytes of J held), heads that SP and J order differently, before 'no room at head level' is said
+- 26 (2026-12-31 06:31, from p165): answers reader: U cut at 12,288 tokens on both seeds; KOR logic answers on Nemotron
+- 30 (2026-12-31 09:52, from p168): answers on H1R: first token where SP and G2 differ, paired right rates by exposure; equal measured memory
+- 33 (2026-12-31 13:18, from i24): SP / G2 (and any answers test of the head score) forked from ONE shared text just before the first unlike cut, coupled draws, an identical duplicate as control, before any more answers of SP against G2
+- 34 (2026-12-31 14:59, from p173): share of the starting codes on Qwen and H1R against the SAME reference (KV exact in both, prompt KV treated alike), before any word of a cause shared by the two models
+- 35 (2026-12-31 15:49, from review 1231-1545 D1 D2 D3): Step 345: Qo / E8 and E8w / E8 name the part, SPi / SP <= .90 with the interval below 1 the repair. Writes: exact u alone, exact B alone, four FP8 / INT8 pairs in the real queue on H1R, then the other hybrids; a format chosen by the stored-path price must beat the best UNIFORM format (INT8 included) on fresh texts at equal bytes. Matrix: 12, 16 bit and an unclipped scale, one KL run. Neither: owed 25
+- 43 (2026-12-31 18:17, from p176): reference tests that run the ORIGINAL code for GGA+PW, PM-KVQ, 2611.38968 (where code is public), before any row is called the published method
+- 44 (2026-12-31 19:05, from step360): Nemotron: KL of the 8-bit state with the 3 heads that hold 90 % of the error kept exact, before 'a few heads carry the loss' is said
+- 45 (2026-12-31 19:13, from k103): stochastic rounding chosen by decay (published mask, 2611.12127), same number of heads, before the choice by our price is credited; and free generation before any KL gain of a rounding is called a gain
+Say it when what now runs, or a result, rests on one of them.

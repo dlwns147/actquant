@@ -1,0 +1,65 @@
+START 1798714649
+[mk365] /SSD/actquant_rloop/E-0191/specs/s365a.json: 18 rows, 16 slots, cap 21020768, 4 groups of rows with the same length mod 128; events (token, state heads by width, KV units) [(384, {6: 122, 4: 71, 3: 52, 2: 126}, 3), (512, {6: 107, 4: 82, 3: 77, 2: 42}, 28), (640, {6: 56, 4: 49, 3: 47, 2: 23}, 28), (768, {6: 38, 4: 38, 3: 35, 2: 18}, 23), (896, {6: 46, 4: 50, 3: 36, 2: 23}, 16), (1024, {6: 29, 4: 35, 3: 37, 2: 19}, 15), (1152, {6: 35, 4: 62, 3: 79, 2: 23}, 9), (1280, {6: 4, 4: 27, 3: 218, 2: 159}, 2)]; row 0 bytes at 58 / 384 / 1280 tokens 18792544 / 19020384 / 16374624
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== s365a_o 10:57:30
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 16 slots x 2048 tokens, pages (22528, 11264) = 0.097 GiB (the most the 16 hungriest rows can hold together) in place of 1.0 GiB BF16
+[refill] 18 rows in 16 slots: 1738 steps, occupancy 0.833, 23194 tokens, 45 tokens/s; prompts of refills 1 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 22050 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 18
+[pkv179k] pools 99.0 MiB for 16 rows (6.19 a row), least free pages (code, side) [0, 0] of [22528, 11264]; held now 99.0 MiB; beside it table 0.38, exact first tokens 0.03 MiB; BF16 arenas would be 1024 MiB
+[p163] packed store, 18 rows x 2048 tokens: allocated before the slice 10.33, peak from there on 12.30 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 12.30 GiB (weights in it) | ledger: largest row 21020768 B, the 16 largest rows together 0.31 GiB | allocated: KV pages 0.10 GiB, two rings of 256 0.12 (ledger 0.06), tables 0.000, engine arena left 0.013
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 7 times, largest relative error 0.00e+00, bit for bit 7
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k new K block: pages = its codes: 13 times, largest relative error 0.00e+00, bit for bit 13
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 0 times; ALL CHECKS PASS
+[verify179] s365a_o: bytes and widths = the table at all 23176 row-tokens, never over the cap; 0 of 18 rows ended by full memory: PASS
+s365a_o complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== s365a_n 11:06:26
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 16 slots x 2048 tokens, pages (22528, 11264) = 0.097 GiB (the most the 16 hungriest rows can hold together) in place of 1.0 GiB BF16
+[refill] 18 rows in 16 slots: 1738 steps, occupancy 0.833, 23194 tokens, 117 tokens/s; prompts of refills 1 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 22050 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 18
+[pkv179k] pools 99.0 MiB for 16 rows (6.19 a row), least free pages (code, side) [0, 0] of [22528, 11264]; held now 99.0 MiB; beside it table 0.38, exact first tokens 0.03 MiB; BF16 arenas would be 1024 MiB
+[p163] packed store, 18 rows x 2048 tokens: allocated before the slice 10.33, peak from there on 12.29 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 12.29 GiB (weights in it) | ledger: largest row 21020768 B, the 16 largest rows together 0.31 GiB | allocated: KV pages 0.10 GiB, two rings of 256 0.12 (ledger 0.06), tables 0.000, engine arena left 0.013
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 7 times, largest relative error 0.00e+00, bit for bit 7
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k new K block: pages = its codes: 13 times, largest relative error 0.00e+00, bit for bit 13
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 0 times; ALL CHECKS PASS
+[verify179] s365a_n: bytes and widths = the table at all 23176 row-tokens, never over the cap; 0 of 18 rows ended by full memory: PASS
+s365a_n complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== compare 11:10:04
+[cmp365] new against old: everything the same
+[cmp365] compared: 18 rows, 23194 tokens, 58 arrays, 123750 sums over stored bytes in 164 steps, 651 lines; heads that arrived at 6 / 4 / 3 / 2 bit [6992, 6624, 9296, 6928]; KV units at 3 / 2 bit at most (39, 64)
+[cmp365] old: state cuts 335.28 s, KV cuts 8.96 s, checks 0.0 s, V token 15.63 s, steps 105.44 s, prompt 4.51 s, rest 11.17 s; 1738 steps, all 480.98 s (record 36.58 s left out)
+[cmp365] new: state cuts 58.42 s, KV cuts 4.68 s, checks 0.0 s, V token 10.46 s, steps 81.03 s, prompt 5.45 s, rest 7.79 s; 1738 steps, all 167.83 s (record 29.89 s left out)
+    [c365] cuts: events 97, of them with more than one row 31; row-events 128, heads 29840 in 512 row-groups, events checked in full 27; groups the old way 0; cuts not taken 0
+[cmp365] old / new: state cuts x 5.74, all x 2.87
+cmp365 same
+t365 PASS
+part s365a rc 0
+EXIT 0 1798715422

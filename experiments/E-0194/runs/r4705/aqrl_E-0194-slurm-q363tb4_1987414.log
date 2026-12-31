@@ -1,0 +1,14 @@
+slurmstepd-n116: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n116: error: Setting TMPDIR to /tmp
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<07:00,  1.78it/s]Loading weights:   0%|          | 2/751 [00:01<08:07,  1.54it/s]Loading weights:   1%|          | 5/751 [00:01<02:40,  4.66it/s]Loading weights:   1%|          | 8/751 [00:01<01:32,  7.99it/s]Loading weights:   3%|▎         | 22/751 [00:01<00:28, 25.25it/s]Loading weights:   5%|▌         | 38/751 [00:01<00:15, 44.99it/s]Loading weights:   6%|▌         | 45/751 [00:02<00:16, 43.02it/s]Loading weights:   7%|▋         | 56/751 [00:02<00:15, 45.97it/s]Loading weights:   9%|▉         | 71/751 [00:02<00:11, 60.98it/s]Loading weights:  11%|█         | 79/751 [00:02<00:12, 55.57it/s]Loading weights:  12%|█▏        | 90/751 [00:02<00:10, 60.93it/s]Loading weights:  13%|█▎        | 97/751 [00:02<00:10, 60.14it/s]Loading weights:  14%|█▍      
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|12 prompt 7476 tokens 8192 1782 s KL sum {'exact': 0.0, 'P4': 99.77999877929688, 'P5': 122.79000091552734, 'P6': 116.08000183105469, 'P4s': 117.4800033569336, 'P5s': 106.0199966430664, 'P6s': 97.9800033569336, 'P4b': 103.98999786376953, 'P5b': 108.7699966430664, 'P6b': 116.5199966430664} peak GB 50.8
+[hy363] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

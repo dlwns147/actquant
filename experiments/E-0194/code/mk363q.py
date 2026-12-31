@@ -4,6 +4,7 @@ Every arm: same bytes, fold once in 9, FP8 waiting writes, one KV code. ONLY the
  GB: SB's state bytes and KV cuts, heads in GGA's order | GC: SB's own width counts at every moment, handed out by GGA's cost (step 334's rule), SC the same counts handed out by our price; all code b, GGA's cost taken under code b
  P4 P5 P6 (n), P4s P5s P6s (s), P4b P5b P6b (b): PM-KVQ 4 > 3 > 2 on GGA+PW mean 4 / 5 / 6 bit, its head costs taken AGAIN under the code it runs (pr363g, p177)
 CHANGED 12-31 19:2x on p177, before (a), (b) were read and before any queue ran: rivals' costs and arms, SW, GC, SC added; halves are halves of the TEXTS, since the draws of a text share one stochastic path.
+12-31 19:5x, before the specs were written: SW comes out stochastic at every width, i.e. it IS arm SS; not run twice, SB / SS stands for both.
 FROZEN. KL summed to the shortest reach of the two compared, 8 texts, bootstrap over texts.
  1 the code: better of SS / SP and SB / SP <= .90 with the 97.5 % interval below 1 = the repair pays in the real queue and belongs in EVERY arm. SB / SW and SB / SS upper ends < 1 = the choice a head earns something (owed then: chosen by decay, k103); else the simplest code as good.
  2 allocation at EQUAL code: with c the code kept by 1, ours / best of its three PM-KVQ arms <= .90 below 1. Head choice alone: SC / GC; mix and all: SB / GB. A miss of .90 is told as a size and NOT as 'the earlier gain was avoiding heads that rounding hurts' (p177).
@@ -37,7 +38,7 @@ def swap(p,cost):   # mk334.py
         for a,b in sorted(((o[u],q[u]) for u in q if q[u]!=o[u]),reverse=True): l,h=cut(a,b);ev.append([t,'s',l,h,b])
         assert sorted(q.values())==sorted(cur.ravel().tolist())
     return dict(p,state=[[l,h,int(s0[l,h])] for l in range(L) for h in range(H)],ev=sorted(ev,key=lambda e:e[0]))
-out={};PA=dict(a=['SP','SS','SB','SW','GB','GC','SC'],b=[f'P{b}{x}' for x in C for b in(4,5,6)])
+out={};PA=dict(a=['SP','SS','SB','GB','GC','SC'],b=[f'P{b}{x}' for x in C for b in(4,5,6)])
 for i in range(8):
     J=json.load(open(D+f'E-0191/specs/rq328_h1r7_a50_{i}.json'));r=J['rows'][0];t=r['rid'];P=len(r['prompt_ids']);T=J['T'];cap=.5*S.full(g,P+T);p={a:S.plan(g,q,P,T,cap) for a,q in Q.items()};p['GB']=S.follow(g,S.queue(g,cb,0*k),p['SB']);p['GC']=swap(p['SB'],cb);p['SC']=swap(p['SB'],b_)
     for x,y in C.items():

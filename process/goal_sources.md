@@ -485,3 +485,6 @@
 - 2026-12-31 17:2x (user, FIRST): "그니까 왜 K 평균 빼기를 해야하는 근본적인 원인과 그에 대한 해결책을 제안해야지"
 
 - 2026-12-31 19:36 (user, DIRECTION): "그니까 gpu util 100% 가까이 찍을 만큼 최적화가 안되냐고"; "왜 그거에 대한 근본적인 원인 해결책을 안하는 거지" -> measured at once: arm X (joint187) 60 %, its state cuts (905 of 1,669 s at N4 .50) still go one by one, since step 346's grouped cuts reach joint300 only; port = step 365.
+
+- 2026-12-31 20:0x (user): "그래서 머 원본과의 대조는 어케됫는데" -> answered: state per reference (refs/*/departs.md), what is tested against the running original (KIVI cache, prompt pass) and what is not (GGA+PW, PM-KVQ, 2611.38968: owed 43), and the small differences of owed 40.
+- 2026-12-31 20:35 (user, DIRECTION, FIRST): "2611.38968의 상태 코드 대신 GGA+PW 코드를 씀 <- 이거 처리했나? PM-KVQ의 층별 민감도와 정수계획이 없고 전 층이 똑같이 내려감. 기록에는 있다고 잘못 적음 <- 이건 왜 안하는 거지? 상태 반올림: 우리는 9번 쓸 때 1번, 비교 대상은 매번 <- 이건 뭐에 맞춰서 하는게 맞지?" -> reading: put 2611.38968's own state code (asymmetric, with PW) into its rows and PM-KVQ's sensitivity + integer program into its rows now, not later; the third is a question: which write rule is the right one to align to [for: D1; direction, question]

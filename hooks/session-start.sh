@@ -66,23 +66,23 @@ def tool(name, *a):
 
 def build():
     """[(title, where it lives, whole text)] in the order a compacted session needs them."""
-    out = []
+    out, state, table = [], [], []         # the user's rules, words and goal; then where the work stands; what the work is compared against comes last, being the longest
     r = read("RESEARCH.md")
     if r is None:
-        out.append(("RESEARCH.md", "RESEARCH.md", "(no RESEARCH.md: write it from templates/RESEARCH.md)"))
+        state.append(("RESEARCH.md", "RESEARCH.md", "(no RESEARCH.md: write it from templates/RESEARCH.md)"))
     else:
-        table = section(r, "compare against")
-        out.append(("RESEARCH.md — Compare against", "RESEARCH.md", table or "(no such section in RESEARCH.md yet: whoever keeps that file writes it, CLAUDE.md, Records)"))
+        table = [("RESEARCH.md — Compare against", "RESEARCH.md", section(r, "compare against") or "(no such section in RESEARCH.md yet: whoever keeps that file writes it, CLAUDE.md, Records)")]
         now = section(r, "now")
         need = ["Goal status", "Investigations", "Running", "Results"]
         miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]
         if miss:
             now = f"NOW INCOMPLETE: no {', '.join(miss)} line in RESEARCH.md Now (CLAUDE.md, Records): write them first\n\n" + now
-        out.append(("RESEARCH.md — Now", "RESEARCH.md", now))
+        state.append(("RESEARCH.md — Now", "RESEARCH.md", now))
         q = section(r, "queue")            # what the user asked for or is owed
         if q:
-            out.append(("RESEARCH.md — Queue", "RESEARCH.md", q))
-        out.append(("Investigations (scripts/lab.py status)", "python3 scripts/lab.py status --resume", tool("lab.py", "status", "--resume")))
+            state.append(("RESEARCH.md — Queue", "RESEARCH.md", q))
+        a = ["status", "--resume"] + ([f"--of={OF}"] if OF else [])
+        state.append(("Investigations (scripts/lab.py status)", f"python3 scripts/lab.py {' '.join(a)}", tool("lab.py", *a)))
     d = read("process/directives.md")
     if d is not None:
         ents = []                                                     # whole entries: first line + continuations
@@ -92,6 +92,10 @@ def build():
             elif ents and ln.strip() and ln[:1] in " \t" and "PI reading" not in ln:
                 ents[-1] += "\n" + ln
         out.append(("Active directives", "process/directives.md", "\n".join(ents)))
+    said = re.split(r"(?m)^(?=- )", bare(read("process/goal_sources.md") or ""))[1:]
+    days = [f"{dt.date.today() - dt.timedelta(days=k)}" for k in (0, 1)]
+    if new := [x.rstrip() for x in said if any(k in x[:60] for k in days)]:
+        out.append((f"What the user said since {days[1]} ({len(said) - len(new)} earlier entries only there)", "process/goal_sources.md", "\n".join(new)))
     ch = read("CHARTER.md")             # the goal and the research directions the user added drive the work
     if ch is not None:
         sec, cur = {}, None
@@ -104,16 +108,21 @@ def build():
         goal = [k for k in sec if "goal" in k][:1]
         for k in goal + [k for k in sec if "directions the user added" in k and k not in goal]:
             out.append((f"CHARTER.md — {k}" + (" (act on them)" if k not in goal else ""), "CHARTER.md", "\n".join(sec[k])))
+    out += state
     out.append(("Site", "process/sites.md", tool("sites.py")))         # this machine's block, or a NEW SITE note
     m = read("process/memory.md")       # the project's portable memory: travels with git
     if m is not None:
         out.append(("Project memory", "process/memory.md", "\n".join(ln for ln in re.split(r"(?m)^## Archive", bare(m))[0].splitlines() if ln.strip() and not ln.startswith("# "))))
     if os.environ["RULES"] == "1":
         out.append((f"Project rules ({root}/CLAUDE.md)", f"{root}/CLAUDE.md", read("CLAUDE.md") or ""))
+    out += table
     return [(a, b, c.strip()) for a, b, c in out if c.strip()]
+
+OF = ""                                 # whose investigations are shown in full when the project has tracks: this session's tracks, or "lead"
 
 def role():
     """What this session is, when the project has another one (CLAUDE.md, "Two sessions at once")."""
+    global OF
     try:
         import importlib.util as u
         sp = u.spec_from_file_location("status_hook", os.path.join(os.path.dirname(os.environ["SITEPY"]), "..", "hooks", "status-hook.py"))
@@ -129,6 +138,7 @@ def role():
         me, lead = h.claim(".", pid, sid), h.lease("process/owner.json")
         say = lambda n: f"{n} ({', '.join(ts[n]['exps']) or 'no investigation yet'})"
         if me:
+            OF = ",".join(sorted(me))
             HEAD[1] = "You are a researcher of this project (CLAUDE.md). RESEARCH.md Now (an incomplete one too), the charter and the 6-hour reviews are the lead's, not yours."
             if h.stand(".") in me:
                 HEAD[1] = ("You are a researcher of this project (CLAUDE.md). Its lead has no session now: until one is open, the 6-hour reviews (`python3 scripts/lab.py choose <id> ...`), the checks "
@@ -141,6 +151,7 @@ def role():
                        "to this session: `python3 scripts/lab.py track take <name> \"<the user's words>\" [E-NNNN ...]` first (CLAUDE.md, \"Two sessions at once\"). "
                        "Only when the user says this window leads the project: `python3 scripts/lab.py track take lead`.")
         if ts:
+            OF = "lead"
             out.append("Tracks, each worked on by a session of its own (not by the lead): " + "; ".join(
                 say(n) + ("" if h.lives(h.lease(h.track_file(".", n))) else " NO SESSION NOW: tell the user") for n in ts))
         return out

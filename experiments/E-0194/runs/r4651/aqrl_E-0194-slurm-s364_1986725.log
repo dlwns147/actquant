@@ -1,1 +1,5 @@
-/data-store1/leesangjun/kit_jobs/job/1231-192439-bc61bc6c/log/aqrl_E-0194-slurm-s364_1986725.log
+slurmstepd-n111: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n111: error: Setting TMPDIR to /tmp
+slurmstepd-n111: error: *** JOB 1986725 ON n111 CANCELLED AT 2026-12-31T19:50:37 ***
+kjob: the command ended with 143 (stopped: cancelled or out of time)
+kjob: nothing in $KIT_OUT

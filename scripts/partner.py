@@ -110,6 +110,31 @@ def rows(t: str) -> list:
     return out
 
 
+def plan_lines(t: str) -> tuple:
+    """The entries of a plan's `## Open decisions`, each whole with the lines that go on under it: (those that stand, those settled, dropped, closed or dead)."""
+    m, out = re.search(r"^## Open decisions[^\n]*\n(.*?)(?=^## |^# |\Z)", t, re.S | re.M), []
+    for ln in m.group(1).splitlines() if m else []:
+        if ln.startswith("|") and (not ln.strip("|-: ") or re.match(r"\|\s*(?:open )?(?:question|decision)s?\s*\|", ln, re.I)):
+            continue
+        if re.match(r"[-*] |\|", ln) or ln.strip() and not out:
+            out.append(ln)
+        elif ln.strip():
+            out[-1] += "\n" + ln
+    word = r"\W*(?:SETTLED|DEAD|DROPPED|CLOSED)(?![\w-])"
+    def over(e):
+        """Said by the answer's first word, or before the question in brackets, capitals or with a date ("Closed form?" is a question); one that leaves a part open stands."""
+        c = [x.strip() for x in e.lstrip("-* |").split("|")]
+        q, a = c[0], c[1] if len(c) > 1 else ""
+        said = a if re.match(word, a, re.I) else q if re.match(word, q) or re.match(rf"[(\[]{word}", q, re.I) or re.match(rf"{word} \d", q, re.I) else ""
+        return bool(said) and not re.search(r"\bopen\b", re.split(r"[.;:]\s", said)[0], re.I)
+    return [e for e in out if not over(e)], [e for e in out if over(e)]
+
+
+def decision(x: dict) -> str:
+    """A row of decided.jsonl whole: what was asked, what was chosen, what follows which outcome."""
+    return f"{(x.get('covers') or ['?'])[0]} -> {x.get('take')}" + "".join(f" | after: {c}" for c in x.get("then") or [])
+
+
 def same(a: str, b: str) -> bool:
     """The same question in other words; another number, size or version (runs and investigations apart) is another question."""
     size = lambda t: {x for x in re.findall(r"[\w.-]*\d[\w.-]*", t.lower().replace("e-0", "e-")) if not re.fullmatch(r"(e-\d+-?)?r?\d*[.-]?|e-\d+.*", x) or x.isdigit()}
