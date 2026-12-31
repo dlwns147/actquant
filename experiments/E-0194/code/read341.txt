@@ -1,0 +1,13 @@
+cnt|73 KL sum {'E8': 4.3, 'Z4': 3.3, 'C8': 8.2, 'Z6': 0.3, 'Z8': 0.2} | C8 in step 338 8.2 | exact 0.0000 | tokens 7884
+kor|kor|logic|35 KL sum {'E8': 210.7, 'Z4': 17.4, 'C8': 219.1, 'Z6': 7.0, 'Z8': 6.5} | C8 in step 338 219.1 | exact 0.0000 | tokens 8165
+math|mathtrain|intermediate_algebra|1200 KL sum {'E8': 35.5, 'Z4': 4.6, 'C8': 36.7, 'Z6': 2.7, 'Z8': 2.6} | C8 in step 338 36.7 | exact 0.0000 | tokens 8192
+zebra|zebra|e140-5x3-86 KL sum {'E8': 299.7, 'Z4': 22.7, 'C8': 309.0, 'Z6': 8.2, 'Z8': 8.1} | C8 in step 338 309.0 | exact 0.0000 | tokens 8163
+cnt|12 KL sum {'E8': 3.3, 'Z4': 4.0, 'C8': 5.5, 'Z6': 0.4, 'Z8': 0.2} | C8 in step 338 5.5 | exact 0.0000 | tokens 7884
+kor|kor|logic|27 KL sum {'E8': 162.2, 'Z4': 14.5, 'C8': 166.6, 'Z6': 6.9, 'Z8': 6.2} | C8 in step 338 166.6 | exact 0.0000 | tokens 8192
+math|mathtrain|intermediate_algebra|1194 KL sum {'E8': 18.6, 'Z4': 3.1, 'C8': 20.3, 'Z6': 1.7, 'Z8': 1.6} | C8 in step 338 20.3 | exact 0.0000 | tokens 8192
+zebra|zebra|e140-6x3-529 KL sum {'E8': 353.1, 'Z4': 26.9, 'C8': 381.7, 'Z6': 9.5, 'Z8': 8.6} | C8 in step 338 381.7 | exact 0.0000 | tokens 8186
+state share 0.948 [0.921, 0.967] | counters 0.559, others 0.953 <- THE PART
+KV share 0.084 [0.076, 0.117] | counters 0.530, others 0.079 
+together -0.032 [-0.062, -0.008] | counters -0.089, others -0.031 
+Z6 / Z4 0.381 [0.323, 0.443] | counters 0.093, others 0.405 
+Z8 / Z4 0.352 [0.290, 0.407] | counters 0.050, others 0.376 

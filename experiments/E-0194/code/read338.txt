@@ -1,0 +1,12 @@
+cnt|73 KL sum C8 S8 K4 SP [ 8.2 27.2 59.1 84.9] | SP in step 328 84.9 | exact row 0.0000
+kor|kor|logic|35 KL sum C8 S8 K4 SP [219.1 253.2 235.3 267. ] | SP in step 328 279.0 | exact row 0.0000
+math|mathtrain|intermediate_algebra|1200 KL sum C8 S8 K4 SP [36.7 44.2 56.9 59.2] | SP in step 328 62.1 | exact row 0.0000
+zebra|zebra|e140-5x3-86 KL sum C8 S8 K4 SP [309.  355.4 341.3 379.7] | SP in step 328 377.1 | exact row 0.0000
+cnt|12 KL sum C8 S8 K4 SP [ 5.5 32.5 62.7 94.4] | SP in step 328 94.4 | exact row 0.0000
+kor|kor|logic|27 KL sum C8 S8 K4 SP [166.6 191.4 206.8 225.8] | SP in step 328 239.9 | exact row 0.0000
+math|mathtrain|intermediate_algebra|1194 KL sum C8 S8 K4 SP [20.3 25.  35.6 40.6] | SP in step 328 38.9 | exact row 0.0000
+zebra|zebra|e140-6x3-529 KL sum C8 S8 K4 SP [381.7 414.4 417.8 467.8] | SP in step 328 437.2 | exact row 0.0000
+start: share 0.708 [0.481, 0.797] | counters 0.076, others 0.787 <- THE PART
+state: share 0.166 [0.098, 0.338] | counters 0.603, others 0.111 
+KV: share 0.121 [0.092, 0.173] | counters 0.257, others 0.104 
+interaction: share 0.005 [-0.021, 0.032] | counters 0.064, others -0.003 

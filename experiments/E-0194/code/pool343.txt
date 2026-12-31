@@ -1,0 +1,10 @@
+305b lines 62354
+318 lines 61755
+right lines, uncut - G 305b +2.62 [1.34, 3.90]
+right lines, uncut - G 318 +0.63 [-0.59, 1.84]
+right lines, uncut - G pooled +1.63 [0.73, 2.50]
+right lines, uncut - G 305b - 318 +1.99 [0.24, 3.75]
+fresh errors, G - uncut 305b +1.58 [1.10, 2.11]
+fresh errors, G - uncut 318 +1.25 [0.61, 2.14]
+fresh errors, G - uncut pooled +1.41 [1.00, 1.93]
+fresh errors, G - uncut 305b - 318 +0.32 [-0.67, 1.18]

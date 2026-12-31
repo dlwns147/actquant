@@ -1,0 +1,14 @@
+QUEUED gs14 1798696164
+START 1798696253
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:15,  9.90it/s]Loading weights:   3%|▎         | 22/751 [00:00<00:08, 82.23it/s]Loading weights:   5%|▌         | 40/751 [00:00<00:06, 109.96it/s]Loading weights:   9%|▊         | 64/751 [00:00<00:04, 147.88it/s]Loading weights:  11%|█▏        | 85/751 [00:00<00:03, 167.07it/s]Loading weights:  14%|█▍        | 104/751 [00:00<00:03, 174.08it/s]Loading weights:  16%|█▋        | 123/751 [00:00<00:03, 170.33it/s]Loading weights:  19%|█▉        | 141/751 [00:00<00:03, 165.28it/s]Loading weights:  21%|██        | 159/751 [00:01<00:03, 161.71it/s]Loading weights:  24%|██▍       | 182/751 [00:01<00:03, 172.31it/s]Loading weights:  27%|██▋       | 206/751 [00:01<00:02, 190.73it/s]Loading weights:  30%|███       | 226/751 [00:01<00:03, 17
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-5x3-86 prompt 1053 tokens 8192 1174 s KL sum {'exact': 0.0, 'E8': 303.4100036621094, 'Z4': 22.8700008392334, 'C8': 312.80999755859375, 'Z6': 8.34000015258789, 'Z8': 8.140000343322754} peak GB 27.9
+[hy322] DONE
+part rq341_h1r7_3 rc 0
+EXIT 0 1798697443

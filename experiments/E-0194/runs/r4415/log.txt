@@ -1,0 +1,14 @@
+QUEUED gs14 1798696146
+START 1798696156
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:36,  7.74it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:10, 72.36it/s]Loading weights:   5%|▌         | 39/751 [00:00<00:06, 102.20it/s]Loading weights:   8%|▊         | 57/751 [00:00<00:05, 119.87it/s]Loading weights:  11%|█         | 81/751 [00:00<00:04, 151.82it/s]Loading weights:  13%|█▎        | 101/751 [00:00<00:03, 165.80it/s]Loading weights:  16%|█▋        | 123/751 [00:00<00:03, 170.58it/s]Loading weights:  19%|█▉        | 141/751 [00:01<00:03, 165.79it/s]Loading weights:  21%|██        | 159/751 [00:01<00:03, 162.55it/s]Loading weights:  24%|██▍       | 183/751 [00:01<00:03, 178.41it/s]Loading weights:  27%|██▋       | 202/751 [00:01<00:03, 181.57it/s]Loading weights:  30%|██▉       | 222/751 [00:01<00:02, 186.
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|73 prompt 7476 tokens 8192 1492 s KL sum {'exact': 0.0, 'E8': 4.5, 'Z4': 3.450000047683716, 'C8': 8.390000343322754, 'Z6': 0.33000001311302185, 'Z8': 0.18000000715255737} peak GB 36.2
+[hy322] DONE
+part rq341_h1r7_0 rc 0
+EXIT 0 1798697666

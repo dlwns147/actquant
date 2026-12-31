@@ -11,3 +11,15 @@ falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
 math|mathtrain|intermediate_algebra|1200 prompt 164 tokens 8192 1142 s KL sum {'exact': 0.0, 'C8': 36.650001525878906, 'S8': 44.16999816894531, 'K4': 56.90999984741211, 'SP': 59.25} peak GB 24.6
 [hy322] DONE
 part rq338_h1r7_a50_2 rc 0
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:03, 190.66it/s]Loading weights:   5%|▌         | 41/751 [00:00<00:04, 159.94it/s]Loading weights:   8%|▊         | 63/751 [00:00<00:03, 182.68it/s]Loading weights:  11%|█         | 82/751 [00:00<00:03, 181.42it/s]Loading weights:  14%|█▍        | 106/751 [00:00<00:03, 187.35it/s]Loading weights:  17%|█▋        | 125/751 [00:00<00:03, 167.73it/s]Loading weights:  20%|█▉        | 149/751 [00:00<00:03, 180.93it/s]Loading weights:  23%|██▎       | 174/751 [00:00<00:03, 188.46it/s]Loading weights:  26%|██▌       | 194/751 [00:01<00:03, 171.43it/s]Loading weights:  29%|██▊       | 215/751 [00:01<00:02, 178.72it/s]Loading weights:  32%|███▏      | 237/751 [00:01<00:02, 189.53it/s]Loading weights:  34%|███▍      | 257/751 [0
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|mathtrain|intermediate_algebra|1194 prompt 221 tokens 8192 1135 s KL sum {'exact': 0.0, 'C8': 20.309999465942383, 'S8': 25.049999237060547, 'K4': 35.61000061035156, 'SP': 40.630001068115234} peak GB 24.7
+[hy322] DONE
+part rq338_h1r7_a50_6 rc 0
+EXIT 0 1798696008
