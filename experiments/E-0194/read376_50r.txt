@@ -1,0 +1,18 @@
+e179r50Op: 0 of 400 ended inside the thinking, nothing to run
+graded q179r50Op: 400 texts, ledger = the formula at every token, end rule 0
+STEP 179, cap .50 of the memory with nothing lowered, N4, 200 items x 2 seeds
+ours, X cuts on the rivals code right 63.2 | not ended 36.8 (full memory 36.8, at the target length 0.0) | right among ended 100.0 of 253 | mean tokens 3444 | maths 60.0 (not ended 40.0) | puzzles 63.7 (not ended 36.3) | seeds 64.5 / 62.0 | end rule 0
+PM-KVQ, plain 8 bit    right 25.0 | not ended 75.0 (full memory 75.0, at the target length 0.0) | right among ended 100.0 of 100 | mean tokens 2449 | maths 28.0 (not ended 72.0) | puzzles 24.6 (not ended 75.4) | seeds 26.5 / 23.5 | end rule 0
+PM-KVQ, GGA+PW @4      right 47.8 | not ended 52.2 (full memory 52.2, at the target length 0.0) | right among ended 100.0 of 191 | mean tokens 3380 | maths 52.0 (not ended 48.0) | puzzles 47.1 (not ended 52.9) | seeds 47.5 / 48.0 | end rule 0
+PM-KVQ, GGA+PW @5      right 50.0 | not ended 50.0 (full memory 50.0, at the target length 0.0) | right among ended 100.0 of 200 | mean tokens 3001 | maths 44.0 (not ended 56.0) | puzzles 50.9 (not ended 49.1) | seeds 47.5 / 52.5 | end rule 0
+PM-KVQ, GGA+PW @6      right 42.8 | not ended 57.2 (full memory 57.2, at the target length 0.0) | right among ended 100.0 of 171 | mean tokens 2931 | maths 40.0 (not ended 60.0) | puzzles 43.1 (not ended 56.9) | seeds 44.0 / 41.5 | end rule 0
+Op - PM-KVQ, plain 8 bit  right +38.2 [31.2, 45.3] simultaneous | not ended -38.2 [-44.0, -32.8] | full -38.2 [-44.0, -32.8] | tokens +994.9 [876.2, 1112.5] | maths +32.0 [14.6, 50.0] | puzzles +39.1 [33.2, 45.2] | texts both ended 80: right 100.0 against 100.0 | right in one arm only 173 / 20
+Op - PM-KVQ, GGA+PW @4    right +15.5 [8.8, 22.2] simultaneous | not ended -15.5 [-21.0, -10.0] | full -15.5 [-21.0, -10.0] | tokens +64.3 [-45.7, 170.9] | maths +8.0 [-7.4, 24.0] | puzzles +16.6 [10.9, 22.5] | texts both ended 146: right 100.0 against 100.0 | right in one arm only 107 / 45
+Op - PM-KVQ, GGA+PW @5    right +13.2 [5.8, 20.7] simultaneous | not ended -13.2 [-19.2, -7.2] | full -13.2 [-19.2, -7.2] | tokens +442.8 [332.0, 554.6] | maths +16.0 [-1.9, 34.2] | puzzles +12.9 [6.4, 19.3] | texts both ended 154: right 100.0 against 100.0 | right in one arm only 99 / 46
+Op - PM-KVQ, GGA+PW @6    right +20.5 [13.2, 27.8] simultaneous | not ended -20.5 [-26.2, -14.8] | full -20.5 [-26.2, -14.8] | tokens +513.5 [406.1, 621.3] | maths +20.0 [2.1, 38.5] | puzzles +20.6 [14.4, 26.7] | texts both ended 133: right 100.0 against 100.0 | right in one arm only 120 / 38
+one length or a pair of arms: told beside, no word
+STEP 179, cap .50 of the memory with nothing lowered, N4, 200 items x 2 seeds
+X ours, all widths open, nothing added right 60.8 | not ended 39.2 (full memory 39.2, at the target length 0.0) | right among ended 100.0 of 243 | mean tokens 3520 | maths 60.0 (not ended 40.0) | puzzles 60.9 (not ended 39.1) | seeds 60.5 / 61.0 | end rule 0
+ours, X cuts on the rivals code right 63.2 | not ended 36.8 (full memory 36.8, at the target length 0.0) | right among ended 100.0 of 253 | mean tokens 3444 | maths 60.0 (not ended 40.0) | puzzles 63.7 (not ended 36.3) | seeds 64.5 / 62.0 | end rule 0
+X - ours, X cuts on the rivals code right -2.5 [-8.5, 3.5] simultaneous | not ended +2.5 [-3.5, 8.5] | full +2.5 [-3.5, 8.5] | tokens +75.6 [-48.0, 198.7] | maths +0.0 [-14.0, 13.9] | puzzles -2.9 [-9.5, 3.7] | texts both ended 177: right 100.0 against 100.0 | right in one arm only 66 / 76
+one length or a pair of arms: told beside, no word

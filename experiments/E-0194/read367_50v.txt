@@ -1,0 +1,20 @@
+graded q179v50G: 400 texts, ledger = the formula at every token, end rule 8
+graded q179r60B: 400 texts, ledger = the formula at every token, end rule 63
+STEP 179, cap .50 of the memory with nothing lowered, N16, 200 items x 2 seeds
+X ours, all widths open, nothing added right 61.0 | not ended 35.8 (full memory 35.8, at the target length 0.0) | right among ended 94.9 of 257 | mean tokens 18181 | maths 40.5 (not ended 55.5) | puzzles 81.5 (not ended 16.0) | seeds 62.0 / 60.0 | end rule 0
+PM-KVQ, plain 8 bit    right 50.8 | not ended 47.0 (full memory 47.0, at the target length 0.0) | right among ended 95.8 of 212 | mean tokens 17610 | maths 22.5 (not ended 74.0) | puzzles 79.0 (not ended 20.0) | seeds 50.0 / 51.5 | end rule 0
+PM-KVQ, GGA+PW @4      right 44.2 | not ended 54.0 (full memory 54.0, at the target length 0.0) | right among ended 96.2 of 184 | mean tokens 19355 | maths 19.5 (not ended 78.0) | puzzles 69.0 (not ended 30.0) | seeds 46.5 / 42.0 | end rule 0
+PM-KVQ, GGA+PW @5      right 52.5 | not ended 45.2 (full memory 45.2, at the target length 0.0) | right among ended 95.9 of 219 | mean tokens 18193 | maths 27.5 (not ended 70.0) | puzzles 77.5 (not ended 20.5) | seeds 52.0 / 53.0 | end rule 0
+PM-KVQ, GGA+PW @6      right 52.0 | not ended 45.2 (full memory 45.2, at the target length 0.0) | right among ended 95.0 of 219 | mean tokens 17931 | maths 23.0 (not ended 73.5) | puzzles 81.0 (not ended 17.0) | seeds 50.5 / 53.5 | end rule 0
+GGA+PW + KV 2 bit      right 0.0 | not ended 99.0 (full memory 99.0, at the target length 0.0) | right among ended 0.0 of 4 | mean tokens 22919 | maths 0.0 (not ended 99.5) | puzzles 0.0 (not ended 98.5) | seeds 0.0 / 0.0 | end rule 8
+X - PM-KVQ, plain 8 bit  right +10.2 [3.7, 16.8] simultaneous | not ended -11.2 [-16.2, -6.0] | full -11.2 [-16.2, -6.0] | tokens +571.0 [205.6, 942.9] | maths +18.0 [10.8, 25.0] | puzzles +2.5 [-4.5, 9.7] | texts both ended 177: right 94.9 against 97.2 | right in one arm only 77 / 36
+X - PM-KVQ, GGA+PW @4    right +16.8 [9.7, 23.8] simultaneous | not ended -18.2 [-23.8, -12.8] | full -18.2 [-23.8, -12.8] | tokens -1173.9 [-1651.0, -687.2] | maths +21.0 [13.5, 28.4] | puzzles +12.5 [4.2, 20.6] | texts both ended 153: right 95.4 against 96.7 | right in one arm only 100 / 33
+X - PM-KVQ, GGA+PW @5    right +8.5 [2.1, 14.9] simultaneous | not ended -9.5 [-14.5, -4.5] | full -9.5 [-14.5, -4.5] | tokens -12.0 [-468.9, 454.1] | maths +13.0 [5.6, 20.2] | puzzles +4.0 [-2.9, 10.9] | texts both ended 187: right 95.2 against 96.3 | right in one arm only 68 / 34
+X - PM-KVQ, GGA+PW @6    right +9.0 [3.0, 15.0] simultaneous | not ended -9.5 [-14.0, -5.0] | full -9.5 [-14.0, -5.0] | tokens +250.5 [-154.5, 652.7] | maths +17.5 [11.2, 23.9] | puzzles +0.5 [-6.2, 7.2] | texts both ended 184: right 94.6 against 95.1 | right in one arm only 74 / 38
+X - GGA+PW + KV 2 bit    right +61.0 [53.8, 68.2] simultaneous | not ended -63.2 [-68.8, -57.2] | full -63.2 [-68.8, -57.2] | tokens -4737.7 [-5294.9, -4168.8] | maths +40.5 [32.5, 48.5] | puzzles +81.5 [75.6, 86.8] | texts both ended 2: right 100.0 against 0.0 | right in one arm only 244 / 0
+one length or a pair of arms: told beside, no word
+STEP 179, cap .60 of the memory with nothing lowered, N4, 200 items x 2 seeds
+X ours, all widths open, nothing added right 72.5 | not ended 27.5 (full memory 0.0, at the target length 27.5) | right among ended 100.0 of 290 | mean tokens 3623 | maths 58.0 (not ended 42.0) | puzzles 74.6 (not ended 25.4) | seeds 77.0 / 68.0 | end rule 0
+2611.38968 own code + PW right 0.0 | not ended 51.5 (full memory 0.0, at the target length 51.5) | right among ended 0.0 of 194 | mean tokens 4284 | maths 0.0 (not ended 66.0) | puzzles 0.0 (not ended 49.4) | seeds 0.0 / 0.0 | end rule 63
+X - 2611.38968 own code + PW right +72.5 [67.8, 77.2] simultaneous | not ended -24.0 [-30.8, -17.2] | full +0.0 [0.0, 0.0] | tokens -661.6 [-843.9, -478.2] | maths +58.0 [44.6, 71.7] | puzzles +74.6 [69.5, 79.4] | texts both ended 145: right 100.0 against 0.0 | right in one arm only 290 / 0
+one length or a pair of arms: told beside, no word

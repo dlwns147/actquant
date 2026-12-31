@@ -1,1 +1,18 @@
-/data-store1/leesangjun/kit_jobs/job/0101-003351-793593e1/log/aqrl_E-0194-slurm-an375p1_1992361.log
+slurmstepd-n109: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n109: error: Setting TMPDIR to /tmp
+1 rows, 305 steps, 0.0257 s a step, rows in work 1.00 of all, graphs made 2, steps played 303, peak GB 14.8
+CHECK PASS: nothing compressed, 300 sampled tokens of zebra|zebra|e140-6x2-449: KL a token of our loop against the model's whole pass 2.08e-04, of the model's own token path 2.10e-04 (bar 2 x + 1e-5); our loop against that path 2.09e-04; top token the same 0.9967
+44 rows, 5957 steps, 0.1029 s a step, rows in work 0.98 of all, graphs made 13, steps played 5955, peak GB 69.8
+10 rows, 6011 steps, 0.0445 s a step, rows in work 0.94 of all, graphs made 12, steps played 6009, peak GB 69.8
+[hy375] 948 s: trunks done, 47 reach their fork, their stores hold 22.0 GB on the host
+[hy375] 21 rows of 17572 columns, 94 couples
+[hy375] 1009 s: couples waiting 86 of 94, rows in work 21 of 21, column 7959
+[hy375] 1070 s: couples waiting 86 of 94, rows in work 19 of 21, column 8760
+[hy375] 1130 s: couples waiting 83 of 94, rows in work 19 of 21, column 9534
+[hy375] 1190 s: couples waiting 80 of 94, rows in work 19 of 21, column 10281
+[hy375] 1251 s: couples waiting 78 of 94, rows in work 21 of 21, column 11019
+[hy375] 1311 s: couples waiting 76 of 94, rows in work 20 of 21, column 11739
+[hy375] 1372 s: couples waiting 76 of 94, rows in work 19 of 21, column 12450
+ValueError: min() iterable argument is empty
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

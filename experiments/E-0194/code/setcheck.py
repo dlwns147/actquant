@@ -4,7 +4,8 @@ H=os.path.dirname(os.path.abspath(__file__));SP='/data-store1/leesangjun/SSD/SJ/
 c=lambda b:{8:19008,6:14912,4:10816,3:8768,2:7488}[b]      # bytes of one head, write queue (PW) of 8 in it: (14,598,240 - 96) / 768 ..
 for n in sys.argv[1:]:
     e=[];k=re.fullmatch(r'q179([abc])(50|60|70|80)([A-Z])([01])',n)
-    if not k or k[3] not in C['arms']: print(n,'REFUSED: not a settled arm / cap',C['not_run']);bad=1;continue
+    if not k or k[3]=='G' or k[3] not in C['arms']:      # G: user 01-01, measured no more
+        print(n,'REFUSED: not a settled arm / cap',C['not_run']);bad=1;continue
     d=L(n);x=L(f'q179{k[1]}{k[2]}X{k[4]}');a=C['arms'][k[3]];A=C['all'];M=d['rows'][0]['meta']
     for f,v in(('driver',a['driver']),('cmp',a['cmp']),('codec',a['codec']),('kv2',A['kv2']),('kvsign',A['kvsign']),('uni',None)):
         if d.get(f)!=v: e.append((f,d.get(f),'settled',v))

@@ -1,1 +1,14 @@
-/data-store1/leesangjun/kit_jobs/job/0101-003350-7448db93/log/aqrl_E-0194-slurm-an375p0_1992360.log
+slurmstepd-n114: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n114: error: Setting TMPDIR to /tmp
+1 rows, 305 steps, 0.0256 s a step, rows in work 1.00 of all, graphs made 2, steps played 303, peak GB 14.8
+CHECK PASS: nothing compressed, 300 sampled tokens of zebra|zebra|e140-6x2-390: KL a token of our loop against the model's whole pass 3.41e-04, of the model's own token path 3.38e-04 (bar 2 x + 1e-5); our loop against that path 3.04e-04; top token the same 0.9933
+44 rows, 5939 steps, 0.1022 s a step, rows in work 0.96 of all, graphs made 13, steps played 5937, peak GB 70.1
+11 rows, 6002 steps, 0.0467 s a step, rows in work 0.99 of all, graphs made 12, steps played 6000, peak GB 70.1
+[hy375] 954 s: trunks done, 49 reach their fork, their stores hold 23.0 GB on the host
+[hy375] 21 rows of 17700 columns, 98 couples
+[hy375] 1014 s: couples waiting 91 of 98, rows in work 21 of 21, column 7958
+[hy375] 1075 s: couples waiting 91 of 98, rows in work 21 of 21, column 8750
+[hy375] 1135 s: couples waiting 90 of 98, rows in work 19 of 21, column 9524
+ValueError: min() iterable argument is empty
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

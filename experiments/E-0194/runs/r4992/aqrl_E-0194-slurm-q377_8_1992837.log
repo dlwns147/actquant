@@ -1,0 +1,28 @@
+slurmstepd-n117: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n117: error: Setting TMPDIR to /tmp
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+math|ds182a|15721 prompt 134 tokens 2682 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00023 (largest 0.0039) | s {'own forward': 0.5, 'prompt, start codes': 1.3, 'steps': 263.0, 'of a step, ms: state': 56.9, 'of a step, ms: all': 98.1} | peak GB 10.6
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [6.24, 4.45, 3.68, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 5.783999919891357, 'Q/1': 10.251999855041504, 'U/1': 1.4980000257492065, 'D/1': 6.239999771118164, 'N/1': 4.2230000495910645, 'N/1+': 4.2230000495910645, 'R/1': 4.632999897003174, 'O/1': 4.7870001792907715, 'X/1': 3.9730000495910645, 'P/9': 3.380000114440918, 'Q/9': 3.190999984741211, 'D/9': 2.4070000648498535, 'N/9': 3.063999891281128, 'R/9': 2.25600004196167, 'O/9': 2.078000068664551}
+[hy377] DONE 327 s
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+bbeh|44 prompt 3827 tokens 2573 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00009 (largest 0.0032) | s {'own forward': 1.1, 'prompt, start codes': 1.2, 'steps': 276.9, 'of a step, ms: state': 61.4, 'of a step, ms: all': 107.7} | peak GB 12.3
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [4.78, 4.33, 3.85, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 2.010999917984009, 'Q/1': 2.384000062942505, 'U/1': 0.5690000057220459, 'D/1': 2.234999895095825, 'N/1': 2.01200008392334, 'N/1+': 2.01200008392334, 'R/1': 1.6640000343322754, 'O/1': 1.9019999504089355, 'X/1': 1.8270000219345093, 'P/9': 1.6349999904632568, 'Q/9': 1.2730000019073486, 'D/9': 1.2109999656677246, 'N/9': 1.3890000581741333, 'R/9': 1.2410000562667847, 'O/9': 1.1950000524520874}
+[hy377] DONE 341 s
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

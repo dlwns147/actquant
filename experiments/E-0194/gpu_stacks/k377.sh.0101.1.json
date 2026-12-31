@@ -1,0 +1,1 @@
+{"run": "E-0194-r4991", "t": 1798734085, "util": 46, "samples": 199, "top": [[55, "text (hy373.py:160) -> Module._wrapped_call_impl"], [12, "Layer.step (hy377.py:109) -> Module._wrapped_call_impl"], [3, "Grp.rsr (hy377.py:67)"]]}

@@ -1,0 +1,12 @@
+graded q179u60B: 400 texts, ledger = the formula at every token, end rule 43
+graded q179u50B: 400 texts, ledger = the formula at every token, end rule 187
+STEP 179, cap .60 of the memory with nothing lowered, N8, 200 items x 2 seeds
+X ours, all widths open, nothing added right 66.0 | not ended 31.0 (full memory 0.0, at the target length 31.0) | right among ended 95.7 of 276 | mean tokens 9769 | maths 36.8 (not ended 58.8) | puzzles 90.4 (not ended 7.8) | seeds 68.0 / 64.0 | end rule 0
+2611.38968 own code + PW right 0.2 | not ended 67.8 (full memory 0.0, at the target length 67.8) | right among ended 0.8 of 129 | mean tokens 11213 | maths 0.5 (not ended 63.2) | puzzles 0.0 (not ended 71.6) | seeds 0.5 / 0.0 | end rule 43
+X - 2611.38968 own code + PW right +65.8 [60.2, 71.2] simultaneous | not ended -36.8 [-43.8, -29.2] | full +0.0 [0.0, 0.0] | tokens -1444.4 [-1791.6, -1087.9] | maths +36.3 [28.6, 43.9] | puzzles +90.4 [86.1, 94.3] | texts both ended 90: right 95.6 against 0.0 | right in one arm only 264 / 1
+one length or a pair of arms: told beside, no word
+STEP 179, cap .50 of the memory with nothing lowered, N8, 200 items x 2 seeds
+X ours, all widths open, nothing added right 60.5 | not ended 37.8 (full memory 37.8, at the target length 0.0) | right among ended 97.2 of 249 | mean tokens 9381 | maths 37.9 (not ended 58.8) | puzzles 79.4 (not ended 20.2) | seeds 61.0 / 60.0 | end rule 0
+2611.38968 own code + PW right 0.0 | not ended 17.0 (full memory 17.0, at the target length 0.0) | right among ended 0.0 of 332 | mean tokens 3354 | maths 0.0 (not ended 27.5) | puzzles 0.0 (not ended 8.3) | seeds 0.0 / 0.0 | end rule 187
+X - 2611.38968 own code + PW right +60.5 [54.8, 66.2] simultaneous | not ended +20.8 [14.2, 27.2] | full +20.8 [14.2, 27.2] | tokens +6026.7 [5532.4, 6510.8] | maths +37.9 [29.5, 46.4] | puzzles +79.4 [73.3, 85.0] | texts both ended 210: right 98.1 against 0.0 | right in one arm only 242 / 0
+one length or a pair of arms: told beside, no word

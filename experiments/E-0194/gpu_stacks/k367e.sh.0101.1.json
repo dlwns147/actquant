@@ -1,0 +1,1 @@
+{"run": "E-0194-r4967", "t": 1798732258, "util": 75, "samples": 187, "top": [[59, "Store.t (pkv179k.py:33)"], [20, "Family._invoke (families.py:172) -> Module._wrapped_call_impl"], [3, "EngineR.prefill (hyb93hp.py:93) -> Module._wrapped_call_impl"]]}

@@ -1,0 +1,20 @@
+G79g4 slow 162 at 2 / 3 / 4 / 6 / 8 bit [11, 6, 39, 70, 36] mean 5.58 | other 606 mean 3.58
+G79g5 slow 162 at 2 / 3 / 4 / 6 / 8 bit [2, 2, 13, 55, 90] mean 6.86 | other 606 mean 4.5
+G79g6 slow 162 at 2 / 3 / 4 / 6 / 8 bit [0, 1, 3, 24, 134] mean 7.6 | other 606 mean 5.57
+X, one row, prompt 38 last 12326 number of cut times 46
+  token 6490 state mean 7.46 slow 8.0 slow at 2 bit 0 KV cuts here 0
+  token 7130 state mean 5.99 slow 7.78 slow at 2 bit 0 KV cuts here 1
+  token 7770 state mean 5.83 slow 7.66 slow at 2 bit 0 KV cuts here 1
+  token 8410 state mean 5.54 slow 7.41 slow at 2 bit 0 KV cuts here 1
+  token 9050 state mean 5.45 slow 7.31 slow at 2 bit 1 KV cuts here 1
+  token 9690 state mean 5.32 slow 7.02 slow at 2 bit 1 KV cuts here 1
+  token 10330 state mean 5.19 slow 6.72 slow at 2 bit 1 KV cuts here 1
+  token 10970 state mean 5.03 slow 6.42 slow at 2 bit 2 KV cuts here 1
+  token 11610 state mean 4.91 slow 6.19 slow at 2 bit 2 KV cuts here 1
+  token 12250 state mean 4.77 slow 5.9 slow at 2 bit 2 KV cuts here 1
+X maths 182 stopped 75 median tokens 12288 | of those not stopped 107 : gold answer already stated 19 at token (median) 8777 closed thinking 6 | repeated 32-grams a quarter, not stopped [0.005, 0.011, 0.012, 0.013] stopped [0.004, 0.007, 0.009, 0.01] | stated anywhere 77 median first statement 7193
+E maths 182 stopped 95 median tokens 12138 | of those not stopped 87 : gold answer already stated 19 at token (median) 8798 closed thinking 7 | repeated 32-grams a quarter, not stopped [0.005, 0.008, 0.011, 0.013] stopped [0.004, 0.01, 0.011, 0.014] | stated anywhere 88 median first statement 7115
+F maths 182 stopped 70 median tokens 12288 | of those not stopped 112 : gold answer already stated 15 at token (median) 8263 closed thinking 5 | repeated 32-grams a quarter, not stopped [0.009, 0.014, 0.014, 0.014] stopped [0.003, 0.009, 0.013, 0.011] | stated anywhere 67 median first statement 7100
+W maths 182 stopped 76 median tokens 12288 | of those not stopped 106 : gold answer already stated 19 at token (median) 7548 closed thinking 5 | repeated 32-grams a quarter, not stopped [0.004, 0.01, 0.011, 0.013] stopped [0.005, 0.007, 0.012, 0.013] | stated anywhere 83 median first statement 5892
+N maths 182 stopped 74 median tokens 12057 | of those not stopped 108 : gold answer already stated 15 at token (median) 5707 closed thinking 11 | repeated 32-grams a quarter, not stopped [0.004, 0.008, 0.011, 0.013] stopped [0.004, 0.006, 0.008, 0.011] | stated anywhere 72 median first statement 6551
+E stops, X not: 40 X had stated the gold answer in 8 | X stops, E not: 20 E had stated it in 5

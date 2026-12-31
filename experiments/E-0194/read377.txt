@@ -1,0 +1,113 @@
+STEP 377, set v: RULE FROZEN BEFORE ANY OUTPUT (mk377.py): "a 2-bit code replaces the dither in arm X if its KL / O's (rule 1) is <= .90 with the simultaneous interval below 1 on the 8 verdict texts, and the direction holds on the 8 others; else X stays as it is. Rule 9 is told beside. KL only, no answers."
+COLLAPSED (KL not finite inside a text), no ratio: none
+8 texts, tokens [2651, 2600, 2616, 2561, 2654, 2632, 2678, 2561] ; exact row against the model itself, mean KL [0.0002, 0.0002, 0.00024, 0.0, 0.00011, 0.00025, 0.00033, 0.0]
+mean state width in quarters 1 .. 4, texts together [6.07, 4.78, 4.07, 3.16]
+m nats a token
+  rule 1 every write {'P/1': 4.325, 'Q/1': 4.76, 'U/1': 1.13, 'D/1': 3.74, 'N/1': 3.149, 'N/1+': 3.149, 'R/1': 2.997, 'O/1': 3.143, 'X/1': 3.075}
+  rule 9 once in 9   {'P/9': 2.147, 'Q/9': 2.235, 'D/9': 1.908, 'N/9': 1.873, 'R/9': 1.711, 'O/9': 1.853}
+DUPLICATE N/1+ / N/1: 1.0 (the same numbers twice: bounds the arithmetic of the batch only)
+
+RULE 1, ARM / O/1 (code at 8 6 4 3 bit | at 2 bit)
+  P/1          nearest | nearest      1.376  95 % [1.220, 1.516]  simultaneous [1.194, 1.585] HIGHER by text 0 of 8 below 1, geometric mean 1.423, [1.34, 1.03, 1.54, 1.31, 1.53, 1.56, 1.31, 1.94]
+  Q/1          nearest | dither       1.514  95 % [1.353, 1.699]  simultaneous [1.303, 1.761] HIGHER by text 1 of 8 below 1, geometric mean 1.388, [1.37, 1.28, 1.91, 0.72, 1.52, 1.45, 1.51, 1.72]
+  D/1          RSR | dither           1.190  95 % [1.119, 1.275]  simultaneous [1.095, 1.294] HIGHER by text 0 of 8 below 1, geometric mean 1.279, [1.06, 1.11, 1.34, 1.2, 1.17, 1.22, 1.17, 2.27]
+  N/1          RSR | nearest          1.002  95 % [0.940, 1.067]  simultaneous [0.924, 1.086] open   by text 4 of 8 below 1, geometric mean 1.019, [0.98, 0.88, 1.09, 0.54, 1.04, 1.06, 0.96, 2.16]
+  R/1          RSR | RSR              0.953  95 % [0.913, 0.996]  simultaneous [0.903, 1.007] open   by text 6 of 8 below 1, geometric mean 1.024, [1.01, 0.86, 0.96, 0.9, 0.95, 0.92, 0.96, 1.9]
+  X/1          O + write correction   0.978  95 % [0.925, 1.049]  simultaneous [0.904, 1.059] open   by text 6 of 8 below 1, geometric mean 1.088, [1.0, 0.86, 0.94, 0.96, 1.08, 0.94, 0.99, 2.52]
+
+RULE 9, ARM / O/1 (write rule and code differ)
+  P/9          nearest | nearest      0.683  95 % [0.649, 0.721]  simultaneous [0.638, 0.731] LOWER  by text 8 of 8 below 1, geometric mean 0.672, [0.69, 0.71, 0.65, 0.41, 0.73, 0.75, 0.62, 0.93]
+  Q/9          nearest | dither       0.711  95 % [0.658, 0.763]  simultaneous [0.646, 0.783] LOWER  by text 8 of 8 below 1, geometric mean 0.605, [0.76, 0.82, 0.66, 0.38, 0.72, 0.72, 0.64, 0.34]
+  D/9          RSR | dither           0.607  95 % [0.546, 0.661]  simultaneous [0.536, 0.687] LOWER  by text 8 of 8 below 1, geometric mean 0.606, [0.7, 0.63, 0.5, 0.52, 0.63, 0.52, 0.66, 0.74]
+  N/9          RSR | nearest          0.596  95 % [0.535, 0.664]  simultaneous [0.519, 0.685] LOWER  by text 8 of 8 below 1, geometric mean 0.563, [0.61, 0.66, 0.5, 0.55, 0.75, 0.56, 0.56, 0.4]
+  R/9          RSR | RSR              0.544  95 % [0.479, 0.610]  simultaneous [0.466, 0.636] LOWER  by text 8 of 8 below 1, geometric mean 0.570, [0.62, 0.61, 0.42, 0.56, 0.62, 0.55, 0.49, 0.77]
+  O/9          RSR | dither + RSR     0.590  95 % [0.521, 0.688]  simultaneous [0.492, 0.706] LOWER  by text 6 of 8 below 1, geometric mean 0.744, [0.71, 0.62, 0.47, 1.5, 0.6, 0.59, 0.47, 1.77]
+
+RULE 1, ARM / X/1 (code at 8 6 4 3 bit | at 2 bit)
+  P/1          nearest | nearest      1.406  95 % [1.277, 1.539]  simultaneous [1.249, 1.583] HIGHER by text 1 of 8 below 1, geometric mean 1.307, [1.34, 1.19, 1.64, 1.36, 1.42, 1.65, 1.32, 0.77]
+  Q/1          nearest | dither       1.548  95 % [1.374, 1.753]  simultaneous [1.314, 1.823] HIGHER by text 2 of 8 below 1, geometric mean 1.275, [1.38, 1.48, 2.03, 0.75, 1.42, 1.54, 1.52, 0.68]
+  D/1          RSR | dither           1.216  95 % [1.113, 1.321]  simultaneous [1.090, 1.357] HIGHER by text 1 of 8 below 1, geometric mean 1.175, [1.06, 1.29, 1.42, 1.25, 1.09, 1.3, 1.18, 0.9]
+  N/1          RSR | nearest          1.024  95 % [0.965, 1.088]  simultaneous [0.947, 1.107] open   by text 5 of 8 below 1, geometric mean 0.936, [0.99, 1.02, 1.15, 0.57, 0.96, 1.13, 0.97, 0.86]
+  R/1          RSR | RSR              0.975  95 % [0.930, 1.005]  simultaneous [0.926, 1.025] open   by text 5 of 8 below 1, geometric mean 0.941, [1.01, 1.0, 1.02, 0.93, 0.89, 0.98, 0.97, 0.75]
+  O/1          RSR | dither + RSR     1.022  95 % [0.953, 1.081]  simultaneous [0.944, 1.106] open   by text 2 of 8 below 1, geometric mean 0.919, [1.0, 1.16, 1.06, 1.04, 0.93, 1.06, 1.01, 0.4]
+
+RULE 9, ARM / X/1 (write rule and code differ)
+  P/9          nearest | nearest      0.698  95 % [0.646, 0.754]  simultaneous [0.632, 0.771] LOWER  by text 8 of 8 below 1, geometric mean 0.617, [0.7, 0.82, 0.68, 0.43, 0.68, 0.79, 0.63, 0.37]
+  Q/9          nearest | dither       0.727  95 % [0.647, 0.815]  simultaneous [0.627, 0.843] LOWER  by text 8 of 8 below 1, geometric mean 0.556, [0.77, 0.95, 0.7, 0.4, 0.67, 0.77, 0.64, 0.13]
+  D/9          RSR | dither           0.621  95 % [0.557, 0.677]  simultaneous [0.547, 0.704] LOWER  by text 8 of 8 below 1, geometric mean 0.557, [0.7, 0.73, 0.53, 0.55, 0.58, 0.55, 0.66, 0.29]
+  N/9          RSR | nearest          0.609  95 % [0.544, 0.679]  simultaneous [0.528, 0.703] LOWER  by text 8 of 8 below 1, geometric mean 0.518, [0.61, 0.77, 0.53, 0.57, 0.69, 0.59, 0.56, 0.16]
+  R/9          RSR | RSR              0.556  95 % [0.489, 0.629]  simultaneous [0.473, 0.654] LOWER  by text 8 of 8 below 1, geometric mean 0.524, [0.62, 0.71, 0.45, 0.58, 0.57, 0.58, 0.49, 0.3]
+  O/9          RSR | dither + RSR     0.603  95 % [0.529, 0.699]  simultaneous [0.504, 0.721] LOWER  by text 7 of 8 below 1, geometric mean 0.683, [0.71, 0.72, 0.5, 1.57, 0.56, 0.63, 0.47, 0.7]
+
+RULE 9, ARM / O/9 (same rule)
+  P/9          nearest | nearest      1.158  95 % [1.013, 1.271]  simultaneous [1.006, 1.334] HIGHER by text 3 of 8 below 1, geometric mean 0.904, [0.98, 1.13, 1.36, 0.27, 1.21, 1.27, 1.33, 0.53]
+  Q/9          nearest | dither       1.206  95 % [1.045, 1.309]  simultaneous [1.048, 1.387] HIGHER by text 2 of 8 below 1, geometric mean 0.814, [1.08, 1.31, 1.4, 0.25, 1.2, 1.23, 1.35, 0.19]
+  D/9          RSR | dither           1.030  95 % [0.895, 1.162]  simultaneous [0.877, 1.209] open   by text 4 of 8 below 1, geometric mean 0.815, [0.99, 1.0, 1.06, 0.35, 1.04, 0.88, 1.4, 0.42]
+  N/9          RSR | nearest          1.011  95 % [0.875, 1.116]  simultaneous [0.868, 1.178] open   by text 4 of 8 below 1, geometric mean 0.758, [0.85, 1.06, 1.05, 0.37, 1.23, 0.94, 1.18, 0.23]
+  R/9          RSR | RSR              0.923  95 % [0.840, 0.981]  simultaneous [0.837, 1.018] open   by text 6 of 8 below 1, geometric mean 0.767, [0.87, 0.98, 0.89, 0.37, 1.02, 0.93, 1.03, 0.43]
+
+RULE 1, ARM / P/1 (the rivals' code, same rule)
+  Q/1          nearest | dither       1.101  95 % [0.994, 1.186]  simultaneous [0.985, 1.230] open   by text 4 of 8 below 1, geometric mean 0.976, [1.03, 1.24, 1.24, 0.55, 0.99, 0.93, 1.15, 0.88]
+  D/1          RSR | dither           0.865  95 % [0.799, 0.948]  simultaneous [0.778, 0.962] LOWER  by text 6 of 8 below 1, geometric mean 0.899, [0.79, 1.08, 0.87, 0.91, 0.77, 0.78, 0.9, 1.17]
+  N/1          RSR | nearest          0.728  95 % [0.692, 0.777]  simultaneous [0.678, 0.782] LOWER  by text 7 of 8 below 1, geometric mean 0.716, [0.73, 0.85, 0.7, 0.41, 0.68, 0.68, 0.74, 1.11]
+  R/1          RSR | RSR              0.693  95 % [0.634, 0.764]  simultaneous [0.617, 0.778] LOWER  by text 8 of 8 below 1, geometric mean 0.720, [0.75, 0.84, 0.62, 0.68, 0.62, 0.59, 0.74, 0.98]
+  O/1          RSR | dither + RSR     0.727  95 % [0.660, 0.820]  simultaneous [0.633, 0.834] LOWER  by text 8 of 8 below 1, geometric mean 0.703, [0.75, 0.98, 0.65, 0.76, 0.65, 0.64, 0.76, 0.51]
+  X/1          O + write correction   0.711  95 % [0.650, 0.783]  simultaneous [0.633, 0.798] LOWER  by text 7 of 8 below 1, geometric mean 0.765, [0.75, 0.84, 0.61, 0.73, 0.7, 0.6, 0.76, 1.3]
+
+RULE 9, ARM / P/9 (the rivals' code, same rule)
+  Q/9          nearest | dither       1.041  95 % [0.984, 1.092]  simultaneous [0.972, 1.115] open   by text 4 of 8 below 1, geometric mean 0.901, [1.1, 1.16, 1.03, 0.93, 0.99, 0.97, 1.02, 0.36]
+  D/9          RSR | dither           0.889  95 % [0.795, 0.984]  simultaneous [0.774, 1.021] open   by text 5 of 8 below 1, geometric mean 0.902, [1.01, 0.88, 0.78, 1.27, 0.86, 0.69, 1.05, 0.79]
+  N/9          RSR | nearest          0.873  95 % [0.799, 0.944]  simultaneous [0.784, 0.972] LOWER  by text 6 of 8 below 1, geometric mean 0.838, [0.87, 0.93, 0.77, 1.33, 1.02, 0.74, 0.89, 0.43]
+  R/9          RSR | RSR              0.797  95 % [0.724, 0.863]  simultaneous [0.711, 0.893] LOWER  by text 7 of 8 below 1, geometric mean 0.849, [0.89, 0.86, 0.65, 1.36, 0.85, 0.73, 0.78, 0.82]
+  O/9          RSR | dither + RSR     0.863  95 % [0.787, 0.987]  simultaneous [0.745, 1.001] open   by text 5 of 8 below 1, geometric mean 1.107, [1.02, 0.88, 0.73, 3.64, 0.83, 0.79, 0.75, 1.89]
+
+UNCUT, how much of an arm's KL is there without any cut: U/1 / arm {'P/1': 0.261, 'Q/1': 0.237, 'D/1': 0.302, 'N/1': 0.359, 'R/1': 0.377, 'O/1': 0.36, 'X/1': 0.368}
+
+BY KIND, pooled inside a kind, no interval
+  / O/1 puzzle     (2 texts) {'P/1': 1.429, 'Q/1': 1.442, 'D/1': 1.113, 'N/1': 1.009, 'R/1': 0.982, 'X/1': 1.034}
+  / O/1 maths      (2 texts) {'P/1': 1.237, 'Q/1': 1.346, 'D/1': 1.155, 'N/1': 0.948, 'R/1': 0.887, 'X/1': 0.894}
+  / O/1 KOR logic  (2 texts) {'P/1': 1.426, 'Q/1': 1.71, 'D/1': 1.254, 'N/1': 1.025, 'R/1': 0.963, 'X/1': 0.967}
+  / O/1 counter    (2 texts) {'P/1': 1.573, 'Q/1': 1.136, 'D/1': 1.643, 'N/1': 1.215, 'R/1': 1.313, 'X/1': 1.609}
+  / P/1 puzzle     (2 texts) {'Q/1': 1.009, 'D/1': 0.778, 'N/1': 0.706, 'R/1': 0.687, 'O/1': 0.7, 'X/1': 0.723}
+  / P/1 maths      (2 texts) {'Q/1': 1.088, 'D/1': 0.934, 'N/1': 0.767, 'R/1': 0.717, 'O/1': 0.808, 'X/1': 0.722}
+  / P/1 KOR logic  (2 texts) {'Q/1': 1.199, 'D/1': 0.88, 'N/1': 0.719, 'R/1': 0.675, 'O/1': 0.701, 'X/1': 0.678}
+  / P/1 counter    (2 texts) {'Q/1': 0.722, 'D/1': 1.045, 'N/1': 0.773, 'R/1': 0.835, 'O/1': 0.636, 'X/1': 1.023}
+  / X/1 puzzle     (2 texts) {'P/1': 1.383, 'Q/1': 1.395, 'D/1': 1.076, 'N/1': 0.976, 'R/1': 0.95, 'O/1': 0.967}
+  / X/1 maths      (2 texts) {'P/1': 1.384, 'Q/1': 1.506, 'D/1': 1.292, 'N/1': 1.061, 'R/1': 0.993, 'O/1': 1.119}
+  / X/1 KOR logic  (2 texts) {'P/1': 1.474, 'Q/1': 1.768, 'D/1': 1.297, 'N/1': 1.06, 'R/1': 0.995, 'O/1': 1.034}
+  / X/1 counter    (2 texts) {'P/1': 0.977, 'Q/1': 0.706, 'D/1': 1.021, 'N/1': 0.755, 'R/1': 0.816, 'O/1': 0.621}
+  / O/9 puzzle     (2 texts) {'P/9': 1.076, 'Q/9': 1.129, 'D/9': 1.01, 'N/9': 1.019, 'R/9': 0.936}
+  / O/9 maths      (2 texts) {'P/9': 1.186, 'Q/9': 1.279, 'D/9': 0.955, 'N/9': 1.014, 'R/9': 0.96}
+  / O/9 KOR logic  (2 texts) {'P/9': 1.346, 'Q/9': 1.379, 'D/9': 1.226, 'N/9': 1.114, 'R/9': 0.959}
+  / O/9 counter    (2 texts) {'P/9': 0.39, 'Q/9': 0.226, 'D/9': 0.38, 'N/9': 0.303, 'R/9': 0.4}
+  / P/9 puzzle     (2 texts) {'Q/9': 1.049, 'D/9': 0.938, 'N/9': 0.946, 'R/9': 0.87, 'O/9': 0.929}
+  / P/9 maths      (2 texts) {'Q/9': 1.079, 'D/9': 0.805, 'N/9': 0.855, 'R/9': 0.809, 'O/9': 0.843}
+  / P/9 KOR logic  (2 texts) {'Q/9': 1.025, 'D/9': 0.911, 'N/9': 0.828, 'R/9': 0.713, 'O/9': 0.743}
+  / P/9 counter    (2 texts) {'Q/9': 0.579, 'D/9': 0.975, 'N/9': 0.777, 'R/9': 1.026, 'O/9': 2.564}
+
+BY QUARTER of the text, pooled, no interval; in brackets m nats a token of the arm below the line
+  / O/1 quarter 1 (0.55) {'P/1': 1.199, 'Q/1': 1.184, 'D/1': 1.003, 'N/1': 0.994, 'R/1': 1.038, 'X/1': 1.023}
+  / O/1 quarter 2 (1.01) {'P/1': 1.443, 'Q/1': 1.534, 'D/1': 1.176, 'N/1': 1.003, 'R/1': 0.935, 'X/1': 1.031}
+  / O/1 quarter 3 (2.18) {'P/1': 1.331, 'Q/1': 1.275, 'D/1': 0.968, 'N/1': 0.974, 'R/1': 1.03, 'X/1': 1.031}
+  / O/1 quarter 4 (8.83) {'P/1': 1.39, 'Q/1': 1.592, 'D/1': 1.258, 'N/1': 1.009, 'R/1': 0.931, 'X/1': 0.957}
+  / P/1 quarter 1 (0.65) {'Q/1': 0.987, 'D/1': 0.836, 'N/1': 0.829, 'R/1': 0.865, 'O/1': 0.834, 'X/1': 0.853}
+  / P/1 quarter 2 (1.46) {'Q/1': 1.063, 'D/1': 0.815, 'N/1': 0.695, 'R/1': 0.648, 'O/1': 0.693, 'X/1': 0.714}
+  / P/1 quarter 3 (2.91) {'Q/1': 0.958, 'D/1': 0.727, 'N/1': 0.732, 'R/1': 0.774, 'O/1': 0.752, 'X/1': 0.775}
+  / P/1 quarter 4 (12.28) {'Q/1': 1.145, 'D/1': 0.905, 'N/1': 0.726, 'R/1': 0.67, 'O/1': 0.719, 'X/1': 0.688}
+  / X/1 quarter 1 (0.56) {'P/1': 1.172, 'Q/1': 1.157, 'D/1': 0.98, 'N/1': 0.972, 'R/1': 1.014, 'O/1': 0.977}
+  / X/1 quarter 2 (1.04) {'P/1': 1.4, 'Q/1': 1.489, 'D/1': 1.141, 'N/1': 0.973, 'R/1': 0.907, 'O/1': 0.97}
+  / X/1 quarter 3 (2.25) {'P/1': 1.291, 'Q/1': 1.236, 'D/1': 0.938, 'N/1': 0.945, 'R/1': 0.999, 'O/1': 0.97}
+  / X/1 quarter 4 (8.45) {'P/1': 1.453, 'Q/1': 1.664, 'D/1': 1.315, 'N/1': 1.055, 'R/1': 0.974, 'O/1': 1.045}
+  / O/9 quarter 1 (0.30) {'P/9': 1.177, 'Q/9': 1.239, 'D/9': 1.071, 'N/9': 1.054, 'R/9': 1.005}
+  / O/9 quarter 2 (0.73) {'P/9': 0.99, 'Q/9': 0.879, 'D/9': 0.808, 'N/9': 0.807, 'R/9': 0.797}
+  / O/9 quarter 3 (1.35) {'P/9': 1.028, 'Q/9': 1.059, 'D/9': 1.051, 'N/9': 0.913, 'R/9': 0.966}
+  / O/9 quarter 4 (5.03) {'P/9': 1.217, 'Q/9': 1.291, 'D/9': 1.054, 'N/9': 1.065, 'R/9': 0.925}
+  / P/9 quarter 1 (0.35) {'Q/9': 1.053, 'D/9': 0.91, 'N/9': 0.895, 'R/9': 0.854, 'O/9': 0.849}
+  / P/9 quarter 2 (0.73) {'Q/9': 0.888, 'D/9': 0.816, 'N/9': 0.815, 'R/9': 0.805, 'O/9': 1.01}
+  / P/9 quarter 3 (1.39) {'Q/9': 1.03, 'D/9': 1.023, 'N/9': 0.888, 'R/9': 0.94, 'O/9': 0.973}
+  / P/9 quarter 4 (6.12) {'Q/9': 1.061, 'D/9': 0.866, 'N/9': 0.875, 'R/9': 0.76, 'O/9': 0.822}
+
+VERDICT by the frozen rule: "a 2-bit code replaces the dither in arm X if its KL / O's (rule 1) is <= .90 with the simultaneous interval below 1 on the 8 verdict texts, and the direction holds on the 8 others; else X stays as it is. Rule 9 is told beside. KL only, no answers."
+  D/1 (RSR | dither): 1.190 [1.095, 1.294] does not meet the first half; other 8 texts: 1.259 -> does not replace it
+  N/1 (RSR | nearest): 1.002 [0.924, 1.086] does not meet the first half; other 8 texts: 1.038 -> does not replace it
+  R/1 (RSR | RSR): 0.953 [0.903, 1.007] does not meet the first half; other 8 texts: 0.996 -> does not replace it

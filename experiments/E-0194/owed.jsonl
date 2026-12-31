@@ -92,3 +92,4 @@
 {"n": 60, "t": "2026-12-31 23:27", "from": "p181", "what": "read373: collapse counted apart, no ratio from an arm with nan KL inside a text (done in code), before the rounding verdict"}
 {"n": 61, "t": "2027-01-01 00:32", "from": "p182", "what": "head order alone under the rivals' plain code: width counts and KV cuts held, our order against GGA's, before the counters lead is credited to the SCORE's choice of heads"}
 {"t": "2027-01-01 00:32", "over": [60], "done": "read373.py lists collapsed arms, no ratio from nan"}
+{"n": 62, "t": "2027-01-01 01:33", "from": "p183", "what": "faults of the end-rule runs e179u50B, e179v50B named by text (d367b) before the 2611.38968 rows at .50 are final"}

@@ -8,3 +8,19 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 8 slots x 26624 tokens, pages (189824, 94912) = 0.815 GiB (the most the 8 hungriest rows can hold together) in place of 6.5 GiB BF16
+[refill] 8 rows in 8 slots: 23031 steps, occupancy 0.896, 165036 tokens, 315 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 164916 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 5 of 8
+[pkv179k] pools 834.2 MiB for 8 rows (104.27 a row), least free pages (code, side) [18432, 9216] of [189824, 94912]; held now 753.2 MiB; beside it table 2.44, exact first tokens 0.03 MiB; BF16 arenas would be 6656 MiB
+[p163] packed store, 8 rows x 26624 tokens: allocated before the slice 10.45, peak from there on 11.52 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 11.52 GiB (weights in it) | ledger: largest row 121421920 B, the 8 largest rows together 0.81 GiB | allocated: KV pages 0.81 GiB, two rings of 256 0.06 (ledger 0.03), tables 0.002, engine arena left 0.006
+[j107] check pkv179k new K block: pages = its codes: 144 times, largest relative error 0.00e+00, bit for bit 144
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 79 times; ALL CHECKS PASS
+[mk179] e179v50G_pk.jsonl: bytes and widths = the formula at all 165028 row-tokens, never over the cap; 5 of 8 rows ended by full memory, each at the last token that fits: PASS
+e179v50G complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part e179v50G rc 0
+EXIT 0 1798732034

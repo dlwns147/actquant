@@ -1,0 +1,6 @@
+graded q179v50B: 400 texts, ledger = the formula at every token, end rule 182
+STEP 179, cap .50 of the memory with nothing lowered, N16, 200 items x 2 seeds
+X ours, all widths open, nothing added right 61.0 | not ended 35.8 (full memory 35.8, at the target length 0.0) | right among ended 94.9 of 257 | mean tokens 18181 | maths 40.5 (not ended 55.5) | puzzles 81.5 (not ended 16.0) | seeds 62.0 / 60.0 | end rule 0
+2611.38968 own code + PW right 0.0 | not ended 17.2 (full memory 17.2, at the target length 0.0) | right among ended 0.0 of 331 | mean tokens 5399 | maths 0.0 (not ended 29.5) | puzzles 0.0 (not ended 5.0) | seeds 0.0 / 0.0 | end rule 182
+X - 2611.38968 own code + PW right +61.0 [55.2, 66.8] simultaneous | not ended +18.5 [12.5, 24.8] | full +18.5 [12.5, 24.8] | tokens +12782.5 [11883.5, 13650.5] | maths +40.5 [32.5, 48.5] | puzzles +81.5 [75.6, 86.8] | texts both ended 223: right 95.5 against 0.0 | right in one arm only 244 / 0
+one length or a pair of arms: told beside, no word
