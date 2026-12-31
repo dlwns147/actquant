@@ -1,0 +1,1 @@
+env PART=L40S,RTXPro6000 QOS=normal EXCL=n95 bash experiments/E-0194/code/kjobhyb2.sh p363h5 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k363p.sh pr363_h1r7_5'

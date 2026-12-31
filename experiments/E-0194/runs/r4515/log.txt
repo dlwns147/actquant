@@ -1,2 +1,15 @@
 QUEUED gs14 1798707048
 START 1798710246
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   0%|          | 1/263 [00:00<00:34,  7.54it/s]Loading weights:   7%|▋         | 19/263 [00:00<00:02, 88.74it/s]Loading weights:  13%|█▎        | 33/263 [00:00<00:02, 107.49it/s]Loading weights:  20%|█▉        | 52/263 [00:00<00:01, 123.37it/s]Loading weights:  25%|██▍       | 65/263 [00:00<00:01, 121.15it/s]Loading weights:  31%|███       | 81/263 [00:00<00:01, 129.51it/s]Loading weights:  36%|███▌      | 95/263 [00:00<00:01, 129.11it/s]Loading weights:  42%|████▏     | 110/263 [00:00<00:01, 132.11it/s]Loading weights:  47%|████▋     | 124/263 [00:01<00:01, 130.99it/s]Loading weights:  52%|█████▏    | 138/263 [00:01<00:01, 118.08it/s]Loading weights:  59%|█████▉    | 156/263 [00:01<00:00, 127.27it/s]Loading weights:  66%|██�
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+zebra|zebra|e140-6x3-475 prompt 960 tokens 4096 384 s KL sum {'exact': 0.0, 'E8': 27.889999389648438, 'NX': 23.719999313354492, 'B': 25.489999771118164, 'b10': 4.730000019073486, 'b12': 2.140000104904175, 'b16': 1.840000033378601, 'fs': 20.350000381469727, 'fresh': 2.109999895095825, 'ysc': 65.88999938964844, 'noref': 38.02000045776367, 'row': 376.6700134277344, 'twin': 11.600000381469727, 'sr': 17.43000030517578, 'rs16': 2.940000057220459} |S - exact| / |S| at the last sample {'E8': 0.05869999900460243, 'NX': 0.050999999046325684, 'B': 0.05860000103712082, 'b10': 0.015599999576807022, 'b12': 0.0066999997943639755, 'b16': 0.0006000000284984708, 'fs': 0.04969999939203262, 'fresh': 0.0032999999821186066, 'ysc': 0.05460000038146973, 'noref': 0.05739999935030937, 'row': 0.12409999966621399, 'twin': 0.02810000069439411, 'sr': 0.0364999994635582, 'rs16': 0.008700000122189522} peak GB 14.3
+[hy362] DONE
+part rq362_nemo4b_1 rc 0
+EXIT 0 1798710646

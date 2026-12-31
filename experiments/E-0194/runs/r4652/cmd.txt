@@ -1,0 +1,1 @@
+env PART=RTX6000ADA,RTXA6000 QOS=normal EXCL=n84,n88,n91 bash experiments/E-0194/code/kjobhyb2.sh g363h0 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k363g.sh pr363g_h1r7_0'

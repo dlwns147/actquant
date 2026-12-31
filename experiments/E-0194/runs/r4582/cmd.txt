@@ -1,0 +1,1 @@
+env PART=L40S,RTXPro6000 QOS=normal EXCL=n95 bash experiments/E-0194/code/kjobhyb2.sh s363smoke 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k363.sh rq363s_h1r7 && bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k363.sh rq363s_nemo4b'

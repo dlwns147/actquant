@@ -1,0 +1,33 @@
+slurmstepd-n90: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n90: error: Setting TMPDIR to /tmp
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   3%|▎         | 20/751 [00:00<00:03, 199.99it/s]Loading weights:   7%|▋         | 55/751 [00:00<00:02, 284.92it/s]Loading weights:  11%|█         | 84/751 [00:00<00:02, 242.83it/s]Loading weights:  15%|█▍        | 109/751 [00:00<00:03, 196.95it/s]Loading weights:  17%|█▋        | 130/751 [00:00<00:03, 190.55it/s]Loading weights:  20%|█▉        | 150/751 [00:00<00:03, 187.88it/s]Loading weights:  23%|██▎       | 174/751 [00:00<00:03, 183.42it/s]Loading weights:  26%|██▌       | 193/751 [00:01<00:04, 130.03it/s]Loading weights:  29%|██▉       | 216/751 [00:01<00:03, 151.05it/s]Loading weights:  32%|███▏      | 243/751 [00:01<00:02, 177.14it/s]Loading weights:  35%|███▌      | 264/751 [00:01<00:02, 172.11it/s]Loading weights:  38%|███▊      | 285
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[emb327] embedding factor 5.656854249492381
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[gate] own pass against price pass, KL a token 4.86e-04
+math|mathtrain|algebra|628 0 prompt 125 tokens 3072 ; forecast KL a token, whole state at {8: 0.00039, 6: 0.0063, 4: 0.13657, 3: 0.52286, 2: 2.98835} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00021, 3: 0.00086, 2: 0.00378} V {4: 6e-05, 3: 0.00025, 2: 0.00106}
+math|mathtrain|algebra|628 1 prompt 125 tokens 3072 ; forecast KL a token, whole state at {8: 0.00054, 6: 0.00835, 4: 0.20608, 3: 0.75189, 2: 4.13351} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00023, 3: 0.00088, 2: 0.00392} V {4: 7e-05, 3: 0.00028, 2: 0.00118}
+math|mathtrain|algebra|628 2 prompt 125 tokens 3072 ; forecast KL a token, whole state at {8: 0.00038, 6: 0.00616, 4: 0.13343, 3: 0.522, 2: 2.82883} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00024, 3: 0.00107, 2: 0.00451} V {4: 6e-05, 3: 0.00026, 2: 0.00107}
+math|mathtrain|algebra|628 3 prompt 125 tokens 3072 ; forecast KL a token, whole state at {8: 0.00044, 6: 0.00699, 4: 0.16749, 3: 0.61649, 2: 3.47211} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00024, 3: 0.00123, 2: 0.00538} V {4: 7e-05, 3: 0.00026, 2: 0.00123}
+math|mathtrain|algebra|628 4 prompt 125 tokens 3072 ; forecast KL a token, whole state at {8: 0.00037, 6: 0.00607, 4: 0.13663, 3: 0.49437, 2: 2.75904} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00018, 3: 0.00097, 2: 0.00413} V {4: 6e-05, 3: 0.00024, 2: 0.00096}
+math|mathtrain|algebra|628 5 prompt 125 tokens 3072 ; forecast KL a token, whole state at {8: 0.00039, 6: 0.00664, 4: 0.14335, 3: 0.56169, 2: 2.92832} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00024, 3: 0.0011, 2: 0.00536} V {4: 7e-05, 3: 0.00026, 2: 0.00108}
+math|mathtrain|algebra|628 6 prompt 125 tokens 3072 ; forecast KL a token, whole state at {8: 0.00046, 6: 0.00681, 4: 0.16942, 3: 0.56594, 2: 3.38261} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00022, 3: 0.00092, 2: 0.00409} V {4: 7e-05, 3: 0.0003, 2: 0.00107}
+math|mathtrain|algebra|628 7 prompt 125 tokens 3072 ; forecast KL a token, whole state at {8: 0.00061, 6: 0.00928, 4: 0.2403, 3: 0.82217, 2: 4.78118} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00024, 3: 0.00109, 2: 0.00464} V {4: 7e-05, 3: 0.00029, 2: 0.00135}
+[time] math|mathtrain|algebra|628 forward 8 s, 8 backward 48 s, replay 57 s, peak GB 41.3 then 41.3
+[gate] own pass against price pass, KL a token 8.92e-04
+zebra|zebra|e140-5x3-25 0 prompt 1043 tokens 3072 ; forecast KL a token, whole state at {8: 0.00286, 6: 0.04909, 4: 0.9387, 3: 3.7415, 2: 22.81245} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00147, 3: 0.00634, 2: 0.03099} V {4: 0.00039, 3: 0.00148, 2: 0.00602}
+zebra|zebra|e140-5x3-25 1 prompt 1043 tokens 3072 ; forecast KL a token, whole state at {8: 0.00261, 6: 0.04215, 4: 0.85846, 3: 3.4071, 2: 19.53729} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00099, 3: 0.00423, 2: 0.02129} V {4: 0.00031, 3: 0.00113, 2: 0.00538}
+zebra|zebra|e140-5x3-25 2 prompt 1043 tokens 3072 ; forecast KL a token, whole state at {8: 0.0024, 6: 0.03839, 4: 0.78681, 3: 2.87207, 2: 17.7639} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00136, 3: 0.00649, 2: 0.03298} V {4: 0.00038, 3: 0.00139, 2: 0.00568}
+zebra|zebra|e140-5x3-25 3 prompt 1043 tokens 3072 ; forecast KL a token, whole state at {8: 0.00269, 6: 0.04298, 4: 0.87699, 3: 3.35152, 2: 19.84746} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.0012, 3: 0.00506, 2: 0.02445} V {4: 0.00033, 3: 0.0013, 2: 0.00523}
+zebra|zebra|e140-5x3-25 4 prompt 1043 tokens 3072 ; forecast KL a token, whole state at {8: 0.00234, 6: 0.03711, 4: 0.78604, 3: 3.09976, 2: 17.97876} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.0012, 3: 0.00531, 2: 0.02707} V {4: 0.00034, 3: 0.00135, 2: 0.00487}
+zebra|zebra|e140-5x3-25 5 prompt 1043 tokens 3072 ; forecast KL a token, whole state at {8: 0.00299, 6: 0.04649, 4: 0.97901, 3: 3.36988, 2: 21.4165} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00113, 3: 0.0048, 2: 0.0221} V {4: 0.00029, 3: 0.00123, 2: 0.00518}
+zebra|zebra|e140-5x3-25 6 prompt 1043 tokens 3072 ; forecast KL a token, whole state at {8: 0.00375, 6: 0.05676, 4: 1.22205, 3: 4.75286, 2: 26.78043} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00148, 3: 0.00624, 2: 0.02883} V {4: 0.00039, 3: 0.00152, 2: 0.00589}
+zebra|zebra|e140-5x3-25 7 prompt 1043 tokens 3072 ; forecast KL a token, whole state at {8: 0.00293, 6: 0.05031, 4: 0.8942, 3: 3.53092, 2: 22.31402} STORED {8: 0.0, 6: 0.0, 4: 0.0, 3: 0.0, 2: 0.0} K {4: 0.00125, 3: 0.00616, 2: 0.02954} V {4: 0.00038, 3: 0.00138, 2: 0.00663}
+[time] zebra|zebra|e140-5x3-25 forward 8 s, 8 backward 47 s, replay 53 s, peak GB 41.3 then 41.3
+[hy363] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

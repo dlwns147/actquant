@@ -1,1 +1,15 @@
 QUEUED gs14 1798707072
+START 1798710772
+Loading weights:   0%|          | 0/263 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/263 [00:00<00:06, 39.87it/s]Loading weights:   7%|▋         | 19/263 [00:00<00:02, 97.17it/s]Loading weights:  13%|█▎        | 35/263 [00:00<00:01, 123.75it/s]Loading weights:  20%|██        | 53/263 [00:00<00:01, 138.18it/s]Loading weights:  25%|██▌       | 67/263 [00:00<00:01, 132.39it/s]Loading weights:  32%|███▏      | 85/263 [00:00<00:01, 140.93it/s]Loading weights:  38%|███▊      | 100/263 [00:00<00:01, 137.25it/s]Loading weights:  44%|████▎     | 115/263 [00:00<00:01, 135.54it/s]Loading weights:  51%|█████     | 134/263 [00:01<00:00, 135.15it/s]Loading weights:  57%|█████▋    | 151/263 [00:01<00:00, 139.60it/s]Loading weights:  63%|██████▎   | 167/263 [00:01<00:00, 138.79it/s]Loading weights:  69%|�
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nemotron_h 21 recurrent layers x 96 heads 128 x 80 | 4 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `NemotronHForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|39 prompt 6656 tokens 4096 619 s KL sum {'exact': 0.0, 'E8': 6.639999866485596, 'NX': 3.109999895095825, 'B': 5.349999904632568, 'b10': 1.0099999904632568, 'b12': 0.36000001430511475, 'b16': 0.18000000715255737, 'fs': 3.5899999141693115, 'fresh': 0.25, 'ysc': 7.230000019073486, 'noref': 7.489999771118164, 'row': 124.52999877929688, 'twin': 3.0, 'sr': 4.590000152587891, 'rs16': 0.44999998807907104} |S - exact| / |S| at the last sample {'E8': 0.10350000113248825, 'NX': 0.0997999981045723, 'B': 0.09989999979734421, 'b10': 0.04670000076293945, 'b12': 0.013700000010430813, 'b16': 0.0007999999797903001, 'fs': 0.09790000319480896, 'fresh': 0.0032999999821186066, 'ysc': 0.057999998331069946, 'noref': 0.10459999740123749, 'row': 0.13519999384880066, 'twin': 0.02449999935925007, 'sr': 0.03500000014901161, 'rs16': 0.0071000000461936} peak GB 24.5
+[hy362] DONE
+part rq362_nemo4b_6 rc 0
+EXIT 0 1798711411

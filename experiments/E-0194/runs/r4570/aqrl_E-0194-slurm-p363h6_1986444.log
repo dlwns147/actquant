@@ -1,0 +1,3 @@
+slurmstepd-n80: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n80: error: Setting TMPDIR to /tmp
+kjob: --mount /data-store1/leesangjun/SSD/huggingface/tiiuae/Falcon-H1-3B-Instruct: not on this node

@@ -483,3 +483,5 @@
 - 2026-12-31 16:59 (user): "convolution 상태가 머지 이게  어디서 나온거임?" -> answered: causal conv (kernel 4) before the delta rule, last 3 tokens of q, k, v; 1,179,648 B a text = two 2-bit KV blocks; not quantised, not charged, equal in all arms.
 - 2026-12-31 17:11 (user): "PM-KVQ의 K 스케일 왜 뺴기로 했는데? 왜 K에만 이게 들어가 있지? rotation 으로 상쇄되는 부분인가?"
 - 2026-12-31 17:2x (user, FIRST): "그니까 왜 K 평균 빼기를 해야하는 근본적인 원인과 그에 대한 해결책을 제안해야지"
+
+- 2026-12-31 19:36 (user, DIRECTION): "그니까 gpu util 100% 가까이 찍을 만큼 최적화가 안되냐고"; "왜 그거에 대한 근본적인 원인 해결책을 안하는 거지" -> measured at once: arm X (joint187) 60 %, its state cuts (905 of 1,669 s at N4 .50) still go one by one, since step 346's grouped cuts reach joint300 only; port = step 365.

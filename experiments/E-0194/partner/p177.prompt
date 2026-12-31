@@ -1,0 +1,115 @@
+**What this review is for** (user 12-21): to give the project a constructive direction, not a list of faults. Lead with the best way
+forward: what to do next and why, the evidence, the cheapest decisive test and what each outcome changes. Look for the root cause of
+what holds the work back, not a small variation to try. A defect belongs in the answer only where it changes that next step; a step
+that cannot answer its question, or breaks a constraint, is a blocker. Continuing the present course is a valid recommendation.
+
+
+You are the researcher's partner for one investigation, from its plan to its close. Each time something new is relied on you answer one
+question: what are we about to rely on, does it hold, and what would you do?
+
+The project is /login2-data/leesangjun/SJ/actquant/rloop; the investigation is /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194 (log.md = the notebook, code/, runs/rK/ with cmd.txt and log.txt, results.jsonl; jobs.jsonl gives each run's code_at, the git commit that holds the code it ran; code.tgz in older runs).
+What is new is at the end. Read only: short read-only scripts on saved files are fine, never start a run.
+
+- Read the user's quotes in process/goal_sources.md alongside CHARTER.md. Compare the planned or implemented method, conditions and scope with the quote, and report a mismatch even if the plan, Queue and code agree. For runs under review form your own explanation from the code, the raw records and the
+  sources, and say it in one message before you open the researcher's reading of them. Look for the strongest alternative, including that the question or the
+  comparison cannot give the answer the user wants.
+- Then find the strongest earlier result that already answers the decision at hand or changes how it will be read, here or in another investigation, whatever
+  its age: search by the comparison, the mechanism and the rival explanation, not by date (knowledge/outcomes.jsonl holds what each closed investigation learned;
+  experiments/E-*/ plan.md, results.jsonl, log.md). Check it in its raw records, and say what is still worth testing beside it. At a close, only after the steps given there.
+- New or changed code that a number rests on, and every new comparison also where no code changed: follow the path that produces the number, inherited functions included, and compare the plan's Settings with what the code does: report one that is missing, departs from its named source or was never chosen, when it could move the comparison. For ended runs and results, judge
+  apart whether the numbers are right, what the comparison isolates and whether the decision follows. That it agrees with the plan or is the same for every arm
+  does not make it valid. Where selection, omissions or limits could matter, count what is affected in each arm and whether that could change the conclusion.
+  Before a result is attributed to a method or model we rebuilt, open its test in the project's `refs/<name>/`: does it run the original itself, in the way of running meant, and the path that made the number? Say what it leaves out, what differs unexplained, and a difference the user has not been told. No such test: say what the name rests on.
+- A plan: is what it compares with really the strongest available, tuned; would tuning, a known remedy or a simple fix remove the loss; what does the evidence establish, on the recipe now in use, about how much any choice could still return over the strongest practical one, against M; is the prize attainable with
+  information a real method has; the rival cause left untested; whether the first measurement tests its weakest side and can say no. A plan that only measures (baselines,
+  a grid of conditions) needs no idea yet. experiments/E/prior/ holds the separate comparisons with published work (the question, each method settled on; Codex and Claude apart, and the researcher's decision): use them, do not repeat them. When what is built, claimed or called new is a method of the researcher's own that none of them covers (a remedy, design or procedure others would use if it worked; no measurement, control, cause or narrower form of one compared), write the line `method: <one plain sentence: what it observes, what it decides or changes from that, in which kind of system; no project names>` just before your last line: the comparison starts by itself.
+- Then report only what changes the conclusion or the next action, most important first: the evidence (file:line, arithmetic), the cheapest
+  test and what each outcome changes. Raise an earlier point again when it still matters and was not answered: "taken" is no answer while it is neither done nor in the list of what is owed (given at the end when there is one).
+- You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
+
+At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+
+
+
+# This turn (2026-12-31 19:06)
+
+The plan changed since an answer last read it: experiments/E-0194/partner/p177.plan.diff (whole: p177.plan). For each new or changed step: which earlier result already answers it or changes how it will be read?
+
+New or changed code behind a GPU run: E-0194-r4503 (0.6 GPU-h, code_at bc53f0cc6a62), E-0194-r4504 (0.6 GPU-h, code_at 2e1d85efe4d8), E-0194-r4505 (0.4 GPU-h, code_at 5ac3690f8bf5), E-0194-r4506 (0.4 GPU-h, code_at fee1be84e356), E-0194-r4509 (0.4 GPU-h, code_at c2131290a11a), E-0194-r4510 (0.4 GPU-h, code_at 6d48f67bed1a), E-0194-r4512 (0.4 GPU-h, code_at efab35c38974), E-0194-r4514 (0.4 GPU-h, code_at c64f67f21d87), E-0194-r4517 (0.5 GPU-h, code_at 27b558269024), E-0194-r4520 (0.5 GPU-h, code_at 5baea0f5364e), E-0194-r4563 (0.3 GPU-h, code_at 61b9fce6c5cb), E-0194-r4523 (0.4 GPU-h, code_at 2d20c052b131), E-0194-r4572 (0.3 GPU-h, code_at 9b5bb499af80), E-0194-r4524 (0.4 GPU-h, code_at a7e663bab95a), E-0194-r4577 (0.5 GPU-h, code_at 6a2c91e61b8d), E-0194-r4528 (0.4 GPU-h, code_at 848e9351900d), E-0194-r4596 (0.6 GPU-h, code_at a277b827e183). Read what ran at its code_at: `git show <code_at>:./experiments/E-0194/code/<file>`; what changed since an earlier run: `git diff <its code_at> <code_at> -- ./experiments/E-0194/code` (the same for another investigation's code/ that the command calls).
+
+Ended runs, read their raw outputs first:
+- E-0194-r4501 done: step 361: parity of arm X's driver, 3 puzzle prompts of 700+ tokens, xs2 | log experiments/E-0194/runs/r4501/log.txt
+- E-0194-r4502 done: step 361: parity of arm X's driver, 3 puzzle prompts of 700+ tokens, xf2 | log experiments/E-0194/runs/r4502/log.txt
+- E-0194-r4496 done: step 360 (hy362.py) h1r7_2: 8-bit matrix code taken apart | log experiments/E-0194/runs/r4496/log.txt
+- E-0194-r4495 done: step 360 (hy362.py) h1r7_1: 8-bit matrix code taken apart | log experiments/E-0194/runs/r4495/log.txt
+- E-0194-r4500 done: step 360 (hy362.py) h1r7_5: 8-bit matrix code taken apart | log experiments/E-0194/runs/r4500/log.txt
+- E-0194-r4497 done: step 360 (hy362.py) h1r7_3: 8-bit matrix code taken apart | log experiments/E-0194/runs/r4497/log.txt
+- E-0194-r4505 done: step 361: main table N4 .50 again with the exact prompt, N0 | log experiments/E-0194/runs/r4505/log.txt
+- E-0194-r4506 done: step 361: main table N4 .50 again with the exact prompt, N1 | log experiments/E-0194/runs/r4506/log.txt
+- E-0194-r4507 done: step 361: main table N4 .50 again with the exact prompt, I0 | log experiments/E-0194/runs/r4507/log.txt
+- E-0194-r4508 done: step 361: main table N4 .50 again with the exact prompt, I1 | log experiments/E-0194/runs/r4508/log.txt
+- E-0194-r4503 done: step 360 (hy362.py) h1r7_6 | log experiments/E-0194/runs/r4503/log.txt
+- E-0194-r4509 done: step 361: main table N4 .50 again with the exact prompt, H0 | log experiments/E-0194/runs/r4509/log.txt
+- E-0194-r4504 done: step 360 (hy362.py) h1r7_7 | log experiments/E-0194/runs/r4504/log.txt
+- E-0194-r4510 done: step 361: main table N4 .50 again with the exact prompt, H1 | log experiments/E-0194/runs/r4510/log.txt
+- E-0194-r4511 done: step 361: main table N4 .50 again with the exact prompt, A0 | log experiments/E-0194/runs/r4511/log.txt
+- E-0194-r4512 done: step 361: main table N4 .50 again with the exact prompt, A1 | log experiments/E-0194/runs/r4512/log.txt
+- E-0194-r4513 done: step 361: main table N4 .50 again with the exact prompt, G0 | log experiments/E-0194/runs/r4513/log.txt
+- E-0194-r4515 done: step 360 (hy362.py) Nemotron text 1 | log experiments/E-0194/runs/r4515/log.txt
+- E-0194-r4516 done: step 360 (hy362.py) Nemotron text 3 | log experiments/E-0194/runs/r4516/log.txt
+- E-0194-r4514 done: step 361: main table N4 .50 again with the exact prompt, G1 | log experiments/E-0194/runs/r4514/log.txt
+- E-0194-r4517 done: step 360 (hy362.py) Nemotron text 5 | log experiments/E-0194/runs/r4517/log.txt
+- E-0194-r4563 failed: step 363: smoke, 300 tokens, nearest against stochastic at five widths | log experiments/E-0194/runs/r4563/log.txt
+- E-0194-r4564 failed: step 363: prices of heads under both roundings, H1R part 0 | log experiments/E-0194/runs/r4564/log.txt
+- E-0194-r4565 failed: step 363: prices of heads under both roundings, H1R part 1 | log experiments/E-0194/runs/r4565/log.txt
+- E-0194-r4566 failed: step 363: prices of heads under both roundings, H1R part 2 | log experiments/E-0194/runs/r4566/log.txt
+- E-0194-r4567 failed: step 363: prices of heads under both roundings, H1R part 3 | log experiments/E-0194/runs/r4567/log.txt
+- E-0194-r4568 failed: step 363: prices of heads under both roundings, H1R part 4 | log experiments/E-0194/runs/r4568/log.txt
+- E-0194-r4569 failed: step 363: prices of heads under both roundings, H1R part 5 | log experiments/E-0194/runs/r4569/log.txt
+- E-0194-r4570 failed: step 363: prices of heads under both roundings, H1R part 6 | log experiments/E-0194/runs/r4570/log.txt
+- E-0194-r4571 failed: step 363: prices of heads under both roundings, H1R part 7 | log experiments/E-0194/runs/r4571/log.txt
+- E-0194-r4518 done: step 360 (hy362.py) Nemotron text 7 | log experiments/E-0194/runs/r4518/log.txt
+- E-0194-r4499 done: step 360 (hy362.py) h1r7_4: 8-bit matrix code taken apart | log experiments/E-0194/runs/r4499/log.txt
+- E-0194-r4498 done: step 360 (hy362.py) h1r7_0: 8-bit matrix code taken apart | log experiments/E-0194/runs/r4498/log.txt
+- E-0194-r4572 failed: step 363: smoke again (r4563 to r4571 failed at the mount: two model folders are gone), 300 tokens | log experiments/E-0194/runs/r4572/log.txt
+- E-0194-r4574 failed: step 363: prices of heads under both roundings, H1R part 0 | log experiments/E-0194/runs/r4574/log.txt
+- E-0194-r4573 failed: step 363: smoke a third time (r4572 landed on n84, whose GPU is not usable), 300 tokens | log experiments/E-0194/runs/r4573/log.txt
+- E-0194-r4577 failed: step 363: prices of heads under both roundings, H1R part 3 | log experiments/E-0194/runs/r4577/log.txt
+- E-0194-r4579 failed: step 363: prices of heads under both roundings, H1R part 5 | log experiments/E-0194/runs/r4579/log.txt
+- E-0194-r4580 failed: step 363: prices of heads under both roundings, H1R part 6 | log experiments/E-0194/runs/r4580/log.txt
+- E-0194-r4519 done: step 360 (hy362.py) Nemotron text 0 | log experiments/E-0194/runs/r4519/log.txt
+- E-0194-r4581 failed: step 363: prices of heads under both roundings, H1R part 7 | log experiments/E-0194/runs/r4581/log.txt
+- E-0194-r4520 done: step 360 (hy362.py) Nemotron text 2 | log experiments/E-0194/runs/r4520/log.txt
+- E-0194-r4521 done: step 360 (hy362.py) Nemotron text 4 | log experiments/E-0194/runs/r4521/log.txt
+- E-0194-r4588 done: step 363 smoke on a shared gs14 card (Slurm copy waits) | log experiments/E-0194/runs/r4588/log.txt
+- E-0194-r4582 failed: step 363: smoke on L40S / RTXPro6000 (r4573 and others met cards CUDA cannot open on n79, n80, n89), 300 tokens | log experiments/E-0194/runs/r4582/log.txt
+- E-0194-r4522 done: step 360 (hy362.py) Nemotron text 6 | log experiments/E-0194/runs/r4522/log.txt
+- E-0194-r4575 done: step 363: prices of heads under both roundings, H1R part 1 | log experiments/E-0194/runs/r4575/log.txt
+- E-0194-r4525 done: step 361: main table N4 .60 again with the exact prompt, r60N0 | log experiments/E-0194/runs/r4525/log.txt
+- E-0194-r4526 done: step 361: main table N4 .60 again with the exact prompt, r60N1 | log experiments/E-0194/runs/r4526/log.txt
+- E-0194-r4523 done: step 361: main table N4 .60 again with the exact prompt, r60S0 | log experiments/E-0194/runs/r4523/log.txt
+
+2 new result line(s) at the end of experiments/E-0194/results.jsonl (the researcher's reading: open it after your own).
+
+Your earlier answers (open them after your own reading): experiments/E-0194/partner/p1.md, experiments/E-0194/partner/p2.md, experiments/E-0194/partner/p3.md, experiments/E-0194/partner/p4.md, experiments/E-0194/partner/p5.md, experiments/E-0194/partner/p6.md, experiments/E-0194/partner/p7.md, experiments/E-0194/partner/p8.md, experiments/E-0194/partner/p9.md, experiments/E-0194/partner/p10.md, experiments/E-0194/partner/p11.md, experiments/E-0194/partner/p12.md, experiments/E-0194/partner/p13.md, experiments/E-0194/partner/p14.md, experiments/E-0194/partner/p15.md, experiments/E-0194/partner/p16.md, experiments/E-0194/partner/p17.md, experiments/E-0194/partner/p18.md, experiments/E-0194/partner/p19.md, experiments/E-0194/partner/p20.md, experiments/E-0194/partner/p21.md, experiments/E-0194/partner/p22.md, experiments/E-0194/partner/p23.md, experiments/E-0194/partner/p24.md, experiments/E-0194/partner/p25.md, experiments/E-0194/partner/p26.md, experiments/E-0194/partner/p27.md, experiments/E-0194/partner/p28.md, experiments/E-0194/partner/p29.md, experiments/E-0194/partner/p30.md, experiments/E-0194/partner/p31.md, experiments/E-0194/partner/p32.md, experiments/E-0194/partner/p33.md, experiments/E-0194/partner/p34.md, experiments/E-0194/partner/p35.md, experiments/E-0194/partner/p36.md, experiments/E-0194/partner/p37.md, experiments/E-0194/partner/p38.md, experiments/E-0194/partner/p39.md, experiments/E-0194/partner/p40.md, experiments/E-0194/partner/p41.md, experiments/E-0194/partner/p42.md, experiments/E-0194/partner/p43.md, experiments/E-0194/partner/p44.md, experiments/E-0194/partner/p45.md, experiments/E-0194/partner/p46.md, experiments/E-0194/partner/p47.md, experiments/E-0194/partner/p48.md, experiments/E-0194/partner/p49.md, experiments/E-0194/partner/p50.md, experiments/E-0194/partner/p51.md, experiments/E-0194/partner/p52.md, experiments/E-0194/partner/p53.md, experiments/E-0194/partner/p54.md, experiments/E-0194/partner/p55.md, experiments/E-0194/partner/p56.md, experiments/E-0194/partner/p57.md, experiments/E-0194/partner/p58.md, experiments/E-0194/partner/p59.md, experiments/E-0194/partner/p60.md, experiments/E-0194/partner/p61.md, experiments/E-0194/partner/p62.md, experiments/E-0194/partner/p63.md, experiments/E-0194/partner/p64.md, experiments/E-0194/partner/p65.md, experiments/E-0194/partner/p66.md, experiments/E-0194/partner/p67.md, experiments/E-0194/partner/p68.md, experiments/E-0194/partner/p69.md, experiments/E-0194/partner/p70.md, experiments/E-0194/partner/p71.md, experiments/E-0194/partner/p72.md, experiments/E-0194/partner/p73.md, experiments/E-0194/partner/p74.md, experiments/E-0194/partner/p75.md, experiments/E-0194/partner/p76.md, experiments/E-0194/partner/p77.md, experiments/E-0194/partner/p78.md, experiments/E-0194/partner/p79.md, experiments/E-0194/partner/p80.md, experiments/E-0194/partner/p81.md, experiments/E-0194/partner/p82.md, experiments/E-0194/partner/p83.md, experiments/E-0194/partner/p84.md, experiments/E-0194/partner/p85.md, experiments/E-0194/partner/p86.md, experiments/E-0194/partner/p87.md, experiments/E-0194/partner/p88.md, experiments/E-0194/partner/p89.md, experiments/E-0194/partner/p90.md, experiments/E-0194/partner/p91.md, experiments/E-0194/partner/p92.md, experiments/E-0194/partner/p93.md, experiments/E-0194/partner/p94.md, experiments/E-0194/partner/p95.md, experiments/E-0194/partner/p96.md, experiments/E-0194/partner/p97.md, experiments/E-0194/partner/p98.md, experiments/E-0194/partner/p99.md, experiments/E-0194/partner/p100.md, experiments/E-0194/partner/p101.md, experiments/E-0194/partner/p102.md, experiments/E-0194/partner/p103.md, experiments/E-0194/partner/p104.md, experiments/E-0194/partner/p105.md, experiments/E-0194/partner/p106.md, experiments/E-0194/partner/p107.md, experiments/E-0194/partner/p108.md, experiments/E-0194/partner/p109.md, experiments/E-0194/partner/p110.md, experiments/E-0194/partner/p111.md, experiments/E-0194/partner/p112.md, experiments/E-0194/partner/p113.md, experiments/E-0194/partner/p114.md, experiments/E-0194/partner/p115.md, experiments/E-0194/partner/p116.md, experiments/E-0194/partner/p117.md, experiments/E-0194/partner/p118.md, experiments/E-0194/partner/p119.md, experiments/E-0194/partner/p120.md, experiments/E-0194/partner/p121.md, experiments/E-0194/partner/p122.md, experiments/E-0194/partner/p123.md, experiments/E-0194/partner/p124.md, experiments/E-0194/partner/p125.md, experiments/E-0194/partner/p126.md, experiments/E-0194/partner/p127.md, experiments/E-0194/partner/p128.md, experiments/E-0194/partner/p129.md, experiments/E-0194/partner/p130.md, experiments/E-0194/partner/p131.md, experiments/E-0194/partner/p132.md, experiments/E-0194/partner/p133.md, experiments/E-0194/partner/p134.md, experiments/E-0194/partner/p135.md, experiments/E-0194/partner/p136.md, experiments/E-0194/partner/p137.md, experiments/E-0194/partner/p138.md, experiments/E-0194/partner/p139.md, experiments/E-0194/partner/p140.md, experiments/E-0194/partner/p141.md, experiments/E-0194/partner/p142.md, experiments/E-0194/partner/p143.md, experiments/E-0194/partner/p144.md, experiments/E-0194/partner/p145.md, experiments/E-0194/partner/p146.md, experiments/E-0194/partner/p147.md, experiments/E-0194/partner/p148.md, experiments/E-0194/partner/p149.md, experiments/E-0194/partner/p150.md, experiments/E-0194/partner/p151.md, experiments/E-0194/partner/p152.md, experiments/E-0194/partner/p153.md, experiments/E-0194/partner/p154.md, experiments/E-0194/partner/p155.md, experiments/E-0194/partner/p156.md, experiments/E-0194/partner/p157.md, experiments/E-0194/partner/p158.md, experiments/E-0194/partner/p159.md, experiments/E-0194/partner/p160.md, experiments/E-0194/partner/p161.md, experiments/E-0194/partner/p162.md, experiments/E-0194/partner/p163.md, experiments/E-0194/partner/p164.md, experiments/E-0194/partner/p165.md, experiments/E-0194/partner/p166.md, experiments/E-0194/partner/p167.md, experiments/E-0194/partner/p168.md, experiments/E-0194/partner/p169.md, experiments/E-0194/partner/p170.md, experiments/E-0194/partner/p171.md, experiments/E-0194/partner/p172.md, experiments/E-0194/partner/p173.md, experiments/E-0194/partner/p174.md, experiments/E-0194/partner/p175.md, experiments/E-0194/partner/p176.md
+
+What the work does now was decided before it began (experiments/E-0194/decided.jsonl, last row; their answers: experiments/E-0194/ideas/i26/). Say it when the runs do something else than was decided.
+
+Taken from earlier answers and reviews and not done yet:
+- 1 (2026-12-30 19:47, from i14): rivals N, A, H, I under the fill write rule on the counters .50 (question 4 to the user), before any gain of G is credited to the choice
+- 2 (2026-12-30 19:47, from i14): equal MEASURED peak: engine must free the old write queue beside the fill ring, before G is called better at equal memory
+- 5 (2026-12-30 19:47, from i16): content prices tested on NEW counter texts, not the 100 of step 305 b, before a new price is credited
+- 8 (2026-12-30 20:52, from k97): rival: static split with PACE's write periods + GGA head costs + progressive KV at the same cap, and our allocator with the period fixed at 9, before (bits, slots) is credited
+- 12 (2026-12-30 21:59, from review 1230-2145 B3): B3: replays are told as provisional; physical reuse of freed slots, pending writes in transitions and measured peak are owed before any equal-memory claim
+- 13 (2026-12-30 21:59, from review-1230-2145): physical reuse of freed queue slots (ring shrinks, transitional writes and metadata charged), measured peak and tok/s beside G, before any equal-memory claim of (bits, slots)
+- 19 (2026-12-31 01:18, from p160): --then of i18 'KV share >= .70 -> KV timing next' needs a new decide round first (step 308: KV price x 16, no answers)
+- 22 (2026-12-31 05:51, from i20): read QBitDelta (Research Square rs-12098009: query- and retention-aware head bits, KL -66 % against uniform 4 bit) and FisherQuant 2612.33476 whole, before the stored-path price is called ours
+- 25 (2026-12-31 06:31, from p165): marginal cuts measured from the same already lowered prefix (KV and state bytes of J held), heads that SP and J order differently, before 'no room at head level' is said
+- 26 (2026-12-31 06:31, from p165): answers reader: U cut at 12,288 tokens on both seeds; KOR logic answers on Nemotron
+- 30 (2026-12-31 09:52, from p168): answers on H1R: first token where SP and G2 differ, paired right rates by exposure; equal measured memory
+- 33 (2026-12-31 13:18, from i24): SP / G2 (and any answers test of the head score) forked from ONE shared text just before the first unlike cut, coupled draws, an identical duplicate as control, before any more answers of SP against G2
+- 34 (2026-12-31 14:59, from p173): share of the starting codes on Qwen and H1R against the SAME reference (KV exact in both, prompt KV treated alike), before any word of a cause shared by the two models
+- 35 (2026-12-31 15:49, from review 1231-1545 D1 D2 D3): Step 345: Qo / E8 and E8w / E8 name the part, SPi / SP <= .90 with the interval below 1 the repair. Writes: exact u alone, exact B alone, four FP8 / INT8 pairs in the real queue on H1R, then the other hybrids; a format chosen by the stored-path price must beat the best UNIFORM format (INT8 included) on fresh texts at equal bytes. Matrix: 12, 16 bit and an unclipped scale, one KL run. Neither: owed 25
+- 43 (2026-12-31 18:17, from p176): reference tests that run the ORIGINAL code for GGA+PW, PM-KVQ, 2611.38968 (where code is public), before any row is called the published method
+- 44 (2026-12-31 19:05, from step360): Nemotron: KL of the 8-bit state with the 3 heads that hold 90 % of the error kept exact, before 'a few heads carry the loss' is said
+Say it when what now runs, or a result, rests on one of them.

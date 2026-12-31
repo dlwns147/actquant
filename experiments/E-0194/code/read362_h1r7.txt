@@ -1,0 +1,52 @@
+cnt|73 7884 {'exact': 0.0, 'E8': 4.1, 'NX': 4.35, 'B': 4.19, 'b10': 1.64, 'b12': 0.48, 'b16': 0.24, 'fs': 3.6, 'fresh': 0.19, 'ysc': 2.41, 'noref': 3.32, 'row': 41.01, 'twin': 0.44, 'sr': 0.54, 'rs16': 0.32}
+kor|kor|logic|35 8165 {'exact': 0.0, 'E8': 217.67, 'NX': 212.97, 'B': 212.25, 'b10': 30.77, 'b12': 13.12, 'b16': 6.29, 'fs': 204.21, 'fresh': 6.16, 'ysc': 164.68, 'noref': 229.14, 'row': 599.99, 'twin': 10.83, 'sr': 11.18, 'rs16': 6.87}
+math|mathtrain|intermediate_algebra|1200 8192 {'exact': 0.0, 'E8': 36.22, 'NX': 35.87, 'B': 36.16, 'b10': 8.73, 'b12': 3.78, 'b16': 2.64, 'fs': 36.36, 'fresh': 2.55, 'ysc': 29.0, 'noref': 36.52, 'row': 193.21, 'twin': 4.29, 'sr': 4.05, 'rs16': 2.86}
+zebra|zebra|e140-5x3-86 8163 {'exact': 0.0, 'E8': 305.74, 'NX': 295.92, 'B': 293.9, 'b10': 59.42, 'b12': 19.56, 'b16': 7.66, 'fs': 300.45, 'fresh': 7.47, 'ysc': 223.49, 'noref': 322.88, 'row': 751.83, 'twin': 15.5, 'sr': 16.82, 'rs16': 8.51}
+cnt|12 7884 {'exact': 0.0, 'E8': 4.42, 'NX': 4.21, 'B': 4.52, 'b10': 2.4, 'b12': 0.58, 'b16': 0.27, 'fs': 4.19, 'fresh': 0.24, 'ysc': 3.82, 'noref': 4.01, 'row': 33.53, 'twin': 0.36, 'sr': 0.83, 'rs16': 0.28}
+kor|kor|logic|27 8192 {'exact': 0.0, 'E8': 161.34, 'NX': 168.9, 'B': 161.92, 'b10': 28.37, 'b12': 10.33, 'b16': 6.24, 'fs': 164.57, 'fresh': 6.03, 'ysc': 124.53, 'noref': 198.53, 'row': 568.36, 'twin': 10.44, 'sr': 11.86, 'rs16': 6.96}
+math|mathtrain|intermediate_algebra|1194 8192 {'exact': 0.0, 'E8': 18.04, 'NX': 17.77, 'B': 18.02, 'b10': 4.26, 'b12': 2.25, 'b16': 1.61, 'fs': 18.11, 'fresh': 1.57, 'ysc': 15.22, 'noref': 18.04, 'row': 103.91, 'twin': 2.2, 'sr': 2.39, 'rs16': 1.75}
+zebra|zebra|e140-6x3-529 8186 {'exact': 0.0, 'E8': 348.66, 'NX': 354.93, 'B': 343.55, 'b10': 59.77, 'b12': 20.39, 'b16': 8.42, 'fs': 355.31, 'fresh': 8.36, 'ysc': 249.35, 'noref': 378.9, 'row': 899.93, 'twin': 15.12, 'sr': 17.92, 'rs16': 9.08}
+E8     m nats a token by 1,000 tokens, natural [0.87, 2.74, 5.28, 10.18, 18.54, 34.84, 43.12, 56.08] counters [0.04, 0.08, 0.26, 0.39, 0.57, 1.09, 1.04, 0.8]
+NX     m nats a token by 1,000 tokens, natural [0.86, 2.85, 5.25, 10.05, 18.18, 35.1, 43.11, 56.15] counters [0.03, 0.09, 0.27, 0.54, 0.58, 0.83, 1.05, 0.92]
+B      m nats a token by 1,000 tokens, natural [0.85, 2.87, 5.15, 9.56, 17.62, 34.33, 42.34, 55.49] counters [0.05, 0.09, 0.25, 0.63, 0.54, 1.02, 0.96, 0.83]
+b10    m nats a token by 1,000 tokens, natural [0.44, 1.13, 1.85, 2.09, 3.37, 5.18, 6.74, 9.26] counters [0.01, 0.03, 0.07, 0.15, 0.27, 0.36, 0.51, 0.63]
+b12    m nats a token by 1,000 tokens, natural [0.33, 0.63, 0.94, 1.07, 1.51, 1.94, 2.17, 2.58] counters [0.01, 0.01, 0.03, 0.05, 0.07, 0.08, 0.12, 0.17]
+b16    m nats a token by 1,000 tokens, natural [0.31, 0.46, 0.57, 0.59, 0.67, 0.86, 0.82, 1.03] counters [0.01, 0.01, 0.03, 0.04, 0.02, 0.05, 0.04, 0.07]
+fs     m nats a token by 1,000 tokens, natural [0.86, 2.91, 5.18, 9.77, 17.99, 34.57, 42.86, 56.2] counters [0.03, 0.1, 0.25, 0.41, 0.61, 0.89, 0.93, 0.69]
+fresh  m nats a token by 1,000 tokens, natural [0.31, 0.46, 0.56, 0.56, 0.69, 0.83, 0.81, 0.98] counters [0.01, 0.0, 0.02, 0.04, 0.03, 0.04, 0.04, 0.04]
+ysc    m nats a token by 1,000 tokens, natural [0.72, 2.11, 4.06, 7.33, 13.13, 26.09, 32.45, 41.53] counters [0.05, 0.09, 0.22, 0.21, 0.38, 0.58, 0.79, 0.82]
+noref  m nats a token by 1,000 tokens, natural [0.89, 2.86, 5.98, 11.12, 20.74, 37.94, 46.87, 60.66] counters [0.02, 0.1, 0.32, 0.25, 0.45, 0.73, 0.88, 0.93]
+row    m nats a token by 1,000 tokens, natural [6.1, 23.82, 38.75, 48.62, 68.69, 92.21, 103.83, 118.67] counters [0.3, 0.28, 2.01, 3.1, 5.79, 10.99, 4.6, 10.35]
+twin   m nats a token by 1,000 tokens, natural [0.42, 0.7, 0.89, 0.85, 1.23, 1.56, 1.52, 2.21] counters [0.01, 0.01, 0.04, 0.05, 0.06, 0.05, 0.06, 0.12]
+sr     m nats a token by 1,000 tokens, natural [0.43, 0.75, 0.99, 1.02, 1.25, 1.7, 1.82, 2.32] counters [0.01, 0.01, 0.06, 0.13, 0.06, 0.09, 0.15, 0.18]
+rs16   m nats a token by 1,000 tokens, natural [0.36, 0.52, 0.65, 0.61, 0.75, 0.88, 0.89, 1.14] counters [0.03, 0.0, 0.02, 0.05, 0.02, 0.05, 0.07, 0.05]
+B / E8         0.980 [0.968, 0.996] | counters 1.022 natural 0.980
+floor / B      0.031 [0.027, 0.044] | counters 0.059 natural 0.031
+NX / E8        0.999 [0.972, 1.028] | counters 1.005 natural 0.999
+(0) readable: True
+rs16 / B just after a reset: -0.000 [-0.002, 0.002]
+rs16 / B just before the next: 0.005 [0.004, 0.009]
+rs16: growth inside the cycle (before - after a reset), share of B: 0.006, lower end 0.004 (above 0 = error grows again)
+state error of B: layers with most [(34, 0.223), (22, 0.155), (33, 0.132), (41, 0.093), (25, 0.09)] | heads for half / 90 % of it 5 56 of 1056
+r b10          0.156 [0.134, 0.180] | counters 0.431 natural 0.153
+r b12          0.036 [0.030, 0.040] | counters 0.067 natural 0.035
+r fs           1.012 [0.975, 1.030] | counters 0.889 natural 1.013
+r fresh        -0.001 [-0.002, -0.000] | counters -0.010 natural -0.001
+r ysc          0.748 [0.729, 0.771] | counters 0.698 natural 0.749
+r noref        1.112 [1.071, 1.167] | counters 0.832 natural 1.114
+r row          3.034 [2.748, 3.938] | counters 9.040 natural 2.986
+r twin         0.025 [0.022, 0.031] | counters 0.035 natural 0.025
+r sr           0.031 [0.028, 0.038] | counters 0.105 natural 0.030
+r rs16         0.003 [0.002, 0.005] | counters 0.010 natural 0.003
+width b10 / fs 0.154 [0.136, 0.177] | counters 0.485 natural 0.151
+(1) write rule of the harness is the loss: False
+(2) BUILD-UP, seen inside the cycle too
+(3) under build-up: ['one-sided bias']
+(4) NX / E8    0.999 [0.970, 1.037] | counters 1.005 natural 0.999
+    no
+(4) noref / B  1.109 [1.045, 1.183] | counters 0.842 natural 1.111
+    no
+(4) row / B    2.970 [2.660, 4.514] | counters 8.562 natural 2.925
+    no
+(4) sr / B     0.061 [0.054, 0.095] | counters 0.158 natural 0.060
+    goes to the real queue

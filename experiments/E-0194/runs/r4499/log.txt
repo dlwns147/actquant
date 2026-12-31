@@ -1,2 +1,14 @@
 QUEUED gs14 1798706982
 START 1798707027
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<01:32,  8.11it/s]Loading weights:   3%|▎         | 23/751 [00:00<00:09, 80.50it/s]Loading weights:   7%|▋         | 55/751 [00:00<00:04, 154.29it/s]Loading weights:  12%|█▏        | 90/751 [00:00<00:03, 212.72it/s]Loading weights:  16%|█▌        | 119/751 [00:00<00:02, 221.77it/s]Loading weights:  20%|██        | 151/751 [00:00<00:02, 244.26it/s]Loading weights:  24%|██▎       | 178/751 [00:00<00:02, 242.66it/s]Loading weights:  27%|██▋       | 204/751 [00:01<00:02, 232.14it/s]Loading weights:  32%|███▏      | 239/751 [00:01<00:02, 238.39it/s]Loading weights:  36%|███▋      | 274/751 [00:01<00:01, 267.59it/s]Loading weights:  41%|████      | 305/751 [00:01<00:01, 251.04it/s]Loading weights:  46%|████▌     | 345/7
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+cnt|12 prompt 7476 tokens 8192 3849 s KL sum {'exact': 0.0, 'E8': 4.619999885559082, 'NX': 4.349999904632568, 'B': 4.670000076293945, 'b10': 2.450000047683716, 'b12': 0.6000000238418579, 'b16': 0.2800000011920929, 'fs': 4.329999923706055, 'fresh': 0.25, 'ysc': 3.9700000286102295, 'noref': 4.159999847412109, 'row': 36.16999816894531, 'twin': 0.3700000047683716, 'sr': 0.8500000238418579, 'rs16': 0.28999999165534973} |S - exact| / |S| at the last sample {'E8': 0.13169999420642853, 'NX': 0.12939999997615814, 'B': 0.1315000057220459, 'b10': 0.06650000065565109, 'b12': 0.0284000001847744, 'b16': 0.006000000052154064, 'fs': 0.12960000336170197, 'fresh': 0.004000000189989805, 'ysc': 0.09679999947547913, 'noref': 0.16040000319480896, 'row': 0.32589998841285706, 'twin': 0.029400000348687172, 'sr': 0.05999999865889549, 'rs16': 0.008799999952316284} peak GB 39.7
+[hy362] DONE
+part rq362_h1r7_4 rc 0
+EXIT 0 1798710900
