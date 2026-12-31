@@ -1,0 +1,28 @@
+slurmstepd-n111: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n111: error: Setting TMPDIR to /tmp
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+math|ds182a|18829 prompt 56 tokens 3072 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00019 (largest 0.0032) | s {'own forward': 0.4, 'prompt, start codes': 0.5, 'steps': 278.7, 'of a step, ms: state': 44.4, 'of a step, ms: all': 90.8} | peak GB 14.7
+  KL m nats a token {'exact': 0.0, 'n8/1': 0.9089999794960022, 'n6/1': 4.675000190734863, 'n4/1': 41.494998931884766, 'n3/1': 65.65599822998047, 's4/1': 1715.0240478515625, 's3/1': 2338.931884765625, 'z8/1': 1.2489999532699585, 'z6/1': 6.603000164031982, 'z4/1': 1461.488037109375, 'z3/1': 1877.0040283203125, 'g8/1': 1.2430000305175781, 'g6/1': 6.619999885559082, 'g4/1': 1048.7979736328125, 'g3/1': 2502.902099609375, 'n2/1': 274.00201416015625, 'z2/1': 1319.5059814453125, 'g2/1': 1183.760986328125, 'n8/9': 0.30399999022483826, 'n6/9': 1.3559999465942383, 'n4/9': 12.123000144958496, 'n3/9': 42.9119987487793, 'z8/9': 0.32499998807907104, 'z6/9': 1.2239999771118164, 'z4/9': 11.571999549865723, 'z3/9': 63.819000244140625, 'g8/9': 0.3100000023841858, 'g6/9': 1.2319999933242798, 'g4/9': 13.803999900817871, 'g3/9': 54.14899826049805, 'n2/9': 123.65399932861328, 'z2/9': 289.25299072265625, 'g2/9': 232.96299743652344}
+[hy394] DONE 334 s
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+bbeh|25 prompt 1698 tokens 3072 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00009 (largest 0.0069) | s {'own forward': 0.7, 'prompt, start codes': 0.5, 'steps': 312.1, 'of a step, ms: state': 54.0, 'of a step, ms: all': 101.6} | peak GB 16.4
+  KL m nats a token {'exact': 0.0, 'n8/1': 1.6829999685287476, 'n6/1': 6.7170000076293945, 'n4/1': 48.111000061035156, 'n3/1': 67.77899932861328, 's4/1': 2498.68310546875, 's3/1': 3855.98193359375, 'z8/1': 1.9539999961853027, 'z6/1': 11.852999687194824, 'z4/1': 1455.407958984375, 'z3/1': 2988.23388671875, 'g8/1': 2.634000062942505, 'g6/1': 12.468000411987305, 'g4/1': 1437.2840576171875, 'g3/1': 2954.06005859375, 'n2/1': 159.1219940185547, 'z2/1': 2379.035888671875, 'g2/1': 2237.85888671875, 'n8/9': 0.5479999780654907, 'n6/9': 2.2839999198913574, 'n4/9': 16.131000518798828, 'n3/9': 49.44499969482422, 'z8/9': 0.5440000295639038, 'z6/9': 2.384000062942505, 'z4/9': 20.985000610351562, 'z3/9': 108.93000030517578, 'g8/9': 0.5559999942779541, 'g6/9': 2.4119999408721924, 'g4/9': 24.389999389648438, 'g3/9': 119.75900268554688, 'n2/9': 162.93800354003906, 'z2/9': 434.18499755859375, 'g2/9': 460.10198974609375}
+[hy394] DONE 368 s
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

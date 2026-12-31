@@ -1,0 +1,6 @@
+Oa right of 720 45.4 by quarter of lines [86.7, 59.5, 31.8, 3.8] written 75.7 program lost (median line) 535 tokens 9963
+Od right of 720 42.9 by quarter of lines [86.7, 57.0, 24.7, 3.3] written 75.8 program lost (median line) 479 tokens 9984
+H right of 720 42.0 by quarter of lines [86.5, 55.2, 23.4, 3.1] written 74.8 program lost (median line) 479 tokens 9967
+Oa - Od: all lines +2.52 [1.19, 3.82] | both wrote +3.43 [2.07, 4.82] | recall slips a 100 lines -0.55 [-0.90, -0.18] (1843 / 2077 of 42868)
+Oa - H: all lines +3.40 [1.51, 5.28] | both wrote +3.45 [1.55, 5.40] | recall slips a 100 lines -0.85 [-1.43, -0.32] (1690 / 2041 of 41248)
+Od - H: all lines +0.88 [-0.60, 2.46] | both wrote +0.21 [-1.36, 1.83] | recall slips a 100 lines -0.22 [-0.67, 0.15] (1859 / 1949 of 40930)

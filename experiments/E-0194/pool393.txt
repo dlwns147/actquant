@@ -1,0 +1,9 @@
+Oa right 50.0 inside 50.0
+Od right 43.5 inside 43.5
+H right 48.2 inside 48.2
+8K Oa - Od whole +6.50 [2.2, 10.8]
+8K Oa - Od inside H limit +6.50 [2.2, 10.8]
+8K Od - H whole -4.75 [-10.8, 1.0]
+8K Od - H inside H limit -4.75 [-10.8, 1.0]
+8K Oa - H whole +1.75 [-3.8, 7.2]
+8K Oa - H inside H limit +1.75 [-3.8, 7.2]

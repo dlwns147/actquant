@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14gate322.sh '{gpu}' gate392_h1r7 h1r7

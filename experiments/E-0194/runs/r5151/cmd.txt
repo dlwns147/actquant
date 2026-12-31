@@ -1,0 +1,1 @@
+env PART=A100-80GB QOS=add_hpgpu EXCL=n119,n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjobhyb2.sh q394_4 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k363t.sh k394.sh rq394_4 rq394_5'
