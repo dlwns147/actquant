@@ -1,0 +1,94 @@
+QUEUED gs14 1798702271
+START 1798702282
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 942, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 994, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py", line 370, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py", line 595, in cached_files
+    raise OSError(f"{e}") from e
+OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/SSD/huggingface/Qwen/Qwen2.5-7B-Instruct'. Use `repo_type` argument if needed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py", line 537, in cached_files
+    hf_hub_download(
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 85, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 133, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/SSD/huggingface/Qwen/Qwen2.5-7B-Instruct'. Use `repo_type` argument if needed.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy354.py", line 12, in <module>
+    M,NM=sys.argv[1:3];A='/SSD/actquant_rloop/';T0=AutoTokenizer.from_pretrained(A+'models/Qwen/Qwen3.5-4B');tok=AutoTokenizer.from_pretrained(M)
+                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py", line 817, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 892, in from_pretrained
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 942, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py", line 994, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py", line 370, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py", line 595, in cached_files
+    raise OSError(f"{e}") from e
+OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/SSD/huggingface/Qwen/Qwen2.5-7B-Instruct'. Use `repo_type` argument if needed.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:29,  4.75it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:04, 99.27it/s]Loading weights:  10%|▉         | 42/426 [00:00<00:03, 120.07it/s]Loading weights:  15%|█▌        | 65
+tokens torch.Size([1, 4096])
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+tokens torch.Size([1, 4096])
+===== qwen35_4b layers x texts 16
+offset / range                                       mean 1.778  median 1.831  largest 2.362 (layer 1)
+offset / range median                                mean 0.1021  median 0.1017  largest 0.1177 (layer 4)
+largest |q.K|                                        mean 329.8  median 328.5  largest 368.2 (layer 4)
+largest |q.K| km                                     mean 262.2  median 263  largest 323.1 (layer 4)
+exact: bf16 out                                      mean 0.003979  median 0.004521  largest 0.006247 (layer 4)
+exact: bf16 TV                                       mean 0.006528  median 0.006534  largest 0.007786 (layer 4)
+exact: bf16 km out                                   mean 0.003293  median 0.003757  largest 0.006112 (layer 4)
+exact: bf16 km TV                                    mean 0.00447  median 0.004399  largest 0.005286 (layer 4)
+exact: fp16 out                                      mean 0.0004969  median 0.0005549  largest 0.0007732 (layer 4)
+exact: fp16 TV                                       mean 0.0008174  median 0.000817  largest 0.0009767 (layer 4)
+exact: fp16 km out                                   mean 0.0004102  median 0.0004612  largest 0.0007554 (layer 4)
+exact: fp16 km TV                                    mean 0.0005591  median 0.0005572  largest 0.0006661 (layer 4)
+exact: sdpa out                                      mean 0.001653  median 0.001664  largest 0.001702 (layer 4)
+4 bit: bf16 out                                      mean 0.004098  median 0.004787  largest 0.006411 (layer 4)
+4 bit: bf16 TV                                       mean 0.006534  median 0.006528  largest 0.007826 (layer 4)
+4 bit: bf16 km out                                   mean 0.003382  median 0.003657  largest 0.006269 (layer 4)
+4 bit: bf16 km TV                                    mean 0.004474  median 0.004444  largest 0.005321 (layer 4)
+4 bit: fp16 out                                      mean 0.0005077  median 0.0005846  largest 0.0008187 (layer 4)
+4 bit: fp16 TV                                       mean 0.0008173  median 0.0008164  largest 0.0009799 (layer 4)
+4 bit: fp16 km out                                   mean 0.0004271  median 0.0004652  largest 0.0008444 (layer 4)
+4 bit: fp16 km TV                                    mean 0.0005594  median 0.0005578  largest 0.0006679 (layer 4)
+4 bit: sdpa out                                      mean 0.001654  median 0.001659  largest 0.001711 (layer 4)
+code K 4 bit plain: out error against exact K        mean 0.02464  median 0.02562  largest 0.03967 (layer 4)
+code K 4 bit plain: TV                               mean 0.05148  median 0.05036  largest 0.05824 (layer 2)
+code K 4 bit plain mn32: out error against exact K   mean 0.02451  median 0.02681  largest 0.03911 (layer 4)
+code K 4 bit plain mn32: TV                          mean 0.05152  median 0.05054  largest 0.05745 (layer 2)
+code K 4 bit km: out error against exact K           mean 0.02565  median 0.02716  largest 0.04307 (layer 2)
+code K 4 bit km: TV                                  mean 0.05163  median 0.04977  largest 0.05999 (layer 2)
+code K 4 bit rotated: out error against exact K      mean 0.02827  median 0.02729  largest 0.06954 (layer 4)
+code K 4 bit rotated: TV                             mean 0.05172  median 0.05103  largest 0.05582 (layer 2)
+code K 4 bit rotated mn32: out error against exact K mean 0.02749  median 0.02632  largest 0.06052 (layer 4)
+code K 4 bit rotated mn32: TV                        mean 0.05154  median 0.05061  largest 0.05586 (layer 4)
+code K 4 bit rotated km: out error against exact K   mean 0.02777  median 0.02656  largest 0.07917 (layer 4)
+code K 4 bit rotated km: TV                          mean 0.05153  median 0.05087  largest 0.05563 (layer 4)
+[hy354] DONE
+part hy354_a rc 1
+EXIT 1 1798702325

@@ -1,0 +1,23 @@
+318 EE right of 720 50.2 last line 626 form breaks 10
+318 E8 right of 720 49.7 last line 627 form breaks 5
+318 Z4 right of 720 50.3 last line 634 form breaks 8
+318 C8 right of 720 49.1 last line 634 form breaks 5
+318 C8b right of 720 48.8 last line 628 form breaks 4
+318 G right of 720 48.0 last line 628 form breaks 10
+344 EE right of 720 52.9 last line 634 form breaks 8
+344 E8 right of 720 52.3 last line 632 form breaks 4
+344 Z4 right of 720 52.4 last line 637 form breaks 7
+344 C8 right of 720 51.4 last line 641 form breaks 4
+344 G right of 720 48.9 last line 626 form breaks 9
+305b C8b right of 720 50.9 last line 632 form breaks 5
+305b G right of 720 48.7 last line 633 form breaks 8
+starting codes EE - C8 | 318 +1.20 [-0.72, 3.18] | 344 +2.17 [-0.15, 4.28] | pooled +1.69 [0.18, 3.12] | fresh errors -0.77 [-1.67, -0.02]
+state alone EE - E8 | 318 +0.31 [-1.00, 1.63] | 344 +0.89 [-0.22, 2.05] | pooled +0.60 [-0.26, 1.47] | fresh errors -0.47 [-1.06, -0.02]
+KV alone EE - Z4 | 318 +0.21 [-1.93, 2.21] | 344 +0.76 [-1.51, 2.83] | pooled +0.48 [-1.06, 1.96] | fresh errors +0.19 [-0.24, 0.74]
+repair state Z4 - C8 | 318 +0.99 [-1.01, 2.98] | 344 +1.42 [-0.56, 3.36] | pooled +1.20 [-0.22, 2.59] | fresh errors -0.96 [-1.92, -0.21]
+repair KV E8 - C8 | 318 +0.89 [-0.90, 2.71] | 344 +1.28 [-0.84, 3.16] | pooled +1.09 [-0.34, 2.39] | fresh errors -0.30 [-1.36, 0.81]
+interaction pooled -0.60 [-2.18, 0.97]
+CUTS C8 - G: 305b +2.62 [1.34, 3.90] 318 +0.63 [-0.60, 1.81] 344 +1.92 [0.35, 3.44] pooled 300 +1.72 [0.93, 2.49] fresh errors -1.63 [-2.16, -1.20]
+ALL that can be returned EE - G: both wrote +3.18 [1.88, 4.43] fresh -1.96 [-2.83, -1.20] | all 720 lines +3.10 [1.63, 4.57]
+FROZEN (1) NOT SETTLED, no further texts
+FROZEN (3) cuts, new set alone: cost | pooled: cost content , upper end not under 1.9

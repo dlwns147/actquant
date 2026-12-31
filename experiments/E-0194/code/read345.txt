@@ -1,0 +1,13 @@
+cnt|73 {'E8': 4.3, 'E8w': 4.7, 'Qo': 0.4, 'E8i': 5.4, 'SPi': 38.7, 'SP': 84.9} | E8 in step 341 4.3 | exact 0.0000
+kor|kor|logic|35 {'E8': 210.7, 'E8w': 211.3, 'Qo': 7.2, 'E8i': 270.7, 'SPi': 320.7, 'SP': 267.0} | E8 in step 341 210.7 | exact 0.0000
+math|mathtrain|intermediate_algebra|1200 {'E8': 35.5, 'E8w': 35.5, 'Qo': 2.8, 'E8i': 48.7, 'SPi': 70.6, 'SP': 59.2} | E8 in step 341 35.5 | exact 0.0000
+zebra|zebra|e140-5x3-86 {'E8': 299.7, 'E8w': 294.8, 'Qo': 8.8, 'E8i': 372.8, 'SPi': 447.5, 'SP': 379.7} | E8 in step 341 299.7 | exact 0.0000
+cnt|12 {'E8': 3.3, 'E8w': 3.7, 'Qo': 0.3, 'E8i': 5.4, 'SPi': 66.5, 'SP': 94.4} | E8 in step 341 3.3 | exact 0.0000
+kor|kor|logic|27 {'E8': 162.2, 'E8w': 159.1, 'Qo': 6.7, 'E8i': 226.7, 'SPi': 279.2, 'SP': 225.8} | E8 in step 341 162.2 | exact 0.0000
+math|mathtrain|intermediate_algebra|1194 {'E8': 18.6, 'E8w': 18.1, 'Qo': 1.8, 'E8i': 23.1, 'SPi': 39.6, 'SP': 40.6} | E8 in step 341 18.6 | exact 0.0000
+zebra|zebra|e140-6x3-529 {'E8': 353.1, 'E8w': 353.7, 'Qo': 9.2, 'E8i': 474.6, 'SPi': 548.2, 'SP': 467.8} | E8 in step 341 353.1 | exact 0.0000
+waiting writes alone Qo / E8 0.034 [0.029, 0.049] | counters 0.090, others 0.034 | texts below 1: 8 of 8
+matrix codes alone E8w / E8 0.994 [0.984, 1.003] | counters 1.095, others 0.993 | texts below 1: 3 of 8
+INT8 writes E8i / E8 1.313 [1.261, 1.369] | counters 1.420, others 1.312 | texts below 1: 0 of 8
+our queue with INT8 writes SPi / SP 1.118 [0.944, 1.191] | counters 0.587, others 1.184 | texts below 1: 3 of 8
+FROZEN cause: ['matrix codes'] | worth: no lever at 10 %

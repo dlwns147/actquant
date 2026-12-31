@@ -1,2 +1,14 @@
 QUEUED gs14 1798698957
 START 1798699437
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 2/751 [00:00<00:37, 19.83it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:07, 92.47it/s]Loading weights:   6%|▋         | 47/751 [00:00<00:04, 153.02it/s]Loading weights:   9%|▊         | 65/751 [00:00<00:04, 161.54it/s]Loading weights:  12%|█▏        | 89/751 [00:00<00:03, 174.70it/s]Loading weights:  14%|█▍        | 107/751 [00:00<00:03, 167.73it/s]Loading weights:  17%|█▋        | 125/751 [00:00<00:03, 162.82it/s]Loading weights:  20%|█▉        | 149/751 [00:00<00:03, 177.63it/s]Loading weights:  23%|██▎       | 172/751 [00:01<00:03, 192.30it/s]Loading weights:  26%|██▌       | 192/751 [00:01<00:03, 172.74it/s]Loading weights:  28%|██▊       | 210/751 [00:01<00:03, 166.93it/s]Loading weights:  31%|███       | 233/751 [00:01<00:02, 
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|mathtrain|intermediate_algebra|1200 prompt 164 tokens 8192 1291 s KL sum {'exact': 0.0, 'E8': 35.470001220703125, 'E8w': 35.529998779296875, 'Qo': 2.8299999237060547, 'E8i': 48.720001220703125, 'SPi': 70.6500015258789} peak GB 26.7
+[hy345] DONE
+part rq345_h1r7_2 rc 0
+EXIT 0 1798700746

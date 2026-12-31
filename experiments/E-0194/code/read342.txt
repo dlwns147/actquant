@@ -1,0 +1,12 @@
+U right of 720 53.9 quarters [89.7, 63.4, 38.7, 23.9] tokens 12333 last line 702 form breaks 10
+G right of 720 50.4 quarters [85.8, 59.9, 35.8, 20.2] tokens 12258 last line 697 form breaks 9
+N right of 720 45.1 quarters [85.6, 58.3, 28.5, 8.2] tokens 12314 last line 638 form breaks 75
+A right of 720 39.3 quarters [84.1, 49.6, 19.0, 4.5] tokens 12801 last line 615 form breaks 82
+H right of 720 46.0 quarters [86.0, 59.9, 30.8, 7.4] tokens 12579 last line 628 form breaks 76
+I right of 720 46.8 quarters [87.5, 60.8, 30.6, 8.1] tokens 12363 last line 642 form breaks 72
+G - N all lines +5.29 [2.72, 7.75] | lines both wrote +3.64 [1.57, 5.70] fresh errors -5.25 [-8.57, -1.72] || U - it, lines both wrote +6.81 [3.60, 10.07]
+G - A all lines +11.12 [8.27, 13.79] | lines both wrote +9.38 [6.89, 11.75] fresh errors -6.46 [-9.73, -3.13] || U - it, lines both wrote +12.31 [9.13, 15.52]
+G - H all lines +4.44 [1.66, 7.07] | lines both wrote +2.84 [0.28, 5.30] fresh errors -2.99 [-5.42, 0.03] || U - it, lines both wrote +5.94 [2.83, 9.17]
+G - I all lines +3.67 [0.87, 6.39] | lines both wrote +1.72 [-0.53, 3.92] fresh errors -4.28 [-6.97, -1.16] || U - it, lines both wrote +4.26 [1.50, 7.11]
+U - G lines both wrote +3.25 [0.31, 6.37]
+FROZEN best rival I LEAD SHOWN

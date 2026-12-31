@@ -1,0 +1,55 @@
+QUEUED gs14 1798702682
+START 1798702693
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy354.py", line 11, in <module>
+    from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS as AF
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 50, in <module>
+    from .conversion_mapping import get_model_conversion_mapping
+  File "/usr/local/lib/python3.12/dist-packages/transformers/conversion_mapping.py", line 21, in <module>
+    from .core_model_loading import (
+  File "/usr/local/lib/python3.12/dist-packages/transformers/core_model_loading.py", line 37, in <module>
+    from .utils.loading_report import LoadStateDictInfo
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/loading_report.py", line 22, in <module>
+    from ..distributed.pipeline_parallel import PipelineStage
+  File "/usr/local/lib/python3.12/dist-packages/transformers/distributed/pipeline_parallel.py", line 20, in <module>
+    from ..modeling_outputs import CausalLMOutputWithPast
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_outputs.py", line 19, in <module>
+    from .cache_utils import Cache, EncoderDecoderCache
+  File "/usr/local/lib/python3.12/dist-packages/transformers/cache_utils.py", line 18, in <module>
+    from hqq.core.quantize import Quantizer as HQQQuantizer
+  File "/usr/local/lib/python3.12/dist-packages/hqq/core/quantize.py", line 387, in <module>
+    class HQQLinear(nn.Module):
+  File "/usr/local/lib/python3.12/dist-packages/hqq/core/quantize.py", line 884, in HQQLinear
+    @torch.compile()
+     ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/__init__.py", line 2700, in fn
+    return compile(  # pyrefly: ignore  # no-matching-overload
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/__init__.py", line 2719, in compile
+    from torch._inductor.compiler_bisector import CompilerBisector
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/__init__.py", line 11, in <module>
+    from .standalone_compile import CompiledArtifact  # noqa: TC001
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/standalone_compile.py", line 13, in <module>
+    from torch._dynamo.aot_compile_types import BundledAOTAutogradSerializableCallable
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import (
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/aot_compile.py", line 17, in <module>
+    from torch._dynamo.package import SystemInfo
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/package.py", line 1173, in <module>
+    DynamoCache = DiskDynamoCache(os.path.join(cache_dir(), "dynamo"))
+                                               ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/package.py", line 1170, in cache_dir
+    return cache_dir()
+           ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/runtime/cache_dir_utils.py", line 17, in cache_dir
+    os.environ["TORCHINDUCTOR_CACHE_DIR"] = cache_dir = default_cache_dir()
+                                                        ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/runtime/cache_dir_utils.py", line 23, in default_cache_dir
+    sanitized_username = re.sub(r'[\\/:*?"<>|]', "_", getpass.getuser())
+                                                      ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/getpass.py", line 169, in getuser
+    return pwd.getpwuid(os.getuid())[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'getpwuid(): uid not found: 1002'
+EXIT 1 1798702707
