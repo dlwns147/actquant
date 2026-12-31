@@ -1,0 +1,13 @@
+u50Og right 62.0 not ended 35.8
+u50Ov right 59.0 not ended 39.0
+u50Op right 55.8 not ended 42.5
+u50Oq right 56.2 not ended 43.2
+u50Oh right 52.8 not ended 44.5
+v50Og right 61.5 not ended 35.8
+v50Op right 60.2 not ended 37.8
+v50Oq right 59.5 not ended 38.2
+v50Oh right 58.8 not ended 39.5
+Og - Oq | 8K new draws +2.75 [-2.5, 7.8] | 16K +2.00 [-2.0, 6.0] | FROZEN pooled +2.38 [-0.9, 5.5] | not ended -3.38 [-6.8, -0.1] | old 8K draws +5.75 [1.5, 10.0]
+Og - Oh | 8K new draws +6.25 [1.0, 11.5] | 16K +2.75 [-0.8, 6.2] | FROZEN pooled +4.50 [1.4, 7.6] | not ended -4.62 [-7.8, -1.5] | old 8K draws +9.25 [4.8, 13.8]
+Og - Op | 8K new draws +3.25 [-2.0, 8.5] | 16K +1.25 [-2.5, 5.0] | FROZEN pooled +2.25 [-1.0, 5.4] | not ended -2.75 [-6.0, 0.4] | old 8K draws +6.25 [1.8, 10.8]
+Og old - new draws, 8K +3.00 [-1.8, 7.8]

@@ -1,0 +1,43 @@
+QUEUED gs14 1798754699
+START 1798754800
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+  File "refill162c(joint371.py)", line 433, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 223, in main185
+    MF=BR.EF.MF;assert MF==RF.MF;model,tok,rt,wck=BR.lib97.load();att=BR.H.Engine(model).att;label,kv_pick,state,entry=BR.G98.resolve('K3P');eng,ctx=BR.EI.build(model,tok,att,label,kv_pick,state,graph=not a.no_graph);TE=tok.convert_tokens_to_ids('</think>');smp=BR.ET.Sampler('prod');Tmax=((end()+16+1023)//1024)*1024
+                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill162c(joint371.py)", line 334, in build
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/pkv179k.py", line 121, in make
+    st=Store(eng.att,MF,J.T2//128,capacity([need(x) for x in X],MF),eng.dev,any(x['meta']['j']=='PMK' for x in X));slim(g['P']);f0=J.f0;h=st.held();J.f0=lambda q,Ly,meta,done,*a:f0(q,Ly,meta,torch.where(J.a2[:len(done)]>0,0,done),*a)
+                                            ^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/pkv179k.py", line 120, in need
+    def need(x): m=x['meta'];p=len(x['prompt_ids']);return needs(g['TAB'](p//128,m['M'],p,m['tab']) if m['j']=='Tab' else R(m['j'],p//128,m['M'],p,m.get('pmk'),m.get('kvw',2)),p,p+x['n_end'])
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill162c(joint371.py)", line 74, in <lambda>
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint179w.py", line 12, in __init__
+    s.st={int(n):{k:e[k] for k in('m','s') if k in e} for n,e in tab};s.hw={};s.path=[];assert all(set(e)<={'s','l','m'} for _,e in tab);U.__init__(s,nb,M,p,[[n,{k:v for k,v in e.items() if k=='l'}] for n,e in tab])
+                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/joint164.py", line 18, in __init__
+    s.tab={int(n):dict(e) for n,e in tab};assert len(s.tab)==len(tab) and all((n%128==0 and n>=256 and n>p) or n==p for n in s.tab) and all(set(e)<={'s','l','via3'} for e in s.tab.values()),('table',p,sorted(s.tab))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('table', 41, [128, 11776, 11904, 12032, 12160, 12288, 12416, 12544, 12672, 12800, 12928, 13056, 13184, 13312, 13440, 13568, 13696, 13824, 13952, 14080, 14208, 14336, 14464, 14592, 14720, 14848, 14976, 15104, 15232, 15360, 15488, 15616, 15744, 15872, 16000, 16128, 16256, 16384, 16512, 16640, 16768, 16896, 17024, 17152, 17280, 17408, 17536, 17664, 17792, 17920, 18048, 18176, 18304, 18432, 18560, 18688, 18816, 18944, 19072, 19200, 19328, 19456, 19584, 19712, 19840, 19968, 20096, 20224, 20352, 20608, 20736, 20864, 20992, 21120, 21248, 21376, 21504, 21632, 21760, 22016])
+[d170] DM 1 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k183] launched by python: {'fused': 0, 'fused_row': 0, 'old': 0, 'f32': 0, 'launches': 0, 'direct': 0, 'loss_in_kernel': 1}
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179v50Oa1 FAIL
+q179v50Oa1 FAIL
+q179v50Oa1 FAIL: cut381 was not at work
+tar: E-0191/logs/q179v50Oa1.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179v50Oa1 rc 1
+EXIT 1 1798754820

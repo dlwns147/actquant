@@ -1,0 +1,3 @@
+#!/bin/bash
+# rd383.sh RATIO CLASS --lead A --arms A,B,.. : g391c.py read ON THE HOST from the copies on /data-store1 (READ179_DIR = E-0194/read_here, links to specs and b). Since 01-01 02:30 outputs whose md5 equals the store's copy are removed on gs14, so ga376.sh / ga383.sh read there says NOT COMPLETE; size and time stamps of the copies are the same, so the reader's own check of old grades still holds. end and grade stay on gs14 (torch, tokenizer)
+cd "$(dirname "$0")" && READ179_DIR=/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0194/read_here PYTHONDONTWRITEBYTECODE=1 python3 -u g391c.py read "$@"
