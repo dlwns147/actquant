@@ -1,0 +1,19 @@
+START 1798718682
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/grid367b.py", line 16, in <module>
+    exec(compile(_t,_f,'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/grid356.py", line 173, in <module>
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/grid356.py", line 146, in main
+    key=lambda r:(r['kv_bits'],r['state_bits'],r['seed'],r['n_docs'],r['prefill'],r['decode']);done={key(json.loads(l)) for l in open(out) if l.strip()} if os.path.exists(out) else set()
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/grid356.py", line 105, in selftest
+    base=Base(b,{0:wl},backend);S=R(B,Hh,K,V)*R(B,Hh,K,1).exp();x=base.quantize(S,0);ref=fit(S,base.plan[0][0],wl,32);f=same(x,ref);o_.append(f'{b} bit {f:.1e}');assert f<2e-3,('state fit differs from step_quant.fit',b,f)
+          ^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/grid356.py", line 44, in kvcode
+    if hasattr(cache_utils,'DynamicLayer'): super().__init__()
+    ^^^^^^^^^^^
+RuntimeError: The size of tensor a (256) must match the size of tensor b (2) at non-singleton dimension 2
+g367_1 FAIL
+part g367_1 rc 1
+EXIT 1 1798718693

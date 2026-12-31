@@ -1,0 +1,96 @@
+{
+ "table": "g367",
+ "charge": "4 B a row of 128",
+ "pick": {
+  "N4": {
+   "50": {
+    "kv": 2,
+    "state": 2,
+    "state_bytes": 5161056,
+    "loss": 1.0188077767760257,
+    "fits": false
+   },
+   "60": {
+    "kv": 2,
+    "state": 4,
+    "state_bytes": 8306784,
+    "loss": 0.22662204734029057,
+    "fits": true
+   },
+   "70": {
+    "kv": 2,
+    "state": 8,
+    "state_bytes": 14598240,
+    "loss": 0.027840857909567043,
+    "fits": true
+   },
+   "80": {
+    "kv": 2,
+    "state": 8,
+    "state_bytes": 14598240,
+    "loss": 0.027840857909567043,
+    "fits": true
+   }
+  },
+  "N8": {
+   "50": {
+    "kv": 2,
+    "state": 2,
+    "state_bytes": 5161056,
+    "loss": 1.0188077767760257,
+    "fits": false
+   },
+   "60": {
+    "kv": 2,
+    "state": 6,
+    "state_bytes": 11452512,
+    "loss": 0.06967362979463777,
+    "fits": true
+   },
+   "70": {
+    "kv": 2,
+    "state": 8,
+    "state_bytes": 14598240,
+    "loss": 0.027840857909567043,
+    "fits": true
+   },
+   "80": {
+    "kv": 2,
+    "state": 8,
+    "state_bytes": 14598240,
+    "loss": 0.027840857909567043,
+    "fits": true
+   }
+  },
+  "N16": {
+   "50": {
+    "kv": 2,
+    "state": 2,
+    "state_bytes": 5161056,
+    "loss": 1.0188077767760257,
+    "fits": false
+   },
+   "60": {
+    "kv": 2,
+    "state": 8,
+    "state_bytes": 14598240,
+    "loss": 0.027840857909567043,
+    "fits": true
+   },
+   "70": {
+    "kv": 2,
+    "state": 8,
+    "state_bytes": 14598240,
+    "loss": 0.027840857909567043,
+    "fits": true
+   },
+   "80": {
+    "kv": 3,
+    "state": 8,
+    "state_bytes": 14598240,
+    "loss": 0.004064372668152317,
+    "fits": true
+   }
+  }
+ }
+}

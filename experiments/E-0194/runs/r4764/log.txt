@@ -1,0 +1,192 @@
+START 1798718684
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+    import engine98x as EX                       # first: engine98u -> engine98t -> engine98k ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98x.py", line 19, in <module>
+    import engine98u as EU                       # first: E98T_K=1, engine98t / engine98k / engine98j ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98u.py", line 14, in <module>
+    import engine98t as ET                              # -> engine98k -> engine98j -> engine98i -> engine98f
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98t.py", line 17, in <module>
+    import engine98k                                    # noqa: F401  exec_15 (fused state codec in the GDN step), imports engine98j
+    ^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98k.py", line 16, in <module>
+    import engine98j as EJ                       # first: engine98i, KV group
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98j.py", line 21, in <module>
+    import engine98i as EI
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 20, in <module>
+    import engine98g as EG
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98g.py", line 7, in <module>
+    import engine98f as EF
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98f.py", line 33, in <module>
+    assert H.MF == int(os.environ['E93_MF']), 'import engine98f before hyb93b'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: import engine98f before hyb93b
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb8 FAIL
+q179xb8 FAIL
+tar: E-0191/logs/q179xb8.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb8 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+    import engine98x as EX                       # first: engine98u -> engine98t -> engine98k ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98x.py", line 19, in <module>
+    import engine98u as EU                       # first: E98T_K=1, engine98t / engine98k / engine98j ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98u.py", line 14, in <module>
+    import engine98t as ET                              # -> engine98k -> engine98j -> engine98i -> engine98f
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98t.py", line 17, in <module>
+    import engine98k                                    # noqa: F401  exec_15 (fused state codec in the GDN step), imports engine98j
+    ^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98k.py", line 16, in <module>
+    import engine98j as EJ                       # first: engine98i, KV group
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98j.py", line 21, in <module>
+    import engine98i as EI
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 20, in <module>
+    import engine98g as EG
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98g.py", line 7, in <module>
+    import engine98f as EF
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98f.py", line 33, in <module>
+    assert H.MF == int(os.environ['E93_MF']), 'import engine98f before hyb93b'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: import engine98f before hyb93b
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb6 FAIL
+q179xb6 FAIL
+tar: E-0191/logs/q179xb6.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb6 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+    import engine98x as EX                       # first: engine98u -> engine98t -> engine98k ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98x.py", line 19, in <module>
+    import engine98u as EU                       # first: E98T_K=1, engine98t / engine98k / engine98j ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98u.py", line 14, in <module>
+    import engine98t as ET                              # -> engine98k -> engine98j -> engine98i -> engine98f
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98t.py", line 17, in <module>
+    import engine98k                                    # noqa: F401  exec_15 (fused state codec in the GDN step), imports engine98j
+    ^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98k.py", line 16, in <module>
+    import engine98j as EJ                       # first: engine98i, KV group
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98j.py", line 21, in <module>
+    import engine98i as EI
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 20, in <module>
+    import engine98g as EG
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98g.py", line 7, in <module>
+    import engine98f as EF
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98f.py", line 33, in <module>
+    assert H.MF == int(os.environ['E93_MF']), 'import engine98f before hyb93b'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: import engine98f before hyb93b
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb4 FAIL
+q179xb4 FAIL
+tar: E-0191/logs/q179xb4.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb4 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+    import engine98x as EX                       # first: engine98u -> engine98t -> engine98k ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98x.py", line 19, in <module>
+    import engine98u as EU                       # first: E98T_K=1, engine98t / engine98k / engine98j ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98u.py", line 14, in <module>
+    import engine98t as ET                              # -> engine98k -> engine98j -> engine98i -> engine98f
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98t.py", line 17, in <module>
+    import engine98k                                    # noqa: F401  exec_15 (fused state codec in the GDN step), imports engine98j
+    ^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98k.py", line 16, in <module>
+    import engine98j as EJ                       # first: engine98i, KV group
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98j.py", line 21, in <module>
+    import engine98i as EI
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 20, in <module>
+    import engine98g as EG
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98g.py", line 7, in <module>
+    import engine98f as EF
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98f.py", line 33, in <module>
+    assert H.MF == int(os.environ['E93_MF']), 'import engine98f before hyb93b'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: import engine98f before hyb93b
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb3 FAIL
+q179xb3 FAIL
+tar: E-0191/logs/q179xb3.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb3 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+    import engine98x as EX                       # first: engine98u -> engine98t -> engine98k ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98x.py", line 19, in <module>
+    import engine98u as EU                       # first: E98T_K=1, engine98t / engine98k / engine98j ...
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98u.py", line 14, in <module>
+    import engine98t as ET                              # -> engine98k -> engine98j -> engine98i -> engine98f
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98t.py", line 17, in <module>
+    import engine98k                                    # noqa: F401  exec_15 (fused state codec in the GDN step), imports engine98j
+    ^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98k.py", line 16, in <module>
+    import engine98j as EJ                       # first: engine98i, KV group
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98j.py", line 21, in <module>
+    import engine98i as EI
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98i.py", line 20, in <module>
+    import engine98g as EG
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98g.py", line 7, in <module>
+    import engine98f as EF
+  File "/SSD/actquant_rloop/work/e98u_code/code/engine98f.py", line 33, in <module>
+    assert H.MF == int(os.environ['E93_MF']), 'import engine98f before hyb93b'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: import engine98f before hyb93b
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb2 FAIL
+q179xb2 FAIL
+tar: E-0191/logs/q179xb2.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb2 rc 1
+EXIT 1 1798718742

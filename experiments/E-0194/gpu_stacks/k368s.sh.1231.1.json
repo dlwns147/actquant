@@ -1,0 +1,1 @@
+{"run": "E-0194-r4770", "t": 1798719578, "util": 82, "samples": 61, "top": [[82, "lm (sens368.py:49) -> Module._wrapped_call_impl"], [8, "ours.<locals>.view (sens368.py:39)"], [5, "main (sens368.py:59)"]]}

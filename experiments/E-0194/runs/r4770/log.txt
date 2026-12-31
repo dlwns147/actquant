@@ -1,0 +1,16 @@
+QUEUED gs14 1798719324
+START 1798719518
+[sens368] window 1 of 4, loss 7.504, 2 s, card 32.7 GiB
+[sens368] window 4 of 4, loss 7.427, 6 s, card 32.7 GiB
+[sens368] paper: K + V x 1e7 a layer 4 bit 31.52 30.42 23.06 18.43 11.81 6.91 11.50 16.85; 3 bit 67.59 65.20 49.38 39.49 25.29 14.80 24.65 36.11; 2 bit 158.31 152.84 115.76 92.48 59.42 34.68 57.56 84.47; largest standard error 4.1%
+[sens368] code: K + V x 1e7 a layer 4 bit 3.81 4.53 4.40 9.68 22.44 34.55 72.34 140.24; 3 bit 8.16 9.71 9.43 20.74 48.07 74.03 155.20 300.34; 2 bit 19.10 22.74 22.11 48.58 112.82 173.55 361.95 700.46; largest standard error 4.6%
+[sens368] DONE /SSD/actquant_rloop/E-0194/b/sens368s.jsonl
+part sens368s rc 0
+[sens368] window 481 of 512, loss 7.401, 565 s, card 32.7 GiB
+[sens368] window 497 of 512, loss 7.406, 584 s, card 32.7 GiB
+[sens368] window 512 of 512, loss 7.408, 601 s, card 32.7 GiB
+[sens368] paper: K + V x 1e7 a layer 4 bit 31.74 29.93 22.34 17.76 11.53 6.65 11.51 17.61; 3 bit 68.03 64.14 47.87 38.07 24.72 14.26 24.67 37.75; 2 bit 159.39 150.26 112.19 89.20 58.04 33.38 57.67 88.45; largest standard error 0.5%
+[sens368] code: K + V x 1e7 a layer 4 bit 3.88 4.51 4.25 9.41 21.66 33.41 70.70 140.44; 3 bit 8.32 9.67 9.10 20.16 46.43 71.62 151.54 300.98; 2 bit 19.50 22.66 21.32 47.26 108.94 167.76 353.79 705.07; largest standard error 0.6%
+[sens368] DONE /SSD/actquant_rloop/E-0194/b/sens368.jsonl
+part sens368 rc 0
+EXIT 0 1798720183

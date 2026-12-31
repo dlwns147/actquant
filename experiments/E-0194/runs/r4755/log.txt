@@ -1,0 +1,33 @@
+START 1798717971
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+[check] KV: coded() = win179.code(drv3.fq on the engine pack) bit for bit, K and V, 4 3 2 bit
+[check] state, backend triton: hybridquant fake_quant = the engine form of the code, bit for bit; share of entries off by > 1e-3: 8 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 6 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 4 bit 0.0e+00 (PW 16 steps: readout 2.5e-07, matrix 0.0e+00), 3 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 2 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00)
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   5%|▌         | 22/426 [00:00<00:01, 214.80it/s]Loading weights:  10%|█         | 44/426 [00:00<00:02, 189.76it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:01, 190.82it/s]Loading weights:  20%|█▉        | 85/426 [00:00<00:01, 189.81it/s]Loading weights:  25%|██▍       | 105/426 [00:00<00:01, 176.93it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 190.57it/s]Loading weights:  35%|███▍      | 148/426 [00:00<00:01, 177.83it/s]Loading weights:  40%|████      | 171/426 [00:00<00:01, 186.32it/s]Loading weights:  45%|████▍     | 190/426 [00:01<00:01, 184.58it/s]Loading weights:  49%|████▉     | 209/426 [00:01<00:01, 177.09it/s]Loading weights:  54%|█████▍    | 231/426 [00:01<00:01, 188.78it/s]Loading weights:  59%|█████▉    | 251/426 [00:01<00:00, 191.92it/s]Loading weights:  64%|██████▎   | 271/426 [00:01<00:00, 186.12it/s]Loading weights:  68%|██████▊   | 290/426 [00:01<00:00, 179.41it/s]Loading weights:  73%|███████▎  | 309/426 [00:01<00:00, 178.91it/s]Loading weights:  77%|███████▋  | 330/426 [00:01<00:00, 181.93it/s]Loading weights:  82%|████████▏ | 349/426 [00:01<00:00, 181.62it/s]Loading weights:  86%|████████▋ | 368/426 [00:02<00:00, 175.47it/s]Loading weights:  91%|█████████ | 386/426 [00:02<00:00, 173.15it/s]Loading weights:  96%|█████████▌| 407/426 [00:02<00:00, 181.64it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 167.98it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 180.82it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/actquant_rloop/E-0191/hfds/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297354 > 262144). Running this sequence through the model will result in indexing errors
+[data] wikitext2/test: 297,354 tokens -> 580 windows of 512; loaded 20 docs (10,240 tokens, seed 2)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[check] exact / exact against the unpatched model, first 20 windows: largest |NLL difference| 0.00e+00 (tolerance 1e-4)
+seed 2 KV 16 state 16: NLL 2.3867 (16s); KV blocks and state roundings = closed form
+seed 2 KV 16 state  8: NLL 2.3872 (62s); KV blocks and state roundings = closed form
+seed 2 KV 16 state  6: NLL 2.4218 (62s); KV blocks and state roundings = closed form
+seed 2 KV 16 state  4: NLL 2.5697 (62s); KV blocks and state roundings = closed form
+seed 2 KV 16 state  3: NLL 2.7292 (63s); KV blocks and state roundings = closed form
+seed 2 KV 16 state  2: NLL 3.2275 (63s); KV blocks and state roundings = closed form
+seed 2 KV  4 state 16: NLL 2.3881 (55s); KV blocks and state roundings = closed form
+seed 2 KV  4 state  8: NLL 2.3906 (90s); KV blocks and state roundings = closed form
+seed 2 KV  4 state  6: NLL 2.4251 (92s); KV blocks and state roundings = closed form
+Terminated
+g367_2 FAIL
+part g367_2 rc 1
+EXIT 1 1798718670

@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' t368.sh q368n0 q368n1 q368h0 q368h1 q368m q368k

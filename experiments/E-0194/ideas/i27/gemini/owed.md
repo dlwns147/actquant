@@ -1,0 +1,23 @@
+# Taken before and not done yet (number, when, from whom)
+- 1 (2026-12-30 19:47, from i14): rivals N, A, H, I under the fill write rule on the counters .50 (question 4 to the user), before any gain of G is credited to the choice
+- 2 (2026-12-30 19:47, from i14): equal MEASURED peak: engine must free the old write queue beside the fill ring, before G is called better at equal memory
+- 5 (2026-12-30 19:47, from i16): content prices tested on NEW counter texts, not the 100 of step 305 b, before a new price is credited
+- 8 (2026-12-30 20:52, from k97): rival: static split with PACE's write periods + GGA head costs + progressive KV at the same cap, and our allocator with the period fixed at 9, before (bits, slots) is credited
+- 12 (2026-12-30 21:59, from review 1230-2145 B3): B3: replays are told as provisional; physical reuse of freed slots, pending writes in transitions and measured peak are owed before any equal-memory claim
+- 13 (2026-12-30 21:59, from review-1230-2145): physical reuse of freed queue slots (ring shrinks, transitional writes and metadata charged), measured peak and tok/s beside G, before any equal-memory claim of (bits, slots)
+- 19 (2026-12-31 01:18, from p160): --then of i18 'KV share >= .70 -> KV timing next' needs a new decide round first (step 308: KV price x 16, no answers)
+- 22 (2026-12-31 05:51, from i20): read QBitDelta (Research Square rs-12098009: query- and retention-aware head bits, KL -66 % against uniform 4 bit) and FisherQuant 2612.33476 whole, before the stored-path price is called ours
+- 25 (2026-12-31 06:31, from p165): marginal cuts measured from the same already lowered prefix (KV and state bytes of J held), heads that SP and J order differently, before 'no room at head level' is said
+- 26 (2026-12-31 06:31, from p165): answers reader: U cut at 12,288 tokens on both seeds; KOR logic answers on Nemotron
+- 30 (2026-12-31 09:52, from p168): answers on H1R: first token where SP and G2 differ, paired right rates by exposure; equal measured memory
+- 33 (2026-12-31 13:18, from i24): SP / G2 (and any answers test of the head score) forked from ONE shared text just before the first unlike cut, coupled draws, an identical duplicate as control, before any more answers of SP against G2
+- 34 (2026-12-31 14:59, from p173): share of the starting codes on Qwen and H1R against the SAME reference (KV exact in both, prompt KV treated alike), before any word of a cause shared by the two models
+- 35 (2026-12-31 15:49, from review 1231-1545 D1 D2 D3): Step 345: Qo / E8 and E8w / E8 name the part, SPi / SP <= .90 with the interval below 1 the repair. Writes: exact u alone, exact B alone, four FP8 / INT8 pairs in the real queue on H1R, then the other hybrids; a format chosen by the stored-path price must beat the best UNIFORM format (INT8 included) on fresh texts at equal bytes. Matrix: 12, 16 bit and an unclipped scale, one KL run. Neither: owed 25
+- 43 (2026-12-31 18:17, from p176): reference tests that run the ORIGINAL code for GGA+PW, PM-KVQ, 2611.38968 (where code is public), before any row is called the published method
+- 44 (2026-12-31 19:05, from step360): Nemotron: KL of the 8-bit state with the 3 heads that hold 90 % of the error kept exact, before 'a few heads carry the loss' is said
+- 45 (2026-12-31 19:13, from k103): stochastic rounding chosen by decay (published mask, 2611.12127), same number of heads, before the choice by our price is credited; and free generation before any KL gain of a rounding is called a gain
+- 46 (2026-12-31 20:20, from p178): Nemotron: E8 and n8 duplicated in one batch, then batch composition alone varied, before any close call there (8, 6, 2 bit; queue halves)
+- 47 (2026-12-31 20:20, from p178): reach split (reach361.py) told with every main-table cell of step 361, N8 and N16 at .50 and .60; X behind inside the rival's length in all = work goes to the loss before the last cuts
+- 48 (2026-12-31 20:20, from p178): H1R: decay-weighted cross terms of successive local errors on one shared input path, before 'errors build up through the recursion' is said without 'provisional'
+- 49 (2026-12-31 20:37, from user-2035): PM-KVQ arms (N, A, H, I): per-layer sensitivity + integer program from the public code, per-layer end widths; which cells of .50 .60 .70 .80 change; those measured again, before .70 / .80 are told
+- 50 (2026-12-31 20:37, from user-2035): 2611.38968 rows (S): their own asymmetric state code with PW, in the loss grid and in the engine, picks again, S rows measured again

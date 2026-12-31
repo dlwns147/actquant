@@ -1,0 +1,192 @@
+START 1798718799
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 333, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 223, in main185
+    MF=BR.EF.MF;assert MF==RF.MF;model,tok,rt,wck=BR.lib97.load();att=BR.H.Engine(model).att;label,kv_pick,state,entry=BR.G98.resolve('K3P');eng,ctx=BR.EI.build(model,tok,att,label,kv_pick,state,graph=not a.no_graph);TE=tok.convert_tokens_to_ids('</think>');smp=BR.ET.Sampler('prod');Tmax=((end()+16+1023)//1024)*1024
+                                                  ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/lib97.py", line 10, in load
+    ws = R.set_weights(model, 'bf16' if fp else 'awqgptq4')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0068/code/arms68.py", line 78, in set_weights
+    ws = WeightSets(model, [] if key == "bf16" else [key])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 88, in __init__
+    self._load(k)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 103, in _load
+    sd = load_file(path, device=str(dev))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/safetensors/torch.py", line 360, in load_file
+    return f.get_tensors()
+           ^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 17.06 MiB is free. Process 1615154 has 32.90 GiB memory in use. Including non-PyTorch memory, this process has 11.51 GiB memory in use. Of the allocated memory 11.01 GiB is allocated by PyTorch, and 13.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#opti
+[d170] DM 0 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb8 FAIL
+q179xb8 FAIL
+tar: E-0191/logs/q179xb8.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb8 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 333, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 223, in main185
+    MF=BR.EF.MF;assert MF==RF.MF;model,tok,rt,wck=BR.lib97.load();att=BR.H.Engine(model).att;label,kv_pick,state,entry=BR.G98.resolve('K3P');eng,ctx=BR.EI.build(model,tok,att,label,kv_pick,state,graph=not a.no_graph);TE=tok.convert_tokens_to_ids('</think>');smp=BR.ET.Sampler('prod');Tmax=((end()+16+1023)//1024)*1024
+                                                  ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/lib97.py", line 10, in load
+    ws = R.set_weights(model, 'bf16' if fp else 'awqgptq4')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0068/code/arms68.py", line 78, in set_weights
+    ws = WeightSets(model, [] if key == "bf16" else [key])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 88, in __init__
+    self._load(k)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 103, in _load
+    sd = load_file(path, device=str(dev))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/safetensors/torch.py", line 360, in load_file
+    return f.get_tensors()
+           ^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 17.06 MiB is free. Process 1615154 has 32.90 GiB memory in use. Including non-PyTorch memory, this process has 11.51 GiB memory in use. Of the allocated memory 11.01 GiB is allocated by PyTorch, and 13.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#opti
+[d170] DM 0 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb6 FAIL
+q179xb6 FAIL
+tar: E-0191/logs/q179xb6.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb6 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 333, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 223, in main185
+    MF=BR.EF.MF;assert MF==RF.MF;model,tok,rt,wck=BR.lib97.load();att=BR.H.Engine(model).att;label,kv_pick,state,entry=BR.G98.resolve('K3P');eng,ctx=BR.EI.build(model,tok,att,label,kv_pick,state,graph=not a.no_graph);TE=tok.convert_tokens_to_ids('</think>');smp=BR.ET.Sampler('prod');Tmax=((end()+16+1023)//1024)*1024
+                                                  ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/lib97.py", line 10, in load
+    ws = R.set_weights(model, 'bf16' if fp else 'awqgptq4')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0068/code/arms68.py", line 78, in set_weights
+    ws = WeightSets(model, [] if key == "bf16" else [key])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 88, in __init__
+    self._load(k)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 103, in _load
+    sd = load_file(path, device=str(dev))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/safetensors/torch.py", line 360, in load_file
+    return f.get_tensors()
+           ^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 17.06 MiB is free. Process 1615154 has 32.90 GiB memory in use. Including non-PyTorch memory, this process has 11.51 GiB memory in use. Of the allocated memory 11.01 GiB is allocated by PyTorch, and 13.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#opti
+[d170] DM 0 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb4 FAIL
+q179xb4 FAIL
+tar: E-0191/logs/q179xb4.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb4 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 333, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 223, in main185
+    MF=BR.EF.MF;assert MF==RF.MF;model,tok,rt,wck=BR.lib97.load();att=BR.H.Engine(model).att;label,kv_pick,state,entry=BR.G98.resolve('K3P');eng,ctx=BR.EI.build(model,tok,att,label,kv_pick,state,graph=not a.no_graph);TE=tok.convert_tokens_to_ids('</think>');smp=BR.ET.Sampler('prod');Tmax=((end()+16+1023)//1024)*1024
+                                                  ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/lib97.py", line 10, in load
+    ws = R.set_weights(model, 'bf16' if fp else 'awqgptq4')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0068/code/arms68.py", line 78, in set_weights
+    ws = WeightSets(model, [] if key == "bf16" else [key])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 88, in __init__
+    self._load(k)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 103, in _load
+    sd = load_file(path, device=str(dev))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/safetensors/torch.py", line 360, in load_file
+    return f.get_tensors()
+           ^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 17.06 MiB is free. Process 1615154 has 32.90 GiB memory in use. Including non-PyTorch memory, this process has 11.51 GiB memory in use. Of the allocated memory 11.01 GiB is allocated by PyTorch, and 13.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#opti
+[d170] DM 0 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb3 FAIL
+q179xb3 FAIL
+tar: E-0191/logs/q179xb3.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb3 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 333, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0191/code/../../E-0190/code/br190.py", line 78, in main
+    BR.main()
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill162c.py", line 223, in main185
+    MF=BR.EF.MF;assert MF==RF.MF;model,tok,rt,wck=BR.lib97.load();att=BR.H.Engine(model).att;label,kv_pick,state,entry=BR.G98.resolve('K3P');eng,ctx=BR.EI.build(model,tok,att,label,kv_pick,state,graph=not a.no_graph);TE=tok.convert_tokens_to_ids('</think>');smp=BR.ET.Sampler('prod');Tmax=((end()+16+1023)//1024)*1024
+                                                  ^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/e98u_code/code/lib97.py", line 10, in load
+    ws = R.set_weights(model, 'bf16' if fp else 'awqgptq4')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0068/code/arms68.py", line 78, in set_weights
+    ws = WeightSets(model, [] if key == "bf16" else [key])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 88, in __init__
+    self._load(k)
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0090/code/e61.py", line 103, in _load
+    sd = load_file(path, device=str(dev))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/safetensors/torch.py", line 360, in load_file
+    return f.get_tensors()
+           ^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 17.06 MiB is free. Process 1615154 has 32.90 GiB memory in use. Including non-PyTorch memory, this process has 11.51 GiB memory in use. Of the allocated memory 11.01 GiB is allocated by PyTorch, and 13.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#opti
+[d170] DM 0 joins {"rows": 0, "layers_checked": 0} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb2 FAIL
+q179xb2 FAIL
+tar: E-0191/logs/q179xb2.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb2 rc 1
+EXIT 1 1798718886

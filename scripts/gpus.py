@@ -157,15 +157,15 @@ LOW, TOP = 85, 3
 SAMPLE = r"""set -u; S=$(mktemp) && cat > "$S" && chmod 755 "$S" || exit 3; trap 'rm -f "$S" "$S".*' EXIT; p=
 for q in $(nvidia-smi -i @CARD@ --query-compute-apps=pid --format=csv,noheader); do a=$(ps -o etimes= -p "$q") && [ "$a" -le @AGE@ ] && { p=$q; break; }; done
 [ -n "$p" ] || { echo "no program of this run on the card"; exit 3; }
-A="record -d 10 -r 20 -f raw --full-filenames --threads --nonblocking -o /dev/stdout"
-timeout 12 nvidia-smi -i @CARD@ --query-gpu=utilization.gpu --format=csv,noheader,nounits -l 1 > "$S.u" 2> /dev/null &
-timeout 25 "$S" $A -p "$p" > "$S.o" 2> "$S.e"
+A="record -d 10 -r 20 -f raw --full-filenames --threads --nonblocking"
+use() { timeout 12 nvidia-smi -i @CARD@ --query-gpu=utilization.gpu --format=csv,noheader,nounits -l 1 > "$S.$1" 2> /dev/null & }
+u=u; use u; timeout 25 "$S" $A -o "$S.o" -p "$p" > "$S.e" 2>&1       # the stacks in a file of their own: what it says of itself on stdout was written over the first of them
 if ! [ -s "$S.o" ] && id=$(grep -oE '[0-9a-f]{64}' "/proc/$p/cgroup" | head -1) && [ -n "$id" ]; then      # another user's process or a container: from beside it, in its process space alone
-  n=$(awk '/^NSpid/ {print $NF}' "/proc/$p/status"); timeout 12 nvidia-smi -i @CARD@ --query-gpu=utilization.gpu --format=csv,noheader,nounits -l 1 > "$S.u" 2> /dev/null &
+  n=$(awk '/^NSpid/ {print $NF}' "/proc/$p/status"); u=v; use v      # not into the file the first one still writes ("100" and "85" became 10085)
   timeout 40 docker run --rm -i --name "@USER@_look_$$" --pid "container:$id" --cap-add SYS_PTRACE --network none --user 0 --entrypoint sh "$(docker inspect -f '{{.Config.Image}}' "$id")" \
-    -c "cat > /tmp/s && chmod 755 /tmp/s && timeout 25 /tmp/s $A -p $n" < "$S" > "$S.o" 2> "$S.e"
+    -c "cat > /tmp/s && chmod 755 /tmp/s && timeout 25 /tmp/s $A -o /tmp/o -p $n >&2; cat /tmp/o" < "$S" > "$S.o" 2> "$S.e"
 fi
-wait; echo "util $(awk '/^[0-9]/ {s += $1; n++} END {print n ? s / n : ""}' "$S.u")"; cat "$S.o"; [ -s "$S.o" ] || { tail -c 300 "$S.e"; exit 3; }"""
+wait; echo "util $(awk '/^[0-9]/ {s += $1; n++} END {print n ? s / n : ""}' "$S.$u")"; cat "$S.o"; [ -s "$S.o" ] || { tail -c 300 "$S.e"; exit 3; }"""
 
 
 def spy() -> Path:
@@ -254,6 +254,8 @@ def look_in(run: Path, cards: dict, cmd: list, age: float) -> None:
     except Exception as x:                                    # noqa: BLE001  a look at a run, never its end
         r["why"] = str(x)[-300:]
     f.write_text(json.dumps(r) + "\n")
+    if str(r.get("why", "")).startswith("no program of this run"):      # it loads, or is between two programs: no try is used up
+        os.replace(f, f.with_name(f.name.rsplit(".", 2)[0] + ".0.json"))
 
 
 def lost(looks: float, util: float) -> float:

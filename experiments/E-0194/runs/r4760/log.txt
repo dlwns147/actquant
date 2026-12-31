@@ -1,0 +1,157 @@
+START 1798718458
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[full179k] end check with the light ledger copy
+[refill] joint367: 4 rows, 4 slots, order longest original first
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kivi358.py", line 40, in <module>
+    K355.g=os.environ.get('G353');sys.argv=([os.path.join(K355.h,K355.g)] if K355.g else [])+sys.argv[1:];K355.f=sys.argv[0] if K355.g else os.path.join(K355.h,sys.argv[0]);sys.argv[0]=K355.f;__file__=K355.f;exec(compile(open(K355.f).read(),K355.f,'exec'),globals())
+                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 299
+    else: d170.DM=0;C.CO[:]=0;BN.ls126.step_ls=step_near;print('[j166] codec: 2611.38968's asymmetric code + FP8 queue of 8 writes (joint367), no quad phase, no RSR, no constants',flush=True)
+                                                                                                                                                                                  ^
+SyntaxError: unterminated string literal (detected at line 299)
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb8 FAIL
+q179xb8 FAIL
+tar: E-0191/logs/q179xb8.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb8 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[full179k] end check with the light ledger copy
+[refill] joint367: 4 rows, 4 slots, order longest original first
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kivi358.py", line 40, in <module>
+    K355.g=os.environ.get('G353');sys.argv=([os.path.join(K355.h,K355.g)] if K355.g else [])+sys.argv[1:];K355.f=sys.argv[0] if K355.g else os.path.join(K355.h,sys.argv[0]);sys.argv[0]=K355.f;__file__=K355.f;exec(compile(open(K355.f).read(),K355.f,'exec'),globals())
+                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 299
+    else: d170.DM=0;C.CO[:]=0;BN.ls126.step_ls=step_near;print('[j166] codec: 2611.38968's asymmetric code + FP8 queue of 8 writes (joint367), no quad phase, no RSR, no constants',flush=True)
+                                                                                                                                                                                  ^
+SyntaxError: unterminated string literal (detected at line 299)
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb6 FAIL
+q179xb6 FAIL
+tar: E-0191/logs/q179xb6.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb6 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[full179k] end check with the light ledger copy
+[refill] joint367: 4 rows, 4 slots, order longest original first
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kivi358.py", line 40, in <module>
+    K355.g=os.environ.get('G353');sys.argv=([os.path.join(K355.h,K355.g)] if K355.g else [])+sys.argv[1:];K355.f=sys.argv[0] if K355.g else os.path.join(K355.h,sys.argv[0]);sys.argv[0]=K355.f;__file__=K355.f;exec(compile(open(K355.f).read(),K355.f,'exec'),globals())
+                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 299
+    else: d170.DM=0;C.CO[:]=0;BN.ls126.step_ls=step_near;print('[j166] codec: 2611.38968's asymmetric code + FP8 queue of 8 writes (joint367), no quad phase, no RSR, no constants',flush=True)
+                                                                                                                                                                                  ^
+SyntaxError: unterminated string literal (detected at line 299)
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb4 FAIL
+q179xb4 FAIL
+tar: E-0191/logs/q179xb4.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb4 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[full179k] end check with the light ledger copy
+[refill] joint367: 4 rows, 4 slots, order longest original first
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kivi358.py", line 40, in <module>
+    K355.g=os.environ.get('G353');sys.argv=([os.path.join(K355.h,K355.g)] if K355.g else [])+sys.argv[1:];K355.f=sys.argv[0] if K355.g else os.path.join(K355.h,sys.argv[0]);sys.argv[0]=K355.f;__file__=K355.f;exec(compile(open(K355.f).read(),K355.f,'exec'),globals())
+                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 299
+    else: d170.DM=0;C.CO[:]=0;BN.ls126.step_ls=step_near;print('[j166] codec: 2611.38968's asymmetric code + FP8 queue of 8 writes (joint367), no quad phase, no RSR, no constants',flush=True)
+                                                                                                                                                                                  ^
+SyntaxError: unterminated string literal (detected at line 299)
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb3 FAIL
+q179xb3 FAIL
+tar: E-0191/logs/q179xb3.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb3 rc 1
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[full179k] end check with the light ledger copy
+[refill] joint367: 4 rows, 4 slots, order longest original first
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/kivi358.py", line 40, in <module>
+    K355.g=os.environ.get('G353');sys.argv=([os.path.join(K355.h,K355.g)] if K355.g else [])+sys.argv[1:];K355.f=sys.argv[0] if K355.g else os.path.join(K355.h,sys.argv[0]);sys.argv[0]=K355.f;__file__=K355.f;exec(compile(open(K355.f).read(),K355.f,'exec'),globals())
+                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint367.py)", line 299
+    else: d170.DM=0;C.CO[:]=0;BN.ls126.step_ls=step_near;print('[j166] codec: 2611.38968's asymmetric code + FP8 queue of 8 writes (joint367), no quad phase, no RSR, no constants',flush=True)
+                                                                                                                                                                                  ^
+SyntaxError: unterminated string literal (detected at line 299)
+[k355] prompt attention passes on exact K and V: 0; state pieces carried on exact: 0, coded at a prompt's end: 0
+q179xb2 FAIL
+q179xb2 FAIL
+tar: E-0191/logs/q179xb2.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179xb2 rc 1
+EXIT 1 1798718522

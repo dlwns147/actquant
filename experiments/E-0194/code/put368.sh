@@ -1,0 +1,6 @@
+#!/bin/bash
+# put368.sh [list] [SPEC ...] (login node): code of step 368, the calibration text (WikiText-2 is not on gs14) and the specs named (none named: the six smoke specs) -> gs14, container aqrl_e187. list: say what would go
+L=; [ "$1" = list ] && { L=1; shift; }; [ $# = 0 ] && set -- q368n0 q368n1 q368h0 q368h1 q368m q368k; set -e; C=$(cd "$(dirname "$0")" && pwd); D=/data-store1/leesangjun/SSD; T=$(ls -d $D/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/*/ | head -1); A=(-C $C sens368.py ledger368.py alloc368.py room368.py test368.py mk368.py g368.py k368.sh k368s.sh t368.sh); B=(-C $D/SJ/actquant_rloop); for s in "$@"; do B+=(E-0191/specs/$s.json); done
+A+=(--transform "s,^,work/rloop/experiments/E-0194/code/,"); X="docker exec -i aqrl_e187"; S="ssh -F /login2-data/leesangjun/.ssh/origin.conf gs02-gs14"
+[ $L ] && { tar cf - "${A[@]}" | tar tvf -; tar cf - "${B[@]}" | tar tvf -; tar chf - -C $T wikitext-train.arrow | tar tvf -; exit 0; }
+tar cf - "${A[@]}" | $S "$X tar xf - -C /SSD/actquant_rloop"; tar cf - "${B[@]}" | $S "$X tar xf - -C /SSD/actquant_rloop"; $S "$X mkdir -p /SSD/actquant_rloop/E-0194/text368" </dev/null; tar chf - -C $T wikitext-train.arrow | $S "$X tar xf - -C /SSD/actquant_rloop/E-0194/text368"; echo "sent: code, text, $*"

@@ -1,0 +1,48 @@
+START 1798718799
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+[check] KV: coded() = win179.code(drv3.fq on the engine pack) bit for bit, K and V, 4 3 2 bit
+[check] state, backend triton: hybridquant fake_quant = the engine form of the code, bit for bit; share of entries off by > 1e-3: 8 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 6 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 4 bit 0.0e+00 (PW 16 steps: readout 2.5e-07, matrix 0.0e+00), 3 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 2 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00)
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:01, 248.21it/s]Loading weights:  12%|█▏        | 52/426 [00:00<00:01, 204.66it/s]Loading weights:  18%|█▊        | 75/426 [00:00<00:01, 214.31it/s]Loading weights:  23%|██▎       | 97/426 [00:00<00:01, 194.73it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:01, 194.65it/s]Loading weights:  32%|███▏      | 138/426 [00:00<00:01, 194.27it/s]Loading weights:  37%|███▋      | 158/426 [00:00<00:01, 178.47it/s]Loading weights:  42%|████▏     | 180/426 [00:00<00:01, 186.77it/s]Loading weights:  47%|████▋     | 199/426 [00:01<00:01, 185.30it/s]Loading weights:  51%|█████     | 218/426 [00:01<00:01, 184.74it/s]Loading weights:  56%|█████▌    | 237/426 [00:01<00:01, 184.27it/s]Loading weights:  60%|██████    | 256/426 [00:01<00:00, 173.95it/s]Loading weights:  65%|██████▍   | 275/426 [00:01<00:00, 177.91it/s]Loading weights:  69%|██████▉   | 293/426 [00:01<00:00, 168.01it/s]Loading weights:  73%|███████▎  | 311/426 [00:01<00:00, 168.07it/s]Loading weights:  78%|███████▊  | 332/426 [00:01<00:00, 172.82it/s]Loading weights:  83%|████████▎ | 355/426 [00:01<00:00, 188.32it/s]Loading weights:  88%|████████▊ | 375/426 [00:02<00:00, 180.23it/s]Loading weights:  93%|█████████▎| 395/426 [00:02<00:00, 184.89it/s]Loading weights:  97%|█████████▋| 414/426 [00:02<00:00, 176.28it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 183.35it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/actquant_rloop/E-0191/hfds/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297354 > 262144). Running this sequence through the model will result in indexing errors
+[data] wikitext2/test: 297,354 tokens -> 580 windows of 512; loaded 20 docs (10,240 tokens, seed 0)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[check] exact / exact against the unpatched model, first 20 windows: largest |NLL difference| 0.00e+00 (tolerance 1e-4)
+done already 16 16
+done already 16 8
+done already 16 6
+done already 16 4
+done already 16 3
+done already 16 2
+done already 4 16
+done already 4 8
+done already 4 6
+done already 4 4
+seed 0 KV  4 state  3: NLL 2.8692 (48s); KV blocks and state roundings = closed form
+seed 0 KV  4 state  2: NLL 3.4247 (48s); KV blocks and state roundings = closed form
+seed 0 KV  3 state 16: NLL 2.4778 (16s); KV blocks and state roundings = closed form
+seed 0 KV  3 state  8: NLL 2.4761 (46s); KV blocks and state roundings = closed form
+seed 0 KV  3 state  6: NLL 2.5190 (49s); KV blocks and state roundings = closed form
+seed 0 KV  3 state  4: NLL 2.6849 (49s); KV blocks and state roundings = closed form
+seed 0 KV  3 state  3: NLL 2.8751 (48s); KV blocks and state roundings = closed form
+seed 0 KV  3 state  2: NLL 3.4342 (49s); KV blocks and state roundings = closed form
+seed 0 KV  2 state 16: NLL 2.4958 (16s); KV blocks and state roundings = closed form
+seed 0 KV  2 state  8: NLL 2.4942 (49s); KV blocks and state roundings = closed form
+seed 0 KV  2 state  6: NLL 2.5442 (46s); KV blocks and state roundings = closed form
+seed 0 KV  2 state  4: NLL 2.7233 (50s); KV blocks and state roundings = closed form
+seed 0 KV  2 state  3: NLL 2.9350 (50s); KV blocks and state roundings = closed form
+seed 0 KV  2 state  2: NLL 3.5304 (48s); KV blocks and state roundings = closed form
+done: /SSD/actquant_rloop/E-0194/b/g367_0.jsonl
+g367_0 ok
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+part g367_0 rc 0
+EXIT 0 1798719462

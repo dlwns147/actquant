@@ -1,0 +1,44 @@
+START 1798718799
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+[check] KV: coded() = win179.code(drv3.fq on the engine pack) bit for bit, K and V, 4 3 2 bit
+[check] state, backend triton: hybridquant fake_quant = the engine form of the code, bit for bit; share of entries off by > 1e-3: 8 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 6 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 4 bit 0.0e+00 (PW 16 steps: readout 2.5e-07, matrix 0.0e+00), 3 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00), 2 bit 0.0e+00 (PW 16 steps: readout 2.4e-07, matrix 0.0e+00)
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   7%|▋         | 28/426 [00:00<00:01, 246.82it/s]Loading weights:  12%|█▏        | 53/426 [00:00<00:01, 209.47it/s]Loading weights:  18%|█▊        | 78/426 [00:00<00:01, 224.46it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:01, 187.54it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 208.03it/s]Loading weights:  35%|███▌      | 150/426 [00:00<00:01, 190.54it/s]Loading weights:  40%|████      | 171/426 [00:00<00:01, 192.79it/s]Loading weights:  45%|████▌     | 192/426 [00:00<00:01, 197.25it/s]Loading weights:  50%|█████     | 213/426 [00:01<00:01, 183.19it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 194.82it/s]Loading weights:  61%|██████    | 258/426 [00:01<00:00, 171.32it/s]Loading weights:  65%|██████▌   | 279/426 [00:01<00:00, 179.04it/s]Loading weights:  72%|███████▏  | 305/426 [00:01<00:00, 195.01it/s]Loading weights:  77%|███████▋  | 326/426 [00:01<00:00, 193.51it/s]Loading weights:  81%|████████  | 346/426 [00:01<00:00, 180.82it/s]Loading weights:  86%|████████▌ | 365/426 [00:01<00:00, 176.06it/s]Loading weights:  92%|█████████▏| 393/426 [00:02<00:00, 198.60it/s]Loading weights:  97%|█████████▋| 414/426 [00:02<00:00, 186.22it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 188.80it/s]
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /SSD/actquant_rloop/E-0191/hfds/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Tue May 19 17:16:57 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297354 > 262144). Running this sequence through the model will result in indexing errors
+[data] wikitext2/test: 297,354 tokens -> 580 windows of 512; loaded 20 docs (10,240 tokens, seed 2)
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[check] exact / exact against the unpatched model, first 20 windows: largest |NLL difference| 0.00e+00 (tolerance 1e-4)
+done already 16 16
+done already 16 8
+done already 16 6
+done already 16 4
+done already 16 3
+done already 16 2
+done already 4 16
+done already 4 8
+done already 4 6
+seed 2 KV  4 state  4: NLL 2.5718 (49s); KV blocks and state roundings = closed form
+seed 2 KV  4 state  3: NLL 2.7297 (47s); KV blocks and state roundings = closed form
+seed 2 KV  4 state  2: NLL 3.2239 (48s); KV blocks and state roundings = closed form
+seed 2 KV  3 state 16: NLL 2.3888 (16s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  8: NLL 2.3892 (48s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  6: NLL 2.4297 (46s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  4: NLL 2.5800 (49s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  3: NLL 2.7410 (49s); KV blocks and state roundings = closed form
+seed 2 KV  3 state  2: NLL 3.2326 (48s); KV blocks and state roundings = closed form
+seed 2 KV  2 state 16: NLL 2.4216 (16s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  8: NLL 2.4179 (49s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  6: NLL 2.4570 (49s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  4: NLL 2.6138 (46s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  3: NLL 2.7762 (49s); KV blocks and state roundings = closed form
+seed 2 KV  2 state  2: NLL 3.3126 (49s); KV blocks and state roundings = closed form
+done: /SSD/actquant_rloop/E-0194/b/g367_2.jsonl
+g367_2 ok
+part g367_2 rc 0
+EXIT 0 1798719507
