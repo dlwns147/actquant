@@ -1,0 +1,10 @@
+QUEUED gs14 1798721551
+START 1798721983
+[sens368] window 481 of 512, loss 2.388, 542 s, card 32.5 GiB
+[sens368] window 497 of 512, loss 2.390, 559 s, card 32.5 GiB
+[sens368] window 512 of 512, loss 2.388, 576 s, card 32.5 GiB
+[sens368] paper: K + V x 1e7 a layer 4 bit 7.68 6.45 4.46 3.43 3.10 1.96 2.12 4.50; 3 bit 16.46 13.82 9.56 7.36 6.64 4.19 4.54 9.66; 2 bit 38.55 32.37 22.44 17.25 15.58 9.82 10.64 22.62; largest standard error 3.7%
+[sens368] code: K + V x 1e7 a layer 4 bit 1.88 1.61 1.69 2.82 3.84 5.32 10.29 19.74; 3 bit 4.02 3.45 3.63 6.05 8.23 11.40 22.06 42.31; 2 bit 9.42 8.08 8.49 14.18 19.34 26.70 51.58 99.04; largest standard error 3.7%
+[sens368] DONE /SSD/actquant_rloop/E-0194/b/sens368b.jsonl
+part sens368b rc 0
+EXIT 0 1798722585

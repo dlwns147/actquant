@@ -1,0 +1,89 @@
+slurmstepd-n111: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n111: error: Setting TMPDIR to /tmp
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `FalconH1ForCausalLM.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+t0 prompt 300 tokens 230 4 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0.0
+[hy363] DONE
+falcon_h1 sto mean KL [[0.0, 0.0010000000474974513, 9.999999747378752e-05, 0.0010999999940395355, 0.0003000000142492354]]
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, safe: set up 0 s, 0.0040 s a step, 0.0040 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 sto: safe = old bit for bit, largest |d| 0.0 bar 0.0
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, fast: set up 0 s, 0.0037 s a step, 0.0037 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 sto fast one text: median arm 0.00029 bar 0.003
+  ok   falcon_h1 sto fast one text: worst arm 0.0012 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, graph: set up 0 s, 0.0037 s a step, 0.0037 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 sto graph one text: median arm 0.00028 bar 0.003
+  ok   falcon_h1 sto graph one text: worst arm 0.0011 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 5 rows, graph: set up 0 s, 0.0036 s a step, 0.0036 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.2199999988079071, 'q1': 0.029999999329447746, 'q2': 0.25, 'q3': 0.05999999865889549} peak GB 0
+[hy372] DONE
+  other draws: KL sum new / old by arm [1.0, 1.0, 1.0, 1.0]
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.25999999046325684, 'q1': 0.20000000298023224, 'q2': 0.14000000059604645, 'int': 0.10999999940395355, 'nx': 0.0, 'rs': 0.0, 'wq': 0.0} peak GB 0.0
+[hy363] DONE
+falcon_h1 near mean KL [[0.0, 0.0010999999940395355, 0.0008999999845400453, 0.0006000000284984708, 0.0005000000237487257, 0.0, 0.0, 0.0]]
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, safe: set up 0 s, 0.0041 s a step, 0.0041 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.25999999046325684, 'q1': 0.20000000298023224, 'q2': 0.14000000059604645, 'int': 0.10999999940395355, 'nx': 0.0, 'rs': 0.0, 'wq': 0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 near: safe = old bit for bit, largest |d| 0.0 bar 0.0
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, fast: set up 0 s, 0.0037 s a step, 0.0037 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.25999999046325684, 'q1': 0.20000000298023224, 'q2': 0.14000000059604645, 'int': 0.10999999940395355, 'nx': -0.0, 'rs': -0.0, 'wq': -0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 near fast one text: median arm 0.00026 bar 0.003
+  ok   falcon_h1 near fast one text: worst arm 0.0013 bar 0.05
+batch 0 ['t0'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 8 rows, graph: set up 0 s, 0.0037 s a step, 0.0037 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t0 prompt 300 tokens 230 1 s KL sum {'exact': 0.0, 'q0': 0.25999999046325684, 'q1': 0.20000000298023224, 'q2': 0.14000000059604645, 'int': 0.10999999940395355, 'nx': 0.0, 'rs': 0.0, 'wq': -0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 near graph one text: median arm 0.00025 bar 0.003
+  ok   falcon_h1 near graph one text: worst arm 0.0013 bar 0.05
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': -0.0, 'b': -0.0} peak GB 0.0
+[hy363] DONE
+batch 0 ['t1'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 3 rows, safe: set up 0 s, 0.0034 s a step, 0.0034 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': -0.0, 'b': -0.0} peak GB 0
+[hy372] DONE
+  ok   falcon_h1 al, open, fix: safe = old, largest |d| 0.0 bar 0.0
+batch 0 ['t1'] KV and state 0.0 GB of 931322575 free after 8 kept back
+batch of 1 texts, 3 rows, fast: set up 0 s, 0.0031 s a step, 0.0031 s a step and text; graphs made 0, steps played 0 of 230; peak GB 0.0
+t1 prompt 37 tokens 230 1 s KL sum {'exact': 0.0, 'a': 0.0, 'b': 0.0} peak GB 0
+[hy372] DONE
+/usr/local/lib/python3.12/dist-packages/numpy/_core/fromnumeric.py:3824: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.12/dist-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+  MISS falcon_h1 al, open, fix fast: median arm nan bar 0.003
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/cmp372.py", line 128, in <module>
+    dict(cpu=cpu,gpu=lambda:torch.no_grad()(gpu)())[sys.argv[1]]();bad=[n for n,k in OK if not k];print(f'PASS {sys.argv[1]}: {len(OK)} bars' if OK and not bad else f'FAIL {sys.argv[1]}: {bad}',flush=True);sys.exit(bool(bad) or not OK)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/cmp372.py", line 89, in cpu
+    with tempfile.TemporaryDirectory() as d: cpucheck(H,N,*tiny(kind),d+'/',kind)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/cmp372.py", line 79, in cpucheck
+    old(H,'open');o=out(R,'open');new(N,'open',mode='safe');bar(f'{kind} al, open, fix: safe = old, largest |d|',float(np.nanmax(np.abs(out(R,'open')-o))),0.);new(N,'open',mode='fast');dif(out(R,'open'),o,'al, open, fix fast');H.g.fx=None;H.g.amp=None
+                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/cmp372.py", line 72, in dif
+    assert (np.isnan(a)==np.isnan(b)).all(),n;v=[float(np.nanmean(np.abs(x-y))/max(np.nanmean(y),1e-4)) for x,y in zip(a.reshape(-1,a.shape[-1]),b.reshape(-1,b.shape[-1])) if np.nansum(y)>0];bar(f'{kind} {n}: median arm',float(f'{np.median(v):.1e}'),3e-3);bar(f'{kind} {n}: worst arm',float(f'{max(v):.1e}'),.05)
+                                                                                                                                                                                                                                                                                                      ^^^^^^
+ValueError: max() iterable argument is empty
+FAIL test372
+kjob: the command ended with 1
+kjob: nothing in $KIT_OUT

@@ -9,11 +9,13 @@ Replaces the first row of departs.md for the cells where the program has a solut
 | each layer has its own arena = its final width x the maximum length; K and V share the width; what the program leaves over stays unused | mk368.py |
 | a layer falls one width when its arena is full, whole layer at once, oldest codes requantised | same token as their cache rule at 84,330 token counts, with the exact window and first token left out on both sides (test368.py times) |
 
+A mask of ones is passed with the stretched positions: transformers 5 (GPU run) otherwise reads them as packed texts and each token sees only itself (r4817, r4818); transformers 4, theirs, does not. test368.py pair holds with it on both sides (12-31 21:5x).
+
 ## Still departs
 | difference | who chose it | user knows |
 |---|---|---|
 | sensitivity pairs the error and gradient of the SAME layer (paper Eq 5). The public code pairs layer i with layer n-1-i (states listed forward, gradients backward); both forms are stored, 'paper' is used | step 368 | not yet |
-| sensitivities are divided by their mean before the solver: on the raw, very small numbers the same call missed the optimum at 189 of 242 budgets (old sensitivities; cost up to x 1.43) | step 368 | not yet |
+| sensitivities are divided by their mean before the solver: a safeguard (on old, smaller numbers the raw call missed the optimum at 189 of 242 budgets); told with the count for the final sensitivities | step 368 | told 12-31 |
 | calibration text WikiText-2 train (paper: RedPajama arXiv, not on our disks); no evaluation item in it | step 368 | not yet |
 | error measured with the common KV code (K in groups of 128 along tokens, V along channels, Hadamard + signs), not their code (both along channels); the gradient is turned into the same basis | follows from the user's one KV code | code yes, its use here not yet |
 | widths 4 > 3 > 2, start 4 (paper 16 > 8 > 4 > 2, start 16) | user | yes |
@@ -25,3 +27,4 @@ Replaces the first row of departs.md for the cells where the program has a solut
 | no solution (2 bit everywhere does not hold the maximum length: all .50 cells; .60 at 4K N H I, 8K N): present rows stand, all layers end at 2 bit (theirs returns nothing) | step 368 | not yet |
 
 Ours, not verified against the original on the card: the runs q368* (t368.sh) are still owed.
+- 12-31 22:1x, measured (experiments/E-0194/pair368.txt): the public code's pairing (error of layer i, gradient of layer n-1-i) gives another plan than the paper's Eq 5 in 6 of the 8 changed .60 cells and 23 of 24 changed .70 / .80 cells. We run the paper's (same layer). Chosen by the lead; the user is told 12-31 22:1x.

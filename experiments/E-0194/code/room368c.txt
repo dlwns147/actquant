@@ -1,0 +1,8 @@
+.50 N layers with room at 3 bit [-1] at 4 bit [-1] nb - Q -42 -42 spec as read -> no change
+.50 A layers with room at 3 bit [-1] at 4 bit [-1] nb - Q -31 -31 spec as read -> no change
+.50 H layers with room at 3 bit [-1] at 4 bit [-1] nb - Q -34 -34 spec as read -> no change
+.50 I layers with room at 3 bit [-1] at 4 bit [-1] nb - Q -36 -36 spec as read -> no change
+.60 N layers with room at 3 bit [-1] at 4 bit [-1] nb - Q -11 -11 spec as read -> no change
+.60 A layers with room at 3 bit [-1] at 4 bit [-1] nb - Q -1 -1 spec as read -> no change
+.60 H layers with room at 3 bit [-1] at 4 bit [-1] nb - Q -3 -3 spec as read -> no change
+.60 I layers with room at 3 bit [-1] at 4 bit [-1] nb - Q -6 -6 spec as read -> no change

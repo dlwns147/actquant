@@ -45,8 +45,8 @@ def texts(tok,n):
     else: from datasets import load_dataset;D=load_dataset('wikitext','wikitext-2-raw-v1',split='train')['text']
     ids=tok('\n\n'.join(t for t in D if t.strip()),add_special_tokens=False)['input_ids'];m=len(ids)//WIN;assert m>=n,(m,'windows in the text');p=np.random.RandomState(42).permutation(m)[:n].tolist();return [(i,ids[i*WIN:i*WIN+WIN]) for i in p]
 def lm(model,ids):
-    """the loss of model(ids, labels = ids, position_ids = 0, 4, ..)"""
-    d=next(model.parameters()).device;x=torch.tensor([ids],device=d);return model(input_ids=x,labels=x,position_ids=torch.arange(0,EFF,EFF//WIN,device=d)[None],use_cache=False).loss
+    """the loss of model(ids, labels = ids, position_ids = 0, 4, ..). The mask of ones is needed: with none, transformers 5 takes positions that do not rise by 1 for texts packed in one row and lets every token see only itself (12-31 21:4x: loss 7.4 in place of about 3, K's gradient 1e-6 of V's; sens368.jsonl is VOID)"""
+    d=next(model.parameters()).device;x=torch.tensor([ids],device=d);return model(input_ids=x,labels=x,attention_mask=torch.ones_like(x),position_ids=torch.arange(0,EFF,EFF//WIN,device=d)[None],use_cache=False).loss
 def freeze(model,first):
     """only what lies behind the first attention layer needs a graph (theirs: layer 0's norm; the same gradients)"""
     model.eval();[p.requires_grad_(False) for p in model.parameters()];first.input_layernorm.weight.requires_grad_(True)
@@ -61,5 +61,5 @@ def main(out,n=512):
     R=np.array(R);m,se=R.mean(0),R.std(0)/n**.5;J={p:{r:{str(w):m[a,b,k].tolist() for k,w in enumerate(W)} for b,r in enumerate('KV')} for a,p in enumerate(('paper','code'))}
     J.update(n=n,window=WIN,effective=EFF,layers=at,mean_loss=float(np.mean(ls)),text='WikiText-2 raw train, windows of seed 42',windows=[i for i,_ in X],model=A,code_sha=hashlib.sha256(b''.join(open(os.path.join(H_,f),'rb').read() for f in('sens368.py','ref179.py','win179.py'))).hexdigest()[:16]);np.savez(out+'.npz',s=R,loss=ls);json.dump(J,open(out,'w'),indent=1)
     for a,p in enumerate(('paper','code')): print(f'[sens368] {p}: K + V x 1e7 a layer '+'; '.join(f'{w} bit '+' '.join(f'{v*1e7:.2f}' for v in m[a,:,k].sum(0)) for k,w in enumerate(W))+f'; largest standard error {(se[a]/m[a]).max():.1%}',flush=True)
-    s=m[0].sum(0);assert (s[0]<s[1]).all() and (s[1]<s[2]).all(),'not falling with the width';print('[sens368] DONE',out,flush=True)
+    assert np.mean(ls)<4.5,('the forward pass is not the model own',np.mean(ls));s=m[0].sum(0);assert (s[0]<s[1]).all() and (s[1]<s[2]).all(),'not falling with the width';print('[sens368] DONE',out,flush=True)
 if __name__=='__main__': main(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 512)

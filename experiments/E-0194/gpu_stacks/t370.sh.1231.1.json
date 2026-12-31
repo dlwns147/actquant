@@ -1,0 +1,1 @@
+{"run": "E-0194-r4866", "t": 1798722580, "util": 46, "samples": 163, "top": [[55, "Family._invoke (families.py:172) -> Module._wrapped_call_impl"], [21, "EngineR.prefill (hyb93hp.py:93) -> Module._wrapped_call_impl"], [6, "sdpa.<locals>.prompt_att (win179.py:127)"]]}
