@@ -1,0 +1,21 @@
+u50 ended by 5695 math Op 8.2 Og 8.2 zebra Op 5.0 Og 3.2
+u50 ended by 6834 math Op 15.4 Og 15.4 zebra Op 14.2 Og 14.7
+u50 ended by 7973 math Op 24.7 Og 22.0 zebra Op 32.6 Og 29.8
+u50 ended by 9112 math Op 31.9 Og 31.9 zebra Op 46.8 Og 47.2
+u50 ended by 9682 math Op 35.2 Og 35.2 zebra Op 55.5 Og 53.7
+u50 ended by 10251 math Op 36.3 Og 41.2 zebra Op 61.5 Og 66.1
+u50 ended by 10821 math Op 38.5 Og 45.1 zebra Op 66.1 Og 73.4
+u50 ended by 11391 math Op 41.8 Og 46.7 zebra Op 70.6 Og 78.9
+v50 ended by 11520 math Op 1.5 Og 1.5 zebra Op 15.5 Og 15.0
+v50 ended by 13824 math Op 5.5 Og 7.0 zebra Op 38.0 Og 40.5
+v50 ended by 16127 math Op 10.5 Og 16.0 zebra Op 61.0 Og 61.0
+v50 ended by 18432 math Op 19.5 Og 21.5 zebra Op 77.0 Og 74.0
+v50 ended by 19584 math Op 25.5 Og 25.0 zebra Op 79.0 Og 79.0
+v50 ended by 20736 math Op 30.0 Og 31.0 zebra Op 82.5 Og 83.5
+v50 ended by 21888 math Op 35.5 Og 37.5 zebra Op 84.5 Og 85.5
+v50 ended by 23040 math Op 38.5 Og 41.0 zebra Op 86.0 Og 87.5
+POOLED items 400 right Op - Og -3.75 [-6.6, -0.9] not ended +4.38 [1.5, 7.2]
+8K items 200 right Op - Og -6.25 [-10.8, -2.0] not ended +6.75 [2.2, 11.2]
+16K items 200 right Op - Og -1.25 [-5.0, 2.5] not ended +2.00 [-1.5, 5.8]
+maths items 191 right Op - Og -2.36 [-6.5, 1.8] not ended +3.66 [-0.5, 7.9]
+puzzles items 209 right Op - Og -5.02 [-9.1, -1.0] not ended +5.02 [1.2, 9.1]

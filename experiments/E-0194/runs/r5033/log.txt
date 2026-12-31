@@ -26,3 +26,5 @@ GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
 [verify179] q179v60Op0: bytes and widths = the table at all 3716033 row-tokens, never over the cap; 0 of 200 rows ended by full memory: PASS
 q179v60Op0 complete
 cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179v60Op0 rc 0
+EXIT 0 1798742850

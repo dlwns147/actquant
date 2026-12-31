@@ -1,0 +1,5 @@
+STEP 179, cap .50 of the memory with nothing lowered, N16, 200 items x 2 seeds
+ours, X cuts on the rivals code right 60.2 | not ended 37.8 (full memory 37.8, at the target length 0.0) | right among ended 96.8 of 249 | mean tokens 18334 | maths 35.0 (not ended 61.5) | puzzles 85.5 (not ended 14.0) | seeds 62.5 / 58.0 | end rule 0
+ours, heads in GGA order right 61.5 | not ended 35.8 (full memory 35.8, at the target length 0.0) | right among ended 95.7 of 257 | mean tokens 18177 | maths 36.0 (not ended 59.0) | puzzles 87.0 (not ended 12.5) | seeds 62.5 / 60.5 | end rule 0
+Op - ours, heads in GGA order right -1.2 [-5.0, 2.5] simultaneous | not ended +2.0 [-1.8, 5.8] | full +2.0 [-1.8, 5.8] | tokens +156.7 [-45.2, 355.2] | maths -1.0 [-7.4, 5.4] | puzzles -1.5 [-5.7, 2.4] | texts both ended 221: right 96.4 against 95.0 | right in one arm only 31 / 36
+one length or a pair of arms: told beside, no word

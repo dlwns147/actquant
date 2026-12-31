@@ -1,0 +1,36 @@
+texts 16 widths [2, 3, 4, 6, 8]
+ours (768, 5)
+ours median by column [3.35641051e-05 5.00190916e-06 1.88128758e-06 1.95649229e-07
+ 0.00000000e+00]
+rank agreement of prices at 4 / 3 / 2 bit with gga | with X code
+ gga            1.00 1.00 1.00 | 0.87 0.85 0.85
+ X code         0.87 0.85 0.85 | 1.00 1.00 1.00
+ plain coh      0.92 0.90 0.88 | 0.96 0.95 0.93
+ plain folds    0.92 0.89 0.88 | 0.95 0.95 0.93
+ plain writes   0.92 0.90 0.88 | 0.95 0.94 0.93
+ plain/9 coh    0.93 0.90 0.88 | 0.94 0.94 0.94
+ plain/9 folds  0.93 0.90 0.88 | 0.94 0.94 0.93
+ plain our rule 0.91 0.89 0.88 | 0.96 0.95 0.93
+ plain/9 our rule 0.93 0.90 0.88 | 0.94 0.94 0.94
+u50 | k head-tokens at 2 bit: layers 0-4, rest | half life 64+ at <=3 bit, last cut -3 | last-cut widths 8 6 4 3 2 | bytes placed unlike Op, Og (share of heads, token mean)
+ Op itself      394 764 | 121 | 21 96 116 237 298 | 0.00 0.40
+ gga            189 872 | 42 | 38 95 121 75 439 | 0.40 0.00
+ X code         394 764 | 121 | 21 96 116 237 298 | 0.00 0.40
+ plain coh      388 950 | 124 | 43 86 90 163 386 | 0.20 0.38
+ plain folds    381 955 | 134 | 51 71 95 165 386 | 0.20 0.37
+ plain writes   376 955 | 132 | 55 64 97 165 387 | 0.20 0.36
+ plain/9 coh    214 684 | 97 | 16 97 148 192 315 | 0.30 0.32
+ plain/9 folds  207 667 | 102 | 20 93 148 180 327 | 0.31 0.31
+ plain our rule 386 977 | 124 | 49 77 89 163 390 | 0.21 0.37
+ plain/9 our rule 205 690 | 97 | 18 95 150 179 326 | 0.30 0.31
+v50 | k head-tokens at 2 bit: layers 0-4, rest | half life 64+ at <=3 bit, last cut -3 | last-cut widths 8 6 4 3 2 | bytes placed unlike Op, Og (share of heads, token mean)
+ Op itself      700 1238 | 135 | 17 76 107 258 310 | 0.00 0.38
+ gga            216 1290 | 56 | 34 77 118 68 471 | 0.38 0.00
+ X code         700 1238 | 135 | 17 76 107 258 310 | 0.00 0.38
+ plain coh      665 1480 | 138 | 38 69 81 177 403 | 0.17 0.37
+ plain folds    667 1487 | 147 | 44 58 85 176 405 | 0.16 0.36
+ plain writes   662 1487 | 144 | 45 52 94 178 399 | 0.17 0.35
+ plain/9 coh    309 1038 | 111 | 12 78 145 192 341 | 0.29 0.28
+ plain/9 folds  294 1002 | 114 | 16 72 145 189 346 | 0.29 0.28
+ plain our rule 672 1511 | 139 | 42 64 80 171 411 | 0.17 0.36
+ plain/9 our rule 287 1043 | 112 | 15 78 137 186 352 | 0.29 0.27

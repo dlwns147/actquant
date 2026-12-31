@@ -118,3 +118,8 @@
 {"n": 67, "t": "2027-01-01 03:35", "from": "p185", "what": "if Op leads Og (step 383): arm with Op's width transitions held and heads assigned by GGA's cost (mk363q.py:27-40), before the lead is credited to head ORDER"}
 {"n": 68, "t": "2027-01-01 03:35", "from": "p185", "what": "step 383 and the 16K Op cell told on both sides of the 5-bit form's length limit (reach376.py with lead Op and rival Og too)"}
 {"t": "2027-01-01 03:46", "over": [33], "done": "r4985, r4987: forked, coupled, identical duplicate; +0.5 [-5.0, 6.0], not decided; more draws only after step 383"}
+{"n": 69, "t": "2027-01-01 03:57", "from": "review 0101-0345 own", "what": "Step 383 pooled over 8K and 16K by its frozen rule; then, decided in round i30, a crossover at equal bytes that separates the two measured differences of the plans (layers 0 to 4 at 2 bit from early on; slow heads at 3 bit in the last 1,500 tokens), and KL of Op against Og on natural 8K texts under the plain code"}
+{"t": "2027-01-01 03:57", "over": [66], "done": "16K .50: Op - H +7.8 = +6.2 [-0.5, 13.0] inside its limit + 1.5 beyond (reach376_50v.txt)"}
+{"t": "2027-01-01 04:30", "over": [67], "dropped": "condition not met: Op does not lead Og (pooled -3.75 [-6.6, -0.9])"}
+{"t": "2027-01-01 04:30", "over": [68], "done": "both sides told: Og - H inside +7.2 / +7.0, beyond +6.5 / +2.0 at 8K / 16K; Op - H +0.8 / +6.2 inside, +6.8 / +1.5 beyond"}
+{"n": 70, "t": "2027-01-01 04:44", "from": "p186", "what": "steps 385 and 386 read also before Op's jump of slow heads to 3 bit (first token with 81 or more), beside the cap; Og against Op on the counters before a word on allocation quality beyond finishing"}
