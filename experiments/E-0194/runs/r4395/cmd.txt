@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14c.sh 0 k322n.sh rq333_h1r7_a50_5

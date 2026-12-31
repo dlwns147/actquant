@@ -1,0 +1,15 @@
+U last line 630 form breaks 10
+C8 last line 628 form breaks 4
+S8 last line 624 form breaks 7
+K4 last line 632 form breaks 8
+G last line 628 form breaks 10
+window: lines a text 588 (min 17)
+right % {'U': np.float64(61.8), 'C8': np.float64(59.0), 'S8': np.float64(58.7), 'K4': np.float64(59.4), 'G': np.float64(58.6)} | fresh errors % {'U': np.float64(3.58), 'C8': np.float64(5.27), 'S8': np.float64(5.96), 'K4': np.float64(5.44), 'G': np.float64(6.44)}
+starting codes U - C8 +2.74 [0.10, 5.53] | fresh errors -1.69 [-4.36, 0.19]
+all cuts C8 - G +0.48 [-0.74, 1.66] | fresh errors -1.17 [-2.06, -0.53]
+KV cuts alone C8 - S8 +0.30 [-1.03, 1.56] | fresh errors -0.69 [-1.10, -0.30]
+state cuts alone C8 - K4 -0.39 [-1.48, 0.67] | fresh errors -0.17 [-0.46, 0.11]
+protect state S8 - G +0.18 [-0.82, 1.19] | fresh errors -0.48 [-1.38, 0.16]
+protect KV K4 - G +0.87 [-0.47, 2.21] | fresh errors -1.00 [-1.93, -0.34]
+interaction (more recovered by both than the two apart) -0.57 [-2.12, 0.86]
+FROZEN prize of the cuts: UNDER 1.9, look at the starting codes | interaction: not shown

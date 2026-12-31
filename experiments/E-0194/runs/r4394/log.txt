@@ -1,0 +1,9 @@
+QUEUED gs14:2 1798693202
+START 1798693202
+Loading weights:   0%|          | 0/751 [00:00<?, ?it/s]Loading weights:   0%|          | 1/751 [00:00<04:17,  2.91it/s]Loading weights:   3%|▎         | 21/751 [00:00<00:12, 58.77it/s]Loading weights:   5%|▌         | 38/751 [00:00<00:07, 90.55it/s]Loading weights:   7%|▋         | 54/751 [00:00<00:06, 109.84it/s]Loading weights:  10%|▉         | 72/751 [00:00<00:05, 130.04it/s]Loading weights:  12%|█▏        | 89/751 [00:00<00:04, 141.50it/s]Loading weights:  14%|█▍        | 106/751 [00:00<00:04, 149.85it/s]Loading weights:  16%|█▋        | 123/751 [00:01<00:04, 155.68it/s]Loading weights:  19%|█▊        | 140/751 [00:01<00:03, 159.27it/s]Loading weights:  21%|██        | 157/751 [00:01<00:03, 162.11it/s]Loading weights:  23%|██▎       | 175/751 [00:01<00:03, 155.67it/s]Loading weights:  26%|██▌       | 192/751 [00:01<00:03, 159.02it
+falcon_h1 44 recurrent layers x 24 heads 256 x 128 | 44 attention layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is either not installed or doesn't support the device or the arguments of the incnt|12 prompt 7476 tokens 8192 1223 s KL sum {'exact': 0.0, 'M2': 293.3500061035156, 'MJ': 313.489990234375} peak GB 25.2
+[hy322] DONE
+part rq333_h1r7_a50_4 rc 0
+EXIT 0 1798694441

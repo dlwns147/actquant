@@ -1,0 +1,8 @@
+"""mk336b.py (host): fourth corner of step 336 (partner p172, 1): q179ku8G (C8) = same engine, fill rule, seeds and stop as G, S8, K4, state 8 bit and KV 4 bit THROUGHOUT, so U - C8 = damage of the starting codes, C8 - G = all damage of the cuts, C8 - S8 = damage of the KV cuts alone, C8 - K4 = of the state cuts alone.
+The driver wants a table: one cut of one V unit is written at total token 20,480, which no text reaches (stop at 10,881 new tokens = 17,536 at most).
+FROZEN 12-31 13:56, before C8 and K4 are read (S8 - G was read by the partner): all arms on ONE window a text (lines all five arms wrote), bootstrap over texts. (1) C8 - G is the prize of the cuts, U - C8 of the starting codes: C8 - G with upper end < 1.9 = the cuts are not where the content goes at this cap, look at the starting codes. (2) interaction I = (C8 - G) - (S8 - G) - (K4 - G): lower end > 0 and I >= half of C8 - G = the cuts hurt together, look at that before any codec of the lowest width. (3) mk336.py's lever rule for K4, S8 stands beside, unchanged"""
+import json
+P='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/';D=json.load(open(P+'q179ks8G.json'))
+for x in D['rows']:
+    m=x['meta'];assert m['last']<20480 and x['n_end']==10881;x['rid']=x['rid'].replace('79ks8G','79ku8G');m.update(tab=[[20480,{'l':[['V',0,1,3]]}]],arm=m['arm'].replace('ks8','ku8'),by='step 336b: no cut at all (state 8 bit, KV 4 bit), no memory limit')
+json.dump(D,open(P+'q179ku8G.json','x'));print(len(D['rows']),D['rows'][0]['rid'],D['rows'][0]['meta']['arm'],max(x['meta']['last'] for x in D['rows']),json.dumps(D).count('ks8'))

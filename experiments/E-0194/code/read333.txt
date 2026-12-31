@@ -1,0 +1,6 @@
+M2 / SP 0.980 [0.915, 1.019], lower in 6 of 8 | [0.72, 0.95, 0.94, 0.97, 0.97, 1.04, 0.91, 1.04] ['cnt|73', 'kor|kor|logic|35', 'math|mathtrain|intermediate_algebra|1200', 'zebra|zebra|e140-5x3-86', 'cnt|12', 'kor|kor|logic|27', 'math|mathtrain|intermediate_algebra|1194', 'zebra|zebra|e140-6x3-529']
+MJ / SP 0.999 [0.973, 1.017], lower in 4 of 8 | [0.96, 0.96, 0.97, 1.0, 1.06, 1.02, 0.93, 1.02] 
+M2 / G2 0.695 [0.593, 0.758], lower in 8 of 8 | [0.42, 0.67, 0.53, 0.69, 0.58, 0.82, 0.59, 0.8] 
+MJ / G2 0.708 [0.636, 0.754], lower in 8 of 8 | [0.56, 0.67, 0.54, 0.71, 0.63, 0.8, 0.6, 0.78] 
+SP / G2 0.709 [0.645, 0.746], lower in 8 of 8 | [0.58, 0.7, 0.56, 0.71, 0.59, 0.78, 0.64, 0.77] 
+FROZEN: AT THE CEILING of single-head prices

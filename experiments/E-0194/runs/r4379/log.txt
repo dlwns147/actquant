@@ -1,2 +1,11 @@
 QUEUED gs14 1798689194
 START 1798690450
+[gate322] gate335_h1r7_3: 209 answers, 28 at the limit, 1712 s, 827 tok/s
+[gate322] DONE
+(MainProcess pid=7) INFO 12-31 04:46:32 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=277) INFO 12-31 04:46:32 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=277) INFO 12-31 04:46:32 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=277) INFO 12-31 04:46:32 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=277) INFO 12-31 04:46:32 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+part gate335_h1r7_3 rc 0
+EXIT 0 1798692399

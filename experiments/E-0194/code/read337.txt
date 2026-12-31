@@ -1,0 +1,15 @@
+4 bit: summed KL a token measured 0.00074, price blocks apart 0.00073, all together 0.00072 | rank 0.997, 0.988, halves of the measurement 0.991 | median measured / price (upper half) 1.00, 1.08 | within [.5, 2] 1.00, 0.99
+    K / V measured 0.00056 0.00018 price 0.00055 0.00018 | rank inside K 0.992, V 0.996 | dearest units (layer, role, head) [(15, 0, 1), (18, 0, 1), (20, 0, 1), (20, 0, 0)]
+3 bit: summed KL a token measured 0.00314, price blocks apart 0.00324, all together 0.00317 | rank 0.996, 0.987, halves of the measurement 0.988 | median measured / price (upper half) 0.99, 1.02 | within [.5, 2] 1.00, 0.95
+    K / V measured 0.0024 0.00074 price 0.00252 0.00072 | rank inside K 0.989, V 0.997 | dearest units (layer, role, head) [(15, 0, 1), (29, 0, 1), (18, 0, 1), (20, 0, 1)]
+2 bit: summed KL a token measured 0.01438, price blocks apart 0.01473, all together 0.01424 | rank 0.994, 0.986, halves of the measurement 0.991 | median measured / price (upper half) 0.97, 1.04 | within [.5, 2] 1.00, 0.99
+    K / V measured 0.01107 0.00331 price 0.01179 0.00294 | rank inside K 0.988, V 0.993 | dearest units (layer, role, head) [(15, 0, 1), (20, 0, 1), (18, 0, 1), (29, 0, 1)]
+   cnt|28 measured at 4 3 2 [0.00011, 0.00053, 0.00236] price [8e-05, 0.00038, 0.00155]
+   cnt|70 measured at 4 3 2 [0.00012, 0.00053, 0.00248] price [0.00012, 0.0005, 0.00329]
+   kor|kor|logic|105 measured at 4 3 2 [0.00075, 0.00322, 0.01445] price [0.00076, 0.00336, 0.01489]
+   math|mathtrain|prealgebra|373 measured at 4 3 2 [0.00022, 0.00091, 0.00408] price [0.00021, 0.00092, 0.00426]
+   zebra|zebra|e140-5x3-28 measured at 4 3 2 [0.00126, 0.00533, 0.02417] price [0.00131, 0.00563, 0.02609]
+   kor|kor|logic|30 measured at 4 3 2 [0.00053, 0.00236, 0.01179] price [0.00053, 0.0024, 0.01115]
+   math|mathtrain|precalculus|543 measured at 4 3 2 [0.00016, 0.00065, 0.0027] price [0.00015, 0.00067, 0.00287]
+   zebra|zebra|e140-6x4-687 measured at 4 3 2 [0.00274, 0.0116, 0.05303] price [0.00269, 0.01209, 0.05376]
+FROZEN: KV PRICE RIGHT for single cuts

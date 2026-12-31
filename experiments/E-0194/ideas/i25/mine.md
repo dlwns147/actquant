@@ -1,0 +1,8 @@
+# Lead's own answer, round i25, 2026-12-31 14:2x (written before the others are asked)
+Cause: at .50 our queue loses almost nothing by its cuts (+0.5 of 59 points), so no order, price or split of the cuts can win content there. What is lost is lost before the first cut (starting codes, +2.7) and after the memory is full (reach, about +2).
+The oddity: up to the first cut the cap is not full. The unused bytes would hold the KV at more than 4 bit for free. So the allocation is wrong at its START, not in its order: it spends nothing of the free memory. The start width is a hand-set point of the menu, not a decision of the score.
+Proposal: (1) first, cause: which starting code costs it, in our own engine: EE (state and KV exact), E8 (KV exact, state 8 bit fill), Z4 (state exact, KV 4 bit), same 100 texts, seeds, window; C8 on file. If the engine row EE is level with C8, the 2.7 is engine or sampling and the counters have no room at all. (2) If 4-bit KV carries >= half: the KV menu gets a wider start (8 or 6 bit), priced by the same score and lowered by the same queue, so bytes that are free early are used and given back when the cap binds. This widens the user's KV menu (4, 3, 2): theirs to say, asked with the numbers of (1). PM-KVQ itself starts at 16 bit, so a rival must get the same start. (3) If the state at 8 bit carries it: the state codec at 8 bit under fill.
+M: +1.5 right lines of a real queue over G. U: +2.7 [0.1, 5.5].
+Dead: C8 within 1.0 of EE.
+Beside: settled rivals on these 100 texts and window (three runs): says how much of the cuts' damage our score avoids (theirs against the same uncut row). That is the claim of contribution 1 in one figure.
+Weak point: one own task, one model; step 305 b had +1.0 only.

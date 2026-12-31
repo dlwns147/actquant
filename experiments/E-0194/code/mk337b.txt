@@ -1,0 +1,12 @@
+4 > 3: rank of increments a byte, price against measured 0.994, halves of the measurement 0.983, negative measured 0.00
+3 > 2: rank of increments a byte, price against measured 0.991, halves of the measurement 0.989, negative measured 0.00
+MK KV cuts 352 (SP 352 ) order against SP rank 0.993 | place of KV cuts in the whole queue, mean share 0.533 against 0.530
+MA KV cuts 352 (SP 352 ) order against SP rank 0.993 | place of KV cuts in the whole queue, mean share 0.534 against 0.530
+cnt|73 reach SP 7884 {'MK': 7884, 'MA': 7884} end {'s': {8: 0, 6: 0, 4: 0, 3: 0, 2: 1056}, 'k': {4: 0, 3: 0, 2: 176}}
+kor|kor|logic|35 reach SP 8165 {'MK': 8165, 'MA': 8165} end {'s': {8: 0, 6: 0, 4: 0, 3: 0, 2: 1056}, 'k': {4: 0, 3: 0, 2: 176}}
+math|mathtrain|intermediate_algebra|1200 reach SP 8192 {'MK': 8192, 'MA': 8192} end {'s': {8: 0, 6: 0, 4: 0, 3: 74, 2: 982}, 'k': {4: 0, 3: 0, 2: 176}}
+zebra|zebra|e140-5x3-86 reach SP 8163 {'MK': 8163, 'MA': 8163} end {'s': {8: 0, 6: 0, 4: 0, 3: 0, 2: 1056}, 'k': {4: 0, 3: 0, 2: 176}}
+cnt|12 reach SP 7884 {'MK': 7884, 'MA': 7884} end {'s': {8: 0, 6: 0, 4: 0, 3: 0, 2: 1056}, 'k': {4: 0, 3: 0, 2: 176}}
+kor|kor|logic|27 reach SP 8192 {'MK': 8192, 'MA': 8192} end {'s': {8: 0, 6: 0, 4: 0, 3: 4, 2: 1052}, 'k': {4: 0, 3: 0, 2: 176}}
+math|mathtrain|intermediate_algebra|1194 reach SP 8192 {'MK': 8192, 'MA': 8192} end {'s': {8: 0, 6: 0, 4: 0, 3: 74, 2: 982}, 'k': {4: 0, 3: 0, 2: 176}}
+zebra|zebra|e140-6x3-529 reach SP 8186 {'MK': 8186, 'MA': 8186} end {'s': {8: 0, 6: 0, 4: 0, 3: 0, 2: 1056}, 'k': {4: 0, 3: 0, 2: 176}}

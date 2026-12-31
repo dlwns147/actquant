@@ -1,0 +1,8 @@
+"""mk338.py (host): step 338, the four corners of step 336 on Falcon-H1R-7B, in KL (the hybrid half of round i24's question): which part of our queue SP makes the KL, on the 8 unseen texts of step 328, 8K .50? One batch a text, given tokens, arms:
+exact | C8 = state 8 bit, KV 4 bit, no cut | S8 = SP's KV cuts at SP's moments, state 8 bit | K4 = SP's state cuts at SP's moments, KV 4 bit | SP. C8, S8, K4 break the cap ON PURPOSE (cause test, no method).
+FROZEN 12-31 14:08 before output, KL summed over tokens up to SP's reach, pooled over texts, bootstrap over 8 texts, shares of KL(SP): start = C8, state = K4 - C8, KV = S8 - C8, interaction = SP - S8 - K4 + C8. A part with share >= .5 and the interval above .33 = the part to work on there; interaction >= .2 with the interval above 0 = cuts hurt together and single-unit prices miss it (then owed 25, cuts from the lowered prefix, is next). Told beside: counters apart; the same shares on Qwen (step 318b: .26 start, .10 state, .66 KV, -.02 interaction)"""
+import json
+P='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/'
+for i in range(8):
+    J=json.load(open(P+f'rq328_h1r7_a50_{i}.json'));s={a['name']:a for a in J['arms']}['SP'];print(i,'start widths',s['state'] if isinstance(s['state'],int) else sorted({w for *_,w in s['state']}),s['kv'] if isinstance(s['kv'],int) else sorted({w for *_,w in s['kv']}),'cuts',sum(e[1]=='s' for e in s['ev']),sum(e[1]=='k' for e in s['ev']),'first',s['ev'][0][0])
+    A=[dict(name='exact'),dict(name='C8',state=8,kv=4,ev=[]),dict(name='S8',state=8,kv=s['kv'],ev=[e for e in s['ev'] if e[1]=='k']),dict(name='K4',state=s['state'],kv=4,ev=[e for e in s['ev'] if e[1]=='s']),dict(s)];json.dump(dict(J,arms=A),open(P+f'rq338_h1r7_a50_{i}.json','x'))
