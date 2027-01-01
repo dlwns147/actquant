@@ -1,2 +1,9 @@
 QUEUED gs14 1798794267
 START 1798794301
+[ref408] q179u50Og0: 4 texts, mean 200 tokens, not ended 4, 109 tok/s, 7 s
+[ref408] q179u50Og0: 200 texts, mean 9846 tokens, not ended 68, 1601 tok/s, 1230 s
+[ref408] q179u50Og1: 4 texts, mean 200 tokens, not ended 4, 278 tok/s, 3 s
+[ref408] q179u50Og1: 200 texts, mean 9827 tokens, not ended 67, 1615 tok/s, 1217 s
+[ref408] DONE
+part u50 rc 0
+EXIT 0 1798797009

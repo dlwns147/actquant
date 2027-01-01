@@ -8,3 +8,19 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 60 slots x 26624 tokens, pages (3083264, 770816) = 12.497 GiB (the most the 60 hungriest rows can hold together) in place of 48.8 GiB BF16
+[refill] 200 rows in 60 slots: 77552 steps, occupancy 0.813, 3784508 tokens, 864 tokens/s; prompts of refills 60 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 3781164 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 200
+[pkv179k] pools 12796.8 MiB for 60 rows (213.28 a row), least free pages (code, side) [827904, 206976] of [3083264, 770816]; held now 9360.6 MiB; beside it table 18.30, exact first tokens 0.03 MiB; BF16 arenas would be 49920 MiB
+[p163] packed store, 200 rows x 26624 tokens: allocated before the slice 24.37, peak from there on 30.09 GiB (model load 28.00)
+[pkv179k] memory: torch peak from the decode slice on 30.09 GiB (weights in it) | ledger: largest row 242717536 B, the 60 largest rows together 13.13 GiB | allocated: KV pages 12.50 GiB, two rings of 256 0.47 (ledger 0.23), tables 0.018, engine arena left 0.048
+[j107] check pkv179k new K block: pages = its codes: 606 times, largest relative error 0.00e+00, bit for bit 606
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 24 times, largest relative error 0.00e+00, bit for bit 24
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 24 times, largest relative error 0.00e+00, bit for bit 24
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 1834 times; ALL CHECKS PASS
+[verify179] q179v50Oz1: bytes and widths = the table at all 3784308 row-tokens, never over the cap; 0 of 200 rows ended by full memory: PASS
+q179v50Oz1 complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179v50Oz1 rc 0
+EXIT 0 1798797189

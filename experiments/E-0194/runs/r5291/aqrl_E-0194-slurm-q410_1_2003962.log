@@ -1,0 +1,84 @@
+slurmstepd-n115: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n115: error: Setting TMPDIR to /tmp
+[hy410] write B/1 2 bit: caught newest right 0.2148 newest left 0.0184 eight right 0.4840 eight left 0.1203 | kept 0.509 err 0.9802 | heads x tokens 499513
+[hy410] cut P/1 6 bit: caught newest right 0.4931 newest left 0.0118 eight right 0.7105 eight left 0.0942 | kept 0.000 err 1.0000 | heads x tokens 600
+[hy410] cut P/1 4 bit: caught newest right 0.3724 newest left 0.0101 eight right 0.6098 eight left 0.0888 | kept 0.000 err 1.0000 | heads x tokens 573
+[hy410] cut P/1 3 bit: caught newest right 0.4981 newest left 0.0119 eight right 0.6911 eight left 0.1055 | kept 0.000 err 1.0000 | heads x tokens 640
+[hy410] cut P/1 2 bit: caught newest right 0.1957 newest left 0.0528 eight right 0.4703 eight left 0.1831 | kept 0.000 err 1.0000 | heads x tokens 455
+[hy410] cut K/1 6 bit: caught newest right 0.4801 newest left 0.0099 eight right 0.6972 eight left 0.0846 | kept 0.925 err 0.5376 | heads x tokens 600
+[hy410] cut K/1 4 bit: caught newest right 0.3984 newest left 0.0141 eight right 0.6220 eight left 0.0916 | kept 0.958 err 0.6030 | heads x tokens 573
+[hy410] cut K/1 3 bit: caught newest right 0.5095 newest left 0.0156 eight right 0.6960 eight left 0.1085 | kept 0.972 err 0.4912 | heads x tokens 640
+[hy410] cut K/1 2 bit: caught newest right 0.1593 newest left 0.0627 eight right 0.4347 eight left 0.2114 | kept 0.890 err 0.8412 | heads x tokens 455
+[hy410] cut W/1 6 bit: caught newest right 0.5011 newest left 0.0111 eight right 0.7085 eight left 0.0976 | kept 0.922 err 0.5147 | heads x tokens 600
+[hy410] cut W/1 4 bit: caught newest right 0.3776 newest left 0.0118 eight right 0.6068 eight left 0.0906 | kept 0.953 err 0.6239 | heads x tokens 573
+[hy410] cut W/1 3 bit: caught newest right 0.5003 newest left 0.0157 eight right 0.6971 eight left 0.1022 | kept 0.977 err 0.5003 | heads x tokens 640
+[hy410] cut W/1 2 bit: caught newest right 0.2070 newest left 0.0526 eight right 0.4624 eight left 0.1868 | kept 0.901 err 0.7935 | heads x tokens 455
+[hy410] cut L/1 6 bit: caught newest right 0.4889 newest left 0.0080 eight right 0.7000 eight left 0.0809 | kept 0.980 err 0.5234 | heads x tokens 600
+[hy410] cut L/1 4 bit: caught newest right 0.3772 newest left 0.0081 eight right 0.6121 eight left 0.0879 | kept 0.995 err 0.6255 | heads x tokens 573
+[hy410] cut L/1 3 bit: caught newest right 0.4767 newest left 0.0119 eight right 0.6695 eight left 0.0953 | kept 0.997 err 0.4990 | heads x tokens 640
+[hy410] cut L/1 2 bit: caught newest right 0.1154 newest left 0.0582 eight right 0.3496 eight left 0.1966 | kept 0.987 err 0.8662 | heads x tokens 455
+[hy410] cut E/1 6 bit: caught newest right 0.4579 newest left 0.0107 eight right 0.6867 eight left 0.0851 | kept 0.772 err 0.3934 | heads x tokens 600
+[hy410] cut E/1 4 bit: caught newest right 0.3460 newest left 0.0118 eight right 0.6090 eight left 0.0950 | kept 0.911 err 0.3996 | heads x tokens 573
+[hy410] cut E/1 3 bit: caught newest right 0.3797 newest left 0.0136 eight right 0.5533 eight left 0.0942 | kept 0.964 err 0.4524 | heads x tokens 640
+[hy410] cut E/1 2 bit: caught newest right 0.1049 newest left 0.0154 eight right 0.3054 eight left 0.0946 | kept 0.890 err 0.7073 | heads x tokens 455
+[hy410] cut V/1 6 bit: caught newest right 0.4789 newest left 0.0129 eight right 0.6943 eight left 0.1013 | kept 0.848 err 0.9886 | heads x tokens 600
+[hy410] cut V/1 4 bit: caught newest right 0.3573 newest left 0.0127 eight right 0.5972 eight left 0.0901 | kept 0.927 err 0.9876 | heads x tokens 573
+[hy410] cut V/1 3 bit: caught newest right 0.5016 newest left 0.0134 eight right 0.6865 eight left 0.0997 | kept 0.953 err 0.9868 | heads x tokens 640
+[hy410] cut V/1 2 bit: caught newest right 0.2094 newest left 0.0548 eight right 0.4671 eight left 0.1903 | kept 0.862 err 0.9455 | heads x tokens 455
+[hy410] cut Z/1 6 bit: caught newest right 0.4873 newest left 0.0098 eight right 0.7202 eight left 0.0854 | kept 0.798 err 0.9265 | heads x tokens 600
+[hy410] cut Z/1 4 bit: caught newest right 0.3796 newest left 0.0081 eight right 0.6375 eight left 0.0746 | kept 0.918 err 0.9262 | heads x tokens 573
+[hy410] cut Z/1 3 bit: caught newest right 0.4830 newest left 0.0125 eight right 0.6995 eight left 0.0901 | kept 0.966 err 0.9102 | heads x tokens 640
+[hy410] cut Z/1 2 bit: caught newest right 0.1402 newest left 0.0713 eight right 0.4865 eight left 0.2172 | kept 0.905 err 0.7836 | heads x tokens 455
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy410.py:93: RuntimeWarning: invalid value encountered in scalar divide
+  if r[8]>0: print(f'[hy410] {k} {a} {wd} bit: caught newest right {r[1]/r[0]:.4f} newest left {r[2]/r[0]:.4f} eight right {r[3]/r[0]:.4f} eight left {r[4]/r[0]:.4f} | kept {r[5]/r[8]:.3f} err {r[6]/max(r[7],1e-30):.4f} | heads x tokens {int(r[8])}')
+[hy410] cut U/1 6 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 600
+[hy410] cut U/1 4 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 573
+[hy410] cut U/1 3 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 640
+[hy410] cut U/1 2 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 455
+[hy410] cut B/1 6 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 600
+[hy410] cut B/1 4 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 573
+[hy410] cut B/1 3 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 640
+[hy410] cut B/1 2 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 455
+[hy410] DONE
+[hy410] write B/1 2 bit: caught newest right 0.2265 newest left 0.0170 eight right 0.4937 eight left 0.1156 | kept 0.496 err 0.9838 | heads x tokens 906995
+[hy410] cut P/1 6 bit: caught newest right 0.5191 newest left 0.0114 eight right 0.7154 eight left 0.0776 | kept 0.000 err 1.0000 | heads x tokens 613
+[hy410] cut P/1 4 bit: caught newest right 0.3434 newest left 0.0084 eight right 0.6034 eight left 0.0822 | kept 0.000 err 1.0000 | heads x tokens 598
+[hy410] cut P/1 3 bit: caught newest right 0.5646 newest left 0.0087 eight right 0.7321 eight left 0.0949 | kept 0.000 err 1.0000 | heads x tokens 667
+[hy410] cut P/1 2 bit: caught newest right 0.1790 newest left 0.0457 eight right 0.4479 eight left 0.1983 | kept 0.000 err 1.0000 | heads x tokens 525
+[hy410] cut K/1 6 bit: caught newest right 0.5186 newest left 0.0110 eight right 0.7057 eight left 0.0888 | kept 0.907 err 0.4940 | heads x tokens 613
+[hy410] cut K/1 4 bit: caught newest right 0.3614 newest left 0.0120 eight right 0.6081 eight left 0.0832 | kept 0.960 err 0.6396 | heads x tokens 598
+[hy410] cut K/1 3 bit: caught newest right 0.5668 newest left 0.0153 eight right 0.7262 eight left 0.1050 | kept 0.972 err 0.4337 | heads x tokens 667
+[hy410] cut K/1 2 bit: caught newest right 0.1817 newest left 0.0415 eight right 0.4393 eight left 0.2045 | kept 0.909 err 0.8185 | heads x tokens 525
+[hy410] cut W/1 6 bit: caught newest right 0.5152 newest left 0.0112 eight right 0.7108 eight left 0.0802 | kept 0.891 err 0.4976 | heads x tokens 613
+[hy410] cut W/1 4 bit: caught newest right 0.3649 newest left 0.0102 eight right 0.6272 eight left 0.0926 | kept 0.940 err 0.6361 | heads x tokens 598
+[hy410] cut W/1 3 bit: caught newest right 0.5682 newest left 0.0113 eight right 0.7350 eight left 0.0788 | kept 0.967 err 0.4324 | heads x tokens 667
+[hy410] cut W/1 2 bit: caught newest right 0.1873 newest left 0.0472 eight right 0.4545 eight left 0.2064 | kept 0.909 err 0.8130 | heads x tokens 525
+[hy410] cut L/1 6 bit: caught newest right 0.5083 newest left 0.0071 eight right 0.7081 eight left 0.0807 | kept 0.972 err 0.4963 | heads x tokens 613
+[hy410] cut L/1 4 bit: caught newest right 0.3645 newest left 0.0077 eight right 0.6108 eight left 0.0876 | kept 0.995 err 0.5939 | heads x tokens 598
+[hy410] cut L/1 3 bit: caught newest right 0.5223 newest left 0.0140 eight right 0.6963 eight left 0.0859 | kept 0.997 err 0.4917 | heads x tokens 667
+[hy410] cut L/1 2 bit: caught newest right 0.1410 newest left 0.0551 eight right 0.3880 eight left 0.2100 | kept 0.992 err 0.8354 | heads x tokens 525
+[hy410] cut E/1 6 bit: caught newest right 0.5023 newest left 0.0092 eight right 0.7048 eight left 0.0828 | kept 0.729 err 0.3524 | heads x tokens 613
+[hy410] cut E/1 4 bit: caught newest right 0.3527 newest left 0.0099 eight right 0.6271 eight left 0.0823 | kept 0.891 err 0.3816 | heads x tokens 598
+[hy410] cut E/1 3 bit: caught newest right 0.2107 newest left 0.0096 eight right 0.3408 eight left 0.0821 | kept 0.966 err 0.6654 | heads x tokens 667
+[hy410] cut E/1 2 bit: caught newest right 0.0276 newest left 5959876215096012.0000 eight right 0.1162 eight left 0.0654 | kept 0.943 err 0.8929 | heads x tokens 525
+[hy410] cut V/1 6 bit: caught newest right 0.5203 newest left 0.0087 eight right 0.7119 eight left 0.0834 | kept 0.853 err 0.9923 | heads x tokens 613
+[hy410] cut V/1 4 bit: caught newest right 0.3726 newest left 0.0086 eight right 0.6231 eight left 0.0941 | kept 0.890 err 0.9917 | heads x tokens 598
+[hy410] cut V/1 3 bit: caught newest right 0.5856 newest left 0.0136 eight right 0.7436 eight left 0.0879 | kept 0.942 err 0.9864 | heads x tokens 667
+[hy410] cut V/1 2 bit: caught newest right 0.2621 newest left 0.0867 eight right 0.7240 eight left 0.2032 | kept 0.872 err 0.9133 | heads x tokens 525
+[hy410] cut Z/1 6 bit: caught newest right 0.5262 newest left 0.0078 eight right 0.7388 eight left 0.0881 | kept 0.809 err 0.9213 | heads x tokens 613
+[hy410] cut Z/1 4 bit: caught newest right 0.3490 newest left 0.0109 eight right 0.6456 eight left 0.0852 | kept 0.921 err 0.9157 | heads x tokens 598
+[hy410] cut Z/1 3 bit: caught newest right 0.5935 newest left 0.0124 eight right 0.7547 eight left 0.0914 | kept 0.966 err 0.9089 | heads x tokens 667
+[hy410] cut Z/1 2 bit: caught newest right 0.1441 newest left 0.0483 eight right 0.4397 eight left 0.2138 | kept 0.950 err 0.7867 | heads x tokens 525
+/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy410.py:93: RuntimeWarning: invalid value encountered in scalar divide
+  if r[8]>0: print(f'[hy410] {k} {a} {wd} bit: caught newest right {r[1]/r[0]:.4f} newest left {r[2]/r[0]:.4f} eight right {r[3]/r[0]:.4f} eight left {r[4]/r[0]:.4f} | kept {r[5]/r[8]:.3f} err {r[6]/max(r[7],1e-30):.4f} | heads x tokens {int(r[8])}')
+[hy410] cut U/1 6 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 613
+[hy410] cut U/1 4 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 598
+[hy410] cut U/1 3 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 667
+[hy410] cut U/1 2 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 525
+[hy410] cut B/1 6 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 613
+[hy410] cut B/1 4 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 598
+[hy410] cut B/1 3 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 667
+[hy410] cut B/1 2 bit: caught newest right nan newest left nan eight right nan eight left nan | kept 0.000 err 0.0000 | heads x tokens 525
+[hy410] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

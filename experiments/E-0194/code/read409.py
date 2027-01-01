@@ -35,6 +35,8 @@ for c in('kp','kq','w4'):
 N={'NT':'PM-KVQ on 8 bit','AF':'on GGA+PW @4','HE':'@5','IW':'@6','Og':'THE METHOD','Oz':'nothing lowered','W4':'W4 alone'};J=rng.integers(len(I),size=(20000,len(I)))
 m=lambda s,j:100*np.array([np.mean([s[i,k][j] for k in(0,1)]) for i in I],float)
 for (c,g),s in S.items(): e=m(s,0).mean();r=m(s,1).mean();cl=' '.join(f"{n} {100*np.mean([x[1] for x in s.values() if x[4]==t]):.1f}" for t,n in(('4','4K'),('8','8K'),('6','16K')));print({'kp':'.50','kq':'.60','w4':'-'}[c],f'{N[g]:18} right {r:.1f} ended {e:.1f} right among ended {100*r/e:.1f} | {cl} | cut by memory {100*np.mean([not x[0] and x[2]<x[3] for x in s.values()]):.1f}')
+# p200: draw 1 carries the seed that chose the items' classes, draw 2 is fresh: told apart
+for (c,g),s in S.items(): print('   by draw',c,N[g],{k+1:(round(100*np.mean([s[i,k][1] for i in I]),1),round(100*np.mean([s[i,k][0] for i in I]),1)) for k in(0,1)},'(right, ended)')
 def d(a,b,w,p):
     x=m(a,1)-m(b,1);q=x[J].mean(1);k=[z for z in a if a[z][0] and b[z][0]];y={}
     for z in k: y.setdefault(z[0],[]).append(100.*(a[z][1]-b[z][1]))
@@ -42,6 +44,6 @@ def d(a,b,w,p):
 for c in('kp','kq'):
     if (c,'Og') not in S: continue
     G=S[c,'Og'];print('CAP','.50' if c=='kp' else '.60');q=[d(G,S[c,r],'method - '+N[r],.625) for r in('NT','AF','HE','IW')];print('  LEAD over all four (98.75 % each):','SHOWN' if all(z[1]>0 for z in q) else 'NOT SHOWN')
-    if ('kp','Oz') in S: x,lo,hi=d(S['kp','Oz'],G,'nothing lowered - method',2.5);print('  ROOM FOR A SCORE:','ROOM' if x>=3 and lo>0 else 'NONE' if hi<3 else 'OPEN')
+    if ('kp','Oz') in S: x,lo,hi=d(S['kp','Oz'],G,'nothing lowered - method',2.5);print('  ROOM from taking the cuts away (no bound on other allocations, p200):','ROOM' if x>=3 and lo>0 else 'NONE' if hi<3 else 'OPEN')
     if ('w4','W4') in S: d(S['w4','W4'],G,'W4 alone - method',2.5)
 if ('w4','W4') in S and ('kp','Oz') in S: d(S['w4','W4'],S['kp','Oz'],'START CODES: W4 alone - nothing lowered',2.5)

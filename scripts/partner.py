@@ -389,14 +389,17 @@ def turn(d: Path, kind: str) -> bool:
         row["plan"] = f"{n}.plan"                             # what the next turn's plan is compared with
     lg = p / f"{n}.log"                                       # its own messages and its tokens stay (megabytes of file reads do not go into git)
     lg.write_text("".join(ln + "\n" for ln in lg.read_text(errors="replace").splitlines() if '"agent_message"' in ln or '"turn.completed"' in ln))
-    e, f = d.name, " and ".join(f"experiments/{d.name}/partner/{x}" for x in yes)
+    e, f, ks = d.name, " and ".join(f"experiments/{d.name}/partner/{x}" for x in yes), []
+    for x in (t, two or "") if kind != "close" else ():
+        if (m := re.findall(r"^\W*method:\s*(\S.*)", x, re.M | re.I)) and lab.said_method(m[-1]) not in ("", "none"):
+            if k := lab.compare(e, lab.said_method(m[-1])):       # one that is built and no comparison covers: its next run waits for it
+                ks.append(k)
+                lab.log(e, f"the partner ({n}) found a method no comparison covers; prior/{k} compares it: {lab.said_method(m[-1])}")
+    named = "".join(f"; it found a method of yours that no comparison covers, and that is being compared now, prior/{k}: where you decide on the same one, `--method {k}`, no second comparison in your words" for k in ks)
     if kind == "close" and tell:
         lab.news(act(e, n, yes))
     elif tell:
-        lab.news(f"ENDED {at} partner {e} {n}: it would change a conclusion or the next step: read {f} whole, decide, and write in the notebook what you take or not and why; what you take and do not do at once: `lab.py owe {e} \"<what, and before what>\" --from {n}`")
-    for x in (t, two or "") if kind != "close" else ():
-        if (m := re.findall(r"^\W*method:\s*(\S.*)", x, re.M | re.I)) and lab.said_method(m[-1]) not in ("", "none"):
-            lab.compare(e, lab.said_method(m[-1]))                # one that is built and no comparison covers: its next run waits for it
+        lab.news(f"ENDED {at} partner {e} {n}: it would change a conclusion or the next step: read {f} whole, decide, and write in the notebook what you take or not and why; what you take and do not do at once: `lab.py owe {e} \"<what, and before what>\" --from {n}`{named}")
     # recorded after it is told: a worker killed between the two tells twice, never leaves the researcher waiting
     (p / f"{n}.json").write_text(json.dumps({**row, "t": time.time(), "tell": tell, "yes": yes}) + "\n")
     if kind == "close" and not tell:

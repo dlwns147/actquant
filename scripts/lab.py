@@ -25,7 +25,7 @@ checks; it decides nothing. Run from the project root.
   lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
   (by itself, scripts/partner.py: Codex astra reads changed code, ended runs, results and the close)
   lab.py decide E-NNNN --mine <file> [--facts <file>] ["<question>"]   what to do next, asked of Codex astra, Claude Opus and Gemini Neon (without it Claude Fable) apart, on a frozen packet with the user's
-                                 words, the charter and every result (prompts/lab_decide.md); <file>: your own answer, written first (they are told not to open it); a question of your own is asked beside it
+                                 words, the charter and every result (prompts/lab_decide.md; one of them, in turn, without your question and facts: prompts/lab_direction.md); <file>: your own answer, written first (they are told not to open it); a question of your own is asked beside it
   lab.py decide E-NNNN iN --take "<what is done now, what you took and declined, with the evidence>" --method "<sentence>"|none [--then "<outcome> -> <question>" ...]   your decision after reading round iN; the first open line of plan.md is what it
                                  is about; --then "<outcome> -> <question>": what comes first after that outcome, weighed in the same round. GPU runs wait for a decision at the start of an investigation and
                                  whenever that first line, or the Question line, is another than the last decision covers, one put off earlier included. --method: what you chose is a method of your own, said in one plain sentence: it is compared with published work now (`prior`), and GPU runs wait for that too
@@ -1047,7 +1047,7 @@ def angle_text(a: str) -> str:
     return "\n".join(part.get(k, "").strip() + "\n" for k in (a, "all"))
 
 
-def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "") -> None:
+def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "", free: bool = False) -> None:
     """What an author gets: frozen copies of the user's words, the charter, the facts, what was tried and the papers on file nearest to them, whole;
     the notebook never (Codex review 12-21: it anchors them on the researcher's favourite)."""
     import partner
@@ -1060,10 +1060,13 @@ def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "") -> Non
         if t:
             known.append(f"- {x}: {t}" + (f" (provisional: {', '.join(f'{c} {v}' for c, v in p_)})" if p_ else "") + "\n")
     p.mkdir(parents=True)
-    problem = p.name == "problem"                             # gets the goal without the question or the facts (user 12-23): an author of its own,
+    problem = free or p.name == "problem"                     # gets the goal without the question or the facts (user 12-23): an author of its own,
     #                                                           since the three angles need the measured failure (E-0190 came from it)
+    #                                                           `free`: one author of a decision round, with the results too and without the facts, past decisions and owed list of the researcher (01-01)
     if problem:
         (p / "goal.md").write_text(f"Goal sentence: {g}\n")
+        if free:
+            (p / "results.jsonl").write_text(res)
     elif asks:
         (p / "question.md").write_text(f"# Asked ({now()})\n\n{asks}\n\nInvestigation {e}: {q}\nGoal sentence: {g}\n")
         (p / "results.jsonl").write_text(res)
@@ -1072,14 +1075,16 @@ def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "") -> Non
     for src, dst in (("CHARTER.md", "CHARTER.md"), ("process/goal_sources.md", "user_words.md"), (f"{d}/facts.md", "facts.md")):
         if Path(src).is_file() and not (problem and dst == "facts.md"):
             (p / dst).write_text(Path(src).read_text(errors="replace"))
-        if facts and dst == "facts.md":
+        if facts and not problem and dst == "facts.md":
             with (p / dst).open("a") as f:                    # what the question is about, beside the investigation's own
                 f.write(f"\n\n# Facts given with the question ({now()})\n\n{facts}\n")
-    if asks and (rows := jsonl(d / "decided.jsonl")):
+    if asks and not free and (rows := jsonl(d / "decided.jsonl")):
         (p / "decided.md").write_text("".join(f"- {x.get('t')} {partner.decision(x)}\n" for x in rows))
-    if asks and (o := owed(d)):
+    if asks and not free and (o := owed(d)):
         (p / "owed.md").write_text("# Taken before and not done yet (number, when, from whom)\n" + "\n".join(o) + "\n")
-    if not problem:                                           # (12-29: two authors of a hand-written round offered a published method as new; it was on file)
+    if free:
+        near(f"{g} {re.split(r'(?m)^## 2', (p / 'CHARTER.md').read_text(errors='replace'))[0] if (p / 'CHARTER.md').is_file() else ''}", p / "near.md")
+    elif not problem:                                         # (12-29: two authors of a hand-written round offered a published method as new; it was on file)
         near(f"{q} {asks.replace(DECIDE, '')} {(p / 'facts.md').read_text(errors='replace') if (p / 'facts.md').is_file() else ''}", p / "near.md")
     (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
     (p / "gap.md").write_text((KIT / "prompts" / "gap.md").read_text())
@@ -1125,7 +1130,7 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
             return die(f"--judge {judge}: two answers or more are needed, ideas/{judge}/ has {len(texts)}")
         texts.sort(key=lambda x: hashlib.sha256(x.encode()).hexdigest())       # an order that names nobody
         asks = (old / "asked.md").read_text(errors="replace").strip() if (old / "asked.md").is_file() else asked(d)[0]
-    third = "fable" if gemini_off("idea_author") else "gemini"
+    third, free = "fable" if gemini_off("idea_author") else "gemini", ""
     models = ("codex", "claude", third)
     n = 1 + max([int(x.name[1:]) for x in (d / "ideas").glob("i*") if x.name[1:].isdigit()] or [0])
     base = d / "ideas" / f"i{n}"
@@ -1134,6 +1139,9 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
         prompt = lambda a: text
         base.mkdir(parents=True)
         (base / "asked.md").write_text(asks + "\n")
+        if not judge and jsonl(d / "results.jsonl"):           # one of them, in turn, finds the problem itself (prompts/lab_direction.md): given the researcher's question and facts, all agree with what these take as settled (01-01)
+            free = list(pick)[len([x for x in (d / "ideas").glob("i*") if (x / "asked.md").is_file() and list(x.glob("*/goal.md"))]) % len(pick)]     # by the rounds that had one, whatever else took a number
+            prompt = lambda a: (KIT / "prompts" / "lab_direction.md").read_text() if a == free else text
         if mine_ and not judge:
             (base / "mine.md").write_text(Path(mine_).read_text(errors="replace"))
     else:
@@ -1146,12 +1154,12 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
         if not only:
             turn_f.write_text(f"{turn + 1}\n")
     for i, a in enumerate(pick):                              # every packet before the first call: a round ends when all its folders have
-        packet(base / a, e, prompt(a), asks, extra)
+        packet(base / a, e, prompt(a), asks, extra, a == free)
         if judge:                                             # each starts at another one: the first read weighs most
             (base / a / "proposals.md").write_text("".join(f"# Proposal {chr(65 + (i + j) % len(texts))}\n\n{texts[(i + j) % len(texts)]}\n\n\n" for j in range(len(texts))))
     for a, m in pick.items():
         author(base / a, e, f"i{n}/{a}", m)
-    who = ", ".join(NAMES[m] if asks else f"{a}={NAMES[m]}" for a, m in pick.items())
+    who = ", ".join(NAMES[m] + (" (from the goal and the results alone, without your question and facts)" if a == free else "") if asks else f"{a}={NAMES[m]}" for a, m in pick.items())
     log(e, f"ideas i{n} started, {f'each judging the {len(texts)} answers of {judge}' if judge else 'blind'}, input only: {who} -> {base}/{'<model>' if asks else '<angle>'}/answer.md; "
            + (f"asked: {asks}; " if asks and not judge else "") + "note what you take, set aside and why")
     print(f"ideas i{n}: {who}; answers in {base}/*/answer.md (input only: you decide)" + (f"; 5 to 9 minutes, an ENDED line tells you; read them all beside yours, then `lab.py decide {e} i{n} --take ... --method ...`" if asks and not judge else ""))
@@ -1229,30 +1237,38 @@ def answers(r: Path) -> list:
     return sorted(x.parent.name for x in r.glob("*/answer.md") if x.stat().st_size > 200)
 
 
-def compare(e: str, m: str) -> None:
-    """A method of the investigation's own is compared with published work, once: not when it was already here, or as a candidate whose comparison is over and decided."""
+def compare(e: str, m: str) -> str:
+    """A method of the investigation's own is compared with published work, once: not when it was already here, or as a candidate whose comparison is over and decided. The kN it started, or ''."""
     if os.environ.get("KIT_NO_PRIOR"):
-        return
+        return ""
     is_ = lambda k: same_method(head_of(k).partition(": ")[2]) == same_method(m)
     over_ = lambda k: (k / "ended").is_file() and len(v := verdicts(k)) == len(SEATS) and (set(v.values()) == {"GO"} or (k / "decision.md").is_file())
     if not any(is_(k) for k in prior_dirs(exp(e) / "prior")) and not any(is_(k) and over_(k) for k in prior_dirs(PRIOR_NEW)):
         prior(e, m)
+        return next((k.name for k in reversed(prior_dirs(exp(e) / "prior")) if is_(k)), "")
+    return ""
 
 
 METHOD = ("--method: is what you chose a remedy, design or procedure of your own that others would use if it worked, new or changed since the last comparison? Then \"<one plain sentence: what it observes, "
-          "what it decides or changes from that, in which kind of system; no project names or numbers>\". A measurement, a control, a cause to find, a published method rebuilt: --method none")
+          "what it decides or changes from that, in which kind of system; no project names or numbers>\", or kN when prior/kN of this investigation compares it already, in whoever's words. A measurement, a control, a cause to find, a published method rebuilt: --method none")
 
 
-def said_method(m: str) -> str:
-    """The --method as one line; '' when it says neither `none` nor a sentence."""
+def said_method(m: str, e: str = "") -> str:
+    """The --method as one line; '' when it says neither `none` nor a sentence. kN: the method that comparison of E is about, so that one begun from the partner's words is not bought again in
+    the researcher's (01-01: twice in 12 h, once a minute apart; whether two sentences mean one method is the researcher's to say)."""
     m = " ".join((m or "").split())
+    if e and re.fullmatch(r"k\d+", m):
+        h = head_of(exp(e) / "prior" / m)
+        if h.startswith("Method: "):
+            print(f"prior/{m} compares: {h.partition(': ')[2]}", file=sys.stderr)         # a wrong number is seen at once
+        return h.partition(": ")[2] if h.startswith("Method: ") else ""
     return "none" if m.lower() == "none" else m if len(m.split()) >= 6 else ""
 
 
 def branch(e: str, method: str) -> int:
     """`lab.py decide E --method ...` alone: what is first now was weighed as a branch of the last decision (or its design became definite since): whether it is a method is said when it is known."""
     import partner
-    d, m = exp(e), said_method(method)
+    d, m = exp(e), said_method(method, e)
     rows, first = jsonl(d / "decided.jsonl"), (partner.course(d)["open"] or [""])[0]
     if not m:
         return die(METHOD)
@@ -1275,7 +1291,7 @@ def take(e: str, r: str, what: str, then: list, user: str = "", method: str | No
     now_ = partner.course(d)
     if len(what.split()) < 5:
         return die("--take \"<what is done now, what you took and declined, with the evidence>\"")
-    m = said_method(method)
+    m = said_method(method, e)
     if not m:
         return die(METHOD)
     then = [one(x) for x in then if one(x)]
