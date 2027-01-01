@@ -1,0 +1,9 @@
+4K ended inside the wall: W4 alone 68.0, nothing lowered 65.0, method 59.0 | START W4 - Oz +3.00 [-3.00, 9.00] (maths +12.0, puzzles +1.7) | W4 - method +9.00 [2.25, 15.75]
+    right at target length: W4 alone 76.2, nothing lowered 74.8, method .60 75.2, method .50 59.0 | W4 - Oz +1.50 [-4.25, 7.25] | W4 - method .60 +1.00 [-4.75, 6.75] | tokens, both end, W4 / Oz 0.997, W4 / method 1.124 | right among ended W4 100.0, Oz 100.0
+8K ended inside the wall: W4 alone 59.8, nothing lowered 62.0, method 64.2 | START W4 - Oz -2.25 [-7.75, 3.25] (maths -5.5, puzzles +0.5) | W4 - method -4.50 [-10.00, 1.00]
+    right at target length: W4 alone 64.2, nothing lowered 66.5, method .60 66.8, method .50 62.0 | W4 - Oz -2.25 [-7.00, 2.50] | W4 - method .60 -2.50 [-7.00, 2.00] | tokens, both end, W4 / Oz 1.015, W4 / method 1.006 | right among ended W4 97.0, Oz 96.7
+16K ended inside the wall: W4 alone 63.8, nothing lowered 62.2, method 64.2 | START W4 - Oz +1.50 [-4.00, 7.25] (maths +0.0, puzzles +3.0) | W4 - method -0.50 [-6.00, 5.00]
+    right at target length: W4 alone 66.0, nothing lowered 64.0, method .60 66.8, method .50 61.5 | W4 - Oz +2.00 [-3.25, 7.50] | W4 - method .60 -0.75 [-6.25, 4.75] | tokens, both end, W4 / Oz 0.974, W4 / method 0.999 | right among ended W4 97.1, Oz 97.7
+START CODES, ended inside the wall, mean of three lengths +0.75 [-2.50, 4.00] OPEN
+beside: right at target length, W4 alone - nothing lowered +0.42 [-2.67, 3.50] 
+beside: right, W4 alone - method at .60 -0.75 [-3.83, 2.25] 

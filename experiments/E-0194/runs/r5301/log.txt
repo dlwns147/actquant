@@ -1,0 +1,45 @@
+QUEUED gs14 1798800711
+START 1798801084
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:20,  5.30it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:03, 108.94it/s]Loading weights:  11%|█         | 45/426 [00:00<00:02, 133.94it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:02, 154.43it/s]Loading weights:  21%|██        | 89/426 [00:00<00:01, 176.84it/s]Loading weights:  25%|██▌       | 108/426 [00:00<00:01, 167.56it/s]Loading weights:  31%|███       | 130/426 [00:00<00:01, 182.69it/s]Loading weights:  35%|███▌      | 150/426 [00:00<00:01, 179.00it/s]Loading weights:  40%|███▉      | 170/426 [00:01<00:01, 172.68it/s]Loading weights:  46%|████▌     | 194/426 [00:01<00:01, 190.10it/s]Loading weights:  50%|█████     | 214/426 [00:01<00:01, 179.85it/s]Loading weights:  56%|█████▌ 
+model 7 s; 2 rows ['exact', 'P/1']
+compiled = eager but for 2.4e-04 of the values at most (7 s)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+bbeh|4 prompt 1701 tokens 2651 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00017 (largest 0.0022) | s {'own forward': 0.6, 'prompt, start codes': 0.3, 'steps': 450.5, 'of a step, ms: state': 128.0, 'of a step, ms: all': 170.0} | peak GB 8.6
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [4.89, 4.32, 3.81, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 4.7820000648498535}
+[hy377] DONE 466 s
+[hy410f] 8 bit P/1 {'top1': 0.5354, 'top4': 0.7118, 'x1': 0.5597, 'new': 0.4073, 'eight': 0.627, 'wnew': 0.0203, 'weight': 0.0914} n 386904
+[hy410f] 6 bit P/1 {'top1': 0.552, 'top4': 0.7345, 'x1': 0.5826, 'new': 0.4449, 'eight': 0.6735, 'wnew': 0.0395, 'weight': 0.1236} n 346457
+[hy410f] 4 bit P/1 {'top1': 0.5284, 'top4': 0.7188, 'x1': 0.5611, 'new': 0.4752, 'eight': 0.7028, 'wnew': 0.0797, 'weight': 0.1992} n 271202
+[hy410f] 3 bit P/1 {'top1': 0.5136, 'top4': 0.6984, 'x1': 0.5429, 'new': 0.4918, 'eight': 0.7046, 'wnew': 0.0957, 'weight': 0.2432} n 409268
+[hy410f] 2 bit P/1 {'top1': 0.5109, 'top4': 0.6967, 'x1': 0.5416, 'new': 0.4296, 'eight': 0.6368, 'wnew': inf, 'weight': 0.1358} n 621369
+[hy410] DONE
+part rq410f_0 rc 0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:20,  5.29it/s]Loading weights:   6%|▌         | 26/426 [00:00<00:03, 103.67it/s]Loading weights:  11%|█         | 45/426 [00:00<00:02, 134.00it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:02, 154.62it/s]Loading weights:  20%|██        | 87/426 [00:00<00:01, 170.71it/s]Loading weights:  25%|██▍       | 106/426 [00:00<00:01, 164.86it/s]Loading weights:  31%|███       | 131/426 [00:00<00:01, 189.04it/s]Loading weights:  35%|███▌      | 151/426 [00:00<00:01, 176.23it/s]Loading weights:  40%|████      | 172/426 [00:01<00:01, 180.85it/s]Loading weights:  46%|████▌     | 195/426 [00:01<00:01, 189.83it/s]Loading weights:  50%|█████     | 215/426 [00:01<00:01, 182.87it/s]Loading weights:  56%|█████▌ 
+model 7 s; 2 rows ['exact', 'P/1']
+compiled = eager but for 2.4e-04 of the values at most (1 s)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+kor|logic|10 prompt 968 tokens 2616 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00026 (largest 0.0044) | s {'own forward': 0.9, 'prompt, start codes': 0.2, 'steps': 440.0, 'of a step, ms: state': 126.7, 'of a step, ms: all': 168.3} | peak GB 8.5
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [5.17, 4.35, 3.77, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 7.315999984741211}
+[hy377] DONE 451 s
+[hy410f] 8 bit P/1 {'top1': 0.5304, 'top4': 0.7107, 'x1': 0.5552, 'new': 0.3889, 'eight': 0.6155, 'wnew': inf, 'weight': 0.0826} n 478824
+[hy410f] 6 bit P/1 {'top1': 0.5479, 'top4': 0.7328, 'x1': 0.5781, 'new': 0.4316, 'eight': 0.6604, 'wnew': inf, 'weight': 0.1117} n 320227
+[hy410f] 4 bit P/1 {'top1': 0.538, 'top4': 0.722, 'x1': 0.5685, 'new': 0.475, 'eight': 0.7021, 'wnew': 0.0725, 'weight': 0.1912} n 248351
+[hy410f] 3 bit P/1 {'top1': 0.5124, 'top4': 0.6977, 'x1': 0.545, 'new': 0.4852, 'eight': 0.7034, 'wnew': inf, 'weight': 0.2378} n 383581
+[hy410f] 2 bit P/1 {'top1': 0.5072, 'top4': 0.691, 'x1': 0.5375, 'new': 0.4186, 'eight': 0.6293, 'wnew': inf, 'weight': 0.1315} n 577337
+[hy410] DONE
+part rq410f_2 rc 0
+EXIT 0 1798802016

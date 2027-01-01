@@ -1,1 +1,70 @@
-/data-store1/leesangjun/kit_jobs/job/0101-192606-cf6bef7f/log/aqrl_E-0194-slurm-q410d_2004032.log
+slurmstepd-n114: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n114: error: Setting TMPDIR to /tmp
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:02,  6.80it/s]Loading weights:  10%|▉         | 41/426 [00:00<00:02, 190.34it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 318.73it/s]Loading weights:  31%|███       | 132/426 [00:00<00:00, 332.50it/s]Loading weights:  43%|████▎     | 182/426 [00:00<00:00, 380.72it/s]Loading weights:  53%|█████▎    | 225/426 [00:00<00:00, 381.82it/s]Loading weights:  62%|██████▏   | 265/426 [00:00<00:00, 370.52it/s]Loading weights:  73%|███████▎  | 311/426 [00:00<00:00, 393.15it/s]Loading weights:  84%|████████▍ | 359/426 [00:01<00:00, 418.42it/s]Loading weights:  94%|█████████▍| 402/426 [00:01<00:00, 406.21it/s]Loading weights: 100%|██████████| 426/426 [
+model 6 s; 3 rows ['exact', 'P/1', 'K/1']
+compiled = eager but for 4.3e-04 of the values at most (18 s)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+kor|logic|10 prompt 968 tokens 2616 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00028 (largest 0.0071) | s {'own forward': 0.7, 'prompt, start codes': 0.6, 'steps': 517.4, 'of a step, ms: state': 152.0, 'of a step, ms: all': 197.9} | peak GB 8.7
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [5.17, 4.35, 3.77, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 7.302999973297119, 'K/1': 8.545999526977539}
+[hy377] DONE 543 s
+[hy410d] cut row 0 6 bit | summed {'newest': 0.526} | mean of heads {'newest': 0.33} | n 606
+[hy410d] cut row 0 4 bit | summed {'newest': 0.382} | mean of heads {'newest': 0.342} | n 566
+[hy410d] cut row 0 3 bit | summed {'newest': 0.519} | mean of heads {'newest': 0.361} | n 660
+[hy410d] cut row 0 2 bit | summed {'newest': 0.219} | mean of heads {'newest': 0.313} | n 455
+[hy410d] cut row 1 6 bit | summed {'newest': 0.531} | mean of heads {'newest': 0.331} | n 606
+[hy410d] cut row 1 4 bit | summed {'newest': 0.4} | mean of heads {'newest': 0.341} | n 566
+[hy410d] cut row 1 3 bit | summed {'newest': 0.504} | mean of heads {'newest': 0.359} | n 660
+[hy410d] cut row 1 2 bit | summed {'newest': 0.169} | mean of heads {'newest': 0.307} | n 455
+[hy410d] write row 0 8 bit | summed {'evicted': 0.509, 'newest': 0.509, 'past': 0.51, 'other': 0.01, 'swallowed': 0.164, 'change': 463.527} | mean of heads {'evicted': 0.392, 'newest': 0.389, 'past': 0.388, 'other': 0.027, 'swallowed': 0.206, 'change': 52122479.204} | n 478824
+[hy410d] write row 0 6 bit | summed {'evicted': 0.722, 'newest': 0.717, 'past': 0.712, 'other': 0.005, 'swallowed': 0.241, 'change': 60.165} | mean of heads {'evicted': 0.45, 'newest': 0.431, 'past': 0.424, 'other': 0.032, 'swallowed': 0.3, 'change': 3288.704} | n 320227
+[hy410d] write row 0 4 bit | summed {'evicted': 0.677, 'newest': 0.639, 'past': 0.622, 'other': 0.011, 'swallowed': 0.534, 'change': 7.287} | mean of heads {'evicted': 0.53, 'newest': 0.475, 'past': 0.453, 'other': 0.034, 'swallowed': 0.51, 'change': 307.652} | n 248351
+[hy410d] write row 0 3 bit | summed {'evicted': 0.774, 'newest': 0.735, 'past': 0.72, 'other': 0.006, 'swallowed': 0.728, 'change': 2.544} | mean of heads {'evicted': 0.574, 'newest': 0.485, 'past': 0.46, 'other': 0.033, 'swallowed': 0.664, 'change': 27517.503} | n 383581
+[hy410d] write row 0 2 bit | summed {'evicted': 0.393, 'newest': 0.326, 'past': 0.314, 'other': 0.013, 'swallowed': 0.736, 'change': 2.514} | mean of heads {'evicted': 0.543, 'newest': 0.418, 'past': 0.404, 'other': 0.044, 'swallowed': 0.29, 'change': 717967306.241} | n 577337
+[hy410d] write row 1 8 bit | summed {'evicted': 0.51, 'newest': 0.511, 'past': 0.512, 'other': 0.009, 'swallowed': 0.163, 'change': 466.757} | mean of heads {'evicted': 0.392, 'newest': 0.389, 'past': 0.387, 'other': 0.027, 'swallowed': 0.205, 'change': 55883243.174} | n 478824
+[hy410d] write row 1 6 bit | summed {'evicted': 0.731, 'newest': 0.726, 'past': 0.721, 'other': 0.005, 'swallowed': 0.238, 'change': 57.435} | mean of heads {'evicted': 0.452, 'newest': 0.432, 'past': 0.424, 'other': 0.032, 'swallowed': 0.299, 'change': 3630.567} | n 320227
+[hy410d] write row 1 4 bit | summed {'evicted': 0.705, 'newest': 0.666, 'past': 0.65, 'other': 0.01, 'swallowed': 0.557, 'change': 6.706} | mean of heads {'evicted': 0.533, 'newest': 0.476, 'past': 0.454, 'other': 0.034, 'swallowed': 0.511, 'change': 279.067} | n 248351
+[hy410d] write row 1 3 bit | summed {'evicted': 0.815, 'newest': 0.777, 'past': 0.765, 'other': 0.005, 'swallowed': 0.811, 'change': 2.04} | mean of heads {'evicted': 0.582, 'newest': 0.485, 'past': 0.46, 'other': 0.033, 'swallowed': 0.661, 'change': 45304.709} | n 383581
+[hy410d] write row 1 2 bit | summed {'evicted': 0.564, 'newest': 0.47, 'past': 0.452, 'other': 0.008, 'swallowed': 0.664, 'change': 2.643} | mean of heads {'evicted': 0.544, 'newest': 0.417, 'past': 0.402, 'other': 0.044, 'swallowed': 0.288, 'change': 838867936.616} | n 577337
+[hy410] DONE
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:07,  6.28it/s]Loading weights:  11%|█         | 47/426 [00:00<00:01, 217.10it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 309.30it/s]Loading weights:  31%|███▏      | 134/426 [00:00<00:00, 310.85it/s]Loading weights:  46%|████▋     | 198/426 [00:00<00:00, 396.19it/s]Loading weights:  56%|█████▋    | 240/426 [00:00<00:00, 387.24it/s]Loading weights:  66%|██████▌   | 280/426 [00:00<00:00, 369.79it/s]Loading weights:  80%|███████▉  | 340/426 [00:00<00:00, 425.49it/s]Loading weights:  90%|█████████ | 384/426 [00:01<00:00, 414.27it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 370.60it/s]
+model 6 s; 3 rows ['exact', 'P/1', 'K/1']
+compiled = eager but for 5.1e-04 of the values at most (18 s)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+bbeh|4 prompt 1701 tokens 2651 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00018 (largest 0.0064) | s {'own forward': 0.8, 'prompt, start codes': 0.6, 'steps': 546.9, 'of a step, ms: state': 157.9, 'of a step, ms: all': 206.4} | peak GB 8.8
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [4.89, 4.32, 3.81, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 5.238999843597412, 'K/1': 7.752999782562256}
+[hy377] DONE 572 s
+[hy410d] cut row 0 6 bit | summed {'newest': 0.518} | mean of heads {'newest': 0.285} | n 476
+[hy410d] cut row 0 4 bit | summed {'newest': 0.382} | mean of heads {'newest': 0.31} | n 500
+[hy410d] cut row 0 3 bit | summed {'newest': 0.542} | mean of heads {'newest': 0.338} | n 604
+[hy410d] cut row 0 2 bit | summed {'newest': 0.211} | mean of heads {'newest': 0.23} | n 455
+[hy410d] cut row 1 6 bit | summed {'newest': 0.507} | mean of heads {'newest': 0.284} | n 476
+[hy410d] cut row 1 4 bit | summed {'newest': 0.401} | mean of heads {'newest': 0.31} | n 500
+[hy410d] cut row 1 3 bit | summed {'newest': 0.563} | mean of heads {'newest': 0.336} | n 604
+[hy410d] cut row 1 2 bit | summed {'newest': 0.168} | mean of heads {'newest': 0.22} | n 455
+[hy410d] write row 0 8 bit | summed {'evicted': 0.535, 'newest': 0.535, 'past': 0.54, 'other': 0.009, 'swallowed': 0.171, 'change': 382.241} | mean of heads {'evicted': 0.412, 'newest': 0.407, 'past': 0.403, 'other': 0.024, 'swallowed': 0.264, 'change': 431.05} | n 386904
+[hy410d] write row 0 6 bit | summed {'evicted': 0.751, 'newest': 0.747, 'past': 0.744, 'other': 0.004, 'swallowed': 0.24, 'change': 55.001} | mean of heads {'evicted': 0.464, 'newest': 0.445, 'past': 0.442, 'other': 0.031, 'swallowed': 0.331, 'change': 269.975} | n 346457
+[hy410d] write row 0 4 bit | summed {'evicted': 0.699, 'newest': 0.669, 'past': 0.659, 'other': 0.01, 'swallowed': 0.52, 'change': 7.667} | mean of heads {'evicted': 0.527, 'newest': 0.475, 'past': 0.464, 'other': 0.031, 'swallowed': 0.517, 'change': 90.565} | n 271202
+[hy410d] write row 0 3 bit | summed {'evicted': 0.769, 'newest': 0.733, 'past': 0.724, 'other': 0.006, 'swallowed': 0.746, 'change': 2.593} | mean of heads {'evicted': 0.572, 'newest': 0.492, 'past': 0.476, 'other': 0.033, 'swallowed': 0.657, 'change': 14.743} | n 409268
+[hy410d] write row 0 2 bit | summed {'evicted': 0.04, 'newest': 0.035, 'past': 0.033, 'other': 0.003, 'swallowed': 0.961, 'change': 1.303} | mean of heads {'evicted': 0.547, 'newest': 0.429, 'past': 0.418, 'other': 0.045, 'swallowed': 0.286, 'change': 598528.856} | n 621369
+[hy410d] write row 1 8 bit | summed {'evicted': 0.538, 'newest': 0.539, 'past': 0.543, 'other': 0.009, 'swallowed': 0.171, 'change': 385.276} | mean of heads {'evicted': 0.412, 'newest': 0.407, 'past': 0.403, 'other': 0.024, 'swallowed': 0.263, 'change': 432.348} | n 386904
+[hy410d] write row 1 6 bit | summed {'evicted': 0.756, 'newest': 0.753, 'past': 0.75, 'other': 0.004, 'swallowed': 0.244, 'change': 52.976} | mean of heads {'evicted': 0.468, 'newest': 0.446, 'past': 0.443, 'other': 0.031, 'swallowed': 0.331, 'change': 263.528} | n 346457
+[hy410d] write row 1 4 bit | summed {'evicted': 0.74, 'newest': 0.709, 'past': 0.7, 'other': 0.008, 'swallowed': 0.565, 'change': 6.644} | mean of heads {'evicted': 0.533, 'newest': 0.478, 'past': 0.467, 'other': 0.031, 'swallowed': 0.519, 'change': 89.867} | n 271202
+[hy410d] write row 1 3 bit | summed {'evicted': 0.827, 'newest': 0.793, 'past': 0.788, 'other': 0.005, 'swallowed': 0.832, 'change': 1.949} | mean of heads {'evicted': 0.579, 'newest': 0.492, 'past': 0.476, 'other': 0.033, 'swallowed': 0.654, 'change': 14.664} | n 409268
+[hy410d] write row 1 2 bit | summed {'evicted': 0.057, 'newest': 0.05, 'past': 0.047, 'other': 0.001, 'swallowed': 0.949, 'change': 1.269} | mean of heads {'evicted': 0.547, 'newest': 0.428, 'past': 0.418, 'other': 0.045, 'swallowed': 0.283, 'change': 355137.286} | n 621369
+[hy410] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT

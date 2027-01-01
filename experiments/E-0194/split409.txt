@@ -1,0 +1,14 @@
+wall - target, tokens {'4': (4609, 4735), '6': (22977, 23164), '8': (11393, 11520)}
+NT ended, right inside the wall [72.4 43.5] {'4K': [54.5, 53.7], '8K': [76.6, 45.4], '16K': [95.3, 15.6]}
+AF ended, right inside the wall [78.6 46.9] {'4K': [70.9, 69.4], '8K': [78.0, 42.7], '16K': [96.9, 14.1]}
+HE ended, right inside the wall [82.5 49.8] {'4K': [76.1, 73.9], '8K': [82.1, 45.9], '16K': [96.9, 12.5]}
+IW ended, right inside the wall [82.2 50.2] {'4K': [73.9, 70.9], '8K': [83.9, 48.6], '16K': [93.8, 12.5]}
+Og ended, right inside the wall [86.1 52.6] {'4K': [79.1, 76.9], '8K': [88.5, 49.1], '16K': [92.2, 14.1]}
+Oz ended, right inside the wall [90.1 54.3] {'4K': [82.1, 80.6], '8K': [93.1, 49.5], '16K': [96.9, 15.6]}
+W4 ended, right inside the wall [89.7 52.9] {'4K': [80.6, 78.4], '8K': [92.7, 48.6], '16K': [98.4, 14.1]}
+Oz - method: ended +4.09 [0.96, 7.21], right +1.68 [-1.44, 4.81]
+W4 - method: ended +3.61 [0.24, 6.97], right +0.24 [-3.85, 4.33]
+HE - method: ended -3.61 [-7.21, 0.00], right -2.88 [-6.73, 0.96]
+IW - method: ended -3.85 [-7.45, -0.24], right -2.40 [-6.49, 1.68]
+AF - method: ended -7.45 [-11.30, -3.61], right -5.77 [-9.86, -1.68]
+NT - method: ended -13.70 [-18.51, -9.13], right -9.13 [-13.70, -4.57]

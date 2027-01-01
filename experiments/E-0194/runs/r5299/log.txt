@@ -1,0 +1,44 @@
+QUEUED gs14 1798800565
+START 1798800575
+math|ds182a|19603 prompt 88 tokens 2600 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00017 (largest 0.0038) | s {'own forward': 0.4, 'prompt, start codes': 0.1, 'steps': 546.7, 'of a step, ms: state': 166.6, 'of a step, ms: all': 210.4} | peak GB 9.4
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [6.58, 4.48, 3.68, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 5.043000221252441, 'K/1': 7.434999942779541, 'W/1': 5.185999870300293, 'L/1': 11.54800033569336, 'E/1': 24.13800048828125, 'V/1': 6.1620001792907715, 'Z/1': 4.890999794006348}
+[hy377] DONE 564 s
+[hy410e] 8 bit P/1 | mean total 0.01606 read 0.007963 queue 0.2512 | median total 0.0075 read 0.00154 queue 0.075 | n 697344
+[hy410e] 8 bit K/1 | mean total 0.014 read 0.007492 queue 0.2513 | median total 0.00649 read 0.00133 queue 0.075 | n 697344
+[hy410e] 8 bit W/1 | mean total 0.01609 read 0.007978 queue 0.2512 | median total 0.0075 read 0.00154 queue 0.075 | n 697344
+[hy410e] 8 bit L/1 | mean total 0.01383 read 0.00676 queue 0.2513 | median total 0.00649 read 0.00133 queue 0.075 | n 697344
+[hy410e] 8 bit E/1 | mean total 0.009465 read 0.004445 queue 0.2516 | median total 0.00562 read 0.00115 queue 0.075 | n 697344
+[hy410e] 8 bit V/1 | mean total 0.01608 read 0.008587 queue 0.2512 | median total 0.0075 read 0.00154 queue 0.075 | n 697344
+[hy410e] 8 bit Z/1 | mean total 0.01558 read 0.007363 queue 0.2512 | median total 0.0075 read 0.00154 queue 0.075 | n 697344
+[hy410e] 6 bit P/1 | mean total 0.04458 read 0.02047 queue 0.2088 | median total 0.0237 read 0.00422 queue 0.1 | n 252406
+[hy410e] 6 bit K/1 | mean total 0.03349 read 0.01632 queue 0.2094 | median total 0.0205 read 0.00422 queue 0.1 | n 252406
+[hy410e] 6 bit W/1 | mean total 0.04477 read 0.02058 queue 0.2088 | median total 0.0237 read 0.00422 queue 0.1 | n 252406
+[hy410e] 6 bit L/1 | mean total 0.03781 read 0.01879 queue 0.2087 | median total 0.0237 read 0.00487 queue 0.1 | n 252406
+[hy410e] 6 bit E/1 | mean total 0.02742 read 0.01598 queue 0.2117 | median total 0.0154 read 0.00365 queue 0.1 | n 252406
+[hy410e] 6 bit V/1 | mean total 0.0448 read 0.02471 queue 0.2089 | median total 0.0274 read 0.00487 queue 0.1 | n 252406
+[hy410e] 6 bit Z/1 | mean total 0.0427 read 0.02206 queue 0.209 | median total 0.0237 read 0.00487 queue 0.1 | n 252406
+[hy410e] 4 bit P/1 | mean total 0.09323 read 0.03373 queue 0.2932 | median total 0.0562 read 0.00866 queue 0.178 | n 207582
+[hy410e] 4 bit K/1 | mean total 0.06828 read 0.02679 queue 0.2948 | median total 0.0422 read 0.0075 queue 0.178 | n 207582
+[hy410e] 4 bit W/1 | mean total 0.09335 read 0.03303 queue 0.293 | median total 0.0562 read 0.00866 queue 0.178 | n 207582
+[hy410e] 4 bit L/1 | mean total 0.09034 read 0.03673 queue 0.2924 | median total 0.0487 read 0.01 queue 0.178 | n 207582
+[hy410e] 4 bit E/1 | mean total 0.1019 read 0.04559 queue 0.3245 | median total 0.0316 read 0.0075 queue 0.237 | n 207582
+[hy410e] 4 bit V/1 | mean total 0.09253 read 0.05778 queue 0.2913 | median total 0.0649 read 0.0115 queue 0.178 | n 207582
+[hy410e] 4 bit Z/1 | mean total 0.08923 read 0.05154 queue 0.2939 | median total 0.0562 read 0.01 queue 0.178 | n 207582
+[hy410e] 3 bit P/1 | mean total 0.1997 read 0.07019 queue 0.3133 | median total 0.154 read 0.0154 queue 0.205 | n 339642
+[hy410e] 3 bit K/1 | mean total 0.1556 read 0.05588 queue 0.317 | median total 0.115 read 0.0133 queue 0.205 | n 339642
+[hy410e] 3 bit W/1 | mean total 0.2009 read 0.0675 queue 0.3128 | median total 0.154 read 0.0154 queue 0.205 | n 339642
+[hy410e] 3 bit L/1 | mean total 0.2134 read 0.08048 queue 0.3147 | median total 0.154 read 0.0205 queue 0.205 | n 339642
+[hy410e] 3 bit E/1 | mean total 2.702e+12 read 6.246e+11 queue 6.095e+12 | median total 0.115 read 0.0205 queue 0.365 | n 339642
+[hy410e] 3 bit V/1 | mean total 0.1947 read 0.1221 queue 0.3076 | median total 0.154 read 0.0178 queue 0.205 | n 339642
+[hy410e] 3 bit Z/1 | mean total 0.2045 read 0.1296 queue 0.3164 | median total 0.154 read 0.0178 queue 0.205 | n 339642
+[hy410e] 2 bit P/1 | mean total 0.07484 read 0.0708 queue 0.7521 | median total 0.01 read 0.00649 queue 0.866 | n 499058
+[hy410e] 2 bit K/1 | mean total 0.06204 read 0.07137 queue 0.759 | median total 0.0115 read 0.0075 queue 0.866 | n 499058
+[hy410e] 2 bit W/1 | mean total 0.06829 read 0.06556 queue 0.7537 | median total 0.01 read 0.00649 queue 0.866 | n 499058
+[hy410e] 2 bit L/1 | mean total 0.1081 read 0.1193 queue 0.7678 | median total 0.0154 read 0.0115 queue 0.866 | n 499058
+[hy410e] 2 bit E/1 | mean total 8.837e+17 read 3.342e+17 queue 3.015e+18 | median total 0.0237 read 0.0154 queue 0.866 | n 499058
+[hy410e] 2 bit V/1 | mean total 0.06579 read 0.06856 queue 0.7543 | median total 0.0115 read 0.0075 queue 0.866 | n 499058
+[hy410e] 2 bit Z/1 | mean total 0.0684 read 0.06538 queue 0.7554 | median total 0.01 read 0.0075 queue 0.866 | n 499058
+[hy410] DONE
+part rq410e_1 rc 0
+EXIT 0 1798801149

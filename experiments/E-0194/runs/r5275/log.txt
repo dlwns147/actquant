@@ -1,2 +1,9 @@
 QUEUED gs14 1798794266
 START 1798794289
+[ref408] q179v50Og0: 4 texts, mean 200 tokens, not ended 4, 66 tok/s, 12 s
+[ref408] q179v50Og0: 200 texts, mean 18844 tokens, not ended 65, 1049 tok/s, 3593 s
+[ref408] q179v50Og1: 4 texts, mean 200 tokens, not ended 4, 275 tok/s, 3 s
+[ref408] q179v50Og1: 200 texts, mean 18738 tokens, not ended 63, 1038 tok/s, 3609 s
+[ref408] DONE
+part v50 rc 0
+EXIT 0 1798801763

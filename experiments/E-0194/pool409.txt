@@ -1,0 +1,16 @@
+CAP .50
+  PM-KVQ on 8 bit  maths 25.1 puzzles 49.2 KOR 43.5 | mean 39.3 | method - it +17.4 [13.8, 21.1] | W4 alone - it +23.4 [20.2, 26.6]
+  on @4            maths 35.0 puzzles 55.4 KOR 46.9 | mean 45.8 | method - it +10.9 [7.2, 14.8] | W4 alone - it +16.9 [13.9, 20.0]
+  on @5            maths 35.4 puzzles 62.7 KOR 49.8 | mean 49.3 | method - it +7.4 [3.6, 11.1] | W4 alone - it +13.4 [10.3, 16.4]
+  on @6            maths 30.5 puzzles 59.9 KOR 50.2 | mean 46.9 | method - it +9.8 [5.9, 14.0] | W4 alone - it +15.8 [12.6, 19.0]
+  THE METHOD       maths 42.1 puzzles 75.3 KOR 52.6 | mean 56.7 | W4 alone - it +6.0 [2.8, 9.1]
+  nothing lowered  maths 49.2 puzzles 82.2 KOR 55.5 | mean 62.3 | method - it -5.6 [-8.4, -2.8] | W4 alone - it +0.4 [-2.4, 3.2]
+  W4 alone         maths 50.3 puzzles 83.6 KOR 54.1 | mean 62.7 | method - it -6.0 [-9.1, -2.8]
+CAP .60
+  PM-KVQ on 8 bit  maths 38.4 puzzles 73.8 KOR 52.2 | mean 54.8 | method - it +9.2 [5.8, 12.6] | W4 alone - it +7.9 [4.8, 11.0]
+  on @4            maths 41.4 puzzles 71.4 KOR 54.3 | mean 55.7 | method - it +8.3 [4.7, 11.9] | W4 alone - it +6.9 [4.1, 9.8]
+  on @5            maths 48.1 puzzles 80.5 KOR 54.8 | mean 61.1 | method - it +2.9 [-0.7, 6.4] | W4 alone - it +1.5 [-1.5, 4.6]
+  on @6            maths 44.3 puzzles 79.6 KOR 54.1 | mean 59.3 | method - it +4.7 [1.0, 8.3] | W4 alone - it +3.3 [0.4, 6.3]
+  THE METHOD       maths 52.7 puzzles 83.2 KOR 56.0 | mean 64.0 | W4 alone - it -1.3 [-4.3, 1.6] LEVEL
+  nothing lowered  maths 49.2 puzzles 82.2 KOR 55.5 | mean 62.3 | method - it +1.7 [-0.8, 4.2] | W4 alone - it +0.4 [-2.4, 3.2]
+  W4 alone         maths 50.3 puzzles 83.6 KOR 54.1 | mean 62.7 | method - it +1.3 [-1.6, 4.3]

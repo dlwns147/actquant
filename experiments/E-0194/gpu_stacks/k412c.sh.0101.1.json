@@ -1,0 +1,1 @@
+{"run": "E-0194-r5308", "t": 1798803054, "util": 38, "samples": 105, "top": [[50, "text (hy373.py:160) -> Module._wrapped_call_impl"], [14, "library code only"], [7, "Layer.step (hy412c.py:22) -> Module._wrapped_call_impl"]]}

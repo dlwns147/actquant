@@ -1,1 +1,84 @@
-/data-store1/leesangjun/kit_jobs/job/0101-192057-b41a86c7/log/aqrl_E-0194-slurm-q410_2_2003963.log
+slurmstepd-n108: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n108: error: Setting TMPDIR to /tmp
+[hy410] write K/1 6 bit: caught newest right 0.7249 newest left 0.0282 eight right 0.8146 eight left 0.1182 | kept 0.937 err 0.4017 | heads x tokens 320227
+[hy410] write K/1 4 bit: caught newest right 0.6674 newest left 0.0883 eight right 0.7913 eight left 0.2511 | kept 0.965 err 0.3569 | heads x tokens 248351
+[hy410] write K/1 3 bit: caught newest right 0.7854 newest left 0.1198 eight right 0.8677 eight left 0.4021 | kept 0.964 err 0.2236 | heads x tokens 383581
+[hy410] write K/1 2 bit: caught newest right 0.4549 newest left 0.2392 eight right 0.6078 eight left 0.4379 | kept 0.685 err 0.5856 | heads x tokens 577337
+[hy410] write W/1 8 bit: caught newest right 0.5097 newest left 0.0173 eight right 0.6947 eight left 0.1026 | kept 0.885 err 0.8090 | heads x tokens 478824
+[hy410] write W/1 6 bit: caught newest right 0.7243 newest left 0.0297 eight right 0.8143 eight left 0.1209 | kept 0.936 err 0.4038 | heads x tokens 320227
+[hy410] write W/1 4 bit: caught newest right 0.6442 newest left 0.1086 eight right 0.7760 eight left 0.2838 | kept 0.964 err 0.3813 | heads x tokens 248351
+[hy410] write W/1 3 bit: caught newest right 0.7372 newest left 0.2157 eight right 0.8389 eight left 0.4223 | kept 0.964 err 0.2740 | heads x tokens 383581
+[hy410] write W/1 2 bit: caught newest right 0.4179 newest left 0.2794 eight right 0.5802 eight left 0.4900 | kept 0.684 err 0.6273 | heads x tokens 577337
+[hy410] write L/1 8 bit: caught newest right 0.5117 newest left 0.0167 eight right 0.6968 eight left 0.1013 | kept 0.885 err 0.8188 | heads x tokens 478824
+[hy410] write L/1 6 bit: caught newest right 0.7340 newest left 0.0247 eight right 0.8230 eight left 0.1089 | kept 0.943 err 0.3884 | heads x tokens 320227
+[hy410] write L/1 4 bit: caught newest right 0.6979 newest left 0.0701 eight right 0.8163 eight left 0.2219 | kept 0.975 err 0.3011 | heads x tokens 248351
+[hy410] write L/1 3 bit: caught newest right 0.9026 newest left 0.0447 eight right 0.9436 eight left 0.1618 | kept 0.976 err 0.0909 | heads x tokens 383581
+[hy410] write L/1 2 bit: caught newest right 0.4615 newest left 0.2900 eight right 0.6028 eight left 0.4717 | kept 0.733 err 0.5238 | heads x tokens 577337
+[hy410] write E/1 8 bit: caught newest right 0.4986 newest left 0.0148 eight right 0.6919 eight left 0.0975 | kept 0.870 err 0.7550 | heads x tokens 478824
+[hy410] write E/1 6 bit: caught newest right 0.6716 newest left 0.0180 eight right 0.7829 eight left 0.0995 | kept 0.931 err 0.3692 | heads x tokens 320227
+[hy410] write E/1 4 bit: caught newest right 0.3865 newest left 0.0231 eight right 0.5638 eight left 0.1408 | kept 0.965 err 0.4569 | heads x tokens 248351
+[hy410] write E/1 3 bit: caught newest right 0.2681 newest left 0.0067 eight right 0.4556 eight left 0.3520 | kept 0.967 err 0.5599 | heads x tokens 383581
+[hy410] write E/1 2 bit: caught newest right 0.5238 newest left 0.0043 eight right 0.7275 eight left 0.6551 | kept 0.710 err 0.2823 | heads x tokens 577337
+[hy410] write V/1 8 bit: caught newest right 0.5100 newest left 0.0172 eight right 0.6942 eight left 0.1028 | kept 0.657 err 0.9916 | heads x tokens 478824
+[hy410] write V/1 6 bit: caught newest right 0.7262 newest left 0.0292 eight right 0.8160 eight left 0.1201 | kept 0.747 err 0.9773 | heads x tokens 320227
+[hy410] write V/1 4 bit: caught newest right 0.6441 newest left 0.1056 eight right 0.7765 eight left 0.2784 | kept 0.854 err 0.9011 | heads x tokens 248351
+[hy410] write V/1 3 bit: caught newest right 0.6945 newest left 0.1960 eight right 0.8141 eight left 0.4205 | kept 0.883 err 0.8113 | heads x tokens 383581
+[hy410] write V/1 2 bit: caught newest right 0.4595 newest left 0.1992 eight right 0.7092 eight left 0.4329 | kept 0.586 err 0.8300 | heads x tokens 577337
+[hy410] write Z/1 8 bit: caught newest right 0.5078 newest left 0.0171 eight right 0.6979 eight left 0.1025 | kept 0.651 err 0.9765 | heads x tokens 478824
+[hy410] write Z/1 6 bit: caught newest right 0.7087 newest left 0.0308 eight right 0.8145 eight left 0.1228 | kept 0.815 err 0.9132 | heads x tokens 320227
+[hy410] write Z/1 4 bit: caught newest right 0.5773 newest left 0.1101 eight right 0.7464 eight left 0.2905 | kept 0.914 err 0.7287 | heads x tokens 248351
+[hy410] write Z/1 3 bit: caught newest right 0.5785 newest left 0.1862 eight right 0.7553 eight left 0.4320 | kept 0.931 err 0.5818 | heads x tokens 383581
+[hy410] write Z/1 2 bit: caught newest right 0.4159 newest left 0.1384 eight right 0.6637 eight left 0.3950 | kept 0.663 err 0.6649 | heads x tokens 577337
+[hy410] write U/1 8 bit: caught newest right 0.5099 newest left 0.0174 eight right 0.6942 eight left 0.1030 | kept 0.000 err 1.0000 | heads x tokens 478824
+[hy410] write U/1 6 bit: caught newest right 0.6213 newest left 0.0150 eight right 0.7443 eight left 0.0940 | kept 0.000 err 1.0000 | heads x tokens 320227
+[hy410] write U/1 4 bit: caught newest right 0.3335 newest left 0.0250 eight right 0.5549 eight left 0.1219 | kept 0.000 err 1.0000 | heads x tokens 248351
+[hy410] write U/1 3 bit: caught newest right 0.4522 newest left 0.0201 eight right 0.6408 eight left 0.1158 | kept 0.000 err 1.0000 | heads x tokens 383581
+[hy410] write U/1 2 bit: caught newest right 0.2191 newest left 0.0259 eight right 0.4721 eight left 0.1309 | kept 0.000 err 1.0000 | heads x tokens 577337
+[hy410] write B/1 8 bit: caught newest right 0.4980 newest left 0.0148 eight right 0.6917 eight left 0.0979 | kept 0.871 err 0.7557 | heads x tokens 478824
+[hy410] write B/1 6 bit: caught newest right 0.6041 newest left 0.0126 eight right 0.7354 eight left 0.0895 | kept 0.772 err 0.8030 | heads x tokens 320227
+[hy410] write B/1 4 bit: caught newest right 0.3197 newest left 0.0179 eight right 0.5543 eight left 0.1077 | kept 0.719 err 0.8333 | heads x tokens 248351
+[hy410] write B/1 3 bit: caught newest right 0.4287 newest left 0.0152 eight right 0.6305 eight left 0.1065 | kept 0.702 err 0.7737 | heads x tokens 383581
+[hy410] write B/1 2 bit: caught newest right 0.2258 newest left 0.0175 eight right 0.4850 eight left 0.1163 | kept 0.481 err 0.9810 | heads x tokens 577337
+[hy410] DONE
+[hy410] write K/1 6 bit: caught newest right 0.8808 newest left 0.0432 eight right 0.9229 eight left 0.1645 | kept 0.928 err 0.2893 | heads x tokens 991295
+[hy410] write K/1 4 bit: caught newest right 0.7871 newest left 0.0637 eight right 0.8650 eight left 0.2392 | kept 0.965 err 0.2755 | heads x tokens 652453
+[hy410] write K/1 3 bit: caught newest right 0.8825 newest left 0.0933 eight right 0.9271 eight left 0.4855 | kept 0.974 err 0.1341 | heads x tokens 774056
+[hy410] write K/1 2 bit: caught newest right 0.5509 newest left 0.1089 eight right 0.7124 eight left 0.3835 | kept 0.745 err 0.6762 | heads x tokens 1355783
+[hy410] write W/1 8 bit: caught newest right 0.7176 newest left 0.0292 eight right 0.8187 eight left 0.1242 | kept 0.955 err 0.6846 | heads x tokens 1928045
+[hy410] write W/1 6 bit: caught newest right 0.8930 newest left 0.0477 eight right 0.9308 eight left 0.1602 | kept 0.927 err 0.2651 | heads x tokens 991295
+[hy410] write W/1 4 bit: caught newest right 0.7690 newest left 0.0869 eight right 0.8544 eight left 0.2424 | kept 0.966 err 0.2949 | heads x tokens 652453
+[hy410] write W/1 3 bit: caught newest right 0.8012 newest left 0.2153 eight right 0.8765 eight left 0.3974 | kept 0.976 err 0.2204 | heads x tokens 774056
+[hy410] write W/1 2 bit: caught newest right 0.4995 newest left 0.1467 eight right 0.6758 eight left 0.3338 | kept 0.752 err 0.7089 | heads x tokens 1355783
+[hy410] write L/1 8 bit: caught newest right 0.7085 newest left 0.0265 eight right 0.8126 eight left 0.1194 | kept 0.956 err 0.6936 | heads x tokens 1928045
+[hy410] write L/1 6 bit: caught newest right 0.8891 newest left 0.0327 eight right 0.9281 eight left 0.1291 | kept 0.934 err 0.2385 | heads x tokens 991295
+[hy410] write L/1 4 bit: caught newest right 0.8584 newest left 0.0436 eight right 0.9125 eight left 0.1539 | kept 0.976 err 0.1686 | heads x tokens 652453
+[hy410] write L/1 3 bit: caught newest right 0.9551 newest left 0.0400 eight right 0.9674 eight left 0.1211 | kept 0.985 err 0.0452 | heads x tokens 774056
+[hy410] write L/1 2 bit: caught newest right 0.0775 newest left 0.8918 eight right 0.1429 eight left 0.9227 | kept 0.783 err 0.9192 | heads x tokens 1355783
+[hy410] write E/1 8 bit: caught newest right 0.5543 newest left 0.0207 eight right 0.7270 eight left 0.1137 | kept 0.941 err 0.7377 | heads x tokens 1928045
+[hy410] write E/1 6 bit: caught newest right 0.6774 newest left 0.0204 eight right 0.7772 eight left 0.1165 | kept 0.916 err 0.4149 | heads x tokens 991295
+[hy410] write E/1 4 bit: caught newest right 0.1449 newest left 0.0098 eight right 0.2532 eight left 0.1301 | kept 0.968 err 0.7603 | heads x tokens 652453
+[hy410] write E/1 3 bit: caught newest right 0.4416 newest left 0.0057 eight right 0.6342 eight left 0.5935 | kept 0.978 err 0.3783 | heads x tokens 774056
+[hy410] write E/1 2 bit: caught newest right 0.4855 newest left 0.0083 eight right 0.6613 eight left 0.5781 | kept 0.757 err 0.3468 | heads x tokens 1355783
+[hy410] write V/1 8 bit: caught newest right 0.7192 newest left 0.0274 eight right 0.8180 eight left 0.1214 | kept 0.827 err 0.9856 | heads x tokens 1928045
+[hy410] write V/1 6 bit: caught newest right 0.8830 newest left 0.0480 eight right 0.9246 eight left 0.1632 | kept 0.750 err 0.9602 | heads x tokens 991295
+[hy410] write V/1 4 bit: caught newest right 0.7452 newest left 0.0881 eight right 0.8398 eight left 0.2465 | kept 0.830 err 0.9211 | heads x tokens 652453
+[hy410] write V/1 3 bit: caught newest right 0.7518 newest left 0.2139 eight right 0.8487 eight left 0.4075 | kept 0.866 err 0.7953 | heads x tokens 774056
+[hy410] write V/1 2 bit: caught newest right 0.4838 newest left 0.1784 eight right 0.7136 eight left 0.3685 | kept 0.609 err 0.8927 | heads x tokens 1355783
+[hy410] write Z/1 8 bit: caught newest right 0.6862 newest left 0.0313 eight right 0.8089 eight left 0.1266 | kept 0.829 err 0.9530 | heads x tokens 1928045
+[hy410] write Z/1 6 bit: caught newest right 0.7906 newest left 0.0585 eight right 0.8709 eight left 0.1788 | kept 0.778 err 0.8542 | heads x tokens 991295
+[hy410] write Z/1 4 bit: caught newest right 0.1422 newest left 0.1133 eight right 0.3966 eight left 0.2757 | kept 0.885 err 0.7428 | heads x tokens 652453
+[hy410] write Z/1 3 bit: caught newest right 0.0083 newest left 0.8326 eight right 0.9490 eight left 0.9231 | kept 0.926 err 0.0876 | heads x tokens 774056
+[hy410] write Z/1 2 bit: caught newest right 0.0078 newest left 0.5761 eight right 0.6899 eight left 0.7494 | kept 0.686 err 0.2656 | heads x tokens 1355783
+[hy410] write U/1 8 bit: caught newest right 0.7187 newest left 0.0292 eight right 0.8187 eight left 0.1240 | kept 0.000 err 1.0000 | heads x tokens 1928045
+[hy410] write U/1 6 bit: caught newest right 0.7863 newest left 0.0304 eight right 0.8507 eight left 0.1270 | kept 0.000 err 1.0000 | heads x tokens 991295
+[hy410] write U/1 4 bit: caught newest right 0.5644 newest left 0.0457 eight right 0.6820 eight left 0.1744 | kept 0.000 err 1.0000 | heads x tokens 652453
+[hy410] write U/1 3 bit: caught newest right 0.7038 newest left 0.0357 eight right 0.7822 eight left 0.1438 | kept 0.000 err 1.0000 | heads x tokens 774056
+[hy410] write U/1 2 bit: caught newest right 0.2814 newest left 0.0833 eight right 0.4705 eight left 0.2369 | kept 0.000 err 1.0000 | heads x tokens 1355783
+[hy410] write B/1 8 bit: caught newest right 0.5539 newest left 0.0206 eight right 0.7259 eight left 0.1137 | kept 0.942 err 0.7382 | heads x tokens 1928045
+[hy410] write B/1 6 bit: caught newest right 0.6394 newest left 0.0189 eight right 0.7531 eight left 0.1109 | kept 0.766 err 0.8333 | heads x tokens 991295
+[hy410] write B/1 4 bit: caught newest right 0.4131 newest left 0.0247 eight right 0.5836 eight left 0.1348 | kept 0.677 err 0.8925 | heads x tokens 652453
+[hy410] write B/1 3 bit: caught newest right 0.4610 newest left 0.0249 eight right 0.6119 eight left 0.1310 | kept 0.672 err 0.8214 | heads x tokens 774056
+[hy410] write B/1 2 bit: caught newest right 0.2608 newest left 0.0256 eight right 0.4600 eight left 0.1314 | kept 0.510 err 0.9908 | heads x tokens 1355783
+[hy410] DONE
+kjob: the command ended with 0
+kjob: nothing in $KIT_OUT
