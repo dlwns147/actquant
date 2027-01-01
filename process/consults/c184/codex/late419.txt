@@ -1,0 +1,18 @@
+u50 math  91 items | Of right before cut 2.7, all 34.1, open at cut 96.7, of those right later 32.4 | Og right before cut 4.4, all 42.3, open at cut 95.1, of those right later 39.9 | Ov right before cut 2.7, all 35.7, open at cut 97.3, of those right later 33.9
+      FORECAST switch at the cut - every write -4.3 [-11.2, 2.7]; right later, once in 9 - every write -4.5 [-11.6, 2.8]; right before the cut -0.8 [-3.0, 1.4]
+u50 zebra 109 items | Of right before cut 0.9, all 72.0, open at cut 99.1, of those right later 71.8 | Og right before cut 0.5, all 78.4, open at cut 99.5, of those right later 78.3 | Ov right before cut 0.5, all 78.4, open at cut 99.5, of those right later 78.3
+      FORECAST switch at the cut - every write -6.6 [-11.4, -1.7]; right later, once in 9 - every write -6.6 [-11.5, -1.7]; right before the cut +0.5 [-0.5, 1.8]
+u50 all   200 items | Of right before cut 1.8, all 54.8, open at cut 98.0, of those right later 54.1 | Og right before cut 2.2, all 62.0, open at cut 97.5, of those right later 61.3 | Ov right before cut 1.5, all 59.0, open at cut 98.5, of those right later 58.4
+      FORECAST switch at the cut - every write -5.6 [-9.7, -1.5]; right later, once in 9 - every write -5.7 [-9.9, -1.5]; right before the cut -0.1 [-1.4, 1.1]
+u60 math  91 items | Of right before cut 5.5, all 40.7, open at cut 94.0, of those right later 37.4 | Og right before cut 11.5, all 46.2, open at cut 86.8, of those right later 39.9
+      FORECAST switch at the cut - every write -2.1 [-9.7, 5.0]; right later, once in 9 - every write -2.4 [-10.9, 5.8]; right before the cut -6.0 [-11.0, -1.1]
+u60 zebra 109 items | Of right before cut 5.5, all 82.1, open at cut 94.5, of those right later 81.1 | Og right before cut 8.3, all 83.9, open at cut 91.7, of those right later 82.5
+      FORECAST switch at the cut - every write -1.3 [-7.2, 4.4]; right later, once in 9 - every write -1.4 [-7.8, 4.8]; right before the cut -2.8 [-6.9, 1.4]
+u60 all   200 items | Of right before cut 5.5, all 63.2, open at cut 94.2, of those right later 61.3 | Og right before cut 9.8, all 66.8, open at cut 89.5, of those right later 63.7
+      FORECAST switch at the cut - every write -2.2 [-6.8, 2.4]; right later, once in 9 - every write -2.4 [-7.5, 2.7]; right before the cut -4.2 [-7.5, -1.2]
+r50 math  25 items | Of right before cut 8.0, all 48.0, open at cut 92.0, of those right later 43.5 | Og right before cut 8.0, all 48.0, open at cut 92.0, of those right later 43.5 | Ov right before cut 6.0, all 50.0, open at cut 94.0, of those right later 46.8
+      FORECAST switch at the cut - every write -1.6 [-16.3, 13.0]; right later, once in 9 - every write -1.7 [-17.7, 14.2]; right before the cut +1.0 [-4.0, 7.0]
+r50 zebra 175 items | Of right before cut 0.3, all 62.6, open at cut 99.7, of those right later 62.5 | Og right before cut 0.9, all 60.6, open at cut 99.1, of those right later 60.2 | Ov right before cut 2.0, all 64.6, open at cut 98.0, of those right later 63.8
+      FORECAST switch at the cut - every write +0.4 [-4.8, 5.8]; right later, once in 9 - every write +0.4 [-4.9, 5.9]; right before the cut -1.1 [-2.3, -0.1]
+r50 all   200 items | Of right before cut 1.2, all 60.8, open at cut 98.8, of those right later 60.3 | Og right before cut 1.8, all 59.0, open at cut 98.2, of those right later 58.3 | Ov right before cut 2.5, all 62.7, open at cut 97.5, of those right later 61.8
+      FORECAST switch at the cut - every write +0.2 [-4.9, 5.2]; right later, once in 9 - every write +0.2 [-5.0, 5.3]; right before the cut -0.9 [-2.0, 0.3]

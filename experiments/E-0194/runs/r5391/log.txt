@@ -1,0 +1,7 @@
+QUEUED gs14 1798829314
+START 1798829325
+[s423] kr1Od: 100 texts 1663904 tokens 12430 tok/s mean lp -0.4388
+[s423] kr1Op: 100 texts 1752811 tokens 12424 tok/s mean lp -0.4220
+[s423] DONE
+part h: 2 of 2 on file
+EXIT 0 1798829836

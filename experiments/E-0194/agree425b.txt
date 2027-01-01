@@ -1,0 +1,24 @@
+Og - Of u: agreement +11.0 [5.0, 17.0] of 35.5 | right +7.2 | ended +8.8 || all four end, [63] items: agreement +1.6 [0.0, 4.8] of 96.8
+Og - Op uv: agreement +3.0 [-1.0, 7.0] of 44.5 | right +3.8 | ended +4.4 || all four end, [70, 87] items: agreement +1.9 [0.0, 4.3] of 96.1
+Og - Oh uv: agreement +7.2 [3.2, 11.2] of 40.2 | right +6.0 | ended +6.2 || all four end, [68, 83] items: agreement +3.7 [0.3, 7.4] of 93.8
+Og - Oy uv: agreement +7.0 [3.0, 11.2] of 40.5 | right +4.8 | ended +5.2 || all four end, [67, 80] items: agreement +0.6 [-1.9, 3.8] of 96.1
+POOLED agreement +7.1 [4.8, 9.4]
+POOLED among items that end in all draws +1.9 [0.6, 3.5]
+('u', 'Of', 'math') draws 182 ended 64 unreadable 0 right among ended 62
+('u', 'Of', 'zebra') draws 218 ended 158 unreadable 0 right among ended 157
+('u', 'Og', 'math') draws 182 ended 85 unreadable 0 right among ended 77
+('u', 'Og', 'zebra') draws 218 ended 172 unreadable 0 right among ended 171
+('u', 'Oh', 'math') draws 182 ended 70 unreadable 0 right among ended 64
+('u', 'Oh', 'zebra') draws 218 ended 152 unreadable 4 right among ended 147
+('u', 'Op', 'math') draws 182 ended 76 unreadable 0 right among ended 70
+('u', 'Op', 'zebra') draws 218 ended 154 unreadable 0 right among ended 153
+('u', 'Oy', 'math') draws 182 ended 72 unreadable 0 right among ended 69
+('u', 'Oy', 'zebra') draws 218 ended 160 unreadable 0 right among ended 158
+('v', 'Og', 'math') draws 200 ended 82 unreadable 1 right among ended 72
+('v', 'Og', 'zebra') draws 200 ended 175 unreadable 0 right among ended 174
+('v', 'Oh', 'math') draws 200 ended 74 unreadable 0 right among ended 68
+('v', 'Oh', 'zebra') draws 200 ended 168 unreadable 0 right among ended 167
+('v', 'Op', 'math') draws 200 ended 77 unreadable 0 right among ended 70
+('v', 'Op', 'zebra') draws 200 ended 172 unreadable 1 right among ended 171
+('v', 'Oy', 'math') draws 200 ended 74 unreadable 0 right among ended 66
+('v', 'Oy', 'zebra') draws 200 ended 166 unreadable 4 right among ended 163

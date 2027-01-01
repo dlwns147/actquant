@@ -1,0 +1,8 @@
+cnt Od - On            main D -0.01 [-0.74, +0.74] of 6.1 | Dc -0.01 [-0.74, +0.73] of 6.1 | E -0.00 [-0.00, -0.00] of 0.0 m nats a token | left out 0 of 100
+                       answers -0.16: D OPEN, Dc OPEN, E WRONG
+cnt Od - On            a    D +0.01 [-0.01, +0.04] of 0.4 | Dc +0.01 [-0.01, +0.04] of 0.4 | E +0.00 [-0.00, +0.00] of 0.0 m nats a token | left out 0 of 100
+cnt Od - On            c    D -0.01 [-0.72, +0.72] of 6.1 | Dc -0.01 [-0.73, +0.72] of 6.1 | E -0.00 [-0.00, -0.00] of 0.0 m nats a token | left out 0 of 100
+cnt Og - Op            main D -0.73 [-1.73, +0.26] of 8.9 | Dc -0.73 [-1.73, +0.26] of 8.9 | E -0.00 [-0.00, +0.00] of 0.0 m nats a token | left out 0 of 100
+                       answers +0.20: D OPEN, Dc OPEN, E OPEN
+cnt Og - Op            a    D -0.08 [-0.22, +0.05] of 0.4 | Dc -0.08 [-0.22, +0.05] of 0.4 | E +0.00 [+0.00, +0.00] of 0.0 m nats a token | left out 0 of 100
+cnt Og - Op            c    D -0.62 [-1.45, +0.24] of 7.6 | Dc -0.62 [-1.45, +0.24] of 7.6 | E -0.00 [-0.00, +0.00] of 0.0 m nats a token | left out 0 of 100

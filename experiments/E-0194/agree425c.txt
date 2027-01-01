@@ -1,0 +1,10 @@
+BOTH DRAWS END gap +11.5 | among 63 items all four end: only first agrees 1, only second 0, items with an unreadable answer 0
+Og - Of u: agreement +11.0 [5.0, 17.0] of 35.5 | right +7.2 | ended +8.8 || all four end, [63] items: agreement +1.6 [0.0, 4.8] of 96.8
+BOTH DRAWS END gap +3.8 | among 157 items all four end: only first agrees 3, only second 0, items with an unreadable answer 1
+Og - Op uv: agreement +3.0 [-1.0, 7.0] of 44.5 | right +3.8 | ended +4.4 || all four end, [70, 87] items: agreement +1.9 [0.0, 4.3] of 96.1
+BOTH DRAWS END gap +6.8 | among 151 items all four end: only first agrees 6, only second 1, items with an unreadable answer 3
+Og - Oh uv: agreement +7.2 [3.2, 11.2] of 40.2 | right +6.0 | ended +6.2 || all four end, [68, 83] items: agreement +3.7 [0.3, 7.4] of 93.8
+BOTH DRAWS END gap +7.8 | among 147 items all four end: only first agrees 3, only second 2, items with an unreadable answer 2
+Og - Oy uv: agreement +7.0 [3.0, 11.2] of 40.5 | right +4.8 | ended +5.2 || all four end, [67, 80] items: agreement +0.6 [-1.9, 3.8] of 96.1
+POOLED agreement +7.1 [4.8, 9.4]
+POOLED among items that end in all draws +1.9 [0.6, 3.5]

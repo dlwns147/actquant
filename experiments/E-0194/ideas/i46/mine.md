@@ -1,0 +1,6 @@
+# Lead's own answer, 01-02 04:1x
+Cause: on these tasks a text that ends is right in about 96 % of cases, so any score taken from finished answers (agreement included) is mostly the chance that both draws end. Step 425 passes its bar, but among items where all four draws end only 13 against 3 items separate the plans, over four pairs that share one arm. It is a valid label-free outcome, not evidence of a content signal, and it has no value a unit: one plan costs whole answers.
+What follows: agreement can judge a few policies, it cannot price 768 state heads and 64 KV units. J (how far a plan's text still favours its own final answer over other texts' answers, answer forced at fixed points) is the only candidate outside closeness that is defined before a text ends and has a value at each point, so a unit price could be taken from it.
+First test: J on step 423's saved pairs, at most 3 GPU-h. Killed if it misses once in 9 against every write, or if its order of the pairs is the order of D. The GGA head order row is reported only: its answer gap is not firm (+2.2 [-1.0, 5.4] with new draws).
+Not to be done: a search by agreement before a policy with few parameters is named; another distance; a wider setting.
+Past decision doubted: that a content score can earn 3 points at .50, where the content gap among texts that all end is about 0 to 1 item in a hundred.

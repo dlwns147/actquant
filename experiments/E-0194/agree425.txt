@@ -1,0 +1,6 @@
+Og - Of u: agreement +7.0 [2.0, 12.0] of 10.0 | right +7.2 | ended +8.8 || all four end, [63] items: agreement +9.5 [0.0, 20.6] of 25.4
+Og - Op uv: agreement +1.0 [-3.0, 5.2] of 20.0 | right +3.8 | ended +4.4 || all four end, [70, 87] items: agreement +2.0 [-5.4, 9.5] of 40.0
+Og - Oh uv: agreement +3.2 [-1.0, 7.5] of 17.8 | right +6.0 | ended +6.2 || all four end, [68, 83] items: agreement -3.9 [-11.4, 3.4] of 38.9
+Og - Oy uv: agreement +5.2 [1.0, 9.2] of 15.8 | right +4.8 | ended +5.2 || all four end, [67, 80] items: agreement +4.1 [-3.5, 11.6] of 33.6
+POOLED agreement +4.1 [1.9, 6.3]
+POOLED among items that end in all draws +2.9 [-1.2, 7.0]

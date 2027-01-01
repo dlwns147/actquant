@@ -182,3 +182,6 @@
 {"t": "2027-01-02 01:53", "over": [94], "dropped": "code A goes to no answers: step 417 between the bars, step 418 .950 [.886, 1.018]"}
 {"n": 96, "t": "2027-01-02 02:27", "from": "k111", "what": "if D or J passes the screening: the queue priced on regenerated text is held against the same score on text of the exact model, priced once (LoopKV 2611.04137 form) and re-priced on fixed text (KVSteer 2612.40477 form), before regeneration is called ours"}
 {"n": 97, "t": "2027-01-02 02:45", "from": "p207", "what": "full-distribution reverse KL on saved prefixes for one disputed pair (Of - Og 8K), before D's failure is read as a failure of the objective"}
+{"n": 98, "t": "2027-01-02 03:52", "from": "review 0102-0345 own", "what": "c185: both models derive the rule and forecast its gain from records on file; none reaches 3 points = told to the user"}
+{"t": "2027-01-02 04:04", "over": [98], "done": "told to the user 01-02 04:0x: both models answered NONE, with the reason"}
+{"n": 99, "t": "2027-01-02 04:10", "from": "i46", "what": "paired item oracle over saved equal-cap plans against Og and the plain published order, draws averaged before the maximum with a split-half check, before any queue priced by agreement is built"}

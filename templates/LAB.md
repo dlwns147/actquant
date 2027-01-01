@@ -95,14 +95,14 @@ follows, until a question has a scored answer. You decide, after the other model
   facts.md, and choose between the authors' explanations by the cheapest intervention on which their predictions differ (`--angle <one>` for one direction).
   A question of your own (the cause of a result, the method that follows) goes with `lab.py decide E-NNNN "<question>" --mine <file> --facts <file>`, beside what to do next. You supply your answer and the measurements; the kit supplies the user's words, the charter, every score and the papers on file, whole, so a limit is not restated: what a restatement leaves out is lost. Where the answers disagree on what
   you would run, or later results bear on them: `lab.py ideas E-NNNN --judge iN [--facts <file>]`, each model judges them all, unnamed.
-- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra (Gemini Neon beside it, blind, when it is in use), on the
+- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable (Gemini Neon a third when it is in use), blind, on the
   chain problem -> cause -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
-  status hook; also the Resume and process/check_news.txt): at once, read it whole (process/review/<id>/findings.md): the full analysis
+  status hook; also the Resume and process/check_news.txt): at once, read it whole (process/review/<id>/findings.md): each reviewer's full analysis
   (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
   blocker (B id) only when the running step cannot answer its question.
   Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | "D1 D3" | "own: ..."> --why "..." --test "..." [--for E-NNNN] [--blocker B1="done: how | what will be done"]`
   (one answer per review; a second is refused). Advice, not a vote:
-  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): the review's account of the progress and its root cause, each direction in plain words,
+  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.
   Codex: `source scripts/kit.sh; cxs <folder> <out.md> <log>` (gpt-6.2-sol; a folder with PROMPT.md and the files it needs).

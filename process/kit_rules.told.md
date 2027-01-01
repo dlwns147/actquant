@@ -336,3 +336,6 @@ follows, until a question has a scored answer. You decide, after the other model
 - Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra (Gemini Neon beside it, blind, when it is in use), on the
   status hook; also the Resume and process/check_news.txt): at once, read it whole (process/review/<id>/findings.md): the full analysis
   you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): the review's account of the progress and its root cause, each direction in plain words,
+- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra and Claude Fable (Gemini Neon a third when it is in use), blind, on the
+  status hook; also the Resume and process/check_news.txt): at once, read it whole (process/review/<id>/findings.md): each reviewer's full analysis
+  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The project's own research review (user 12-20; prompts/lab_review6.md): Codex astra medium
-(Gemini Neon beside it, blind, while in use and its weekly quota is above FLOOR %: lab.py gemini_off; Claude Fable's seat retired 01-02: Claude answers "what next" in every `lab.py decide`) reads the project from its raw records every 6 hours (fixed
-windows from LAB_FIRST) and recommends one direction (D ids), with blockers (B ids) only for an invalid running step. The merge
+"""The project's own research review (user 12-20; prompts/lab_review6.md): blind reviewers, Codex astra medium and Claude Fable medium
+(Gemini Neon a third while its weekly quota is above FLOOR %: lab.py gemini_off), read the project from its raw records every 6 hours (fixed
+windows from LAB_FIRST) and each recommends one direction (D ids), with blockers (B ids) only for an invalid running step. The merge
 puts each reviewer's whole analysis under its direction, authors hidden; the researcher answers with `lab.py choose`. No decision is made here.
 
   python3 scripts/review.py tick       (hourly.py runs it) merge a finished review; start one when due; prints what needs an act
@@ -29,8 +29,7 @@ R = Path("process/review")
 STATE = R / "state.json"
 CAP = int(os.environ.get("REVIEW_CAP", "4"))           # reviews a day at most (tests: 0)
 GAP_H = float(os.environ.get("REVIEW_GAP_H", "6"))     # one review every 6 h, no event triggers (user 12-20)
-WHO = ("codex", "claude", "gemini")                       # whose folders a merge reads
-ASK = ("codex", "gemini")                                 # who is asked
+WHO = ("codex", "claude", "gemini")
 KST = timezone(timedelta(hours=9))
 FLOOR = int(os.environ.get("REVIEW_GEMINI_FLOOR", "20"))  # weekly % left under which Gemini leaves the reviews
 
@@ -80,7 +79,7 @@ def start(why: str, s: dict) -> str:
         return ""
     import lab
     gem = lab.gemini_off("review", FLOOR)      # under the floor what is left is kept for the idea authors
-    seats = [m for m in ASK if m != "gemini" or not gem]
+    seats = [m for m in WHO if m != "gemini" or not gem]
     pr = "lab_review6.md"
     last = sorted(R.glob("*/findings.md"))
     try:
@@ -129,7 +128,7 @@ def retry(s: dict) -> str:
         if rid in done or rid in (s.get("retried") or []) or now() - d.stat().st_mtime > GAP_H * 3600:
             continue
         import lab
-        again = [m for m in d.read_text().split() if m in ASK and (m != "gemini" or not lab.gemini_off("review", FLOOR))]
+        again = [m for m in d.read_text().split() if m != "gemini" or not lab.gemini_off("review", FLOOR)]
         if not again:
             continue
         for m in again:

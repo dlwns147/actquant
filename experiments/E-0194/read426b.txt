@@ -1,0 +1,59 @@
+q179u50Og1f linked
+q179u50Op1f linked
+q179u50Of1f linked
+q179u50Oz0f linked
+q179u50Oz1f linked
+q179u50Og0: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 48 of 158
+q179u50Og1: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 50 of 158
+q179u50Op0: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 52 of 158
+q179u50Op1: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 49 of 158
+q179u50Of0: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 48 of 158
+q179u50Of1: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 52 of 158
+q179u50Oz0: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 44 of 158
+q179u50Oz1: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 48 of 158
+AGREEMENT (158 items) {'Og': np.float64(50.0), 'Op': np.float64(46.2), 'Of': np.float64(50.6), 'Oz': np.float64(51.9)}
+   Og - Op: +3.8 [-4.4, 12.0]
+   Og - Of: -0.6 [-10.1, 8.9]
+   mean of the two: +1.6 [-6.0, 9.2]
+   Oz - Og (room): +1.9 [-7.6, 11.4]
+AGREEMENT math (67 items) {'Og': np.float64(46.3), 'Op': np.float64(47.8), 'Of': np.float64(55.2), 'Oz': np.float64(49.3)}
+   Og - Op: -1.5 [-11.9, 9.0]
+   Og - Of: -9.0 [-22.4, 3.0]
+   mean of the two: -5.2 [-15.7, 5.2]
+   Oz - Og (room): +3.0 [-10.4, 16.4]
+AGREEMENT zebra (91 items) {'Og': np.float64(52.7), 'Op': np.float64(45.1), 'Of': np.float64(47.3), 'Oz': np.float64(53.8)}
+   Og - Op: +7.7 [-4.4, 19.8]
+   Og - Of: +5.5 [-7.7, 18.7]
+   mean of the two: +6.6 [-4.4, 17.6]
+   Oz - Og (room): +1.1 [-11.0, 14.3]
+AGREEMENT, all readable (44 items) {'Og': np.float64(95.5), 'Op': np.float64(90.9), 'Of': np.float64(93.2), 'Oz': np.float64(79.5)}
+   Og - Op: +4.5 [0.0, 11.4]
+   Og - Of: +2.3 [0.0, 6.8]
+   mean of the two: +3.4 [0.0, 8.0]
+   Oz - Og (room): -15.9 [-29.5, -4.5]
+1264 rows graded, with a grade 1264
+q179u50Og0: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 48 of 158
+q179u50Og1: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 50 of 158
+q179u50Op0: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 52 of 158
+q179u50Op1: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 49 of 158
+q179u50Of0: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 48 of 158
+q179u50Of1: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 52 of 158
+q179u50Oz0: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 44 of 158
+q179u50Oz1: replay within .05 nat 100.00 % of 1124194 tokens, mean |d| 0.0000 | unreadable 48 of 158
+RIGHT (diagnostic) (158 items) {'Og': np.float64(64.9), 'Op': np.float64(64.9), 'Of': np.float64(64.9), 'Oz': np.float64(68.4)}
+   Og - Op: +0.0 [-5.4, 5.4]
+   Og - Of: +0.0 [-6.6, 6.6]
+   mean of the two: +0.0 [-5.2, 5.2]
+   Oz - Og (room): +3.5 [-2.5, 9.5]
+RIGHT math (67 items) {'Og': np.float64(61.2), 'Op': np.float64(61.9), 'Of': np.float64(64.9), 'Oz': np.float64(67.9)}
+   Og - Op: -0.7 [-8.2, 6.7]
+   Og - Of: -3.7 [-12.7, 4.5]
+   mean of the two: -2.2 [-9.3, 4.5]
+   Oz - Og (room): +6.7 [-1.5, 14.9]
+RIGHT zebra (91 items) {'Og': np.float64(67.6), 'Op': np.float64(67.0), 'Of': np.float64(64.8), 'Oz': np.float64(68.7)}
+   Og - Op: +0.5 [-7.7, 8.2]
+   Og - Of: +2.7 [-6.6, 12.1]
+   mean of the two: +1.6 [-5.8, 8.8]
+   Oz - Og (room): +1.1 [-7.1, 9.3]
+VERDICT OPEN
+Sat Jan  2 04:42:45 KST 2027
