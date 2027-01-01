@@ -1,0 +1,11 @@
+QUEUED gs14 1798794265
+START 1798794276
+[ref408] q179kl4X: 4 texts, mean 200 tokens, not ended 4, 65 tok/s, 12 s
+[ref408] q179kl4X: 134 texts, mean 3487 tokens, not ended 2, 956 tok/s, 489 s
+[ref408] q179kl6X: 4 texts, mean 200 tokens, not ended 4, 276 tok/s, 3 s
+[ref408] q179kl6X: 64 texts, mean 11654 tokens, not ended 1, 1078 tok/s, 692 s
+[ref408] q179kl8X: 4 texts, mean 200 tokens, not ended 4, 280 tok/s, 3 s
+[ref408] q179kl8X: 218 texts, mean 7243 tokens, not ended 1, 1483 tok/s, 1064 s
+[ref408] DONE
+part kor rc 0
+EXIT 0 1798796792

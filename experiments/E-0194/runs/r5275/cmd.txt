@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14vllm408.sh '{gpu}' v50 q179v50Og0 q179v50Og1

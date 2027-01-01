@@ -1,0 +1,63 @@
+kp4Og 134 rows, driver joint371
+   reach 4481 4607 of 5120 KV units at 2, 3, 4 bit at the end ['[0, 0, 64]']
+kp4Oz 134 rows, driver joint371
+kp4N 134 rows, driver joint184
+    N no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 2688 2814
+kp4A 134 rows, driver joint214
+    A no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 3968 4094
+kp4H 134 rows, driver joint214
+    H no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 3712 3838
+kp4I 134 rows, driver joint214
+    I no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 3328 3454
+kp6Og 64 rows, driver joint371
+   reach 22849 23036 of 24576 KV units at 2, 3, 4 bit at the end ['[0, 0, 64]']
+kp6Oz 64 rows, driver joint371
+kp6N 64 rows, driver joint184
+    N no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 21056 21242
+kp6A 64 rows, driver joint214
+    A no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 22401 22523
+kp6H 64 rows, driver joint214
+    H no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 22017 22253
+kp6I 64 rows, driver joint214
+    I no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 21761 21883
+kp8Og 218 rows, driver joint371
+   reach 11265 11392 of 12288 KV units at 2, 3, 4 bit at the end ['[0, 0, 64]']
+kp8Oz 218 rows, driver joint371
+kp8N 218 rows, driver joint184
+    N no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 9472 9599
+kp8A 218 rows, driver joint214
+    A no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 10752 10879
+kp8H 218 rows, driver joint214
+    H no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 10388 10623
+kp8I 218 rows, driver joint214
+    I no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 10112 10239
+kq4Og 134 rows, driver joint371
+   reach 4993 5119 of 5120 KV units at 2, 3, 4 bit at the end ['[0, 10, 54]', '[0, 9, 55]']
+kq4N 134 rows, driver joint184
+    N no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 4096 4350
+kq4F 134 rows, driver joint214
+    A program ['[3, 2, 2, 2, 2, 2, 2, 2]'] reach 5120 5120
+kq4E 134 rows, driver joint214
+    H program ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 5120 5120
+kq4I 134 rows, driver joint214
+    I no solution, all at 2 bit ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 4864 4990
+kq6Og 64 rows, driver joint371
+   reach 24450 24572 of 24576 KV units at 2, 3, 4 bit at the end ['[0, 15, 49]']
+kq6T 64 rows, driver joint184
+    N program ['[3, 2, 2, 2, 2, 2, 2, 2]'] reach 24576 24576
+kq6F 64 rows, driver joint214
+    A program ['[3, 3, 2, 2, 2, 2, 2, 2]'] reach 24576 24576
+kq6E 64 rows, driver joint214
+    H program ['[3, 2, 2, 2, 2, 2, 2, 2]'] reach 24576 24576
+kq6W 64 rows, driver joint214
+    I program ['[3, 2, 2, 2, 2, 2, 2, 2]'] reach 24576 24576
+kq8Og 218 rows, driver joint371
+   reach 12161 12288 of 12288 KV units at 2, 3, 4 bit at the end ['[0, 12, 52]']
+kq8T 218 rows, driver joint184
+    N program ['[2, 2, 2, 2, 2, 2, 2, 2]'] reach 12288 12288
+kq8F 218 rows, driver joint214
+    A program ['[3, 2, 2, 2, 2, 2, 2, 2]'] reach 12288 12288
+kq8E 218 rows, driver joint214
+    H program ['[3, 2, 2, 2, 2, 2, 2, 2]'] reach 12288 12288
+kq8W 218 rows, driver joint214
+    I program ['[2, 2, 2, 2, 2, 2, 2, 2]', '[3, 2, 2, 2, 2, 2, 2, 2]'] reach 12288 12288
