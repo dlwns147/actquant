@@ -1,0 +1,1 @@
+env SMOKE=1 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14s423.sh '{gpu}' sm kwEX u50Og0 kr1Og

@@ -1,0 +1,15 @@
+# Check and fix the screening of the two objectives before it runs
+You are codex. c182_*.md are your and the other model's last answers; both ask for a label-free objective screened on plans whose answers are on file. results.jsonl and plan.md hold the records. Nothing has been computed yet.
+What makes it cheap: for EVERY saved text our engine stored, at every generated token, log q(chosen token) of the compressed run itself (softmax at temperature 1 over the full vocabulary), log q(</think>) and the entropy of q. So D needs no replay of any plan: one scoring pass of the uncompressed reference (W4 weights, state and KV as the model keeps them, vLLM prompt log-probs) over the saved texts gives log p of the same tokens, and
+ d_t = log q(x_t) - log p(x_t),  D(P) = mean of d_t over the window, over texts.
+Limits known: tokens were drawn with top-k 20 / top-p .95, so E d_t is not exactly KL(q||p); other engine than ours (a constant over arms, measured by the arm with nothing lowered, Oz); J needs replays of the compressed plans and is dearer.
+Draft:
+1. D on all arms below, all 400 texts a cell, windows: (a) first 2,048 tokens after the plan's first cut, (b) all tokens after it, (c) all tokens. Primary (a).
+2. Pairs, Qwen3.5-4B, .50, maths + puzzles unless said; answers in points:
+ misordered by KL on given texts: Og - Op (8K + 16K) +3.75 [0.9, 6.6], with 4K -4.2 [-9.2, 0.8]; Of (once in 9) - Og (every write), 8K, after the first state cut -5.7 [-9.9, -1.5].
+ controls: Og - Oh (KV price x 4) (8K + 16K) +4.5 [1.4, 7.6]; Og - KV heads permuted (step 397) +3.8 [1.0, 6.6]; Og - PM-KVQ on @5 and on @4, 8K; level pairs: Og, Ol, Ot over 4K + 8K (60.7, 60.5, 60.8).
+ counters (content, lines right, no ending): one KV unit at a time - two lots +2.7 [1.1, 4.3]; method - PM-KVQ on @5 +3.6 [1.1, 6.0]; nothing lowered - method +1.0 [-0.2, 2.3].
+3. Bar: D orders every pair with a shown gap the way the answers do, each with a paired 95 % interval over texts off zero; level pairs: reported only.
+4. J only if D fails, or beside it?
+Worries of the lead: maths and puzzle texts that end are 95 to 100 % right at .50, so a pass there may only mean D sees WHEN texts end; the user credits content only. Arms that cut at different tokens have different windows. Texts still open in both arms are a selected set. d_t is a distance from p again: a plan can move away from p and answer better.
+Do: (1) say what in the draft would make a pass or a fail mean nothing, each with the repair; look up the pairs in results.jsonl and correct any number or sign; (2) give the FINAL frozen list: pairs, windows, estimator with its variance reduction (for example subtract the entropy term), statistic, bar, what counts as pass / fail / open; (3) say what you expect D to give for each pair BEFORE it is run, and why; (4) say whether J should run now, on which pairs, its exact computation and GPU cost. At most 700 words. Put the whole answer in the final message, and end it with a fenced block: PAIRS / WINDOW / STATISTIC / BAR / J.

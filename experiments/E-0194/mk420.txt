@@ -1,0 +1,5 @@
+kp4 1128000 64 tables: reach Og 4676, O2 4420 new tokens | first cut O2 1091, Og 1219 | state bytes O2 / Og 0.965 | least room left 144 B
+kp6 1224000 32 tables: reach Og 23097, O2 22817 new tokens | first cut O2 10698, Og 10930 | state bytes O2 / Og 0.992 | least room left 400 B
+kp8 1224000 95 tables: reach Og 11456, O2 11200 new tokens | first cut O2 4592, Og 4789 | state bytes O2 / Og 0.984 | least room left 144 B
+v50 1400000 161 tables: reach Og 22969, O2 22713 new tokens | first cut O2 10700, Og 10872 | state bytes O2 / Og 0.991 | least room left 16 B
+kp6 1400000 32 tables: reach Og 23097, O2 22717 new tokens | first cut O2 10698, Og 10930 | state bytes O2 / Og 0.991 | least room left 272 B

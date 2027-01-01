@@ -22,3 +22,16 @@ GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
 [j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
 [j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
 [j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 303 times; ALL CHECKS PASS
+[verify179] q179r50O30: bytes and widths = the table at all 677066 row-tokens, never over the cap; 91 of 200 rows ended by full memory: PASS
+q179r50O30 complete
+[state276] one pool 2674.6 MiB for 100 texts = 8-bit state (codes, scales) 1237.5 + common pages (code, side) (343144, 99064) = 1437.1; queues beside it 154.7. Not allocated: six state stores 5134.6, exact FP32 slab 4800.0 MiB
+[state276] state and KV in one pool of 2674.6 MiB (8-bit regions 1237.5, common KV pages 1437.1) + queues 154.7 MiB, 100 texts; workspace of a cut 42.1 MiB (largest of 14841); least free common pages (code, side) [19306, 11455] of [343144, 99064]; pages lent to another text 0, moved back 0; most held by one text 29493248 B, its ledger without the window 29337696 B, 608 heads at 2 bit x 256 B = 155648
+[state276] 276d: no index tensors kept (144 layouts, 0.14 MiB of start places), one step matrix SS of 200.0 MiB, no SO, Y of the last layer in SS, copies of the KV check on the host
+[state413] ledger: largest sum of the rows' ledgers at one step 3278551168 B = 3.053 GiB (100 rows) | torch peak from the decode slice on 14.519 GiB | state cuts one by one: 14841 cuts
+[pkv179k] memory: torch peak from the decode slice on 14.52 GiB (weights in it) | ledger: largest row 33532000 B, the 100 largest rows together 3.09 GiB | allocated: KV pages 2.61 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.007, engine arena left 0.079
+[cmp276] A q179r50O30.jsonl: before the slice 15.444, peak 28.060 GiB, 8679 steps in 752 s = 11.54 a second, 100 slots, NVIDIA L40S
+[cmp276] B q179r50O30_413s.jsonl: before the slice 12.427, peak 14.519 GiB, 8679 steps in 1523 s = 5.70 a second, 100 slots, NVIDIA L40S
+[cmp276] 200 texts, 677266 tokens: SAME
+q179r50O30_413s complete
+part q179r50O30_413s rc 0
+EXIT 0 1798822045

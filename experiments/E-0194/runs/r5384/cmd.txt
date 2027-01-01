@@ -1,0 +1,1 @@
+bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14s423b.sh '{gpu}' a kwEX kwZ1 kr1Og kr1Oa kr1On kr1H kr1Ot u50Og0 u50Og1 u50Of0 u50Of1

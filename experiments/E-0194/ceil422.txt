@@ -1,0 +1,8 @@
+r math W4 alone - method, right inside the wall +13.0 [-6.0, 31.0]
+r zebra W4 alone - method, right inside the wall +6.3 [0.3, 12.1]
+u math W4 alone - method, right inside the wall -4.4 [-11.3, 2.5]
+u zebra W4 alone - method, right inside the wall -1.4 [-7.3, 4.6]
+v math W4 alone - method, right inside the wall +1.8 [-5.0, 8.5]
+v zebra W4 alone - method, right inside the wall +0.0 [-5.8, 5.8]
+W4 alone - method: maths +3.5 puzzles +1.6 KOR +0.2 | mean +1.78 [-1.17, 4.72] (95 %)
+nothing lowered - method: maths +1.3 puzzles +0.2 KOR +1.7 | mean +1.06 [-1.44, 3.59] (95 %)

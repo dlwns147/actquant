@@ -1,0 +1,6 @@
+# Asked (2027-01-02 02:07)
+
+What should be done next in this investigation, and why: the cause of what stands in the way, what follows from it, the one test to run first, what is not to be done now, and which earlier decision was wrong? In particular: The user asks why the two contributions they set (1: score and search for lowering KV and state together; 2: quantization of the state while its width falls) keep failing, and what the ROOT CAUSE is. Name the mechanism of each failure with its coefficients from the records, which assumption of OURS (setting, menu, tasks, unit, objective) makes it so, and a test that could refute you. Then: what solution of our own, large enough to be a main contribution for 1 or 2, follows from that cause, how large can its gain be and from what evidence, and what is the first deciding test? Peak rows, small variants and a published trick by itself are not answers.
+
+Investigation E-0194: Why is the best state bit plan (HX1017) best: which heads may forget and which must remember, does forgetting help solving or only finishing, and can that be told from a head without any accuracy?
+Goal sentence: find novel, theory-grounded methods that allocate the runtime memory
