@@ -1,0 +1,10 @@
+8K right / ended {'Og': (60.5, 62.6), 'Oj': (51.7, 53.2), 'Ol': (54.2, 55.8)}
+4K right / ended {'Og': (59.0, 59.0), 'Oj': (58.0, 58.0), 'Ol': (65.5, 65.5)}
+Og - Oj POOLED +4.88 [0.62, 9.00] | 8K +8.75 [3.62, 13.88] | 4K +1.00 [-5.75, 7.75] | maths +1.92 [-5.92, 9.67] | puzzles +6.99 [1.84, 12.08] | ended +5.19 [1.00, 9.38]
+    u both ended 355 right 96.3 / 97.5 tokens / Og 0.982
+    r both ended 167 right 100.0 / 100.0 tokens / Og 0.991
+Og - Ol POOLED -0.12 [-4.38, 4.12] | 8K +6.25 [1.12, 11.38] | 4K -6.50 [-13.50, 0.50] | maths -8.00 [-18.47, 2.73] | puzzles +3.16 [-1.85, 8.46] | ended +0.19 [-4.12, 4.62]
+    u both ended 356 right 97.5 / 97.5 tokens / Og 0.970
+    r both ended 177 right 100.0 / 100.0 tokens / Og 1.030
+Oj - Ol -5.00 [-8.88, -1.12]
+VERDICT OPEN, parked

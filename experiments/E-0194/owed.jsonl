@@ -151,3 +151,10 @@
 {"t": "2027-01-01 12:26", "over": [75], "done": "SP - G2 -0.92 [-1.78, -0.10]: our head score earns nothing in answers on H1R; SS (stochastic rounding) moved to its own line"}
 {"n": 84, "t": "2027-01-01 12:26", "from": "review-0101-0945", "what": "SS: stochastic rounding of state codes on H1R counters, in our method and in the best rival alike (published rounding, no claim), only after step 399 d says which write rule is the base"}
 {"n": 85, "t": "2027-01-01 13:06", "from": "p194", "what": "whether PM-KVQ's integer program has a solution on Falcon-H1R at .50 (rivals P4, P5, P6, P8), before the Falcon table is told as the published allocator"}
+{"n": 86, "t": "2027-01-01 15:54", "from": "review 0101-1545 D1", "what": "Qwen counters, nothing lowered, as r5190: the eight waiting writes kept as in once-in-9 (raw inputs, replayed) while the matrix is re-rounded at every token, against once in 9 and against every write; bar 1.9 lines above 0 for each part"}
+{"t": "2027-01-01 15:54", "over": [82], "done": "same test as 86 (review 0101-1545), being built as step 405"}
+{"t": "2027-01-01 15:54", "over": [84], "done": "being measured as step 403 (r5240 to r5243)"}
+{"t": "2027-01-01 16:22", "over": [34], "done": "Falcon: step 402 (state and KV exact in one engine); Qwen: step 399 b, c (exact rows in one engine)"}
+{"t": "2027-01-01 16:22", "over": [85], "done": "resolved as owed 78 on 01-01 10:39 (Codex's reading)"}
+{"t": "2027-01-01 16:26", "over": [22], "dropped": "our stored-path head price was retired 01-01 (step 383): nothing is called ours there any more"}
+{"t": "2027-01-01 16:26", "over": [30], "dropped": "its arms (SP, G2 answers on H1R) were for the retired head price"}

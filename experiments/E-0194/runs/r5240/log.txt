@@ -1,2 +1,24 @@
 QUEUED gs14 1798783686
 START 1798783698
+[eng323] 80 rows of at most 21812 cached tokens, 309 MB a row | eng403: state rounding stochastic
+E0101 06:08:37.258000 1656794 torch/_inductor/runtime/triton_heuristics.py:874] [0/0] triton.compiler.errors.CompilationError: at 173:18:
+E0101 06:08:37.258000 1656794 torch/_inductor/runtime/triton_heuristics.py:874] [0/0] ValueError('Scalar -209988036480 is out of range for type int32')
+W0101 06:08:37.289000 1656794 torch/_dynamo/convert_frame.py:2147]     raise InductorError(e, currentframe()).with_traceback(
+W0101 06:08:37.289000 1656794 torch/_dynamo/convert_frame.py:2147] torch._inductor.exc.InductorError: CompilationError: at 173:18:
+W0101 06:08:37.289000 1656794 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+W0101 06:08:37.289000 1656794 torch/_dynamo/convert_frame.py:2147]     raise InductorError(e, currentframe()).with_traceback(
+W0101 06:08:37.289000 1656794 torch/_dynamo/convert_frame.py:2147] torch._inductor.exc.InductorError: CompilationError: at 173:18:
+W0101 06:08:37.289000 1656794 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+E0101 06:08:38.759000 1656794 torch/_inductor/runtime/triton_heuristics.py:874] [1/0] triton.compiler.errors.CompilationError: at 173:18:
+E0101 06:08:38.759000 1656794 torch/_inductor/runtime/triton_heuristics.py:874] [1/0] ValueError('Scalar -209988036480 is out of range for type int32')
+W0101 06:08:38.773000 1656794 torch/_dynamo/convert_frame.py:2147] WON'T CONVERT encode /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/eng403.py line 12 
+W0101 06:08:38.773000 1656794 torch/_dynamo/convert_frame.py:2147]     raise InductorError(e, currentframe()).with_traceback(
+W0101 06:08:38.773000 1656794 torch/_dynamo/convert_frame.py:2147] torch._inductor.exc.InductorError: CompilationError: at 173:18:
+W0101 06:08:38.773000 1656794 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+W0101 06:08:38.773000 1656794 torch/_dynamo/convert_frame.py:2147]     raise InductorError(e, currentframe()).with_traceback(
+W0101 06:08:38.773000 1656794 torch/_dynamo/convert_frame.py:2147] torch._inductor.exc.InductorError: CompilationError: at 173:18:
+W0101 06:08:38.773000 1656794 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+[eng403] stochastic encodes 112602
+[eng323] DONE
+part an403_Z0s rc 0
+EXIT 0 1798788057
