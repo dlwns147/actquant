@@ -1,0 +1,6 @@
+# Lead's own answer, 01-02 03:50
+Cause: D on the plan's own text repeats what KL on given texts already said. It is right where a plan simply loses less, wrong for once in 9 writes, whose loss is only that texts end later (both ended: +0.68 [-0.3, 1.8]). So closeness, on any text, is a content measure; and content has hardly any room: nothing lowered - method +1.0 [-0.2, 2.3] lines on counters, KV kept at 4 bit +2.0 [0.6, 3.4]; both-ended main texts -3 to +2 answers. A better closeness score therefore cannot give 3 points in this setting.
+What follows: contribution 1 by closeness ends. What is left is the ending: why more exact state writes lengthen texts (once in 9: fewer rounding steps, lower KL, later endings). If rounding noise shortens texts, the lead in reach is an effect of noise, not allocation, and the user does not credit it.
+First test: J on Of - Og 8K and Og - Oy as both models framed it, only if cheap (at most 3 GPU-h); killed if it orders Of - Og wrong as well.
+Not to be done: another distance, more reference rows, a wider setting.
+Past decision doubted: that content is where allocation pays at .50; the largest measured content loss is the state code at every write (+3.5 [1.8, 5.3] lines), contribution 2, and the published once in 9 repairs it but loses endings on maths.

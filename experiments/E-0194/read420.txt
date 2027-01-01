@@ -1,0 +1,55 @@
+r5372 [state413] ledger: largest sum of the rows' ledgers at one step 11471864448 B = 10.684 GiB (100 rows) | torch peak from the decode slice on 22.991 GiB | state cuts one by one: 32145 cuts
+r5372 EXIT 0 1798827281
+r5373 [state413] ledger: largest sum of the rows' ledgers at one step 11436636544 B = 10.651 GiB (100 rows) | torch peak from the decode slice on 22.992 GiB | state cuts one by one: 32855 cuts
+r5373 EXIT 0 1798827358
+r5374 [state413] ledger: largest sum of the rows' ledgers at one step 1983903104 B = 1.848 GiB (60 rows) | torch peak from the decode slice on 12.747 GiB | state cuts one by one: 6581 cuts
+r5374 EXIT 0 1798823366
+r5375 [state413] ledger: largest sum of the rows' ledgers at one step 5328491680 B = 4.963 GiB (55 rows) | torch peak from the decode slice on 17.760 GiB | state cuts one by one: 3772 cuts
+r5375 EXIT 0 1798824003
+r5376 [state413] ledger: largest sum of the rows' ledgers at one step 3773439616 B = 3.514 GiB (60 rows) | torch peak from the decode slice on 14.593 GiB | state cuts one by one: 17676 cuts
+r5376 EXIT 0 1798825112
+r5377 [state413] ledger: largest sum of the rows' ledgers at one step 11292839296 B = 10.517 GiB (100 rows) | torch peak from the decode slice on 23.044 GiB | state cuts none (fixed state)
+r5377 EXIT 0 1798825467
+r5378 [state413] ledger: largest sum of the rows' ledgers at one step 3684789888 B = 3.432 GiB (60 rows) | torch peak from the decode slice on 14.845 GiB | state cuts none (fixed state)
+r5378 [cmp276] 218 texts, 1549166 tokens: SAME
+r5378 EXIT 0 1798824058
+r5379 [state413] ledger: largest sum of the rows' ledgers at one step 4981091968 B = 4.639 GiB (60 rows) | torch peak from the decode slice on 17.854 GiB | state cuts none (fixed state)
+r5379 [cmp276] 64 texts, 771935 tokens: SAME
+r5379 EXIT 0 1798823532
+r5380 [state413] ledger: largest sum of the rows' ledgers at one step 1902800512 B = 1.772 GiB (60 rows) | torch peak from the decode slice on 13.156 GiB | state cuts none (fixed state)
+r5380 [cmp276] 134 texts, 318235 tokens: SAME
+r5380 EXIT 0 1798823896
+16K .50 {'METHOD at the peak of @5': 58.8, 'method, ledger cap': 61.5, 'PM-KVQ on 8 bit': 50.8, 'on @4': 44.2, 'on @5': 52.5, 'on @6': 52.0}
+   O2 - on @5 +6.25 [0.25, 12.00] (95 %) +6.25 [-1.25, 13.75] (98.75 %) <- frozen
+   O2 - PM-KVQ on 8 bit +8.00 [2.75, 13.25] (95 %) +8.00 [1.25, 15.00] (98.75 %) 
+   O2 - on @4 +14.50 [8.75, 20.25] (95 %) +14.50 [7.25, 21.75] (98.75 %) 
+   O2 - on @6 +6.75 [1.50, 12.00] (95 %) +6.75 [0.00, 13.25] (98.75 %) 
+   O2 - method, ledger cap -2.75 [-6.75, 1.00] (95 %) -2.75 [-7.75, 2.00] (98.75 %) 
+   ended {'METHOD at the peak of @5': 62.0, 'method, ledger cap': 64.2, 'PM-KVQ on 8 bit': 53.0, 'on @4': 46.0, 'on @5': 54.8, 'on @6': 54.8}
+   O2 - on @5 +7.25 [1.50, 13.00] (95 %) +7.25 [0.00, 14.50] (98.75 %) <- frozen
+   O2 - PM-KVQ on 8 bit +9.00 [4.00, 14.00] (95 %) +9.00 [2.75, 15.50] (98.75 %) 
+   O2 - on @4 +16.00 [10.50, 21.50] (95 %) +16.00 [9.00, 23.00] (98.75 %) 
+   O2 - on @6 +7.25 [2.25, 12.25] (95 %) +7.25 [1.00, 13.75] (98.75 %) 
+   O2 - method, ledger cap -2.25 [-5.75, 1.25] (95 %) -2.25 [-6.75, 2.25] (98.75 %) 
+KOR logic .50 {'METHOD at the peak of @5': 54.1, 'method, ledger cap': 52.6, 'PM-KVQ on 8 bit': 43.5, 'on @4': 46.9, 'on @5': 49.8, 'on @6': 50.2}
+   O2 - on @5 +4.33 [0.24, 8.65] (95 %) +4.33 [-0.96, 9.86] (98.75 %) <- frozen
+   O2 - PM-KVQ on 8 bit +10.58 [5.77, 15.38] (95 %) +10.58 [4.57, 16.83] (98.75 %) 
+   O2 - on @4 +7.21 [3.12, 11.30] (95 %) +7.21 [2.16, 12.50] (98.75 %) 
+   O2 - on @6 +3.85 [-0.48, 8.17] (95 %) +3.85 [-1.68, 9.38] (98.75 %) 
+   O2 - method, ledger cap +1.44 [-1.68, 4.57] (95 %) +1.44 [-2.64, 5.53] (98.75 %) 
+   ended {'METHOD at the peak of @5': 87.3, 'method, ledger cap': 86.1, 'PM-KVQ on 8 bit': 72.4, 'on @4': 78.6, 'on @5': 82.5, 'on @6': 82.2}
+   O2 - on @5 +4.81 [0.96, 8.65] (95 %) +4.81 [0.00, 9.86] (98.75 %) <- frozen
+   O2 - PM-KVQ on 8 bit +14.90 [10.34, 19.47] (95 %) +14.90 [9.13, 20.91] (98.75 %) 
+   O2 - on @4 +8.65 [4.81, 12.74] (95 %) +8.65 [3.61, 13.94] (98.75 %) 
+   O2 - on @6 +5.05 [1.20, 9.13] (95 %) +5.05 [0.00, 10.34] (98.75 %) 
+   O2 - method, ledger cap +1.20 [-2.16, 4.57] (95 %) +1.20 [-3.37, 5.53] (98.75 %) 
+   KOR class 4K {'METHOD at the peak of @5': 80.6, 'method, ledger cap': 76.9, 'PM-KVQ on 8 bit': 53.7, 'on @4': 69.4, 'on @5': 73.9, 'on @6': 70.9}
+   KOR class 8K {'METHOD at the peak of @5': 48.6, 'method, ledger cap': 49.1, 'PM-KVQ on 8 bit': 45.4, 'on @4': 42.7, 'on @5': 45.9, 'on @6': 48.6}
+   KOR class 16K {'METHOD at the peak of @5': 17.2, 'method, ledger cap': 14.1, 'PM-KVQ on 8 bit': 15.6, 'on @4': 14.1, 'on @5': 12.5, 'on @6': 12.5}
+THE TASK SET, .50, equal weight a task (maths, puzzles, KOR):
+  METHOD at the peak of @5   40.6 69.7 54.1 | mean 54.8
+  method, ledger cap         42.1 75.3 52.6 | mean 56.7 | O2 - it -1.90 [-4.41, 0.70] (95 %) -1.90 [-5.08, 1.37] (98.75 %)
+  PM-KVQ on 8 bit            25.1 49.2 43.5 | mean 39.3 | O2 - it +15.53 [12.61, 18.57] (95 %) +15.53 [11.79, 19.51] (98.75 %)
+  on @4                      35.0 55.4 46.9 | mean 45.8 | O2 - it +9.04 [6.18, 11.94] (95 %) +9.04 [5.43, 12.74] (98.75 %)
+  on @5                      35.4 62.7 49.8 | mean 49.3 | O2 - it +5.53 [2.52, 8.62] (95 %) +5.53 [1.72, 9.52] (98.75 %) <- frozen
+  on @6                      30.5 59.9 50.2 | mean 46.9 | O2 - it +7.92 [4.85, 11.00] (95 %) +7.92 [3.97, 11.82] (98.75 %)

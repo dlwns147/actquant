@@ -34,8 +34,10 @@ follows, until a question has a scored answer. You decide, after the other model
   the budget allow; one after another only for a real dependency (an earlier result changes a later run) or a resource limit (disk,
   memory, a stack only one machine has), said in the notebook. Free GPUs buy another useful question, design or first test, never more
   seeds or settings of a test that ran; more seeds and settings come when a result is worth claiming.
-- Every GPU run starts with `python3 scripts/lab.py run E-NNNN --gpus N --hours H --note "<what it tells>" -- <cmd>` (detached, with
+- Every GPU run starts with `python3 scripts/lab.py run E-NNNN --gpus N --hours H --note "<what it tells>" --read "<regex>" -- <cmd>` (detached, with
   the code kept as it is, every investigation's, in the project's git: `git show <the run's code_at in jobs.jsonl>:./experiments/...`; refused past the budget: `lab.py budget E-NNNN <GPU-h>` with a notebook line why). Never `nohup` or `&`.
+  How it will be read is part of the design, written before it starts: the run prints the numbers the plan predicts and the checks that could make them void, each on a line of its own, and `--read` names those lines (more than lines of the logs: the command writes $KIT_RUN_DIR/read.txt, a job $KIT_OUT/read.txt).
+  `ENDED` brings them whole, those of runs launched within a minute together, and so come the answers of the partner, of a round, of a comparison and of a review: decide from the text given, without opening it again or a watcher of your own for the end of a run; open the logs and outputs for what it does not answer.
   GPUs: only those this machine's block of process/sites.md gives the project. Its `First GPUs:` lines are the only record of which come before the
   shared queue; which of their cards are free is only ever looked at (`python3 scripts/gpus.py`; every launch and the hourly check look by themselves), never
   remembered, written into a script or a note, or taken from an earlier look. Change the line when the user changes the order or pauses a server; a server they took away is not named or asked about.
@@ -93,14 +95,14 @@ follows, until a question has a scored answer. You decide, after the other model
   facts.md, and choose between the authors' explanations by the cheapest intervention on which their predictions differ (`--angle <one>` for one direction).
   A question of your own (the cause of a result, the method that follows) goes with `lab.py decide E-NNNN "<question>" --mine <file> --facts <file>`, beside what to do next. You supply your answer and the measurements; the kit supplies the user's words, the charter, every score and the papers on file, whole, so a limit is not restated: what a restatement leaves out is lost. Where the answers disagree on what
   you would run, or later results bear on them: `lab.py ideas E-NNNN --judge iN [--facts <file>]`, each model judges them all, unnamed.
-- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra, Claude Fable and Gemini Neon, blind, on the
+- Every 6 hours (from 12-21 03:00) a research review of the whole project runs by itself: Codex astra (Gemini Neon beside it, blind, when it is in use), on the
   chain problem -> cause -> ideas -> test -> learning (prompts/lab_review6.md). `REVIEW <id>` (put before you as soon as it is merged, by the
-  status hook; also the Resume and process/check_news.txt): at once, read process/review/<id>/findings.md whole: each reviewer's full analysis
+  status hook; also the Resume and process/check_news.txt): at once, read it whole (process/review/<id>/findings.md): the full analysis
   (the progress toward the goal, its root cause, the comparisons) under its direction (D ids: what to do next, why, the decisive test), and a
   blocker (B id) only when the running step cannot answer its question.
   Choose with `python3 scripts/lab.py choose <id> <D1 | D2 | "D1 D3" | "own: ..."> --why "..." --test "..." [--for E-NNNN] [--blocker B1="done: how | what will be done"]`
   (one answer per review; a second is refused). Advice, not a vote:
-  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): each reviewer's account of the progress and its root cause, each direction in plain words,
+  you decide, and say why. Then tell the user in plain Korean (user 12-21: they read the review too): the review's account of the progress and its root cause, each direction in plain words,
   which you take and what you will do (or why not); the 5-line limit does not apply to this report.
 - Help when you want it, never a vote: other models give ideas, criticism or math, and you decide what to use.
   Codex: `source scripts/kit.sh; cxs <folder> <out.md> <log>` (gpt-6.2-sol; a folder with PROMPT.md and the files it needs).

@@ -265,7 +265,7 @@ cl() { local s CL_ROOT=${CL_ROOT:-}; s=$(date -u +%FT%T); [ -z "$CL_ROOT" ] && [
   --model "${CL_MODEL:-opus}" --effort medium --max-budget-usd "${CL_BUDGET:-5}" $RO < /dev/null > "$3.stream"); local r=$?; sfin claude "$3.stream" "$3" "$2"; cstamp "$3" "$s"; [ $r = 0 ] && cresult "$3" "$2"; }
 KITSH="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/kit.sh"
 # review_run <id>: the blind reviewers of process/review/<id>/ (scripts/review.py starts it), then the merge: Codex astra medium (cx),
-# Claude Fable medium (cl, reads the project root; budget 10 USD), Gemini Neon medium (gm, role review) when it has a seat. Every seat ends
+# Gemini Neon medium (gm, role review) when it has a seat; a claude/ folder someone adds is run too (Fable medium, budget 10 USD; no seat of its own since 01-02). Every seat ends
 # by 20 min (a hung seat never blocks the next round).
 review_run() { local D=process/review/$1 m ran=" " k g pg wd; [ -d "$D" ] || return 1; export CL_ROOT=$PWD
   export CL_MODEL=fable CL_BUDGET=10

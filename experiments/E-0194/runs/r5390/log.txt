@@ -1,0 +1,14 @@
+QUEUED gs14 1798825673
+START 1798825984
+[s423] kp4Og: 134 texts 448345 tokens 15330 tok/s mean lp -0.7595
+[s423] kp4H: 134 texts 405539 tokens 15552 tok/s mean lp -0.7858
+[s423] kp4A: 134 texts 434845 tokens 15410 tok/s mean lp -0.7782
+[s423] kp8Og: 218 texts 1716132 tokens 14451 tok/s mean lp -0.5729
+[s423] kp8H: 218 texts 1692140 tokens 14477 tok/s mean lp -0.5837
+[s423] kp8A: 218 texts 1779822 tokens 14392 tok/s mean lp -0.5867
+[s423] kp6Og: 64 texts 842372 tokens 13389 tok/s mean lp -0.5113
+[s423] kp6H: 64 texts 817097 tokens 13497 tok/s mean lp -0.5226
+[s423] kp6A: 64 texts 921105 tokens 13232 tok/s mean lp -0.5385
+[s423] DONE
+part g: 9 of 9 on file
+EXIT 0 1798826850

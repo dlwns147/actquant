@@ -1,2 +1,16 @@
 QUEUED gs14 1798825224
 START 1798825234
+[s423] kwEX: 103 texts 1806208 tokens 12762 tok/s mean lp -0.4083
+[s423] kwZ1: 103 texts 1802085 tokens 12737 tok/s mean lp -0.4151
+[s423] kr1Og: 100 texts 1753014 tokens 12758 tok/s mean lp -0.4202
+[s423] kr1Oa: 100 texts 1661831 tokens 12890 tok/s mean lp -0.4373
+[s423] kr1On: 100 texts 1662429 tokens 12886 tok/s mean lp -0.4408
+[s423] kr1H: 100 texts 1662212 tokens 12891 tok/s mean lp -0.4388
+[s423] kr1Ot: 100 texts 1746845 tokens 12754 tok/s mean lp -0.4161
+[s423] u50Og0: 200 texts 1981537 tokens 13887 tok/s mean lp -0.4507
+[s423] u50Og1: 200 texts 1991048 tokens 13904 tok/s mean lp -0.4489
+[s423] u50Of0: 200 texts 2088525 tokens 13818 tok/s mean lp -0.4456
+[s423] u50Of1: 200 texts 2036194 tokens 13866 tok/s mean lp -0.4402
+[s423] DONE
+part a: 11 of 11 on file
+EXIT 0 1798827017

@@ -11,7 +11,7 @@ checks; it decides nothing. Run from the project root.
                                  at once or again (kN: a failed one). GPU runs wait until it has ended, unless a later decision left that method
   lab.py prior E-NNNN kN --decide "<what you do and why>"   your decision where the two are not both GO; GPU runs wait for it
   lab.py log E-NNNN "<text>"     one dated line in its notebook (hypothesis, design, result, change of mind, a Fable or consult use)
-  lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --on host | --elsewhere "<kind>: <why>"] [--note "<why>"] -- <cmd...>   (argv kept as given; one quoted
+  lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --on host | --elsewhere "<kind>: <why>"] [--note "<why>"] [--read "<regex>"] -- <cmd...>   (argv kept as given; one quoted
                                  word = a shell line). Without --on, the project's own GPUs (`First GPUs:` line of process/sites.md) are
                                  looked at now (scripts/gpus.py): enough free -> refused with their names, unless --elsewhere "<memory | pair | stack |
                                  user>: <why>" says what keeps it off a free card
@@ -706,8 +706,41 @@ def says(line: str) -> str:
                               if len(w) < 200 and Path(w).is_file() and os.access(w, os.R_OK) and Path(w).stat().st_size < 20_000_000)])
 
 
-def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", elsewhere: str = "") -> int:
+def readout(e: str, k: str) -> int:
+    """What an ended run has for its reader (its ENDED line brings it: hooks/status-hook.py whole): the read.txt its command wrote; else, of each of its logs, the lines its `--read` names, whole, or
+    where none does its last three; of a run that did not end well the last ten as well."""
+    import collections
+    r = exp(e) / "runs" / k
+    for x in ("read.txt", "out/read.txt"):
+        if (r / x).is_file():
+            print((r / x).read_text(errors="replace"))
+            return 0
+    row = runs(exp(e)).get(f"{e}-{k}") or {}
+    want, bad = row.get("read"), row.get("status") not in ("done", "running", "cancelled")
+    for f in sorted({*r.glob("*.log"), *r.glob("*.out"), *([r / "log.txt"] if (r / "log.txt").is_file() else [])}, key=lambda f: (f.name == "log.txt", f.name)):
+        hits, last = [], collections.deque(maxlen=10)
+        with f.open(encoding="utf-8", errors="replace", newline=None) as fh:          # a progress bar's \r ends a line too
+            if not want and f.stat().st_size > 200_000:
+                fh.seek(f.stat().st_size - 200_000)
+                fh.readline()
+            for ln in (x.rstrip() for x in fh):
+                if ln.strip() and not re.match(r"(?:QUEUED \S+|START|EXIT -?\d+) \d+$", ln):
+                    last.append(ln)
+                    if want and re.search(want, ln):
+                        hits.append(ln)
+        if hits:
+            print(f"{f.name}, lines with /{want}/:\n" + "\n".join(hits))
+        if last and (bad or not hits):
+            print(f"{f.name}, its last lines:\n" + "\n".join(x if len(x) <= 600 else x[:600] + " [the line goes on in the log]" for x in list(last)[-10 if bad else -3:]))
+    return 0
+
+
+def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", elsewhere: str = "", read: str = "") -> int:
     d = exp(e)
+    try:
+        re.compile(read)
+    except re.error as x:
+        return die(f"lab.py run --read: no regular expression ({x})")
     if not cmd:
         return die("lab.py run: give the command after --")
     held = sorted({x.strip() for x in on.split(",") if x.strip()})   # --on host:gpu,...: owned for the whole run, not read from a gap
@@ -778,7 +811,7 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
           f'{rec} > /dev/null 2>&1; {me} partner {e} > /dev/null 2>&1; exit $rc')   # where: the Slurm jobs it submitted are waited for; only then the EXIT stamp and the end row
     row = {"run_id": rid, "exp": e, "event": "launch", "launched": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "host": socket.gethostname().split(".")[0], "gpus": gpus, "hours": hours, **({"on": held} if held else {}), **({"first_gpus": seen} if seen else {}), "log": str(logf), "cmd": line,
-           "code_rev": rev, **({"code_at": at} if at else {}), "git": head, "status": "running", "note": note,
+           "code_rev": rev, **({"code_at": at} if at else {}), "git": head, "status": "running", "note": note, **({"read": read} if read else {}),
            "eta": time.strftime("%Y-%m-%dT%H:%M", time.localtime(time.time() + hours * 3600))}
     add(d / "jobs.jsonl", row)                         # recorded before it starts: a fast run's end row never precedes its launch
     with logf.open("a") as out:
@@ -794,6 +827,8 @@ def run(e: str, gpus: int, hours: float, note: str, cmd: list, on: str = "", els
     tell_partner(e)
     if seen:
         print(f"first GPUs: {seen}")
+    if gpus and not read and "read.txt" not in says(line):
+        print("no --read \"<regex>\" (the log lines with the numbers the plan predicts): its ENDED line will bring only the log's last three lines")
     print(f"{rid} started: pid {p.pid}; log {logf} (an sbatch command: it ends when its Slurm job ends)"
           + (f"; it starts when {f'a card of {any_} is free, in its turn' if any_ else ', '.join(held) + (' are' if len(held) > 1 else ' is') + ' free of other `--on` runs'} (QUEUED / START in the log); to withdraw it before that: kill -- -{p.pid}" if held else ""))
     return 0
@@ -1763,10 +1798,12 @@ def main(a: list) -> int:
         head, cmd = r[:i], r[i + 1:]
         r = head
         g, h, n, on = opt("--gpus", "0"), opt("--hours"), opt("--note", ""), opt("--on", "")
-        els = opt("--elsewhere", "")
+        els, rd = opt("--elsewhere", ""), opt("--read", "")
         if h is None or not r:
-            return die("lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --on host | --elsewhere \"<kind>: <why>\"] [--note \"<why>\"] -- <cmd...>")
-        return run(r[0], int(g), float(h), n, cmd, on, els)
+            return die("lab.py run E-NNNN --gpus N --hours H [--on host:gpu,... | --on host | --elsewhere \"<kind>: <why>\"] [--note \"<why>\"] [--read \"<regex>\"] -- <cmd...>")
+        return run(r[0], int(g), float(h), n, cmd, on, els, rd)
+    if c == "readout" and len(r) == 2:                              # the status hook, when it tells a run's end
+        return readout(*r)
     if c == "snap" and len(r) in (2, 3):                            # the wrapper of a queued run, never by hand
         return snap(*r)
     if c == "result" and len(r) >= 2:

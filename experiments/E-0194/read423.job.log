@@ -1,0 +1,6 @@
+slurmstepd-n27: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n27: error: Setting TMPDIR to /tmp
+                       answers +1.02: D RIGHT, Dc RIGHT, E OPEN
+cnt nothing low - Og6  a    D -0.09 [-0.21, +0.03] of 0.4 | Dc -0.09 [-0.21, +0.03] of 0.4 | E +0.00 [-0.00, +0.00] of 0.0 m nats a token | left out 0 of 100
+cnt nothing low - Og6  c    D -3.70 [-4.44, -2.97] of 7.2 | Dc -3.70 [-4.44, -2.97] of 7.2 | E +0.00 [-0.00, +0.00] of 0.0 m nats a token | left out 0 of 100
+kjob: the command ended with 0

@@ -1,2 +1,15 @@
 QUEUED gs14 1798825225
 START 1798825245
+[s423] u50H0: 200 texts 1911809 tokens 14034 tok/s mean lp -0.4577
+[s423] u50H1: 200 texts 1927107 tokens 14123 tok/s mean lp -0.4585
+[s423] u50A0: 200 texts 2065782 tokens 14017 tok/s mean lp -0.4595
+[s423] u50A1: 200 texts 1999117 tokens 14045 tok/s mean lp -0.4607
+[s423] u50Oh0: 200 texts 2010875 tokens 13972 tok/s mean lp -0.4541
+[s423] u50Oh1: 200 texts 2021726 tokens 14031 tok/s mean lp -0.4491
+[s423] u50Oy0: 200 texts 1993430 tokens 13965 tok/s mean lp -0.4551
+[s423] u50Oy1: 200 texts 2014316 tokens 13888 tok/s mean lp -0.4501
+[s423] u50Op0: 200 texts 1979404 tokens 14057 tok/s mean lp -0.4518
+[s423] u50Op1: 200 texts 2009764 tokens 14027 tok/s mean lp -0.4481
+[s423] DONE
+part b: 10 of 10 on file
+EXIT 0 1798826913

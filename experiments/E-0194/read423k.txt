@@ -1,0 +1,8 @@
+KOR Og - H             main D -3.51 [-4.29, -2.73] of 8.4 | Dc -3.38 [-4.14, -2.62] of 8.3 | E -0.02 [-0.04, -0.01] of 0.0 m nats a token | left out 138 of 416
+                       answers +2.90: D RIGHT, Dc RIGHT, E RIGHT
+KOR Og - H             a    D -2.68 [-3.40, -1.96] of 6.6 | Dc -2.55 [-3.24, -1.87] of 6.5 | E -0.02 [-0.04, -0.01] of 0.0 m nats a token | left out 138 of 416
+KOR Og - H             c    D -1.63 [-2.01, -1.26] of 6.1 | Dc -1.61 [-1.99, -1.24] of 6.1 | E -0.01 [-0.01, -0.01] of 0.0 m nats a token | left out 0 of 416
+KOR Og - A             main D -17.81 [-19.27, -16.39] of 22.8 | Dc -17.74 [-19.21, -16.32] of 22.7 | E -0.04 [-0.06, -0.03] of 0.1 m nats a token | left out 122 of 416
+                       answers +5.80: D RIGHT, Dc RIGHT, E RIGHT
+KOR Og - A             a    D -17.08 [-18.58, -15.68] of 20.9 | Dc -17.04 [-18.53, -15.63] of 20.9 | E -0.02 [-0.04, -0.01] of 0.0 m nats a token | left out 122 of 416
+KOR Og - A             c    D -14.59 [-15.60, -13.63] of 19.1 | Dc -14.55 [-15.56, -13.59] of 19.0 | E -0.02 [-0.03, -0.02] of 0.0 m nats a token | left out 0 of 416

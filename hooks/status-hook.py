@@ -16,12 +16,15 @@ import json
 import os
 import re
 import shlex
+import subprocess
 import sys
 import time
 
 QUIET = "[확인 필요]"                                      # how hourly.unheard starts its line, the first of a project's status.txt
 POLL_S = float(os.environ.get("KIT_STATUS_POLL_S", "30"))
 HOLD_S = float(os.environ.get("KIT_ENDED_HOLD_S", "180"))   # runs that end, and partner answers that come, within about three minutes wake the session once (user 12-31; replay in work/1231-usage2)
+WHOLE = int(os.environ.get("KIT_NEWS_WHOLE", "60000"))      # characters of answers and readings given with one wake (66,000 reached a session whole, 01-02)
+READ_S = float(os.environ.get("KIT_NEWS_READ_S", "60"))      # for the logs of all runs of one wake
 LOCKS = os.path.join(os.path.expanduser("~"), ".cache", "rloop", "watch")
 
 
@@ -103,6 +106,46 @@ def to(ts: dict, ln: str) -> str:
         return m.group(1) if m.group(1) in ts else "" if not ln.startswith("TOLD") else "-"      # words to a track that has ended: nobody's
     m = re.match(r"(?:ENDED \d\d-\d\d \d\d:\d\d (?:[a-z]+ )?|CHECK |GPU IDLE |GPU LOSS |GPU WAIT )(E-\d+)", ln)
     return next((n for n, t in ts.items() if m and m.group(1) in t.get("exps", [])), "")
+
+
+def named(r: str, ln: str) -> list:
+    """What an act line is about, in its order: the files of the answers it says to read, and [E, rK] for each run it says has ended."""
+    e = re.match(r"(?:ENDED \S+ \S+ (?:[a-z]+ )?|CHECK )(E-\d+)", ln)
+    d, out = os.path.join("experiments", e.group(1)) if e else "", []
+    for p in re.findall(r"(?<![\w./-])((?:experiments/E-\d+/|process/)?(?:partner/p|ideas/i|prior/k|review/)[\w/*-]+(?:\.\w+)?\.md)\b", ln):
+        out += sorted(glob.glob(os.path.join(r, p))) or (sorted(glob.glob(os.path.join(r, d, p))) if d else [])
+    if m := re.match(r"ENDED \S+ \S+ E-\d+(?:-(r\d+) | \d+ runs launched together \(([^)]*)\)(?:, done so far: ([^;]*);)?)", ln):
+        for a, b in re.findall(r"r(\d+)(?:-r(\d+))?", m.group(1) or m.group(3) or m.group(2)):
+            out += [(e.group(1), f"r{k}") for k in range(int(a), int(b or a) + 1)]
+    return out
+
+
+def whole(r: str, msg: str) -> str:
+    """A wake's lines and, under them, the texts they are about: each whole, or, when it does not fit any more, its path alone (01-02: 303 of 438 wakes began with a call, over the whole context, that only
+    opened what the line named). A run's text is what `lab.py readout` finds in its folder and logs, made here: no run's end and no GPU waits for it. Whatever fails here, the lines are given."""
+    try:
+        lines = msg.splitlines()
+        lines = [ln for k, ln in enumerate(lines) if not (k + 1 < len(lines) and lines[k + 1].startswith("  (track "))]      # a track's without a session: its research waits
+        out, size, rest, end = [], 0, [], time.time() + READ_S
+        for x in dict.fromkeys(x for ln in lines for x in named(r, ln)):
+            if isinstance(x, tuple):
+                p = f"experiments/{x[0]}/runs/{x[1]}/"
+                try:
+                    c = subprocess.run([sys.executable, "scripts/lab.py", "readout", *x], cwd=r, capture_output=True, text=True, errors="replace", timeout=max(0.1, end - time.time()))
+                    t = c.stdout if c.returncode == 0 else ""          # a project's lab.py older than this hook, until its next hourly sync
+                except subprocess.TimeoutExpired:
+                    t = " " * (WHOLE + 1)
+            else:
+                p = os.path.relpath(x, r)
+                with open(x, encoding="utf-8", errors="replace") as f:
+                    t = f.read(WHOLE + 1)
+            if size + len(t) > WHOLE:
+                rest.append(p)
+            elif t.strip():
+                out.append(f"\n===== {p} ({'for its reader; the rest is in its logs' if isinstance(x, tuple) else 'whole, to its END line: no need to open it'})\n{t.strip()}\n===== END {p}"); size += len(t)
+        return msg + "\n" + "\n".join(out) + (f"\n\nNot given here, open them: {' '.join(rest)}" if rest else "")
+    except Exception:                                                                        # noqa: BLE001
+        return msg
 
 
 def news(r: str, seen: str, who: set) -> str:
@@ -413,7 +456,7 @@ def watch(e: dict) -> int:
             return 0                                    # /clear or /resume since: this session was left
         msg = owned(r, sid, cc, lambda who: news(r, key + ".told", who))
         if msg:
-            print(msg, file=sys.stderr)
+            print(whole(r, msg), file=sys.stderr)
             return 2
         time.sleep(POLL_S)
     return 0
