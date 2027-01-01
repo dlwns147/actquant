@@ -1,0 +1,14 @@
+Z1 right of 720 46.0 by quarter of lines [85.6, 59.0, 31.6, 7.8] written 82.1 program lost (median line) 550 tokens 10839 of at most 10881
+Oz right of 720 46.0 by quarter of lines [85.6, 59.0, 31.6, 7.8] written 82.1 program lost (median line) 550 tokens 10839 of at most 10881
+E1 right of 720 47.5 by quarter of lines [86.4, 61.2, 33.4, 9.0] written 81.6 program lost (median line) 553 tokens 10849 of at most 10881
+Z9 right of 720 49.5 by quarter of lines [86.5, 60.4, 36.8, 14.3] written 88.6 program lost (median line) 646 tokens 10881 of at most 10881
+EX right of 720 50.2 by quarter of lines [86.4, 60.8, 38.6, 15.0] written 87.0 program lost (median line) 646 tokens 10881 of at most 10881
+U right of 720 51.7 by quarter of lines [89.7, 63.4, 38.7, 15.1] written 87.6 program lost (median line) 646 tokens 10881 of at most 10881
+U2 right of 720 51.6 by quarter of lines [88.5, 62.3, 38.8, 16.7] written 87.7 program lost (median line) 646 tokens 10881 of at most 10881
+WRITE RULE: Z9 - Z1 all lines +3.50 [1.77, 5.27] | both wrote +1.98 [0.16, 3.79] | recall slips a 100 -0.85 [-1.89, -0.14] | largest single text 0.44 of the mean
+KV: E1 - Z1 all lines +1.52 [-0.85, 3.83] | both wrote +1.45 [-0.96, 3.72] | recall slips a 100 +0.24 [-1.01, 2.10] | largest single text -0.47 of the mean
+ALL: EX - Z1 all lines +4.21 [1.77, 6.58] | both wrote +2.68 [0.19, 5.09] | recall slips a 100 +0.68 [-0.81, 3.35] | largest single text 0.51 of the mean
+LEFT AFTER THE RULE: EX - Z9 all lines +0.70 [-1.41, 2.77] | both wrote +1.03 [-1.17, 3.15] | recall slips a 100 +1.21 [-0.32, 3.58] | largest single text -0.47 of the mean
+duplicate: Z1 - Oz all lines +0.00 [0.00, 0.00] | both wrote +0.00 [0.00, 0.00] | recall slips a 100 +0.00 [0.00, 0.00] | largest single text 0.00 of the mean
+engine and sample: U - EX all lines +1.50 [-1.08, 4.28] | both wrote +1.41 [-1.42, 4.45] | recall slips a 100 -1.62 [-4.47, 0.30] | largest single text 0.57 of the mean
+engine and sample: U2 - EX all lines +1.36 [-1.23, 3.98] | both wrote +1.51 [-1.23, 4.29] | recall slips a 100 -1.79 [-4.57, 0.07] | largest single text 0.47 of the mean

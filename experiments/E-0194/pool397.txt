@@ -1,0 +1,6 @@
+8K {'Og': 62.0, 'Ov': 59.0, 'Oy': 56.8}
+16K {'Og': 61.5, 'Ov': 60.8, 'Oy': 57.2}
+(Og + Ov) - Oy | 8K +3.75 [-0.2, 7.9] (maths +1.1, puzzles +6.0) | 16K +3.88 [0.0, 7.8] (maths +2.2, puzzles +5.5) | POOLED +3.81 [1.0, 6.6] (maths +1.7, puzzles +5.7)
+Og - Oy math right +14 ended +21 of 382; both ended 112: right -1
+Og - Oy zebra right +24 ended +21 of 418; both ended 306: right +3
+VERDICT HEAD RANKING EARNS IT

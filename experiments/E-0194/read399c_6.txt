@@ -1,0 +1,11 @@
+Og6 right of 720 47.0 by quarter of lines [85.6, 58.8, 31.4, 12.1] written 88.8 program lost (median line) 534 tokens 12362 of at most 14336
+Og right of 720 47.0 by quarter of lines [86.1, 59.4, 32.2, 10.4] written 87.5 program lost (median line) 556 tokens 12463 of at most 14336
+Ot right of 720 46.3 by quarter of lines [85.6, 58.7, 30.5, 10.3] written 87.4 program lost (median line) 532 tokens 12328 of at most 14336
+Oz right of 720 46.9 by quarter of lines [85.6, 59.0, 31.6, 11.2] written 88.1 program lost (median line) 550 tokens 12287 of at most 14336
+U right of 720 53.9 by quarter of lines [89.7, 63.4, 38.7, 23.9] written 97.5 program lost (median line) 720 tokens 12333 of at most 14336
+texts equal to Og6 before the first cut (token 3713): {'Ot': 100, 'Oz': 100}
+SLOTS 60 - 100, same arm: Og6 - Og all lines +0.01 [-1.57, 1.56] | both wrote -0.06 [-1.41, 1.27] | recall slips a 100 -0.12 [-0.59, 0.29] | largest single text -0.39 of the mean
+KV: Ot - Og6 all lines -0.72 [-1.71, 0.25] | both wrote -0.40 [-1.16, 0.33] | recall slips a 100 -0.19 [-0.44, 0.04] | largest single text -0.18 of the mean
+START: uncompressed (vLLM, other sample) -: U - Oz all lines +7.07 [4.44, 9.69] | both wrote +4.62 [2.13, 7.13] | recall slips a 100 -1.05 [-2.60, 0.00] | largest single text 0.53 of the mean
+all steps: Oz - Og6 all lines -0.14 [-1.18, 0.92] | both wrote -0.04 [-0.83, 0.78] | recall slips a 100 -0.01 [-0.37, 0.34] | largest single text -0.18 of the mean
+left with state lowered only: Oz - Ot all lines +0.58 [-0.35, 1.56] | both wrote +0.33 [-0.44, 1.13] | recall slips a 100 -0.00 [-0.50, 0.39] | largest single text 0.19 of the mean

@@ -1,0 +1,15 @@
+Oz right of 720 46.0 by quarter of lines [85.6, 59.0, 31.6, 7.8] written 82.1 program lost (median line) 550 tokens 10839 of at most 10881
+C8 right of 720 49.1 by quarter of lines [86.3, 61.1, 35.8, 13.1] written 87.5 program lost (median line) 646 tokens 10820 of at most 10881
+E8 right of 720 49.7 by quarter of lines [85.9, 60.0, 38.4, 14.4] written 87.1 program lost (median line) 646 tokens 10881 of at most 10881
+ZF right of 720 50.3 by quarter of lines [86.1, 60.9, 39.0, 15.3] written 88.1 program lost (median line) 646 tokens 10881 of at most 10881
+EF right of 720 50.2 by quarter of lines [86.4, 60.8, 38.6, 15.0] written 87.0 program lost (median line) 646 tokens 10881 of at most 10881
+U right of 720 51.7 by quarter of lines [89.7, 63.4, 38.7, 15.1] written 87.6 program lost (median line) 646 tokens 10881 of at most 10881
+U2 right of 720 51.6 by quarter of lines [88.5, 62.3, 38.8, 16.7] written 87.7 program lost (median line) 646 tokens 10881 of at most 10881
+rule+correction+prompt: C8 - Oz all lines +3.08 [0.75, 5.31] | both wrote +1.85 [-0.43, 4.09] | recall slips a 100 +1.15 [-0.45, 3.81] | largest single text -0.41 of the mean
+all of the start, our engine: EF - Oz all lines +4.21 [1.77, 6.58] | both wrote +2.68 [0.19, 5.09] | recall slips a 100 +0.68 [-0.81, 3.35] | largest single text 0.51 of the mean
+EF: EF - C8 all lines +1.13 [-0.89, 3.17] | both wrote +0.99 [-0.83, 2.80] | recall slips a 100 -0.66 [-1.28, -0.12] | largest single text 0.48 of the mean
+EF: EF - E8 all lines +0.52 [-0.97, 2.03] | both wrote +0.29 [-1.03, 1.62] | recall slips a 100 -0.59 [-1.30, -0.05] | largest single text 0.28 of the mean
+EF: EF - ZF all lines -0.09 [-2.12, 1.84] | both wrote +0.27 [-1.87, 2.27] | recall slips a 100 +0.30 [-0.32, 1.24] | largest single text -0.50 of the mean
+engine and sample: U - EF all lines +1.50 [-1.08, 4.28] | both wrote +1.41 [-1.42, 4.45] | recall slips a 100 -1.62 [-4.47, 0.30] | largest single text 0.57 of the mean
+engine and sample: U2 - EF all lines +1.36 [-1.23, 3.98] | both wrote +1.51 [-1.23, 4.29] | recall slips a 100 -1.79 [-4.57, 0.07] | largest single text 0.47 of the mean
+U: U2 - Oz all lines +5.56 [3.11, 8.06] | both wrote +4.05 [1.53, 6.69] | recall slips a 100 -1.48 [-2.98, -0.53] | largest single text 0.47 of the mean

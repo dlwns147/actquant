@@ -1005,9 +1005,14 @@ def status(resume: bool = False, of: str = "") -> int:
 ANGLES = ("decision", "design", "outside")
 
 
+GEMINI_STOP = os.environ.get("KIT_GEMINI_STOP", "the user stopped Gemini in every project (01-01)")        # "" = in use again; over whatever kit.json says; kit.sh gm reads this line too
+
+
 def gemini_off(role: str, floor: int = 1) -> str:
     """'' when Gemini takes this role (idea_author, review), else why not: turned off in kit.json, not installed, or less than `floor` % of its weekly
     quota left. On by default (user 12-26); kit.json {"gemini": {"on": false}} turns it off. A block without "on" is of the old form and says nothing."""
+    if GEMINI_STOP:
+        return GEMINI_STOP
     try:
         cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
     except (OSError, ValueError, AttributeError):
@@ -1091,7 +1096,7 @@ def author(p: Path, e: str, k: str, m: str) -> None:
 
 def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = "", mine_: str = "") -> int:
     """Blind authors, each in its own call on a frozen packet: Codex astra, Claude Opus and a third (Gemini Neon, or where it is off, absent or out
-    of quota Claude Fable). Three forms: one angle each (prompts/idea_angles.md; user 12-21: all three by default, one when the researcher picks it;
+    of quota Claude Fable; while the user has Gemini stopped a question or a judging goes to the first two alone: a second Claude is no outside view). Three forms: one angle each (prompts/idea_angles.md; user 12-21: all three by default, one when the researcher picks it;
     the models rotate over them with each full call, process/lab_ideas_turn); `asks`: all the same question, what to do next
     (`lab.py decide`, user 12-30; mine_: the researcher's own answer, written before); `judge` iN: each judges all the answers of that round, unnamed. A round is a folder iN whatever its form, so one
     end line and one reader serve all three. Input only: nothing selects or votes."""
@@ -1118,7 +1123,7 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
     n = 1 + max([int(x.name[1:]) for x in (d / "ideas").glob("i*") if x.name[1:].isdigit()] or [0])
     base = d / "ideas" / f"i{n}"
     if asks:
-        pick, text = {m: m for m in models}, (KIT / "prompts" / ("lab_judge.md" if judge else "lab_decide.md")).read_text()
+        pick, text = {m: m for m in models if m != "fable" or not GEMINI_STOP}, (KIT / "prompts" / ("lab_judge.md" if judge else "lab_decide.md")).read_text()
         prompt = lambda a: text
         base.mkdir(parents=True)
         (base / "asked.md").write_text(asks + "\n")

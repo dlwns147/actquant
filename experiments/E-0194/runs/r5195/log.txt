@@ -1,0 +1,6 @@
+QUEUED gs14 1798770743
+START 1798770753
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/eng323.py", line 199, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/SSD/actquant_rloop/E-0191/specs/an398_SP.json'
+part an398_SP rc 1
+EXIT 1 1798770768
