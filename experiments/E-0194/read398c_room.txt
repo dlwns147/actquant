@@ -1,0 +1,14 @@
+U right 44.0 by quarter [87.3, 53.7, 25.0, 10.1] written 93.5 recall slips a 100 written 5.87 tokens 14046
+U4 right 42.6 by quarter [87.3, 53.7, 24.9, 4.4] written 81.0 recall slips a 100 written 5.39 tokens 14046
+U5 right 42.0 by quarter [87.3, 53.7, 24.7, 2.2] written 76.8 recall slips a 100 written 5.19 tokens 14046
+U6 right 41.2 by quarter [87.3, 53.7, 23.3, 0.7] written 72.7 recall slips a 100 written 4.95 tokens 14046
+U8 right 39.8 by quarter [87.3, 53.7, 18.0, 0.0] written 65.1 recall slips a 100 written 4.47 tokens 14046
+P4 right 34.0 by quarter [84.9, 42.8, 7.4, 0.9] written 80.0 recall slips a 100 written 9.24 tokens 12236
+P5 right 31.8 by quarter [83.1, 38.0, 5.6, 0.3] written 74.0 recall slips a 100 written 9.32 tokens 11416
+P6 right 31.4 by quarter [82.8, 37.2, 5.4, 0.2] written 70.5 recall slips a 100 written 8.97 tokens 10860
+P8 right 30.4 by quarter [84.0, 33.7, 4.0, 0.0] written 64.2 recall slips a 100 written 8.20 tokens 9769
+ROOM: U - P4 +10.03 [7.74, 12.43]
+ROOM inside the reach 12236 : U cut - P4 +8.58 [6.39, 10.89] | both wrote +9.73 [7.95, 11.52]
+ROOM inside the reach 11596 : U cut - P5 +10.22 [8.02, 12.55] | both wrote +11.62 [9.70, 13.59]
+ROOM inside the reach 10956 : U cut - P6 +9.84 [7.68, 12.11] | both wrote +12.04 [10.10, 14.03]
+ROOM inside the reach 9804 : U cut - P8 +9.32 [7.42, 11.25] | both wrote +13.52 [11.51, 15.65]

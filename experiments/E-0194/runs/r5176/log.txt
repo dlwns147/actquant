@@ -1,0 +1,44 @@
+QUEUED gs14 1798765414
+START 1798765434
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 21504 tokens, pages (4172800, 1043200) = 16.913 GiB (the most the 100 hungriest rows can hold together) in place of 65.6 GiB BF16
+  File "/usr/local/lib/python3.12/dist-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 734, in forward
+    core_attn_out = self.norm(core_attn_out, z)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 204, in forward
+    variance = hidden_states.pow(2).mean(-1, keepdim=True)
+               ^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 104.00 MiB. GPU 0 has a total capacity of 44.44 GiB of which 78.38 MiB is free. Including non-PyTorch memory, this process has 44.36 GiB memory in use. Of the allocated memory 43.77 GiB is allocated by PyTorch, and 63.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-
+[cut381] end: changed ['cut365']; events 0, heads 0, pieces 0, uploads 0, waits for the card 0, fits 0 (asked the card for the width 0); ms an event: host until all is launched 0.0, wait at the end 0.0, books 0.0, slowest after the 3rd 0.0; card from first to last launch 0.0; full checks 0, 0.0 ms each
+[c365] cuts: events 0, of them with more than one row 0; row-events 0, heads 0 in 0 row-groups, events checked in full 0; groups the old way 0; cuts not taken 0
+[d170] DM 1 joins {"rows": 62, "layers_checked": 1488} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k183] launched by python: {'fused': 0, 'fused_row': 0, 'old': 0, 'f32': 0, 'launches': 0, 'direct': 0, 'loss_in_kernel': 1}
+[k355] prompt attention passes on exact K and V: 8; state pieces carried on exact: 1275, coded at a prompt's end: 25
+q179kr6Oz FAIL
+q179kr6Oz FAIL
+q179kr6Oz FAIL: cut381 was not at work
+tar: E-0191/logs/q179kr6Oz.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part q179kr6Oz rc 1
+EXIT 1 1798765466

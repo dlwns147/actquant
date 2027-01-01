@@ -1,0 +1,7 @@
+8K {'Og': 62.0, 'Ov': 59.0, 'Ob': 56.8, 'Ox': 58.8, 'Ow': 55.8}
+16K {'Og': 61.5, 'Ov': 60.8, 'Ob': 58.2, 'Ox': 58.5, 'Ow': 61.2}
+new draws: Ov - Ox | 8K +0.25 [-3.8, 4.2] (maths -1.1, puzzles +1.4) | 16K +2.25 [-1.2, 6.0] (maths +3.0, puzzles +1.5) | POOLED +1.25 [-1.4, 3.9] (maths +1.0, puzzles +1.4)
+four samples: (Og + Ov) - (Ob + Ox) | 8K +2.75 [-0.4, 6.0] (maths +1.1, puzzles +4.1) | 16K +2.75 [0.1, 5.4] (maths +2.0, puzzles +3.5) | POOLED +2.75 [0.7, 4.8] (maths +1.6, puzzles +3.8)
+(Og + Ov) - Ow | 8K +4.75 [0.6, 9.0] (maths +2.2, puzzles +6.9) | 16K -0.12 [-3.4, 3.1] (maths -2.2, puzzles +2.0) | POOLED +2.31 [-0.4, 5.0] (maths -0.1, puzzles +4.5)
+Ow - (Ob + Ox) | 8K -2.00 [-6.0, 2.0] (maths -1.1, puzzles -2.8) | 16K +2.88 [-0.5, 6.2] (maths +4.2, puzzles +1.5) | POOLED +0.44 [-2.2, 3.1] (maths +1.7, puzzles -0.7)
+VERDICT (1) WITHDRAWN | (2) OPEN
