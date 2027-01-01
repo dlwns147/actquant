@@ -3,3 +3,17 @@ mux_client_request_session: session request failed: Session open refused by peer
 ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
 mux_client_request_session: session request failed: Session open refused by peer
 ControlSocket /login2-home/leesangjun/.ssh/cm/bacf64285d913a25f83152acf47c72218e80174a already exists, disabling multiplexing
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+kor|logic|16 prompt 787 tokens 7533 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00042 (largest 0.0075) | s {'own forward': 0.5, 'prompt, start codes': 0.9, 'steps': 514.3, 'of a step, ms: state': 45.5, 'of a step, ms: all': 68.3} | peak GB 10.6
+  state widths entered [8] ; mean width at the end of each quarter [8.0, 8.0, 8.0, 8.0]
+  KL m nats a token {'exact': 0.0, 'P/1': 2.614000082015991, 'A/1': 1.940000057220459, 'G/1': nan, 'H/1': nan, 'R/1': 2.0199999809265137, 'P/9': 0.7670000195503235}
+[hy377] DONE 524 s
+P/1 by window: |E|^2/|S|^2 [0.0046, 0.0056, 0.0061, 0.0069, 0.0085, 0.0067, 0.0089, 0.0062, 0.0089, 0.0112, 0.0061, 0.0052, 0.0063, 0.0075, 0.0099] | read error [0.0011, 0.0015, 0.0019, 0.0022, 0.0026, 0.0023, 0.0028, 0.0021, 0.0028, 0.0051, 0.0021, 0.0019, 0.0021, 0.0024, 0.003]
+A/1 by window: |E|^2/|S|^2 [0.002, 0.0028, 0.0032, 0.0036, 0.0045, 0.0042, 0.0052, 0.0041, 0.0053, 0.0074, 0.004, 0.0035, 0.004, 0.0049, 0.0058] | read error [0.0006, 0.0009, 0.0011, 0.0012, 0.0015, 0.0016, 0.0019, 0.0015, 0.0017, 0.0036, 0.0014, 0.0013, 0.0015, 0.0017, 0.0019]
+G/1 by window: |E|^2/|S|^2 [0.1362, 0.1802, 0.2088, 0.1979, 0.2046, 0.2447, 0.2546, 0.2437, 0.2513, 0.2564, 0.2576, 0.2542, 0.2289, 0.2685, 0.2833] | read error [0.0328, 0.0683, 0.0787, 0.0718, 0.0741, 0.1001, 0.1066, 0.1163, 0.0979, 0.1117, 0.1113, 0.1098, 0.1065, 0.1232, 0.1187]
+H/1 by window: |E|^2/|S|^2 [0.1336, 0.1796, 0.2074, 0.1976, 0.2031, 0.248, 0.2493, 0.2438, 0.2482, 0.2447, 0.2532, 0.2517, 0.2299, 0.2675, 0.2757] | read error [0.0327, 0.0669, 0.0777, 0.071, 0.0717, 0.1002, 0.1055, 0.1109, 0.0956, 0.1082, 0.1052, 0.1066, 0.1051, 0.1197, 0.1145]
+R/1 by window: |E|^2/|S|^2 [0.0009, 0.0018, 0.0018, 0.0031, 0.0044, 0.0032, 0.0042, 0.0028, 0.0038, 0.0054, 0.0027, 0.0024, 0.0031, 0.0042, 0.0049] | read error [0.0003, 0.0006, 0.0007, 0.001, 0.0012, 0.0012, 0.0016, 0.001, 0.0013, 0.0029, 0.001, 0.0009, 0.0011, 0.0013, 0.0016]
+P/9 by window: |E|^2/|S|^2 [0.0005, 0.0007, 0.0008, 0.0009, 0.0013, 0.0011, 0.0011, 0.0009, 0.0014, 0.0015, 0.0008, 0.0008, 0.0009, 0.0011, 0.0014] | read error [0.0002, 0.0003, 0.0003, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0005, 0.0007, 0.0003, 0.0004, 0.0004, 0.0004, 0.0005]
+[hy418] DONE
+part rq418N_7 rc 0
+EXIT 0 1798818747

@@ -23270,3 +23270,96 @@
 {"run_id": "E-0194-r5360", "event": "started", "pid": 2373233}
 {"run_id": "E-0194-r5361", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T00:44:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.4, "on": ["gs14"], "log": "experiments/E-0194/runs/r5361/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179r50O31", "code_rev": "", "git": "47776aab6", "status": "running", "note": "step 414 c, 4K .50 seed 1, answers", "eta": "2027-01-02T01:08"}
 {"run_id": "E-0194-r5361", "event": "started", "pid": 2373254}
+{"run_id": "E-0194-r5354", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5354", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818722, "from": "log", "start": 1798818205, "gpu_h": 0.1436}
+{"run_id": "E-0194-r5353", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5353", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818724, "from": "log", "start": 1798818203, "gpu_h": 0.1447}
+{"run_id": "E-0194-r5355", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5355", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818740, "from": "log", "start": 1798818206, "gpu_h": 0.1483}
+{"run_id": "E-0194-r5359", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5359", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818747, "from": "log", "start": 1798818212, "gpu_h": 0.1486}
+{"run_id": "E-0194-r5347", "event": "snapshot", "on": ["gs14:3"], "code_rev": "8dab299479c2eeca", "code_at": "375bc46f2c7477a5d77286ca267a4f8dca24f6d7"}
+{"run_id": "E-0194-r5348", "event": "snapshot", "on": ["gs14:4"], "code_rev": "8dab299479c2eeca", "code_at": "375bc46f2c7477a5d77286ca267a4f8dca24f6d7"}
+{"run_id": "E-0194-r5349", "event": "snapshot", "on": ["gs14:5"], "code_rev": "8dab299479c2eeca", "code_at": "375bc46f2c7477a5d77286ca267a4f8dca24f6d7"}
+{"run_id": "E-0194-r5356", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5356", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818813, "from": "log", "start": 1798818208, "gpu_h": 0.1681}
+{"run_id": "E-0194-r5352", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5352", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818819, "from": "log", "start": 1798818202, "gpu_h": 0.1714}
+{"run_id": "E-0194-r5345", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5345", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818823, "from": "log", "start": 1798818195, "gpu_h": 0.1744}
+{"run_id": "E-0194-r5357", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5357", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818825, "from": "log", "start": 1798818210, "gpu_h": 0.1708}
+{"run_id": "E-0194-r5344", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5344", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818827, "from": "log", "start": 1798818183, "gpu_h": 0.1789}
+{"run_id": "E-0194-r5341", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5341", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818833, "from": "log", "start": 1798816511, "gpu_h": 0.645}
+{"run_id": "E-0194-r5351", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5351", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818836, "from": "log", "start": 1798818200, "gpu_h": 0.1767}
+{"run_id": "E-0194-r5342", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5342", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818844, "from": "log", "start": 1798816513, "gpu_h": 0.6475}
+{"run_id": "E-0194-r5358", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5358", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818851, "from": "log", "start": 1798818211, "gpu_h": 0.1778}
+{"run_id": "E-0194-r5350", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5350", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818866, "from": "log", "start": 1798818198, "gpu_h": 0.1856}
+{"run_id": "E-0194-r5360", "event": "snapshot", "on": ["gs14:1"], "code_rev": "8dab299479c2eeca", "code_at": "375bc46f2c7477a5d77286ca267a4f8dca24f6d7"}
+{"run_id": "E-0194-r5361", "event": "snapshot", "on": ["gs14:0"], "code_rev": "8dab299479c2eeca", "code_at": "375bc46f2c7477a5d77286ca267a4f8dca24f6d7"}
+{"run_id": "E-0194-r5346", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5346", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798818883, "from": "log", "start": 1798818207, "gpu_h": 0.1878}
+{"run_id": "E-0194-r5362", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T00:57:33", "host": "gsai-login-2", "gpus": 1, "hours": 1.0, "on": ["gs14"], "log": "experiments/E-0194/runs/r5362/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k413.sh q179u50O20_413s", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 414, 8K: O2's own measured peak (cuts one by one), must be at or below 17.666 GiB", "eta": "2027-01-02T01:57"}
+{"run_id": "E-0194-r5362", "event": "started", "pid": 2401050}
+{"run_id": "E-0194-r5362", "event": "snapshot", "on": ["gs14:2"], "code_rev": "8dab299479c2eeca", "code_at": "375bc46f2c7477a5d77286ca267a4f8dca24f6d7"}
+{"run_id": "E-0194-r5347", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5347", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798819337, "from": "log", "start": 1798818777, "gpu_h": 0.1556}
+{"run_id": "E-0194-r5348", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5348", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798819344, "from": "log", "start": 1798818789, "gpu_h": 0.1542}
+{"run_id": "E-0194-r5349", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5349", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798819361, "from": "log", "start": 1798818800, "gpu_h": 0.1558}
+{"run_id": "E-0194-r5363", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:03:34", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r5363/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k418b.sh rq418bL_0 rq418bN_0", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 418 b text 0, real cuts: a head keeps the matrix's grid between folds where that errs less than a fresh fit", "eta": "2027-01-02T01:33"}
+{"run_id": "E-0194-r5363", "event": "started", "pid": 2414686}
+{"run_id": "E-0194-r5364", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:03:35", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r5364/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k418b.sh rq418bL_1 rq418bN_1", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 418 b text 1, real cuts: a head keeps the matrix's grid between folds where that errs less than a fresh fit", "eta": "2027-01-02T01:33"}
+{"run_id": "E-0194-r5364", "event": "started", "pid": 2414730}
+{"run_id": "E-0194-r5365", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:03:35", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r5365/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k418b.sh rq418bL_2 rq418bN_2", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 418 b text 2, real cuts: a head keeps the matrix's grid between folds where that errs less than a fresh fit", "eta": "2027-01-02T01:33"}
+{"run_id": "E-0194-r5365", "event": "started", "pid": 2414756}
+{"run_id": "E-0194-r5366", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:03:36", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r5366/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k418b.sh rq418bL_3 rq418bN_3", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 418 b text 3, real cuts: a head keeps the matrix's grid between folds where that errs less than a fresh fit", "eta": "2027-01-02T01:33"}
+{"run_id": "E-0194-r5366", "event": "started", "pid": 2414776}
+{"run_id": "E-0194-r5367", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:03:37", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r5367/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k418b.sh rq418bL_4 rq418bN_4", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 418 b text 4, real cuts: a head keeps the matrix's grid between folds where that errs less than a fresh fit", "eta": "2027-01-02T01:33"}
+{"run_id": "E-0194-r5367", "event": "started", "pid": 2414796}
+{"run_id": "E-0194-r5368", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:03:37", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r5368/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k418b.sh rq418bL_5 rq418bN_5", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 418 b text 5, real cuts: a head keeps the matrix's grid between folds where that errs less than a fresh fit", "eta": "2027-01-02T01:33"}
+{"run_id": "E-0194-r5368", "event": "started", "pid": 2414900}
+{"run_id": "E-0194-r5369", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:03:38", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r5369/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k418b.sh rq418bL_6 rq418bN_6", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 418 b text 6, real cuts: a head keeps the matrix's grid between folds where that errs less than a fresh fit", "eta": "2027-01-02T01:33"}
+{"run_id": "E-0194-r5369", "event": "started", "pid": 2414970}
+{"run_id": "E-0194-r5370", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:03:39", "host": "gsai-login-2", "gpus": 1, "hours": 0.5, "on": ["gs14"], "log": "experiments/E-0194/runs/r5370/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k418b.sh rq418bL_7 rq418bN_7", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 418 b text 7, real cuts: a head keeps the matrix's grid between folds where that errs less than a fresh fit", "eta": "2027-01-02T01:33"}
+{"run_id": "E-0194-r5370", "event": "started", "pid": 2414990}
+{"run_id": "E-0194-r5363", "event": "snapshot", "on": ["gs14:3"], "code_rev": "1aed3d274336b2d1", "code_at": "ad3888da1261869922b4f29bc8441890c690faa5"}
+{"run_id": "E-0194-r5364", "event": "snapshot", "on": ["gs14:4"], "code_rev": "1aed3d274336b2d1", "code_at": "ad3888da1261869922b4f29bc8441890c690faa5"}
+{"run_id": "E-0194-r5365", "event": "snapshot", "on": ["gs14:5"], "code_rev": "1aed3d274336b2d1", "code_at": "ad3888da1261869922b4f29bc8441890c690faa5"}
+{"run_id": "E-0194-r5366", "event": "snapshot", "on": ["gs14:6"], "code_rev": "1aed3d274336b2d1", "code_at": "ad3888da1261869922b4f29bc8441890c690faa5"}
+{"run_id": "E-0194-r5367", "event": "snapshot", "on": ["gs14:7"], "code_rev": "1aed3d274336b2d1", "code_at": "ad3888da1261869922b4f29bc8441890c690faa5"}
+{"run_id": "E-0194-r5360", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5361", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5360", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798819654, "from": "log", "start": 1798818871, "gpu_h": 0.2175}
+{"run_id": "E-0194-r5361", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798819654, "from": "log", "start": 1798818881, "gpu_h": 0.2147}
+{"run_id": "E-0194-r5371", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T01:08:31", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5371/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k413.sh q179r50O30_413s", "code_rev": "", "git": "18c04849c", "status": "running", "note": "step 414 c, 4K: O3's own measured peak (cuts one by one), must be at or below 14.538 GiB", "eta": "2027-01-02T01:44"}
+{"run_id": "E-0194-r5371", "event": "started", "pid": 2424304}
+{"run_id": "E-0194-r5368", "event": "snapshot", "on": ["gs14:0"], "code_rev": "12390c705c8a187b", "code_at": "4de7be3efb49efa55937348a0a0215cd2a6ef30c"}
+{"run_id": "E-0194-r5369", "event": "snapshot", "on": ["gs14:1"], "code_rev": "12390c705c8a187b", "code_at": "4de7be3efb49efa55937348a0a0215cd2a6ef30c"}
+{"run_id": "E-0194-r5365", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5365", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798820434, "from": "log", "start": 1798819446, "gpu_h": 0.2744}
+{"run_id": "E-0194-r5367", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5367", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798820458, "from": "log", "start": 1798819469, "gpu_h": 0.2747}
+{"run_id": "E-0194-r5364", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5364", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798820463, "from": "log", "start": 1798819435, "gpu_h": 0.2856}
+{"run_id": "E-0194-r5363", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5363", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798820466, "from": "log", "start": 1798819425, "gpu_h": 0.2892}
+{"run_id": "E-0194-r5370", "event": "snapshot", "on": ["gs14:5"], "code_rev": "12390c705c8a187b", "code_at": "4de7be3efb49efa55937348a0a0215cd2a6ef30c"}
+{"run_id": "E-0194-r5371", "event": "snapshot", "on": ["gs14:3"], "code_rev": "12390c705c8a187b", "code_at": "4de7be3efb49efa55937348a0a0215cd2a6ef30c"}
+{"run_id": "E-0194-r5366", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5366", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798820501, "from": "log", "start": 1798819457, "gpu_h": 0.29}
+{"run_id": "E-0194-r5369", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5369", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798820733, "from": "log", "start": 1798819734, "gpu_h": 0.2775}
+{"run_id": "E-0194-r5368", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5368", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798820758, "from": "log", "start": 1798819721, "gpu_h": 0.2881}
+{"run_id": "E-0194-r5370", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5370", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798821511, "from": "log", "start": 1798820470, "gpu_h": 0.2892}
+{"run_id": "E-0194-r5362", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5362", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798821900, "from": "log", "start": 1798819064, "gpu_h": 0.7878}
