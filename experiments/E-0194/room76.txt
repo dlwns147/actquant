@@ -1,0 +1,7 @@
+items with two lengths 2444 on file 1044
+4K wall 4554 | original on a fresh draw: direct 0.706 [0.661, 0.746], model 0.826 | its two choosing draws 0.880 | ours ended inside: {'Og': 0.59, 'Ov': 0.63, 'Ol': 0.655, 'Ot': 0.662, 'O5': 0.495}
+    math: band items 56, other run inside 0.623, model 0.780 (sd item 0.65, draw 0.31); zebra: band items 347, other run inside 0.717, model 0.833 (sd item 0.64, draw 0.27)
+8K wall 11320 | original on a fresh draw: direct 0.764 [0.727, 0.799], model 0.831 | its two choosing draws 0.932 | ours ended inside: {'Og': 0.642, 'Ov': 0.61, 'Ol': 0.557, 'Ot': 0.573, 'Oc': 0.512}
+    math: band items 162, other run inside 0.660, model 0.808 (sd item 0.65, draw 0.31); zebra: band items 572, other run inside 0.851, model 0.851 (sd item 0.64, draw 0.27)
+16K wall 22969 | original on a fresh draw: direct 0.834 [0.808, 0.858], model 0.910 | its two choosing draws 0.970 | ours ended inside: {'Og': 0.642, 'Ov': 0.62, 'Oc': 0.585}
+    math: band items 348, other run inside 0.820, model 0.855 (sd item 0.49, draw 0.29); zebra: band items 312, other run inside 0.848, model 0.965 (sd item 0.34, draw 0.22)

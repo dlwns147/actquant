@@ -1,0 +1,6 @@
+Z1 right of 720 46.0 by quarter of lines [85.6, 59.0, 31.6, 7.8] written 82.1 program lost (median line) 550 tokens 10839 of at most 10881
+R1 right of 720 48.5 by quarter of lines [85.3, 59.0, 36.2, 13.7] written 87.4 program lost (median line) 646 tokens 10881 of at most 10881
+Z9 right of 720 49.5 by quarter of lines [86.5, 60.4, 36.8, 14.3] written 88.6 program lost (median line) 646 tokens 10881 of at most 10881
+MATRIX: Z9 - R1 all lines +0.98 [-0.70, 2.78] 97.5 % [-0.90, 3.06] -> OPEN | both wrote +0.52 [-1.09, 2.17] | recall slips a 100 -0.04 [-0.34, 0.24] | largest single text 0.47 of the mean
+WAITING: R1 - Z1 all lines +2.53 [0.07, 4.92] 97.5 % [-0.27, 5.24] -> OPEN | both wrote +1.36 [-0.85, 3.45] | recall slips a 100 -0.43 [-0.87, 0.01] | largest single text 0.55 of the mean
+both (on file): Z9 - Z1 all lines +3.50 [1.77, 5.27] 97.5 % [1.52, 5.54] -> PASSES | both wrote +1.98 [0.16, 3.79] | recall slips a 100 -0.85 [-1.89, -0.14] | largest single text 0.44 of the mean

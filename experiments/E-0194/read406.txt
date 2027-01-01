@@ -1,0 +1,12 @@
+8K right, each pair of draws {'Og': (np.float64(62.0), np.float64(59.0)), 'Ol': (np.float64(54.2), np.float64(57.0)), 'Ot': (np.float64(55.2), np.float64(57.8))} ended, all {'Og': np.float64(62.6), 'Ol': np.float64(57.1), 'Ot': np.float64(58.4)}
+   Og - Ol +4.88 [0.75, 9.00] | first draws +7.75 [2.00, 13.50] | new draws +2.00 [-3.50, 7.50] | maths +1.1 puzzles +8.0 | both ended 367: right 97.8 / 97.8, tokens ratio 1.025
+   Ot - Ol +0.88 [-3.25, 5.00] | first draws +1.00 [-4.75, 6.75] | new draws +0.75 [-5.00, 6.50] | maths -0.8 puzzles +2.3 | both ended 357: right 97.5 / 98.0, tokens ratio 1.021
+   Ot - Og -4.00 [-7.38, -0.75] | first draws -6.75 [-11.50, -2.00] | new draws -1.25 [-5.50, 3.00] | maths -1.9 puzzles -5.7 | both ended 408: right 96.8 / 97.1, tokens ratio 0.995
+4K right, each pair of draws {'Og': (np.float64(59.0), np.float64(62.8)), 'Ol': (np.float64(65.5), np.float64(65.2)), 'Ot': (np.float64(66.0), np.float64(64.0))} ended, all {'Og': np.float64(61.0), 'Ol': np.float64(65.6), 'Ot': np.float64(65.2)}
+   Og - Ol -4.50 [-9.12, 0.12] | first draws -6.50 [-13.25, 0.50] | new draws -2.50 [-9.00, 4.00] | maths -9.0 puzzles -3.9 | both ended 365: right 99.7 / 99.7, tokens ratio 0.959
+   Ot - Ol -0.38 [-5.12, 4.38] | first draws +0.50 [-6.25, 7.25] | new draws -1.25 [-8.25, 5.75] | maths +2.0 puzzles -0.7 | both ended 386: right 99.7 / 99.5, tokens ratio 0.977
+   Ot - Og +4.12 [-0.50, 8.88] | first draws +7.00 [0.25, 13.50] | new draws +1.25 [-5.50, 8.00] | maths +11.0 puzzles +3.1 | both ended 369: right 99.7 / 100.0, tokens ratio 1.025
+(a) NOISE: new 4K draws Og - Ol -2.50 [-9.00, 4.00] -> the sign stays
+(b) NEEDLESS HOLD 8K Ot - Ol +0.88 [-3.25, 5.00] -> OPEN
+(c) HORIZON 4K Ot - Og +4.12 [-0.50, 8.88] -> OPEN
+interaction (Ot - Ol) 8K - 4K +1.25 [-5.12, 7.62]

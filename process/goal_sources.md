@@ -492,3 +492,6 @@
 - 2027-01-01 00:58 user: "GGA+PW + KV 고정 배분 는 재지 마셈" -> reading: arm G (T on KOR), GGA+PW state + KV fixed split filling the cap, is measured no more, in any cell; rows on file stay [for: D1, baselines; direction]
 - 2027-01-01 11:22 (user, QUESTION): "그래서 우리만의 방법이 뭐가 나왓나? 중요한 발견이나 진행이 뭔데" [for: D1, all three contributions; question]
 - 2027-01-01 11:29 (user, DIRECTION, STANDING): "제미나이 사용 중지" -> reading: no Gemini call of any kind (decide, ideas, review, partner, prior, consults) until the user says otherwise; replaces "gemini 켜서 사요해도 됨" of 12-26 and D-154 "gemini 도 써라" [for: all; how to work]
+- 2027-01-01 17:16 (user, QUESTION): "중요한 연구 진행이나 발견 설명해봐" [for: D1, all three contributions; question]
+- 2027-01-01 17:33 (user, QUESTION): "그럼 뭐 아직 더 나은 기여를 찾지 못한 거네? 코드 수정하고 세팅 바꾸는거 다시 측정하는데 시간을 쓴건가?" [for: D1, all three contributions; question] -> answered with the GPU hours by kind of work
+- 2027-01-01 17:38 (user, DIRECTION + QUESTION): "80%까지는 당장 재지 말고, 점수 부분에서 gap 이 없나?" -> reading: no run at the cap of .80 (nor .70, between it and the two caps in use) for now; .50 and .60 stay. Question: where is a gap in the SCORE itself [for: D1, contribution 1; direction, question, FIRST]

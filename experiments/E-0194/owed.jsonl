@@ -158,3 +158,8 @@
 {"t": "2027-01-01 16:22", "over": [85], "done": "resolved as owed 78 on 01-01 10:39 (Codex's reading)"}
 {"t": "2027-01-01 16:26", "over": [22], "dropped": "our stored-path head price was retired 01-01 (step 383): nothing is called ours there any more"}
 {"t": "2027-01-01 16:26", "over": [30], "dropped": "its arms (SP, G2 answers on H1R) were for the retired head price"}
+{"t": "2027-01-01 16:56", "over": [86], "done": "step 405: +2.53 and +0.98, neither passes its bar: not split"}
+{"n": 87, "t": "2027-01-01 17:20", "from": "p198", "what": "ledger horizon against the same curves with fixed delay weights on equal-byte exchanges of the present recipe where the two choose differently (step 161, older recipe: fixed 180, variable 176 of 240; 11 to 7 on the 18 that differ), before a horizon price is built or compared"}
+{"n": 88, "t": "2027-01-01 17:20", "from": "p198", "what": "R1 against Z1: 1,168 of the 1,821 extra right lines are positions only one arm can read; whether raw left vectors delay the loss of the program with the matrix updates equal, before any word that the waiting writes carry 72 % and before a queue repair"}
+{"t": "2027-01-01 17:30", "over": [88], "done": "lost405.txt: raw left vectors hold the program +66 [34, 99] lines longer (68 later, 18 earlier), gain split before / after the loss +1.1 / +1.4; 72 % stays a point only"}
+{"t": "2027-01-01 17:30", "over": [87], "dropped": "step 406: the horizon price lost its reason ((b) and (c) do not hold); nothing of it is built"}
