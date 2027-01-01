@@ -150,3 +150,4 @@
 {"t": "2027-01-01 12:26", "over": [77], "done": "F5 - L5 +1.18 [0.44, 1.92], both wrote +1.68: above 0, under 1.9; plain order L5 - P5 +3.97"}
 {"t": "2027-01-01 12:26", "over": [75], "done": "SP - G2 -0.92 [-1.78, -0.10]: our head score earns nothing in answers on H1R; SS (stochastic rounding) moved to its own line"}
 {"n": 84, "t": "2027-01-01 12:26", "from": "review-0101-0945", "what": "SS: stochastic rounding of state codes on H1R counters, in our method and in the best rival alike (published rounding, no claim), only after step 399 d says which write rule is the base"}
+{"n": 85, "t": "2027-01-01 13:06", "from": "p194", "what": "whether PM-KVQ's integer program has a solution on Falcon-H1R at .50 (rivals P4, P5, P6, P8), before the Falcon table is told as the published allocator"}

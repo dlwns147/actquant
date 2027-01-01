@@ -1,0 +1,72 @@
+QUEUED gs14 1798776399
+START 1798776442
+[eng323] 80 rows of at most 17280 cached tokens, 255 MB a row
+[eng322] 0 texts on file, 100 to run in 80 rows
+[eng322] 136 s, step 1, 160 tokens, 1 tok/s now, 1 mean, rows 80, waiting 20, cached tokens a row 7477, ledger MB a row 131.3, torch peak GB 35.6
+[eng322] 166 s, step 287, 23041 tokens, 762 tok/s now, 139 mean, rows 80, waiting 19, cached tokens a row 7762, ledger MB a row 134.3, torch peak GB 35.6
+[eng322] 196 s, step 594, 47601 tokens, 815 tok/s now, 243 mean, rows 80, waiting 19, cached tokens a row 8069, ledger MB a row 138.9, torch peak GB 35.6
+[eng322] 226 s, step 899, 72001 tokens, 812 tok/s now, 319 mean, rows 80, waiting 19, cached tokens a row 8374, ledger MB a row 142.0, torch peak GB 35.6
+[eng322] 256 s, step 1200, 96081 tokens, 802 tok/s now, 376 mean, rows 80, waiting 19, cached tokens a row 8675, ledger MB a row 145.1, torch peak GB 35.6
+[eng322] 286 s, step 1499, 120001 tokens, 797 tok/s now, 420 mean, rows 80, waiting 19, cached tokens a row 8974, ledger MB a row 149.6, torch peak GB 35.6
+[eng322] 316 s, step 1792, 143441 tokens, 781 tok/s now, 454 mean, rows 80, waiting 19, cached tokens a row 9267, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 346 s, step 2079, 166401 tokens, 763 tok/s now, 481 mean, rows 80, waiting 19, cached tokens a row 9554, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 376 s, step 2365, 189281 tokens, 761 tok/s now, 503 mean, rows 80, waiting 19, cached tokens a row 9840, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 406 s, step 2645, 211681 tokens, 746 tok/s now, 521 mean, rows 80, waiting 19, cached tokens a row 10120, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 436 s, step 2927, 234241 tokens, 752 tok/s now, 537 mean, rows 80, waiting 19, cached tokens a row 10402, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 466 s, step 3208, 256721 tokens, 748 tok/s now, 551 mean, rows 80, waiting 19, cached tokens a row 10683, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 496 s, step 3487, 279041 tokens, 744 tok/s now, 562 mean, rows 80, waiting 19, cached tokens a row 10962, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 526 s, step 3764, 301201 tokens, 738 tok/s now, 572 mean, rows 80, waiting 19, cached tokens a row 11239, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 556 s, step 4041, 323361 tokens, 735 tok/s now, 581 mean, rows 80, waiting 19, cached tokens a row 11516, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 586 s, step 4313, 345121 tokens, 723 tok/s now, 589 mean, rows 80, waiting 19, cached tokens a row 11788, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 616 s, step 4587, 367041 tokens, 729 tok/s now, 595 mean, rows 80, waiting 19, cached tokens a row 12062, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 646 s, step 4859, 388801 tokens, 724 tok/s now, 601 mean, rows 80, waiting 19, cached tokens a row 12334, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 677 s, step 5130, 410481 tokens, 719 tok/s now, 607 mean, rows 80, waiting 19, cached tokens a row 12605, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 707 s, step 5399, 432001 tokens, 717 tok/s now, 611 mean, rows 80, waiting 19, cached tokens a row 12874, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 737 s, step 5666, 453361 tokens, 710 tok/s now, 615 mean, rows 80, waiting 19, cached tokens a row 13141, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 767 s, step 5932, 474641 tokens, 707 tok/s now, 619 mean, rows 80, waiting 19, cached tokens a row 13407, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 797 s, step 6197, 495841 tokens, 705 tok/s now, 622 mean, rows 80, waiting 19, cached tokens a row 13672, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 827 s, step 6459, 516801 tokens, 698 tok/s now, 625 mean, rows 80, waiting 19, cached tokens a row 13934, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 857 s, step 6720, 537681 tokens, 695 tok/s now, 627 mean, rows 80, waiting 19, cached tokens a row 14195, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 887 s, step 6980, 558481 tokens, 693 tok/s now, 630 mean, rows 80, waiting 19, cached tokens a row 14455, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 917 s, step 7238, 579121 tokens, 687 tok/s now, 632 mean, rows 80, waiting 19, cached tokens a row 14713, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 947 s, step 7496, 599761 tokens, 688 tok/s now, 633 mean, rows 80, waiting 19, cached tokens a row 14971, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 977 s, step 7753, 620321 tokens, 683 tok/s now, 635 mean, rows 80, waiting 19, cached tokens a row 15228, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1007 s, step 8008, 640721 tokens, 680 tok/s now, 636 mean, rows 80, waiting 19, cached tokens a row 15483, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 1037 s, step 8262, 661041 tokens, 676 tok/s now, 637 mean, rows 80, waiting 19, cached tokens a row 15737, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1067 s, step 8515, 681281 tokens, 674 tok/s now, 638 mean, rows 80, waiting 19, cached tokens a row 15990, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1097 s, step 8767, 701441 tokens, 670 tok/s now, 639 mean, rows 80, waiting 19, cached tokens a row 16242, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 1127 s, step 9018, 721521 tokens, 667 tok/s now, 640 mean, rows 80, waiting 19, cached tokens a row 16493, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 1157 s, step 9269, 741601 tokens, 667 tok/s now, 641 mean, rows 80, waiting 19, cached tokens a row 16744, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 1188 s, step 9518, 761521 tokens, 663 tok/s now, 641 mean, rows 80, waiting 19, cached tokens a row 16993, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1218 s, step 9766, 781361 tokens, 659 tok/s now, 642 mean, rows 80, waiting 19, cached tokens a row 17241, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1253 s, step 9804, 784360 tokens, 85 tok/s now, 626 mean, rows 20, waiting 0, cached tokens a row 7964, ledger MB a row 132.3, torch peak GB 35.6
+[eng322] 1283 s, step 10172, 791418 tokens, 235 tok/s now, 617 mean, rows 19, waiting 0, cached tokens a row 7845, ledger MB a row 135.9, torch peak GB 35.6
+[eng322] 1313 s, step 10544, 798486 tokens, 235 tok/s now, 608 mean, rows 19, waiting 0, cached tokens a row 8217, ledger MB a row 140.5, torch peak GB 35.6
+[eng322] 1343 s, step 10916, 805554 tokens, 235 tok/s now, 600 mean, rows 19, waiting 0, cached tokens a row 8589, ledger MB a row 145.1, torch peak GB 35.6
+[eng322] 1373 s, step 11288, 812622 tokens, 235 tok/s now, 592 mean, rows 19, waiting 0, cached tokens a row 8961, ledger MB a row 149.7, torch peak GB 35.6
+[eng322] 1403 s, step 11658, 819652 tokens, 234 tok/s now, 584 mean, rows 19, waiting 0, cached tokens a row 9331, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1433 s, step 12025, 826625 tokens, 232 tok/s now, 577 mean, rows 19, waiting 0, cached tokens a row 9698, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 1463 s, step 12392, 833598 tokens, 232 tok/s now, 570 mean, rows 19, waiting 0, cached tokens a row 10065, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1493 s, step 12760, 840590 tokens, 233 tok/s now, 563 mean, rows 19, waiting 0, cached tokens a row 10433, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1523 s, step 13128, 847582 tokens, 232 tok/s now, 556 mean, rows 19, waiting 0, cached tokens a row 10801, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 1553 s, step 13495, 854555 tokens, 232 tok/s now, 550 mean, rows 19, waiting 0, cached tokens a row 11168, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 1584 s, step 13863, 861547 tokens, 232 tok/s now, 544 mean, rows 19, waiting 0, cached tokens a row 11536, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1614 s, step 14231, 868539 tokens, 232 tok/s now, 538 mean, rows 19, waiting 0, cached tokens a row 11904, ledger MB a row 152.5, torch peak GB 35.6
+[eng322] 1644 s, step 14600, 875550 tokens, 233 tok/s now, 533 mean, rows 19, waiting 0, cached tokens a row 12273, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1674 s, step 14967, 882523 tokens, 232 tok/s now, 527 mean, rows 19, waiting 0, cached tokens a row 12640, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1704 s, step 15335, 889515 tokens, 233 tok/s now, 522 mean, rows 19, waiting 0, cached tokens a row 13008, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 1734 s, step 15700, 896371 tokens, 228 tok/s now, 517 mean, rows 18, waiting 0, cached tokens a row 13373, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 1764 s, step 16067, 902977 tokens, 220 tok/s now, 512 mean, rows 18, waiting 0, cached tokens a row 13740, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 1794 s, step 16434, 909583 tokens, 220 tok/s now, 507 mean, rows 18, waiting 0, cached tokens a row 14107, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 1824 s, step 16801, 916189 tokens, 220 tok/s now, 502 mean, rows 18, waiting 0, cached tokens a row 14474, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1854 s, step 17171, 922849 tokens, 222 tok/s now, 498 mean, rows 18, waiting 0, cached tokens a row 14844, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 1884 s, step 17540, 929491 tokens, 221 tok/s now, 493 mean, rows 18, waiting 0, cached tokens a row 15213, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1914 s, step 17908, 936115 tokens, 221 tok/s now, 489 mean, rows 18, waiting 0, cached tokens a row 15581, ledger MB a row 151.2, torch peak GB 35.6
+[eng322] 1944 s, step 18278, 942775 tokens, 221 tok/s now, 485 mean, rows 18, waiting 0, cached tokens a row 15951, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 1974 s, step 18647, 949417 tokens, 221 tok/s now, 481 mean, rows 18, waiting 0, cached tokens a row 16320, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 2004 s, step 19016, 956059 tokens, 221 tok/s now, 477 mean, rows 18, waiting 0, cached tokens a row 16689, ledger MB a row 151.3, torch peak GB 35.6
+[eng322] 2034 s, step 19386, 962719 tokens, 222 tok/s now, 473 mean, rows 18, waiting 0, cached tokens a row 17059, ledger MB a row 151.4, torch peak GB 35.6
+[eng322] 2052 s, step 19606, 966679 tokens, 218 tok/s now, 471 mean, rows 18, waiting 0, cached tokens a row 0, ledger MB a row 42.4, torch peak GB 35.6
+[eng323] DONE
+part an400_F8 rc 0
+EXIT 0 1798778514

@@ -1,0 +1,22 @@
+counters .50
+Of right of 720 47.3 by quarter [86.4, 58.7, 33.8, 10.5] written 88.6 program lost (median line) 644 tokens 10881 of 10881
+Og right of 720 45.6 by quarter [86.5, 59.6, 30.6, 5.6] written 81.7 program lost (median line) 531 tokens 10875 of 10881
+Of - Og all lines +1.76 [0.20, 3.35] | both wrote +0.32 [-1.36, 2.02] | recall slips a 100 -0.12 [-0.64, 0.41] | largest single text 0.22 of the mean
+first cut at token 1665 | CONTENT here: False | upper end under 1.9: False
+counters .60
+Of right of 720 50.7 by quarter [86.3, 59.5, 36.7, 20.2] written 97.7 program lost (median line) 720 tokens 12276 of 14336
+Og right of 720 47.0 by quarter [86.1, 59.4, 32.2, 10.4] written 87.5 program lost (median line) 556 tokens 12463 of 14336
+Of - Og all lines +3.71 [1.85, 5.58] | both wrote +0.86 [-0.70, 2.38] | recall slips a 100 -0.47 [-0.81, -0.13] | largest single text 0.40 of the mean
+first cut at token 3713 | CONTENT here: False | upper end under 1.9: False
+main cells
+u60 {'Of': {'right': np.float64(63.2), 'maths': np.float64(40.7), 'puzzles': np.float64(82.1), 'ended': np.float64(64.8), 'tokens': 9959}, 'Og': {'right': np.float64(66.8), 'maths': np.float64(46.2), 'puzzles': np.float64(83.9), 'ended': np.float64(68.2), 'tokens': 9740}} Of - Og -3.50 [-8.0, 1.0] maths -5.49 [-12.6, 1.6] puzzles -1.83 [-7.3, 3.7]
+u50 {'Of': {'right': np.float64(54.8), 'maths': np.float64(34.1), 'puzzles': np.float64(72.0), 'ended': np.float64(55.5), 'tokens': 9744}, 'Og': {'right': np.float64(62.0), 'maths': np.float64(42.3), 'puzzles': np.float64(78.4), 'ended': np.float64(64.2), 'tokens': 9364}} Of - Og -7.25 [-11.8, -2.5] maths -8.24 [-15.4, -1.1] puzzles -6.42 [-12.4, -0.5]
+r50 {'Of': {'right': np.float64(60.8), 'maths': np.float64(48.0), 'puzzles': np.float64(62.6), 'ended': np.float64(60.8), 'tokens': 3543}, 'Og': {'right': np.float64(59.0), 'maths': np.float64(48.0), 'puzzles': np.float64(60.6), 'ended': np.float64(59.0), 'tokens': 3472}} Of - Og +1.75 [-4.8, 8.0] maths +0.00 [-20.0, 18.0] puzzles +2.00 [-4.9, 8.6]
+POOLED -3.00 [-6.0, 0.0] | maths -6.04 [-10.9, -1.0] | puzzles -1.40 [-5.2, 2.4] | ended -3.50 [-6.5, -0.5] | right where both ended +0.68 [-0.3, 1.8]
+SAFE (lower end > -3 and no fall on puzzles) False | PUZZLES FALL = NOT ADOPTED whatever else False | ADOPT = CONTENT at a cap (read399d.py kr1, kr6) and SAFE
+math u60 ended by the first cut / after it: {'Of': [11, 69], 'Og': [24, 64]}
+math u50 ended by the first cut / after it: {'Of': [6, 58], 'Og': [9, 76]}
+math r50 ended by the first cut / after it: {'Of': [4, 20], 'Og': [4, 20]}
+zebra u60 ended by the first cut / after it: {'Of': [12, 167], 'Og': [18, 167]}
+zebra u50 ended by the first cut / after it: {'Of': [2, 156], 'Og': [1, 171]}
+zebra r50 ended by the first cut / after it: {'Of': [1, 218], 'Og': [3, 209]}
