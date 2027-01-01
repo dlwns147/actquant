@@ -5,7 +5,8 @@ Updated: {date}
 ## Compare against
 <!-- What every new comparison is measured against, so nothing on file is bought again. One table per goal under a ### heading. A row is rewritten when a better or
 corrected number arrives at the same items, setting and limit (another setting: its own row, never over this one); no row for a date. A measured number names its run, a
-published one its paper; "unmeasured" where it is so (in the ideal row: with the next useful test, or why none is to be had). One the partner has not read says so. -->
+published one its paper; "unmeasured" where it is so (in the ideal row: with the next useful test, or why none is to be had). One the partner has not read says so. A measurement another
+replaced goes under ### Superseded, the last heading of this section, with what replaced it: a start does not show those rows; a variant that failed stays above. -->
 ### {goal}
 | what | number (items, setting, limit) | run or paper |
 |---|---|---|

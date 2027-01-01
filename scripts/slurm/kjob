@@ -51,6 +51,36 @@ W=%(scratch)s/kjob${SLURM_RESTART_COUNT:+.$SLURM_RESTART_COUNT}; TO=%(to)s; IMG=
 RW=(%(storage)s); WORK=%(work)s
 mapfile -d '' -t CMD < "$J/cmd"; mapfile -d '' -t MNT < "$J/mounts"; mapfile -d '' -t ENVS < "$J/env"; { read -r M; read -r ROOT; read -r AT; read -r HIDE; } < "$J/where"; D=$S/disk$M
 E=$J/e/${SLURM_ARRAY_TASK_ID:-0}${SLURM_RESTART_COUNT:+.$SLURM_RESTART_COUNT}; mkdir -p "$E" && echo "$id" > "$E/id" && [ -d "$D" ] || { echo "kjob: $S is not on this node"; exit 5; }
+# a card that nvidia-smi still lists and CUDA cannot open (12-31: 65 of 151 jobs of one project died on such cards in 12 h): the job goes back to the queue under its number, away from this node
+if [ "${SLURM_GPUS_ON_NODE:-0}" -gt 0 ] 2> /dev/null && ! bad=$(timeout 60 python3 - "$SLURM_GPUS_ON_NODE" 2> /dev/null <<'P'
+import ctypes as c, sys
+try:
+    L = c.CDLL("libcuda.so.1")
+except OSError:
+    sys.exit(0)
+def no(what):
+    print(what)
+    sys.exit(9)
+r, n = L.cuInit(0), c.c_int()
+r and no(f"cuInit {r}")
+L.cuDeviceGetCount(c.byref(n))
+n.value < int(sys.argv[1]) and no(f"{n.value} of {sys.argv[1]} cards")
+for i in range(n.value):
+    d, x = c.c_int(), c.c_void_p()
+    r = L.cuDeviceGet(c.byref(d), i) or L.cuCtxCreate_v2(c.byref(x), 0, d)
+    r in (0, 2) or no(f"card {i}: {r}")       # 2: full, somebody else's memory
+    r or L.cuCtxDestroy_v2(x)
+P
+) && [ -n "$bad" ]; then
+  h=${SLURMD_NODENAME:-$(hostname -s)}; me=$SLURM_JOB_ID; [ -z "${SLURM_ARRAY_TASK_ID:-}" ] || me=${SLURM_ARRAY_JOB_ID}_$SLURM_ARRAY_TASK_ID      # the last element has the whole array's number: by that one its sound neighbours would go back too (tried 01-01)
+  q=$(scontrol show job "$me" 2> /dev/null); x=$(sed -n 's/.*[[:space:]]ExcNodeList=\([^ ]*\).*/\1/p' <<< "$q"); [ "$x" != "(null)" ] || x=
+  echo "kjob: CUDA cannot open what this job was given on $h ($bad), $(nvidia-smi -L 2> /dev/null | sed -n 's/.*\(GPU-[^)]*\)).*/\1/p' | paste -sd' ')"
+  if [ "${SLURM_RESTART_COUNT:-0}" -lt 6 ] && grep -q '[[:space:]]ReqNodeList=(null)' <<< "$q"; then
+    trap '' TERM HUP INT; echo "kjob: back to the queue, without $h"
+    scontrol requeue "$me" && for i in $(seq 25); do scontrol update JobId="$me" ExcNodeList="${x:+$x,}$h" > /dev/null 2>&1; scontrol show job "$me" 2> /dev/null | grep -Eq "[[:space:]]ExcNodeList=([^ ]*,)?$h(,|[[:space:]]|\$)" && break; sleep 1; done && sleep 120
+  fi
+  exit 75
+fi
 unset TMPDIR XDG_CACHE_HOME; mkdir -p "$W"/{out,home,tmp,code} && tar -C "$W/code" -xf "$J/code.tar" && mapfile -t FROZEN < "$J/frozen" || { echo "kjob: no folder on this node's disk: $W"; exit 5; }
 W=$(realpath "$W"); export KIT_OUT=$W/out; N=$(id -un)_kjob_$id      # the user first: a cluster may end every container that is not named so (gsai, 12-26: after 2 to 4 minutes, exit 137)
 K=(); for d in "${RW[@]}"; do [ -d "$d" ] && K+=("$(realpath "$d")"); done

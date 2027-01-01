@@ -57,6 +57,19 @@ def section(text, name):
             body.append(ln)
     return "\n".join(body).strip()
 
+def standing(text):
+    """The comparison table without the rows under `### Superseded` (measurements another one replaced): every other row whole, and how many there are and where (01-01: 75 rows, old ones beside
+    the present ones, were read anew at each of 21 compactions a day)."""
+    out, off, n = [], False, 0
+    for ln in text.splitlines():
+        if ln.startswith("### "):
+            off = ln[4:].strip().lower().startswith("superseded")
+        if not off:
+            out.append(ln)
+        elif ln.startswith("|") and not re.fullmatch(r"[\s|:-]+", ln) and not re.match(r"\|\s*what\s*\|", ln, re.I):
+            n += 1
+    return "\n".join(out).strip() + (f"\n\n{n} replaced measurements are only in RESEARCH.md, `### Superseded`: look there before you measure or propose an older form again" if n else "")
+
 def tool(name, *a):
     try:
         c = subprocess.run(["python3", os.path.join(os.path.dirname(os.environ["SITEPY"]), name), *a], capture_output=True, text=True, timeout=10)
@@ -71,7 +84,7 @@ def build():
     if r is None:
         state.append(("RESEARCH.md", "RESEARCH.md", "(no RESEARCH.md: write it from templates/RESEARCH.md)"))
     else:
-        table = [("RESEARCH.md — Compare against", "RESEARCH.md", section(r, "compare against") or "(no such section in RESEARCH.md yet: whoever keeps that file writes it, CLAUDE.md, Records)")]
+        table = [("RESEARCH.md — Compare against", "RESEARCH.md", standing(section(r, "compare against")) or "(no such section in RESEARCH.md yet: whoever keeps that file writes it, CLAUDE.md, Records)")]
         now = section(r, "now")
         need = ["Goal status", "Investigations", "Running", "Results"]
         miss = [k for k in need if not re.search(r"^\s*-\s*" + re.escape(k) + r"\b", now, re.M | re.I)]

@@ -11,7 +11,8 @@ A turn is a new call every time (12-22: a resumed thread cost more at each turn 
   follow  changed code, ended GPU runs and results together, at most one turn an hour; at once for the first code and
           for changed code that reserves BIG GPU-h or more
 Where the user asked for it (12-31), kit.json {"partner": {"models": ["codex", "gemini"]}} lets Gemini Neon read too, apart from Codex: the close, and a turn SPAN after its own last reading of that
-investigation, on all that is new since then (12-31: read at every turn or at each large run it took half of the quota's use; what it found was in no kind of turn more than in another). Its answer is partner/pN.gemini.md, told in the same line. The turn stays Codex's: without Codex's answer it is asked again (Gemini's is kept for it), without Gemini's it stands.
+investigation, where a choice rests on what is new (the first results after a decision, new code that reserves BIG GPU-h), on all that is new since then, while the week's quota leaves enough for the decisions and reviews
+(01-01: by the clock alone, every 2 h, it took half of all Gemini use; of 22 such turns 4 changed much, none because of the time passed). Its answer is partner/pN.gemini.md, told in the same line. The turn stays Codex's: without Codex's answer it is asked again (Gemini's is kept for it), without Gemini's it stands.
 """
 from __future__ import annotations
 
@@ -28,9 +29,9 @@ from pathlib import Path
 import lab
 
 WAIT = 900                                          # s from the start of a turn that Gemini's answer is waited for (Codex's takes about 3 min)
-FLOOR = 20                                          # % of Gemini's week left under which it reads no turn (as in the project review): the rest is for decisions and ideas
+FLOOR, PACE = 20, 13                                # % of Gemini's week left under which it reads no turn: FLOOR, and PACE for each day to the week's end (what decisions, reviews and checks use a day, 01-01)
 OFF = bool(os.environ.get("KIT_NO_PARTNER"))       # tests: never a real model
-GAP, BIG, TRIES, AGAIN, SPAN = 3600, 4.0, 2, 3000, 7200       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
+GAP, BIG, TRIES, AGAIN, SPAN = 3600, 4.0, 2, 3000, 21600       # AGAIN: a failed follow or close is asked again after 50 min, whatever arrives meanwhile
 
 
 def turns(d: Path) -> list:
@@ -239,16 +240,25 @@ def theirs(d: Path, ts: list) -> list:
     return ts[:k[-1]] + [{**ts[k[-1]], **ts[k[-1]].get("gemini", {})}] if k else ts
 
 
-def second(d: Path, kind: str, ts: list) -> bool:
-    """Gemini reads this turn too: asked for in kit.json, the close or SPAN after its last reading here, and it can (on, installed, quota)."""
+def rests(d: Path, u: dict, since: float) -> bool:
+    """A choice rests on what is new: results have come after a decision made since `since`, or new code reserves BIG GPU-h."""
+    if any(h >= BIG for _, h in u["code"]):
+        return True
+    at = max([str(x.get("t") or "") for x in lab.jsonl(d / "decided.jsonl")] or [""])
+    return at >= time.strftime("%Y-%m-%d %H:%M", time.localtime(since)) and any(str(x.get("t") or "") >= at for x in lab.jsonl(d / "results.jsonl"))
+
+
+def second(d: Path, kind: str, ts: list, u: dict) -> bool:
+    """Gemini reads this turn too: asked for in kit.json, the close or SPAN after its last reading here where a choice rests on what is new, and it can (on, installed, quota)."""
     mine = theirs(d, ts)
-    if kind != "close" and mine and (d / "partner" / f"{mine[-1]['n']}.gemini.md").is_file() and time.time() - mine[-1]["t"] < SPAN:
+    last = mine[-1]["t"] if mine and (d / "partner" / f"{mine[-1]['n']}.gemini.md").is_file() else 0
+    if kind != "close" and (time.time() - last < SPAN or not rests(d, u, last)):
         return False
     try:
         m = json.loads(Path("kit.json").read_text())["partner"]["models"]
     except (OSError, ValueError, KeyError, TypeError):
         return False
-    return "gemini" in m and not lab.gemini_off("review", FLOOR)
+    return "gemini" in m and not lab.gemini_off("review", FLOOR, PACE)
 
 
 def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p", seat: str = "") -> str:
@@ -332,7 +342,7 @@ def turn(d: Path, kind: str) -> bool:
     p = d / "partner"
     out, tmp = p / f"{n}.md", p / f"{n}.part"
     row = {"kind": kind, "jobs": u["jobs"], "results": u["at"], "revs": u["revs"]}   # what this call was given, not what is there when it ends
-    two = second(d, kind, ts)
+    two = second(d, kind, ts, u)
     a, t0, t = p / "gemini" / f"{n}-{kind}" / "answer.md", time.time(), ""
     (p / f"{n}.prompt").write_text(ask(d, kind, u, ts, n) + (f"\nAnother model answers this same turn apart from you: open nothing under experiments/{d.name}/partner/gemini/.\n" if two or a.is_file() else ""))
     cmd = ["codex", "exec", "-c", "web_search=\"live\"", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium", "--sandbox", "read-only", "--skip-git-repo-check", "--json",

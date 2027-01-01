@@ -145,3 +145,8 @@
 {"n": 81, "t": "2027-01-01 11:03", "from": "p192", "what": "step 399 KV part and all-steps again with Og at 60 slots (read399c.py), then correct RESEARCH.md's row and tell the user"}
 {"t": "2027-01-01 11:40", "over": [79], "done": "Z9 - Z1 +3.50 [1.77, 5.27]; exact KV +1.52 [-0.85, 3.83]; goes to the user with question 4"}
 {"t": "2027-01-01 11:45", "over": [81], "done": "KV part +2.01 [0.57, 3.41] at .50, -0.72 at .60; all steps +1.02 [-0.23, 2.25], -0.14 [-1.18, 0.92]; RESEARCH.md corrected"}
+{"n": 82, "t": "2027-01-01 12:06", "from": "p193", "what": "same replay queue (k BF16, v FP8, replayed) with the matrix rounded at every write against every ninth, Qwen counters or saved prefixes: before +3.50 is called repeated matrix rounding, or any new rounding / queue format is designed"}
+{"n": 83, "t": "2027-01-01 12:12", "from": "r5204", "what": "a prompt's recurrence as one kernel launch, bit-equal to the token loop (292 s for 100 counter prompts), before the next step that runs more than four counter arms"}
+{"t": "2027-01-01 12:26", "over": [77], "done": "F5 - L5 +1.18 [0.44, 1.92], both wrote +1.68: above 0, under 1.9; plain order L5 - P5 +3.97"}
+{"t": "2027-01-01 12:26", "over": [75], "done": "SP - G2 -0.92 [-1.78, -0.10]: our head score earns nothing in answers on H1R; SS (stochastic rounding) moved to its own line"}
+{"n": 84, "t": "2027-01-01 12:26", "from": "review-0101-0945", "what": "SS: stochastic rounding of state codes on H1R counters, in our method and in the best rival alike (published rounding, no claim), only after step 399 d says which write rule is the base"}

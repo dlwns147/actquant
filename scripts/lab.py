@@ -48,8 +48,9 @@ checks; it decides nothing. Run from the project root.
   lab.py track take <name> "<the user's words>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
                                  its investigations (those named, and each `new` here) are this session's; again after a start that lost it.
                                  `track` lists them; `track drop <name>`: its investigations go to the lead
-  lab.py ask "<question in plain Korean>"   a question only the user can answer, when you ask it: it stands in their hourly status until
-                                 `lab.py ask --answered <N>` (process/asked.jsonl; `ask` alone lists what is open)
+  lab.py ask "<question in plain Korean>" --advise "<your answer, and why>" --meanwhile "<what goes on until they answer | nothing: why>"
+                                 a question only the user can answer, when you ask it: all three, one plain Korean sentence each, stand in their hourly status until
+                                 `lab.py ask --answered <N>` or, when it no longer matters, `lab.py ask --drop <N> "<why>"` (process/asked.jsonl; `ask` alone lists what is open)
   lab.py tell <track | lead> "<text>"   to the project's other session, as an act line there (process/tracks_told.jsonl)
   lab.py news "<line>"           an act line to process/check_news.txt at once (the status hook gives it to the owning session)
   lab.py status [--resume]       open investigations: question, GPU-h used of budget, last entry age, runs, checks (--resume: and the
@@ -57,6 +58,7 @@ checks; it decides nothing. Run from the project root.
 """
 from __future__ import annotations
 
+import calendar
 import contextlib
 import hashlib
 import json
@@ -1008,9 +1010,9 @@ ANGLES = ("decision", "design", "outside")
 GEMINI_STOP = os.environ.get("KIT_GEMINI_STOP", "the user stopped Gemini in every project (01-01)")        # "" = in use again; over whatever kit.json says; kit.sh gm reads this line too
 
 
-def gemini_off(role: str, floor: int = 1) -> str:
+def gemini_off(role: str, floor: int = 1, pace: float = 0) -> str:
     """'' when Gemini takes this role (idea_author, review), else why not: turned off in kit.json, not installed, or less than `floor` % of its weekly
-    quota left. On by default (user 12-26); kit.json {"gemini": {"on": false}} turns it off. A block without "on" is of the old form and says nothing."""
+    quota left (pace: or less than `pace` % for each day until it is full again). On by default (user 12-26); kit.json {"gemini": {"on": false}} turns it off. A block without "on" is of the old form and says nothing."""
     if GEMINI_STOP:
         return GEMINI_STOP
     try:
@@ -1028,8 +1030,13 @@ def gemini_off(role: str, floor: int = 1) -> str:
     if r.returncode:
         return "agy does not answer (not logged in?)"
     left = {k: int(v) for k, v in re.findall(r"^Gemini Models\t(Weekly|Five Hour) Limit Remaining\t(\d+)%", r.stdout, re.M)}
+    if pace and (m := re.search(r"^Gemini Models\tWeekly Limit Remaining\t\d+%\t(\S+)Z", r.stdout, re.M)):
+        try:
+            floor = max(floor, pace * (calendar.timegm(time.strptime(m.group(1), "%Y-%m-%dT%H:%M:%S")) - time.time()) / 86400)
+        except ValueError:
+            pass
     if left.get("Weekly", 100) < floor or left.get("Five Hour", 100) < 1:
-        return f"Gemini's quota left: {left} % (needs {floor} % of the week)"
+        return f"Gemini's quota left: {left} % (needs {floor:.0f} % of the week)"
     return ""                                           # unknown: the call itself is skipped when capped
 
 
@@ -1337,24 +1344,35 @@ def decide_gate(d: Path) -> str:
 def questions() -> list:
     """The questions put to the user and not answered yet, newest first: [{n, t, track, q}] (process/asked.jsonl; tcq_sens 12-29: the status said nothing to do while one waited 4 h)."""
     rows = jsonl(Path("process/asked.jsonl"))
-    done = {r.get("answered") for r in rows}
+    done = {r.get(k) for r in rows for k in ("answered", "dropped")}
     return sorted((r for r in rows if r.get("q") and r["n"] not in done), key=lambda r: -r["n"])
 
 
-def ask(q: str = "", answered: str = "") -> int:
+def beside(r: dict, a: str, b: str) -> str:
+    """What stands with a question: the answer advised, and what goes on meanwhile (older questions have neither)."""
+    return "".join(x + r[k] for x, k in ((a, "advise"), (b, "meanwhile")) if r.get(k))
+
+
+def ask(q: str = "", answered: str = "", drop: str = "", advise: str = "", meanwhile: str = "") -> int:
+    """A question to the user never stands alone (01-01: ten waited, some for two days, and nothing said what the researcher would choose or what went on)."""
     f = Path("process/asked.jsonl")
-    if answered:
-        if not answered.isdigit() or int(answered) not in {r["n"] for r in questions()}:
-            return die(f"lab.py ask --answered {answered}: no open question of that number (`lab.py ask` lists them)")
-        add(f, {"answered": int(answered), "t": now()})
+    if n := answered or drop:
+        if not n.isdigit() or int(n) not in {r["n"] for r in questions()}:
+            return die(f"lab.py ask {'--answered' if answered else '--drop'} {n}: no open question of that number (`lab.py ask` lists them)")
+        if drop and not q:
+            return die(f'lab.py ask --drop {n} "<why it no longer matters>"')
+        add(f, {"answered": int(n), "t": now()} if answered else {"dropped": int(n), "why": q, "t": now()})
     elif q.startswith("-"):                                   # `ask --help` stood in the user's status (subset 12-30)
         return die('lab.py ask "<question, whole, in the user\'s words>" | --answered <N> | (nothing: the open ones)')
     elif q:
+        if not (advise and meanwhile):
+            return die('lab.py ask "<question>" --advise "<the answer you would give, and why>" --meanwhile "<what goes on until they answer | nothing: why>": meanwhile = work they already approved, or a short test that helps them choose; '
+                       "never a step that takes one of the answers for given, nor anything they ruled out or kept for themselves. No answer is no permission")
         n = 1 + max([r["n"] for r in jsonl(f) if r.get("q")], default=0)
-        add(f, {"n": n, "t": now(), "track": ", ".join(sorted(mine())), "q": q})
+        add(f, {"n": n, "t": now(), "track": ", ".join(sorted(mine())), "q": q, "advise": advise, "meanwhile": meanwhile})
         print(f"question {n} stands in the user's status; their answer: `lab.py ask --answered {n}`, and their words into process/goal_sources.md")
     else:
-        print("\n".join(f"question {r['n']} to the user, {r['t']}{f' [track {k}]' if (k := r.get('track')) else ''}: {r['q']}" for r in questions()) or "no question to the user is open")
+        print("\n".join(f"question {r['n']} to the user, {r['t']}{f' [track {k}]' if (k := r.get('track')) else ''}: {r['q']}{beside(r, ' | advised: ', ' | meanwhile: ')}" for r in questions()) or "no question to the user is open")
     return 0
 
 
@@ -1813,8 +1831,8 @@ def main(a: list) -> int:
         if len(r) >= 2:
             return choose(r[0], " ".join(r[1:]), w or "", ts or "", bl, fo or "")
     if c == "ask":
-        a = opt("--answered", "") or ""
-        return ask(" ".join(" ".join(r).split()), a)
+        a = [" ".join((opt(k, "") or "").split()) for k in ("--answered", "--drop", "--advise", "--meanwhile")]
+        return ask(" ".join(" ".join(r).split()), *a)
     if c == "brief":
         print("\n".join(brief()))
         return 0

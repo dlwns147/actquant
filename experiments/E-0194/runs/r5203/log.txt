@@ -1,0 +1,27 @@
+QUEUED gs14 1798772340
+START 1798772351
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+Terminated
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[full179k] end check with the light ledger copy
+[refill] joint300: 100 rows, 100 slots, order of the spec
+[c346] prompt files, cuts together; times of the host
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[cmp191] constants U8o: heads with a correction 0 of 768, kap 0.5, tau 0.05
+[d399] nearest level at every width, no dither, no read-shaped rounding, in both write rules
+[k183] coded writes: kern207.py / kern300.py, two launches a width class and store
+[j207] arm V: K = 8 as arm X, state constants U8o (kap 0.5 ) > ['U6o', 'U4o', 'U3o', 'U2o'] , heads with an added loss 0 , prompt scale 1
+[j149] extra loss ['NONE'] from /SSD/actquant_rloop/E-0191/out/coef/RES78.npz: 0 heads, sum 0.00 a row; off at a row's own </think>; end plan's real bytes 6998368, charged 6998368
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:02,  6.83it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:03, 129.33it/s]Loading weights:  11%|█         | 46/426 [00:00<00:02, 148.39it/s]Loading weights:  16%|█▌        | 67/426 [00:00<00:02, 167.05it/s]Loading weights:  22%|██▏       | 93/426 [00:00<00:01, 183.01it/s]Loading weights:  27%|██▋       | 117/426 [00:00<00:01, 197.11it/s]Loading weights:  32%|███▏      | 138/426 [00:00<00:01, 192.80it/s]Loading weights:  37%|███▋      | 158
+s399e FAIL
+tar: E-0191/logs/s399e.log: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+part s399e rc 143
+EXIT 1 1798772368

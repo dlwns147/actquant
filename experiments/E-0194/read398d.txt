@@ -1,0 +1,12 @@
+U right 44.0 by quarter [87.3, 53.7, 25.0, 10.1] written 93.5 recall slips a 100 written 5.87 tokens 14046
+P4 right 34.0 by quarter [84.9, 42.8, 7.4, 0.9] written 80.0 recall slips a 100 written 9.24 tokens 12236
+G2 right 38.6 by quarter [83.9, 45.1, 20.2, 5.3] written 86.7 recall slips a 100 written 7.34 tokens 13366
+SP right 37.7 by quarter [83.7, 43.2, 18.5, 5.6] written 87.9 recall slips a 100 written 8.24 tokens 13356
+F5 right 36.9 by quarter [84.2, 44.8, 17.4, 1.3] written 75.7 recall slips a 100 written 7.08 tokens 11482
+L5 right 35.7 by quarter [84.2, 43.4, 14.5, 0.9] written 76.0 recall slips a 100 written 7.42 tokens 11406
+P5 right 31.8 by quarter [83.1, 38.0, 5.6, 0.3] written 74.0 recall slips a 100 written 9.32 tokens 11416
+HEAD SCORE SP - G2 -0.92 [-1.78, -0.10] | both wrote -0.96 [-1.85, -0.08]
+KV PRICE F5 - L5 +1.18 [0.44, 1.92] | both wrote +1.68 [0.80, 2.58]
+one at a time in plain order L5 - P5 +3.97 [2.82, 5.37] | both wrote +4.17 [3.07, 5.28]
+lead SP - P4 +3.73 [1.92, 5.36] | both wrote +4.38 [3.18, 5.59]
+left U - SP +6.30 [3.84, 8.90] | both wrote +5.50 [3.63, 7.43]

@@ -158,9 +158,8 @@ def listed(spec: str, ids: set, key: str = "seen") -> None:
     os.replace(tmp, PASSED)
 
 
-def over(spec: str | None = None) -> tuple:
-    """(finished investigations whose storage goes now, those of them opened without the storage line). The second kind counts at a place (spec) only when the researcher was shown
-    what it holds there (`passes`): what a later step needs of them was written down nowhere. Without a place: all of them. A closing date that cannot be read never counts as long ago by itself."""
+def closed_at() -> dict:
+    """{E-NNNN: when it closed} (0: no date can be found)."""
     import lab
     day = {}
     for o in lab.jsonl(Path("knowledge/outcomes.jsonl")):
@@ -170,6 +169,39 @@ def over(spec: str | None = None) -> tuple:
             except ValueError:
                 f = Path("experiments", str(o.get("exp")), "log.md")         # no readable date: its notebook's last change
                 day[o.get("exp")] = f.stat().st_mtime if f.is_file() else 0
+    return day
+
+
+HELD = Path("process/storage_held.json")                  # {place: {E-NNNN: {folder: KB}}}: finished investigations whose whole folder something still holds, from each place's last sweep
+WHOLE_GB, WHOLE_DAYS = 20, 7
+
+
+def held_lines() -> list:
+    """An act line, anew each week, for a finished investigation held whole: nothing leaves such a folder by itself, however long the one that reads it stays open (a row "until E-0122
+    closes" held 574 GB of E-0121 on a full server, 01-01). It asks for the files by name and removes nothing (Codex and Gemini: a row that lapses by itself loses what nobody looked at)."""
+    try:
+        held = json.loads(HELD.read_text())
+    except (OSError, ValueError):
+        return []
+    at: dict = {}
+    for spec in {x for _, _, x in places()} & set(held):
+        for e, fs in held[spec].items():
+            for f, kb in fs.items():                        # two routes may show one folder under two names
+                k = (e, "/".join(Path(f).parts[-2:]))
+                at[k] = max(at.get(k, (0, "")), (kb, f))
+    day, out = closed_at(), []
+    for (e, _), (kb, f) in sorted(at.items(), key=lambda x: -x[1][0]):
+        n = int((time.time() - day[e]) / 86400) if day.get(e) else 0
+        if kb >= WHOLE_GB * 1048576 and n >= WHOLE_DAYS:
+            out.append(f"MAINT storage: {f} is still held whole ({kb / 1048576:.0f} GB), {n // 7} week(s) after {e} closed: put the files that are still read as rows with `\"only\": true` into process/keep.jsonl, "
+                       "in place of a row for the whole folder; the next sweep (within a day) removes the rest. Yours to decide, never a question to the user")
+    return out
+
+
+def over(spec: str | None = None) -> tuple:
+    """(finished investigations whose storage goes now, those of them opened without the storage line). The second kind counts at a place (spec) only when the researcher was shown
+    what it holds there (`passes`): what a later step needs of them was written down nowhere. Without a place: all of them. A closing date that cannot be read never counts as long ago by itself."""
+    day = closed_at()
     shut, past = finished()
     new = temporary()
     old = {e for e in (shut | past) - new if e and (t := day.get(e, 1 if e in past else 0)) and time.time() - t > 86400}
@@ -262,8 +294,9 @@ def going(e: str) -> list:
     return out
 
 
-def goes(route: str, globs: list, ids: set, old: set, live: list, wanted) -> tuple:
-    """([(path, its investigation's folder, KB)] that may go, {why: KB} of what stays, the investigations that have a folder there, "!E-NNNN" where one could not be read whole) on one storage. Raises as temp_list."""
+def goes(route: str, globs: list, ids: set, old: set, live: list, wanted, whole: dict | None = None) -> tuple:
+    """([(path, its investigation's folder, KB)] that may go, {why: KB} of what stays, the investigations that have a folder there, "!E-NNNN" where one could not be read whole) on one storage.
+    whole: filled with {E-NNNN: {its folder: KB}} of the folders that a row, or an open investigation's naming them, holds as a whole. Raises as temp_list."""
     import lab
     held = {}                                              # folder -> what of it a live run names ("" = all of it)
     for n in live:
@@ -278,7 +311,7 @@ def goes(route: str, globs: list, ids: set, old: set, live: list, wanted) -> tup
         near = {k for k in near if k[1] == str(up)} or near
         if len(near) == 1 and near & {disk(route, g) for g in globs}:
             told.add((min(near)[1], x.split("/")[0]))
-    go, kept, found = [], {}, set()
+    go, kept, found, rows = [], {}, set(), {x for x, _ in keeps() if "/" not in x}
     for p, state, k, f in temp_list(route, globs, ids, old=old):
         if state in ("folder", "unread"):
             found.add("!" * (state == "unread") + re.match(r"E-\d+", Path(p).name).group(0))
@@ -293,12 +326,15 @@ def goes(route: str, globs: list, ids: set, old: set, live: list, wanted) -> tup
         why = why or {"recent": "changed in 24 h", "foreign": "of another account"}.get(state, "")
         if why:
             kept[why] = kept.get(why, 0) + k
+            if whole is not None and (why == "named by an open investigation" or why == "kept" and Path(f).name in rows):
+                x = whole.setdefault(re.match(r"E-\d+", Path(f).name).group(0), {})
+                x[f] = x.get(f, 0) + k
         else:
             go.append((p, f, k))
     return go, kept, found
 
 
-def temp_sweep(route: str, globs: list, live: list, wanted, spec: str) -> str:
+def temp_sweep(route: str, globs: list, live: list, wanted, spec: str, whole: dict | None = None) -> str:
     """Removes what lies in the storage folders of finished investigations (`over`, `goes`). '' when there is none."""
     import shlex
     ids, old = over(spec)
@@ -306,7 +342,7 @@ def temp_sweep(route: str, globs: list, live: list, wanted, spec: str) -> str:
         return ""
     kb = 0
     try:
-        go, kept, _ = goes(route, globs, ids, old, live, wanted)
+        go, kept, _ = goes(route, globs, ids, old, live, wanted, whole)
     except (OSError, subprocess.TimeoutExpired) as x:
         return f"temporary storage {route}: failed to look ({str(x)[:200]}); nothing removed" + (
             " (137 = killed: some clusters end a container whose name does not start with the user's: `docker run --name <user>_...`, top of templates/sites.md)" if "rc 137" in str(x) and "docker run" in route else "")
@@ -513,6 +549,10 @@ def scratch() -> int:
     f = Path("process/scratch.txt")
     before = f.read_text(errors="replace").splitlines() if f.is_file() else []
     report, live, wanted, wait = [f"unreadable line `{ln}` (`- Run scratch: <route> :: <folders>`)" for ln in odd], live_runs(), wanted_by(), waiting()
+    try:
+        held = json.loads(HELD.read_text())
+    except (OSError, ValueError):
+        held = {}
     if wait:
         report.append(f"{len(set().union(*wait.values()))} investigations finished before their storage was temporary: `python3 scripts/hourly.py --storage` lists what they hold; it stays until that pass is done")
     for route, globs, spec in all_:
@@ -524,13 +564,17 @@ def scratch() -> int:
         if last and not any(left < 2 * need for _, left, need in room()):
             report.append(last)
             continue
-        said = temp_sweep(route, globs, live, wanted, spec)
+        said = temp_sweep(route, globs, live, wanted, spec, whole := {})
+        if "failed to look" not in said:
+            held[spec] = whole
         if re.search(r"container \S+ is not running|No such container", said):              # a stopped (paused) site: nothing writes there, no failure
             said = f"temporary storage {route}: container stopped, nothing to sweep"
         sure = "failed" not in said and None not in wanted.texts
         report.append((said or f"temporary storage {route}: " + (f"{len(wait[spec])} finished investigations wait for `hourly.py --storage`" if spec in wait else "no finished investigation")) + f" ({' '.join(globs)})" + (time.strftime(f" [swept %Y-%m-%d %H:%M {key}]") if sure else ""))
     Path("process/scratch.tmp").write_text(f"{time.strftime('%Y-%m-%d %H:%M')}\n" + "".join(x + "\n" for x in report))
     os.replace("process/scratch.tmp", "process/scratch.txt")
+    Path("process/scratch.tmp").write_text(json.dumps({s: held[s] for _, _, s in all_ if s in held}) + "\n")
+    os.replace("process/scratch.tmp", HELD)
     return 0
 
 
@@ -676,7 +720,7 @@ def check() -> int:
         part("cleanup", ["bash", cl], 120)
     elif cl:
         lines.append(f"CLEANUP NOT RUN: {cl} deletes without scripts/unused.py")
-    lines += [ln for ln in scratch_start().splitlines() if "unreadable" in ln or "failed" in ln]
+    lines += [ln for ln in scratch_start().splitlines() if "unreadable" in ln or "failed" in ln] + held_lines()
     part("run ends (watch.py --reconcile: the one writer of end rows)", [py, str(HERE / "watch.py"), "--reconcile"], 120)
     probe = out = part("GPU checker and lanes", [py, str(HERE / "watch.py"), "--lanes"], 150)
     lines += [ln for ln in out.splitlines() if NEEDS_ACT.search(ln)]
@@ -776,7 +820,7 @@ def maintain(lines: list, gpu: str = "") -> int:
     out = []
     g = lambda *x, timeout=100: subprocess.run(["git", *x], capture_output=True, text=True, timeout=timeout)
     own = ["process/maint.lock", "process/reconcile.lock", "process/news.lock", "process/decisions.lock", "process/maint_fail.json",
-           "process/owner.json", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", "process/maint_stamp", "process/check_news.txt", "process/status.txt", "process/gpus.json",
+           "process/owner.json", "process/scratch.lock", "process/scratch.txt", "process/scratch.tmp", str(HELD), "process/maint_stamp", "process/check_news.txt", "process/status.txt", "process/gpus.json",
            "process/owner.lock", *map(str, Path("process").glob("track_*.json"))]
     try:
         if g("rev-parse", "--git-dir").returncode == 0:
@@ -852,7 +896,7 @@ def maintain(lines: list, gpu: str = "") -> int:
     tmp = Path("process/status.txt.tmp")
     q = unheard(act)
     tmp.write_text((q + "\n" if q else "") + f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n"
-                   + "".join(f"질문 ({r['t'][5:]}부터{f', 갈래 ' + r['track'] if r.get('track') else ''}): {r['q']}\n" for r in wait))
+                   + "".join(f"질문 ({r['t'][5:]}부터{f', 갈래 ' + r['track'] if r.get('track') else ''}): {r['q']}{lab.beside(r, chr(10) + '  추천: ', chr(10) + '  그동안: ')}\n" for r in wait))
     tmp.replace("process/status.txt")
     print("\n".join(act + out))
     return 0
