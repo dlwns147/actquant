@@ -22718,3 +22718,55 @@
 {"run_id": "E-0194-r5230", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798782169, "from": "log", "start": 1798781471, "gpu_h": 0.1939}
 {"run_id": "E-0194-r5231", "event": "where", "where": "local"}
 {"run_id": "E-0194-r5231", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798782377, "from": "log", "start": 1798781722, "gpu_h": 0.1819}
+{"run_id": "E-0194-r5233", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5233", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798782436, "from": "log", "start": 1798781986, "gpu_h": 0.125}
+{"run_id": "E-0194-r5232", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5232", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798782470, "from": "log", "start": 1798781855, "gpu_h": 0.1708}
+{"run_id": "E-0194-r5227", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5227", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798782776, "from": "log", "start": 1798780894, "gpu_h": 0.5228}
+{"run_id": "E-0194-r5229", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5229", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798782971, "from": "log", "start": 1798781460, "gpu_h": 0.4197}
+{"run_id": "E-0194-r5228", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5228", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798783092, "from": "log", "start": 1798781326, "gpu_h": 0.4906}
+{"run_id": "E-0194-r5236", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"2000767": "COMPLETED"}, "from": "slurm.json", "end": 1798783239, "start": 1798781202, "gpu_h": 0.5658}
+{"run_id": "E-0194-r5237", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"2000768": "COMPLETED"}, "from": "slurm.json", "end": 1798783388, "start": 1798781555, "gpu_h": 0.5092}
+{"run_id": "E-0194-r5239", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"2000771": "COMPLETED"}, "from": "slurm.json", "end": 1798783394, "start": 1798781675, "gpu_h": 0.4775}
+{"run_id": "E-0194-r5238", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "slurm": {"2000770": "COMPLETED"}, "from": "slurm.json", "end": 1798783483, "start": 1798781555, "gpu_h": 0.5356}
+{"run_id": "E-0194-r5240", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:08:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "on": ["gs14"], "log": "experiments/E-0194/runs/r5240/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14c.sh '{gpu}' k403.sh an403_Z0s", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 403: stochastic state rounding on Falcon-H1R, Z0s", "eta": "2027-01-01T15:56"}
+{"run_id": "E-0194-r5240", "event": "started", "pid": 768797}
+{"run_id": "E-0194-r5241", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:08:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "on": ["gs14"], "log": "experiments/E-0194/runs/r5241/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14c.sh '{gpu}' k403.sh an403_G2s", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 403: stochastic state rounding on Falcon-H1R, G2s", "eta": "2027-01-01T15:56"}
+{"run_id": "E-0194-r5241", "event": "started", "pid": 768821}
+{"run_id": "E-0194-r5242", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:08:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "on": ["gs14"], "log": "experiments/E-0194/runs/r5242/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14c.sh '{gpu}' k403.sh an403_F4s", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 403: stochastic state rounding on Falcon-H1R, F4s", "eta": "2027-01-01T15:56"}
+{"run_id": "E-0194-r5242", "event": "started", "pid": 768840}
+{"run_id": "E-0194-r5243", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:08:08", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "on": ["gs14"], "log": "experiments/E-0194/runs/r5243/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14c.sh '{gpu}' k403.sh an403_P4s", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 403: stochastic state rounding on Falcon-H1R, P4s", "eta": "2027-01-01T15:56"}
+{"run_id": "E-0194-r5243", "event": "started", "pid": 768927}
+{"run_id": "E-0194-r5240", "event": "snapshot", "on": ["gs14:0"], "code_rev": "b3fcb4feed1c7b1b", "code_at": "6c01d855a7d028958bfe01d7cdea37c58fdc9ad2"}
+{"run_id": "E-0194-r5241", "event": "snapshot", "on": ["gs14:1"], "code_rev": "b3fcb4feed1c7b1b", "code_at": "6c01d855a7d028958bfe01d7cdea37c58fdc9ad2"}
+{"run_id": "E-0194-r5242", "event": "snapshot", "on": ["gs14:2"], "code_rev": "b3fcb4feed1c7b1b", "code_at": "6c01d855a7d028958bfe01d7cdea37c58fdc9ad2"}
+{"run_id": "E-0194-r5243", "event": "snapshot", "on": ["gs14:3"], "code_rev": "b3fcb4feed1c7b1b", "code_at": "6c01d855a7d028958bfe01d7cdea37c58fdc9ad2"}
+{"run_id": "E-0194-r5244", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:18:01", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "on": ["gs14"], "log": "experiments/E-0194/runs/r5244/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179u50Oj0", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 404: KV first, then state, u50Oj0", "eta": "2027-01-01T16:12"}
+{"run_id": "E-0194-r5244", "event": "started", "pid": 791649}
+{"run_id": "E-0194-r5245", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:18:02", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "on": ["gs14"], "log": "experiments/E-0194/runs/r5245/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179u50Ol0", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 404: KV first, then state, u50Ol0", "eta": "2027-01-01T16:12"}
+{"run_id": "E-0194-r5245", "event": "started", "pid": 791782}
+{"run_id": "E-0194-r5246", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:18:03", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "on": ["gs14"], "log": "experiments/E-0194/runs/r5246/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179r50Oj0", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 404: KV first, then state, r50Oj0", "eta": "2027-01-01T16:12"}
+{"run_id": "E-0194-r5246", "event": "started", "pid": 791805}
+{"run_id": "E-0194-r5247", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:18:03", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "on": ["gs14"], "log": "experiments/E-0194/runs/r5247/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179r50Ol0", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 404: KV first, then state, r50Ol0", "eta": "2027-01-01T16:12"}
+{"run_id": "E-0194-r5247", "event": "started", "pid": 791827}
+{"run_id": "E-0194-r5248", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:18:04", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "on": ["gs14"], "log": "experiments/E-0194/runs/r5248/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179u50Oj1", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 404: KV first, then state, u50Oj1", "eta": "2027-01-01T16:12"}
+{"run_id": "E-0194-r5248", "event": "started", "pid": 791851}
+{"run_id": "E-0194-r5249", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:18:05", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "on": ["gs14"], "log": "experiments/E-0194/runs/r5249/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179u50Ol1", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 404: KV first, then state, u50Ol1", "eta": "2027-01-01T16:12"}
+{"run_id": "E-0194-r5249", "event": "started", "pid": 791876}
+{"run_id": "E-0194-r5250", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:18:05", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "on": ["gs14"], "log": "experiments/E-0194/runs/r5250/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179r50Oj1", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 404: KV first, then state, r50Oj1", "eta": "2027-01-01T16:12"}
+{"run_id": "E-0194-r5250", "event": "started", "pid": 791935}
+{"run_id": "E-0194-r5251", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T15:18:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.9, "on": ["gs14"], "log": "experiments/E-0194/runs/r5251/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179r50Ol1", "code_rev": "", "git": "a90ec49c5", "status": "running", "note": "step 404: KV first, then state, r50Ol1", "eta": "2027-01-01T16:12"}
+{"run_id": "E-0194-r5251", "event": "started", "pid": 791957}
+{"run_id": "E-0194-r5244", "event": "snapshot", "on": ["gs14:4"], "code_rev": "c5d24b4d7d38a55f", "code_at": "5aad63bfb6d1ca9daee4edd518cba77d2253f494"}
+{"run_id": "E-0194-r5245", "event": "snapshot", "on": ["gs14:5"], "code_rev": "3225aface12efd1c", "code_at": "5aad63bfb6d1ca9daee4edd518cba77d2253f494"}
+{"run_id": "E-0194-r5246", "event": "snapshot", "on": ["gs14:6"], "code_rev": "6c028ed2dbea1507", "code_at": "8fae4c4495af4fced6605a679d64bb669449f6cb"}
+{"run_id": "E-0194-r5247", "event": "snapshot", "on": ["gs14:7"], "code_rev": "6c028ed2dbea1507", "code_at": "8fae4c4495af4fced6605a679d64bb669449f6cb"}
+{"run_id": "E-0194-r5247", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5246", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5246", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798785107, "from": "log", "start": 1798784317, "gpu_h": 0.2194}
+{"run_id": "E-0194-r5247", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798785105, "from": "log", "start": 1798784328, "gpu_h": 0.2158}
+{"run_id": "E-0194-r5249", "event": "snapshot", "on": ["gs14:7"], "code_rev": "6c028ed2dbea1507", "code_at": "8fae4c4495af4fced6605a679d64bb669449f6cb"}
+{"run_id": "E-0194-r5248", "event": "snapshot", "on": ["gs14:6"], "code_rev": "6c028ed2dbea1507", "code_at": "8fae4c4495af4fced6605a679d64bb669449f6cb"}

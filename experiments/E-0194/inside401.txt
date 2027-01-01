@@ -1,0 +1,12 @@
+8K Og - O4 all +19.75 [13.62, 26.00] | inside its limit +15.75 [9.62, 22.00] (maths +8.0, puzzles +22.2) ended inside +16.50 | both ended 277 right 97.8 / 96.8 | limit 10808 rows with a neighbour's limit 70
+8K Og - O5 all +10.50 [4.75, 16.38] | inside its limit +3.38 [-2.62, 9.50] (maths -1.4, puzzles +7.3) ended inside +3.88 | both ended 334 right 97.9 / 97.9 | limit 10424 rows with a neighbour's limit 110
+8K Og - O6 all +11.75 [5.25, 18.25] | inside its limit +1.12 [-5.25, 7.50] (maths -1.4, puzzles +3.2) ended inside +1.12 | both ended 322 right 97.8 / 97.5 | limit 10168 rows with a neighbour's limit 106
+8K Og - O8 all +22.50 [16.75, 28.38] | inside its limit +2.38 [-2.38, 7.00] (maths -0.8, puzzles +5.0) ended inside +2.38 | both ended 274 right 96.4 / 97.1 | limit 9399 rows with a neighbour's limit 64
+4K Og - O4 all +10.25 [2.25, 18.50] | inside its limit +5.50 [-2.50, 13.75] (maths -2.0, puzzles +6.6) ended inside +5.50 | both ended 144 right 100.0 / 100.0 | limit 4041 rows with a neighbour's limit 74
+4K Og - O5 all +9.50 [1.50, 17.25] | inside its limit -2.25 [-10.25, 5.75] (maths -10.0, puzzles -1.1) ended inside -2.25 | both ended 141 right 100.0 / 100.0 | limit 3657 rows with a neighbour's limit 76
+4K Og - O6 all +17.50 [9.25, 25.75] | inside its limit +1.50 [-6.50, 9.50] (maths -6.0, puzzles +2.6) ended inside +1.50 | both ended 118 right 100.0 / 100.0 | limit 3401 rows with a neighbour's limit 60
+4K Og - O8 all +29.25 [22.00, 36.75] | inside its limit -1.50 [-8.00, 4.75] (maths -2.0, puzzles -1.4) ended inside -1.50 | both ended 97 right 100.0 / 100.0 | limit 2633 rows with a neighbour's limit 36
+POOLED inside the limit of O4 +10.62 [5.56, 15.88]
+POOLED inside the limit of O5 +0.56 [-4.31, 5.56]
+POOLED inside the limit of O6 +1.31 [-3.88, 6.38]
+POOLED inside the limit of O8 +0.44 [-3.50, 4.38]

@@ -1,0 +1,15 @@
+U right 44.0 by quarter [87.3, 53.7, 25.0, 10.1] written 93.5 tokens 14046
+Z0 right 39.3 by quarter [83.9, 45.9, 19.3, 8.0] written 92.5 tokens 13987
+CC right 39.2 by quarter [82.4, 45.5, 20.1, 8.8] written 90.4 tokens 13932
+XC right 42.3 by quarter [85.8, 50.6, 22.9, 10.0] written 93.2 tokens 14088
+CX right 41.2 by quarter [85.1, 48.0, 22.4, 9.3] written 93.3 tokens 14227
+XX right 43.1 by quarter [85.5, 52.0, 24.6, 10.2] written 92.4 tokens 14054
+STATE XC - CC +3.13 [1.00, 5.66] | both wrote +1.95 [0.54, 3.36]
+KV CX - CC +2.00 [0.42, 3.94] | both wrote +0.94 [-0.14, 1.99]
+BOTH XX - CC +3.88 [1.57, 6.44] | both wrote +3.10 [1.58, 4.65]
+VERDICT cause: STATE and KV
+interaction -1.25 [-3.77, 0.89]
+engine and sampling U - XX +0.93 [-1.37, 3.26] | both wrote +0.81 [-0.74, 2.41]
+slots alone CC - Z0 -0.10 [-1.90, 1.46] | both wrote +0.95 [-0.08, 1.98]
+state, KV exact XX - CX +1.88 [0.16, 3.58] | both wrote +2.32 [1.19, 3.47]
+KV, state exact XX - XC +0.75 [-1.07, 2.34] | both wrote +1.36 [0.20, 2.52]
