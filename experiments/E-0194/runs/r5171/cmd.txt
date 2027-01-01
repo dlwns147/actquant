@@ -1,0 +1,1 @@
+env PART=L40S QOS=normal EXCL=n95 bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjobhyb2.sh s398_P4 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k323engb.sh an398_P4'

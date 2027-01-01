@@ -131,3 +131,4 @@
 {"n": 73, "t": "2027-01-01 08:08", "from": "k106", "what": "only if step 394 passes: Weyl dither (2609.39185) and directional correction (2610.15709) on the stalled entries beside arm g at the same widths and bytes, before the threshold is called better than published rounding"}
 {"t": "2027-01-01 08:23", "over": [71], "done": "step 394: gated rounding killed on Qwen (r5149), nearest best"}
 {"t": "2027-01-01 08:23", "over": [73], "dropped": "step 394 killed the rule, nothing to compare"}
+{"t": "2027-01-01 08:58", "over": [72], "done": "step 395: counters .60 +0.82 [-0.15, 1.82], 8K +3.50 [0.0, 7.2]: open, all by ending"}

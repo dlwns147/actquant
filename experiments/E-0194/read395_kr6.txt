@@ -1,0 +1,4 @@
+Og right of 720 47.0 by quarter of lines [86.1, 59.4, 32.2, 10.4] written 87.5 program lost (median line) 556 tokens 12463
+Ob right of 720 46.2 by quarter of lines [86.1, 59.0, 30.0, 9.6] written 85.5 program lost (median line) 539 tokens 12436
+Og - Ob: all lines +0.82 [-0.15, 1.82] | both wrote +0.21 [-0.42, 0.84] | recall slips a 100 lines +0.09 [-0.15, 0.31] (2264 / 2222 of 49001)
+Og / Ob first half recall hazard ratio 0.98 [0.95, 1.02] second half recall hazard ratio 1.00 [0.90, 1.13]

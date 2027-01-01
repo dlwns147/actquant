@@ -1,0 +1,12 @@
+nemo4b K 3 old form: lines right 6.2 % by quarter [23.4, 1.4, 0.1, 0.0] | ended 100 % | lines written 74.5 % | recall slips a 100 written 9.71 | texts with >= 60 % right 0 of 24
+nemo4b K 3 WIDENED: lines right 6.2 % by quarter [23.4, 1.4, 0.1, 0.0] | ended 100 % | lines written 74.5 % | recall slips a 100 written 9.71 | texts with >= 60 % right 0 of 24
+nemo4b K 6 old form: lines right 10.0 % by quarter [38.4, 1.2, 0.4, 0.1] | ended 100 % | lines written 87.5 % | recall slips a 100 written 19.30 | texts with >= 60 % right 0 of 24
+nemo4b K 6 WIDENED: lines right 10.0 % by quarter [38.4, 1.2, 0.4, 0.1] | ended 100 % | lines written 87.5 % | recall slips a 100 written 19.30 | texts with >= 60 % right 0 of 24
+nemo4b K 12 old form: lines right 10.3 % by quarter [33.4, 5.9, 1.3, 0.6] | ended 100 % | lines written 58.2 % | recall slips a 100 written 24.77 | texts with >= 60 % right 0 of 24
+nemo4b K 12 WIDENED: lines right 10.3 % by quarter [33.4, 5.9, 1.3, 0.6] | ended 100 % | lines written 58.2 % | recall slips a 100 written 24.77 | texts with >= 60 % right 0 of 24
+h1r7 K 3 old form: lines right 4.9 % by quarter [13.7, 6.1, 0.0, 0.0] | ended 92 % | lines written 13.1 % | recall slips a 100 written 0.18 | texts with >= 60 % right 0 of 24
+h1r7 K 3 WIDENED: lines right 35.2 % by quarter [90.1, 50.1, 0.4, 0.1] | ended 92 % | lines written 100.0 % | recall slips a 100 written 0.21 | texts with >= 60 % right 0 of 24
+h1r7 K 6 old form: lines right 7.4 % by quarter [17.8, 7.3, 2.3, 2.1] | ended 88 % | lines written 17.1 % | recall slips a 100 written 2.94 | texts with >= 60 % right 0 of 24
+h1r7 K 6 WIDENED: lines right 43.7 % by quarter [92.0, 53.2, 21.1, 8.5] | ended 88 % | lines written 93.0 % | recall slips a 100 written 2.15 | texts with >= 60 % right 3 of 24
+h1r7 K 12 old form: lines right 9.4 % by quarter [20.7, 9.4, 5.8, 1.5] | ended 88 % | lines written 18.5 % | recall slips a 100 written 5.78 | texts with >= 60 % right 1 of 24
+h1r7 K 12 WIDENED: lines right 43.5 % by quarter [87.2, 51.6, 25.9, 9.3] | ended 88 % | lines written 100.0 % | recall slips a 100 written 4.45 | texts with >= 60 % right 3 of 24
