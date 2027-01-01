@@ -26,5 +26,5 @@ A mask of ones is passed with the stretched positions: transformers 5 (GPU run) 
 | all layers at their final width and memory full: the text ends (theirs: falls below the plan or raises MemoryError) | user | yes |
 | no solution (2 bit everywhere does not hold the maximum length: all .50 cells; .60 at 4K N H I, 8K N): present rows stand, all layers end at 2 bit (theirs returns nothing) | step 368 | not yet |
 
-Ours, not verified against the original on the card: the runs q368* (t368.sh) are still owed.
+On the card (r4771, 12-31 21:2x; read again 01-01 20:5x): parity of both drivers and the mixed end widths PASS. This holds our engine against our own earlier form and the ledger, not against their engine: the narrowing (middle of two levels) has no original to run, since theirs halves widths only.
 - 12-31 22:1x, measured (experiments/E-0194/pair368.txt): the public code's pairing (error of layer i, gradient of layer n-1-i) gives another plan than the paper's Eq 5 in 6 of the 8 changed .60 cells and 23 of 24 changed .70 / .80 cells. We run the paper's (same layer). Chosen by the lead; the user is told 12-31 22:1x.
