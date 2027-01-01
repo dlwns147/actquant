@@ -1,0 +1,1 @@
+env PART=RTXPro6000 QOS=normal bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/kjobhyb2.sh s402_XX 'bash /SSD/actquant_rloop/work/rloop/experiments/E-0194/code/k402.sh an402_XX'

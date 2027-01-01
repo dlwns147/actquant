@@ -1,0 +1,7 @@
+#!/bin/bash
+# place401.sh SPEC.. (host; step 401): runs with the state FIXED at 8 bit have no state cut, so k371.sh / k371c.sh refuse them ('grouped state cuts were not at work'). Every other check of k371.sh stands (the run's log may hold those two FAIL lines only, and 'complete'); here the log must say 0 cuts and 0 not taken, and the spec must hold no state event; then the files get their plain names and come back
+cd "$(dirname "$0")"; F=/login2-data/leesangjun/.ssh/origin.conf; D=/data-store1/leesangjun/SSD/SJ/actquant_rloop; rc=0
+for j in "$@"; do [ -e $D/E-0194/b/$j.jsonl ] && { echo "$j on file"; continue; }
+ g=$(grep -l "$j complete" ../runs/r52[12]*/log.txt ../runs/r523[0-3]/log.txt | tail -n 1); [ -n "$g" ] && [ "$(grep -c "^$j FAIL" $g)" = 2 ] && grep -q "^$j FAIL: the grouped state cuts" $g && grep -q "^$j FAIL: cut381" $g || { echo "$j: not the known refusal"; rc=1; continue; }
+ ssh -n -F $F gs02-gs14 "docker exec aqrl_e187 bash -c 'O=/SSD/actquant_rloop/E-0194/b; L=/SSD/actquant_rloop/E-0191/logs; grep -q \"^.c365. cuts: events 0,.*cuts not taken 0\" \$L/${j}_pk.log && grep -q \"^.d371. end:.* plain codec: True\" \$L/${j}_pk.log || exit 3; for f in \$O/${j}_pk.jsonl*; do ln \$f \${f/_pk.jsonl/.jsonl} || exit 4; done; cp -n \$L/${j}_pk.log \$L/$j.log'" || { echo "$j: not placed"; rc=1; continue; }
+ ssh -n -F $F gs02-gs14 "cd /SSD/actquant_rloop/e185/assets && tar cf - E-0191/logs/$j.log \$(ls E-0194/b/$j.jsonl*)" | tar xf - -C $D --skip-old-files && echo "$j placed, $(wc -l < $D/E-0194/b/$j.jsonl) rows"; done; exit $rc

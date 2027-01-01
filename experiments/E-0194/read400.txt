@@ -1,0 +1,16 @@
+U right 44.0 by quarter [87.3, 53.7, 25.0, 10.1] written 93.5 tokens 14046 reach None
+Z0 right 39.3 by quarter [83.9, 45.9, 19.3, 8.0] written 92.5 tokens 13987 reach 14336
+G2 right 38.6 by quarter [83.9, 45.1, 20.2, 5.3] written 86.7 tokens 13366 reach 13644
+F4 right 38.6 by quarter [85.1, 46.9, 19.5, 2.8] written 79.5 tokens 12107 reach 12236
+F5 right 36.9 by quarter [84.2, 44.8, 17.4, 1.3] written 75.7 tokens 11482 reach 11596
+F6 right 36.0 by quarter [83.1, 44.0, 16.4, 0.5] written 71.3 tokens 10956 reach 10956
+F8 right 35.1 by quarter [83.9, 43.6, 12.9, 0.0] written 64.4 tokens 9666 reach 9804
+P4 right 34.0 by quarter [84.9, 42.8, 7.4, 0.9] written 80.0 tokens 12236 reach 12236
+ROOM Z0 - G2 +0.67 [-0.46, 1.90] | both wrote -0.11 [-1.18, 0.96]
+start codes U - Z0 +4.72 [2.43, 7.12] | both wrote +4.53 [2.82, 6.29]
+JOINT G2 - F4 +0.06 [-2.20, 2.36] | both wrote -0.29 [-1.70, 1.16] | both cut at its reach 12236 -0.44 [-2.68, 1.83]
+JOINT G2 - F5 +1.71 [-0.58, 3.63] | both wrote +1.40 [0.17, 2.61] | both cut at its reach 11596 +0.72 [-1.53, 2.62]
+JOINT G2 - F6 +2.64 [0.75, 4.40] | both wrote +1.60 [0.09, 3.18] | both cut at its reach 10956 +1.06 [-0.78, 2.78]
+JOINT G2 - F8 +3.52 [1.75, 5.06] | both wrote +1.47 [-0.28, 3.16] | both cut at its reach 9804 +0.67 [-0.96, 2.07]
+F4 - P4 (on demand against two lots, same state) +4.58 [3.60, 5.61] | both wrote +5.72 [4.54, 6.95]
+texts of Z0 and G2 apart before the first cut 32 of 100
