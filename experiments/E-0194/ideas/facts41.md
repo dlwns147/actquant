@@ -1,0 +1,10 @@
+# Newest measurements since round i40 (numbers only)
+1. STEP 412, 8 texts of 7,500 tokens, KL / the published one column-scale fit: two more fits .798 [.613, 1.039], eight more .787 [.571, 1.084] (simultaneous 95 %); without one counter text .91 / .92. Bar (<= .90, interval below 1) not met.
+2. STEP 409, KOR logic .60: method 56.0, PM-KVQ on 8 bit / @4 / @5 / @6 52.2 / 54.3 / 54.8 / 54.1, W4 alone 54.1. Three tasks, equal weight (pooled after reading): .50 method 56.7 against 39.3 / 45.8 / 49.3 / 46.9, W4 alone 62.7; .60 64.0 against 54.8 / 55.7 / 61.1 / 59.3.
+3. .50, the method's answers counted only inside each rival's own memory limit: minus rival +3.2 [-0.7, 7.1], +7.5 [3.8, 11.5], +1.8 [-2.2, 5.8], +1.2 [-3.1, 5.5] (98.75 %).
+4. MEASURED torch peak, 4K .50, 100 texts: method 24.87 GiB, PM-KVQ on @5 19.33; with one page pool 14.91 (grouped state cuts), 14.63 (one by one) against 14.54; tokens identical. 8K: 18.04 (grouped) against 17.69.
+5. STEP 414: the method solved at a cap 956,000 B a text lower (that excess), 4K .50, 200 items x 2: 56.8 against PM-KVQ on @5 50.0: +6.75 [1.0, 12.5] (95 %), ended +6.75; its own peak is being measured.
+6. STEP 405 (100 counter texts, nothing lowered), lines right of 100: every write re-coded 46.0; waiting writes kept as written and the matrix rounded at every write 48.5; once in 9 writes 49.5. +2.53 [-0.27, 5.24] and +0.98 [-0.90, 3.06]. Line where the program is lost +66 [34, 99] and +26 [-3, 57] later. Squared read error on recorded inputs: 10 / 1.9 to 2.5 / 1.
+7. Pool of 100 texts under the sum of their .50 caps, lengths held, ledger only: texts cut by memory 28 to 43 % with own caps, 0 % shared; depth of lowering an oracle of remaining length saves against equal sharing 19 to 21 % at 4K, 42 to 45 % at 8K, 70 % at 16K. The user put that setting off (12-28).
+8. In all arms so far the order of cuts is one table for every text of the same prompt length and cap; prices are averages over calibration texts.
+9. The user, 01-01 23:50, on a proposed claim 'least memory at answers level with W4 alone': "뭔소리지? 이게 의미가 있나? 우리 기여 관련해서 근본적인 원인과 해결책에 대한 진행이나 프로세스는 어케 됬는데".

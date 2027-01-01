@@ -1,0 +1,18 @@
+QUEUED gs14 1798815934
+START 1798815945
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+cnt_002_U prompt 6655 tokens 300 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00000 (largest 0.0001) | s {'own forward': 1.1, 'prompt, start codes': 1.7, 'steps': 30.3, 'of a step, ms: state': 54.8, 'of a step, ms: all': 101.3} | peak GB 9.8
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [4.66, 4.38, 3.94, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 0.006000000052154064, 'A/1': 0.006000000052154064, 'P/9': 0.01899999938905239}
+[hy377] DONE 60 s
+P/1 by window: |E|^2/|S|^2 [0.0258] | shrink <E,S>/|S|^2 [-0.0077] | loud share [0.446] | read error [0.0073]
+A/1 by window: |E|^2/|S|^2 [0.0238] | shrink <E,S>/|S|^2 [-0.0071] | loud share [0.432] | read error [0.0065]
+P/9 by window: |E|^2/|S|^2 [0.0226] | shrink <E,S>/|S|^2 [-0.0106] | loud share [0.471] | read error [0.0065]
+[hy417] DONE
+part rq417s rc 0
+EXIT 0 1798816016

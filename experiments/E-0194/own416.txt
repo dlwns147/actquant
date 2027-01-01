@@ -1,0 +1,3 @@
+rank correlation of a text's early prices with later ones: heads at 2 bit, own 0.974 another text 0.962 | KV own 0.847 another 0.829
+N4 .50: damage / POOL {'EARLY': '1.169 [1.143, 1.198]', 'MIX': '1.042 [1.030, 1.056]', 'OTHER': '1.149 [1.126, 1.176]', 'ORACLE': '0.780 [0.762, 0.796]'} | texts below 1 {'EARLY': 0, 'MIX': 3, 'OTHER': 0, 'ORACLE': 32} | state share of POOL damage 0.31 | reach [4535 4535 4535 4535 4535] [4535 4535 4535 4535 4535]
+N8 .50: damage / POOL {'EARLY': '1.200 [1.165, 1.239]', 'MIX': '1.055 [1.042, 1.070]', 'OTHER': '1.146 [1.121, 1.172]', 'ORACLE': '0.796 [0.778, 0.811]'} | texts below 1 {'EARLY': 0, 'MIX': 3, 'OTHER': 0, 'ORACLE': 32} | state share of POOL damage 0.15 | reach [11319 11319 11319 11319 11319] [11319 11319 11319 11319 11319]

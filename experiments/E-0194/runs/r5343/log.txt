@@ -1,0 +1,16 @@
+QUEUED gs14 1798818085
+START 1798818095
+  return forward_call(*args, **kwargs)
+cnt_002_U prompt 6655 tokens 300 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00000 (largest 0.0001) | s {'own forward': 1.2, 'prompt, start codes': 1.8, 'steps': 32.7, 'of a step, ms: state': 51.9, 'of a step, ms: all': 109.4} | peak GB 10.4
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [4.66, 4.38, 3.94, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 0.004000000189989805, 'A/1': 0.0020000000949949026, 'G/1': 0.028999999165534973, 'H/1': 0.02199999988079071, 'R/1': 0.0020000000949949026, 'P/9': 0.004999999888241291}
+[hy377] DONE 54 s
+P/1 by window: |E|^2/|S|^2 [0.026] | read error [0.007]
+A/1 by window: |E|^2/|S|^2 [0.0234] | read error [0.0065]
+G/1 by window: |E|^2/|S|^2 [0.086] | read error [0.021]
+H/1 by window: |E|^2/|S|^2 [0.0828] | read error [0.0204]
+R/1 by window: |E|^2/|S|^2 [0.022] | read error [0.0063]
+P/9 by window: |E|^2/|S|^2 [0.0224] | read error [0.0063]
+[hy418] DONE
+part rq418s rc 0
+EXIT 0 1798818160

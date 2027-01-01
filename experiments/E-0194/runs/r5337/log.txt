@@ -1,0 +1,48 @@
+QUEUED gs14 1798816036
+START 1798816089
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|ds182a|18829 prompt 56 tokens 7496 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00022 (largest 0.0035) | s {'own forward': 0.4, 'prompt, start codes': 0.8, 'steps': 561.4, 'of a step, ms: state': 52.5, 'of a step, ms: all': 74.9} | peak GB 9.4
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [8.0, 5.65, 4.64, 2.33]
+  KL m nats a token {'exact': 0.0, 'P/1': 2.868000030517578, 'A/1': 2.7109999656677246, 'P/9': 1.2120000123977661}
+[hy377] DONE 570 s
+P/1 by window: |E|^2/|S|^2 [0.0041, 0.0072, 0.0057, 0.0069, 0.0065, 0.0067, 0.0083, 0.0142, 0.0185, 0.0194, 0.025, 0.0274, 0.033, 0.0492, 0.1374] | shrink <E,S>/|S|^2 [-0.0017, -0.0022, -0.0026, -0.0021, -0.0025, -0.003, -0.004, -0.0037, -0.0074, -0.0056, -0.0078, -0.005, -0.0079, -0.0117, -0.039] | loud share [0.476, 0.441, 0.458, 0.462, 0.453, 0.464, 0.476, 0.482, 0.471, 0.486, 0.478, 0.5, 0.497, 0.502, 0.489] | read error [0.0009, 0.002, 0.0018, 0.0023, 0.0022, 0.0023, 0.0026, 0.0044, 0.0045, 0.0049, 0.0063, 0.0063, 0.0081, 0.013, 0.0302]
+A/1 by window: |E|^2/|S|^2 [0.0021, 0.0042, 0.0033, 0.0052, 0.0039, 0.0042, 0.0054, 0.0085, 0.0158, 0.0148, 0.0203, 0.0222, 0.0274, 0.0446, 0.1368] | shrink <E,S>/|S|^2 [-0.0021, -0.0029, -0.0021, -0.002, -0.0021, -0.0021, -0.0021, -0.0032, -0.0052, -0.0042, -0.007, -0.0052, -0.0063, -0.0109, -0.0344] | loud share [0.442, 0.413, 0.435, 0.419, 0.414, 0.425, 0.447, 0.464, 0.45, 0.486, 0.464, 0.493, 0.493, 0.492, 0.486] | read error [0.0006, 0.0014, 0.0012, 0.0019, 0.0013, 0.0014, 0.0018, 0.0026, 0.0037, 0.0036, 0.0049, 0.0054, 0.0071, 0.0129, 0.0292]
+P/9 by window: |E|^2/|S|^2 [0.0006, 0.0012, 0.0007, 0.0013, 0.0009, 0.001, 0.0034, 0.0058, 0.0084, 0.0096, 0.0117, 0.0152, 0.0179, 0.0299, 0.0785] | shrink <E,S>/|S|^2 [-0.0003, -0.0002, -0.0005, -0.0005, -0.0006, -0.0002, -0.0013, -0.0024, -0.0041, -0.004, -0.0047, -0.0049, -0.006, -0.01, -0.0268] | loud share [0.271, 0.296, 0.318, 0.324, 0.316, 0.332, 0.443, 0.474, 0.451, 0.484, 0.463, 0.492, 0.494, 0.501, 0.487] | read error [0.0002, 0.0004, 0.0003, 0.0004, 0.0004, 0.0004, 0.0008, 0.0013, 0.0021, 0.002, 0.0026, 0.0035, 0.0042, 0.0068, 0.0214]
+[hy417] DONE
+part rq417L_4 rc 0
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+math|ds182a|18829 prompt 56 tokens 7496 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00022 (largest 0.0035) | s {'own forward': 0.4, 'prompt, start codes': 1.0, 'steps': 534.9, 'of a step, ms: state': 49.6, 'of a step, ms: all': 71.4} | peak GB 9.3
+  state widths entered [8] ; mean width at the end of each quarter [8.0, 8.0, 8.0, 8.0]
+  KL m nats a token {'exact': 0.0, 'P/1': 1.4819999933242798, 'A/1': 1.2719999551773071, 'P/9': 0.47699999809265137}
+[hy377] DONE 545 s
+P/1 by window: |E|^2/|S|^2 [0.0041, 0.0072, 0.0057, 0.0069, 0.0065, 0.0068, 0.0071, 0.0074, 0.0099, 0.0081, 0.0081, 0.0082, 0.0083, 0.0101, 0.0092] | shrink <E,S>/|S|^2 [-0.0017, -0.0022, -0.0026, -0.0021, -0.0025, -0.0031, -0.003, -0.0024, -0.0043, -0.0011, -0.0033, -0.0002, -0.0007, -0.0017, -0.0008] | loud share [0.476, 0.441, 0.458, 0.462, 0.453, 0.464, 0.473, 0.471, 0.431, 0.458, 0.455, 0.476, 0.479, 0.454, 0.451] | read error [0.0009, 0.002, 0.0018, 0.0023, 0.0022, 0.0023, 0.0024, 0.0028, 0.0028, 0.0027, 0.0024, 0.0023, 0.0027, 0.004, 0.0034]
+A/1 by window: |E|^2/|S|^2 [0.0021, 0.0042, 0.0033, 0.0052, 0.0039, 0.0042, 0.0042, 0.0041, 0.0064, 0.0051, 0.0053, 0.0052, 0.0052, 0.0065, 0.0063] | shrink <E,S>/|S|^2 [-0.0021, -0.0029, -0.0021, -0.002, -0.0021, -0.0021, -0.0019, -0.002, -0.0022, -0.0014, -0.003, -0.0012, -0.001, -0.0012, -0.0009] | loud share [0.442, 0.413, 0.435, 0.419, 0.414, 0.424, 0.429, 0.433, 0.392, 0.422, 0.405, 0.429, 0.436, 0.423, 0.404] | read error [0.0006, 0.0014, 0.0012, 0.0019, 0.0013, 0.0014, 0.0015, 0.0016, 0.002, 0.0018, 0.0016, 0.0016, 0.0018, 0.0027, 0.0023]
+P/9 by window: |E|^2/|S|^2 [0.0006, 0.0012, 0.0007, 0.0013, 0.0009, 0.001, 0.0012, 0.0011, 0.0018, 0.0011, 0.0012, 0.0011, 0.0011, 0.0018, 0.0014] | shrink <E,S>/|S|^2 [-0.0003, -0.0002, -0.0005, -0.0005, -0.0006, -0.0003, -0.0005, -0.0004, -0.0009, -0.0009, -0.0006, -0.0004, -0.0002, -0.0005, 0.0002] | loud share [0.271, 0.296, 0.318, 0.324, 0.316, 0.332, 0.33, 0.343, 0.323, 0.337, 0.335, 0.34, 0.343, 0.343, 0.339] | read error [0.0002, 0.0004, 0.0003, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0005, 0.0004, 0.0004, 0.0004, 0.0004, 0.0007, 0.0005]
+[hy417] DONE
+part rq417N_4 rc 0
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+bbeh|25 prompt 1698 tokens 2654 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00006 (largest 0.0021) | s {'own forward': 0.6, 'prompt, start codes': 2.3, 'steps': 206.7, 'of a step, ms: state': 53.2, 'of a step, ms: all': 77.9} | peak GB 9.0
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [4.89, 4.32, 3.81, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 5.326000213623047, 'A/1': 5.458000183105469, 'P/9': 2.634999990463257}
+[hy377] DONE 218 s
+P/1 by window: |E|^2/|S|^2 [0.0087, 0.0122, 0.0179, 0.0316, 0.0586, 0.1647] | shrink <E,S>/|S|^2 [-0.0044, -0.0044, -0.0074, -0.0096, -0.0194, -0.0438] | loud share [0.481, 0.502, 0.495, 0.495, 0.486, 0.448] | read error [0.002, 0.0029, 0.0045, 0.0072, 0.0162, 0.035]
+A/1 by window: |E|^2/|S|^2 [0.0064, 0.009, 0.0136, 0.0267, 0.0526, 0.1343] | shrink <E,S>/|S|^2 [-0.0036, -0.0037, -0.0063, -0.0089, -0.0162, -0.0308] | loud share [0.462, 0.491, 0.486, 0.493, 0.477, 0.471] | read error [0.0017, 0.0021, 0.0039, 0.0067, 0.0147, 0.0297]
+P/9 by window: |E|^2/|S|^2 [0.0032, 0.007, 0.0131, 0.0229, 0.0373, 0.0936] | shrink <E,S>/|S|^2 [-0.002, -0.0032, -0.0053, -0.0088, -0.0156, -0.0337] | loud share [0.442, 0.518, 0.513, 0.513, 0.508, 0.515] | read error [0.0011, 0.0015, 0.003, 0.0052, 0.011, 0.0228]
+[hy417] DONE
+part rq417_4 rc 0
+EXIT 0 1798817448
