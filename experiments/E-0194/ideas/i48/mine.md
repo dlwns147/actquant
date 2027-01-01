@@ -1,0 +1,7 @@
+# The lead's own answer (01-02 07:5x), written before the others are read
+Question: after step 426 (8K and 16K) and steps 136, 137, is a score outside closeness of outputs left that is worth a test in this setting?
+Cause as I read it: such a score must order plans by what they still know. At one common deadline, before any text ends, the plans we have are level in right answers (head order 0.0 [-4.0, 3.8] pooled) and the plan with nothing lowered is no better than the method (-0.3 [-5.1, 4.6]). What separates the plans in natural answers is WHEN their texts end. Agreement follows completion too. So a score of retained content has no shown target at .50; not proved zero: intervals reach 4 to 5 points.
+What follows: agreement is parked, as a judge of whole queues as well. The margin of a current against a superseded value would price the state nearly free (3.4 to 3.9 % of the margin), on exact state. I know no third kind: a label-free score compares with the uncompressed model (closeness), with the plan's own other answers (agreement), or with a fact put into the history (margin, separation).
+First test: none that I would run. What would change my mind: a score that predicts, from records on file, the damage of a coded state at a fixed point of the text, apart from whether an answer is produced (p210).
+Not to be done: re-running nothing lowered at equal slots to narrow an interval; more draws.
+Past decision I doubt: that length must stay out of the score altogether. Plans differ by length only; whether a score may use it is the user's.

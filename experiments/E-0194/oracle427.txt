@@ -1,0 +1,13 @@
+reference Og against Op,Ow,Oy | CONTENT | U +0.75 [0.12, 1.50] | held out +0.12 [0.00, 0.38] | 8K, 16K U 0.50 1.00
+reference Og against Op | CONTENT | U +0.38 [0.00, 0.88] | held out +0.00 [0.00, 0.00] | 8K, 16K U 0.00 0.75
+reference Og against Ow | CONTENT | U +0.62 [0.12, 1.38] | held out +0.25 [0.00, 0.75] | 8K, 16K U 0.50 0.75
+reference Og against Oy | CONTENT | U +0.25 [0.00, 0.62] | held out +0.00 [0.00, 0.00] | 8K, 16K U 0.25 0.25
+reference Og against Op,Ow,Oy | natural right, beside | U +10.62 [8.50, 12.88] | held out -0.50 [-1.75, 0.88] | 8K, 16K U 10.50 10.75
+reference Ow against Og,Op,Oy | CONTENT | U +0.38 [0.00, 0.88] | held out +0.00 [0.00, 0.00] | 8K, 16K U 0.25 0.50
+reference Ow against Og | CONTENT | U +0.25 [0.00, 0.62] | held out +0.00 [0.00, 0.00] | 8K, 16K U 0.00 0.50
+reference Ow against Op | CONTENT | U +0.38 [0.00, 0.88] | held out +0.00 [0.00, 0.00] | 8K, 16K U 0.25 0.50
+reference Ow against Oy | CONTENT | U +0.38 [0.00, 0.88] | held out +0.00 [0.00, 0.00] | 8K, 16K U 0.25 0.50
+reference Ow against Og,Op,Oy | natural right, beside | U +13.88 [11.50, 16.38] | held out +1.00 [-0.38, 2.62] | 8K, 16K U 16.75 11.00
+8K {'Og': 'ended 64.2 right 62.0', 'Op': 'ended 57.5 right 55.8', 'Ow': 'ended 57.2 right 55.8', 'Oy': 'ended 58.0 right 56.8'}
+16K {'Og': 'ended 64.2 right 61.5', 'Op': 'ended 62.3 right 60.2', 'Ow': 'ended 63.7 right 61.3', 'Oy': 'ended 60.0 right 57.2'}
+VERDICT MENU CLOSED FOR CONTENT

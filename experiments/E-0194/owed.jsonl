@@ -185,3 +185,9 @@
 {"n": 98, "t": "2027-01-02 03:52", "from": "review 0102-0345 own", "what": "c185: both models derive the rule and forecast its gain from records on file; none reaches 3 points = told to the user"}
 {"t": "2027-01-02 04:04", "over": [98], "done": "told to the user 01-02 04:0x: both models answered NONE, with the reason"}
 {"n": 99, "t": "2027-01-02 04:10", "from": "i46", "what": "paired item oracle over saved equal-cap plans against Og and the plain published order, draws averaged before the maximum with a split-half check, before any queue priced by agreement is built"}
+{"n": 100, "t": "2027-01-02 04:49", "from": "i47", "what": "Codex and Claude answer: after steps 136, 137 and the 16K half of 426, is any score outside closeness left, before the direction is told to the user as closed or open"}
+{"n": 101, "t": "2027-01-02 04:52", "from": "p209", "what": "which dominates projected error at 2 bit, the new write or the re-coding of old state, from records, before any update-preserving state code is forecast"}
+{"t": "2027-01-02 07:47", "over": [99], "done": "step 427: +0.75 [0.12, 1.50], held out +0.12; no agreement-priced queue is built"}
+{"t": "2027-01-02 07:47", "over": [100], "done": "i48: Codex withdraws its margin, no new score for single cuts; Claude: none has shown room, loop gain not run; step 427 closes the saved orders for content"}
+{"t": "2027-01-02 07:47", "over": [96], "dropped": "neither D (step 423) nor J passed a screening: no such queue is built"}
+{"t": "2027-01-02 07:48", "over": [101], "done": "on record already (steps 417, 418, 418 b): write kept unrounded .916 [.813, 1.032] of plain's KL, waiting writes .950, fewer roundings of the matrix .423 [.352, .510]: re-coding the old state dominates, the new write's own rounding does not; KL, real cuts, 8 texts"}

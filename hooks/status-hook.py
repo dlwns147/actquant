@@ -71,6 +71,14 @@ def env(r: str = "") -> None:
         pass
 
 
+def room() -> None:
+    """The memory left to the kit's commands on a capped login node, set anew at every look: what the editors hold comes first (login_cap.sh --renew; 01-02: a fixed share let a reading of 3.4 GB stop every window for two hours)."""
+    try:
+        subprocess.run(["bash", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "login_cap.sh"), "--renew"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
 def act(ln: str) -> bool:
     """What needs the researcher (12-21): a review to choose or answer, a check owed, a run or call that ended, idleness, a job whose GPUs do nothing, a word from the project's other session, a maintenance
     failure lasting 6 h, full storage, CLAUDE.md lines the kit changed, a kit step only the researcher can do (KIT TO DO). A transient maintenance failure is the hourly check's own to retry (no line here)."""
@@ -454,6 +462,7 @@ def watch(e: dict) -> int:
             pass
         if current(cc) != shown:
             return 0                                    # /clear or /resume since: this session was left
+        room()
         msg = owned(r, sid, cc, lambda who: news(r, key + ".told", who))
         if msg:
             print(whole(r, msg), file=sys.stderr)

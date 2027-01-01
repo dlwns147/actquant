@@ -96,3 +96,4 @@ User instructions go to process/directives.md (how to work) or CHARTER.md 2a (re
 - Never edit a script a queued or running job reads (bash reads it by offset; r30 of E-0190 died after its last chunk): new copy per change.
 - 2026-12-23: CPU scoring by srun can hang on a node where the container image is not loaded (docker load on n1, > 13 min): use -w n3 (loaded) or a node that ran before.
 - (12-24) lesson: one failed connection by a wrong name was believed for 30 hours. A failed connection is looked up in process/sites.md and tried by the recorded command before anything is concluded.
+- (01-02) A reader of saved 16K outputs filled the login node (3 GB, two hours, the user cut off): answers and grades go to small files at once, verdicts are read from these; whole trajectories are read by cpu_job.sh, never by a waiter here.

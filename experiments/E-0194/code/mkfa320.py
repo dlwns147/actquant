@@ -12,7 +12,18 @@ from verify179 import walk as walk_m
 from verify207 import walk as walk_v
 D='/data-store1/leesangjun/SSD/SJ/actquant_rloop/';B=D+'E-0194/b/';SP=D+'E-0191/specs/';TE=248069
 CLOSE=dict(plain='</think>\n\n',said='\nTime is up. I will now give my final answer.\n</think>\n\n')
-def lines(f): return [json.loads(l) for l in open(f)]
+def lines(f):
+    """rows of a saved output, one line parsed at a time. st (5 numbers a token) as a float32 array: as Python lists a token took 282 B, a 16K arm .8 GB, and a reader that holds replay + original of two arms 3 GB: on 01-02 it filled this login node's share for two hours and cut the user's connection. The process may not take more than 2 GB (MemoryError instead of a stalled node): more goes to scripts/cpu_job.sh"""
+    import resource
+    if resource.getrlimit(resource.RLIMIT_DATA)[0] in(-1,resource.RLIM_INFINITY) and 'SLURM_JOB_ID' not in os.environ and not os.path.exists('/dev/nvidia0'): resource.setrlimit(resource.RLIMIT_DATA,(2<<30,resource.getrlimit(resource.RLIMIT_DATA)[1]))
+    o=[]
+    for l in open(f):
+        q=json.loads(l)
+        if q.get('st'):
+            try: q['st']=np.asarray(q['st'],np.float32)
+            except ValueError: pass
+        o.append(q)
+    return o
 def tok():
     import tokenizers;return tokenizers.Tokenizer.from_file(D+'models/q35_4b_w4awqclipstd_bf16/tokenizer.json')
 def arm(a):

@@ -1,0 +1,19 @@
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "<string>", line 1, in <lambda>
+AttributeError: 'list' object has no attribute 'getrusage'
+158 166 100 items
+agreement {('Og', 'u'): np.float64(50.0), ('Op', 'u'): np.float64(46.2), ('Og', 'v'): np.float64(28.3), ('Op', 'v'): np.float64(24.7)}
+right {('Og', 'u'): np.float64(64.9), ('Op', 'u'): np.float64(64.9), ('Og', 'v'): np.float64(43.4), ('Op', 'v'): np.float64(43.4)}
+Og - Op agreement 8K: +3.80 [-4.4, 12.0]
+Og - Op agreement 16K: +3.61 [-3.6, 10.8]
+Og - Op agreement pooled: +3.71 [-1.7, 9.3]
+Og - Op right 8K: +0.00 [-5.7, 5.4]
+Og - Op right 16K: +0.00 [-5.4, 5.4]
+Og - Op right pooled: +0.00 [-4.0, 3.8]
+VERDICT Og - Op PARKED
+right on the 100 kept: Oz 36.5 Og 40.5
+Oz - Og right 8K: +3.48 [-2.5, 9.5]
+Oz - Og right 16K: -4.00 [-11.5, 4.0]
+Oz - Og right pooled: -0.26 [-5.1, 4.6]
+VERDICT Oz OPEN

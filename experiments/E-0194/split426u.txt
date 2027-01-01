@@ -1,0 +1,11 @@
+158 items
+Og {'natural right': 56.3, 'forced right': 64.9, 'finished': 67.4, 'both finished': 51.3, 'agree': 50.0}
+Op {'natural right': 49.4, 'forced right': 64.9, 'finished': 67.1, 'both finished': 48.1, 'agree': 46.2}
+Of {'natural right': 49.1, 'forced right': 64.9, 'finished': 67.4, 'both finished': 53.2, 'agree': 50.6}
+Oz {'natural right': 62.0, 'forced right': 68.4, 'finished': 70.6, 'both finished': 55.7, 'agree': 51.9}
+Og - Op : natural right +7.0 [1.6, 12.7] | forced right +0.0 [-5.4, 5.7] | finished +0.3 [-5.1, 6.0] | both finished +3.2 [-5.1, 11.4] | agree +3.8 [-4.4, 12.0]
+   all four finish, 56 items: forced right -0.9 [-2.7, 0.0] | agree +3.6 [0.0, 8.9]
+Og - Of : natural right +7.3 [1.9, 12.7] | forced right +0.0 [-6.3, 6.6] | finished +0.0 [-6.3, 6.6] | both finished -1.9 [-11.4, 7.6] | agree -0.6 [-10.1, 8.9]
+   all four finish, 54 items: forced right +0.0 [0.0, 0.0] | agree +1.9 [0.0, 5.6]
+Og - Oz : natural right -5.7 [-11.7, 0.3] | forced right -3.5 [-9.5, 2.5] | finished -3.2 [-9.2, 2.8] | both finished -4.4 [-13.3, 4.4] | agree -1.9 [-10.8, 7.6]
+   all four finish, 59 items: forced right +0.0 [-2.5, 2.5] | agree +1.7 [-3.4, 6.8]

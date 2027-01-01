@@ -1,0 +1,19 @@
+q179v50Og0: replay within .05 nat 100.00 % of 2695002 tokens, mean |d| 0.0000 | unreadable 81 of 166
+q179v50Og1: replay within .05 nat 100.00 % of 2695002 tokens, mean |d| 0.0000 | unreadable 98 of 166
+q179v50Op0: replay within .05 nat 100.00 % of 2695002 tokens, mean |d| 0.0000 | unreadable 82 of 166
+q179v50Op1: replay within .05 nat 100.00 % of 2695002 tokens, mean |d| 0.0000 | unreadable 95 of 166
+AGREEMENT (166 items) {'Og': np.float64(28.3), 'Op': np.float64(24.7)}
+   Og - Op: +3.6 [-3.6, 10.8]
+   mean of the two: +3.6 [-3.6, 10.8]
+AGREEMENT math (95 items) {'Og': np.float64(32.6), 'Op': np.float64(26.3)}
+   Og - Op: +6.3 [-1.1, 13.7]
+   mean of the two: +6.3 [-1.1, 13.7]
+AGREEMENT zebra (71 items) {'Og': np.float64(22.5), 'Op': np.float64(22.5)}
+   Og - Op: +0.0 [-12.7, 12.7]
+   mean of the two: +0.0 [-12.7, 12.7]
+AGREEMENT, all readable (28 items) {'Og': np.float64(100.0), 'Op': np.float64(92.9)}
+   Og - Op: +7.1 [0.0, 17.9]
+   mean of the two: +7.1 [0.0, 17.9]
+664 rows graded, with a grade 664
+/login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/end426v.sh: line 12: 3758994 Killed                  python3 read426v.py right
+Sat Jan  2 07:29:56 KST 2027
