@@ -1,0 +1,27 @@
+4K: W4 lengths median 3734, 10 to 90 % 1829 to 5120, run to the end unfinished 24 %
+  batch cap .60 | exposure own 0.25 equal 0.001 oracle 0.000 ratio 0.01 | cut by memory % own 0 equal 0 oracle 0 | ticks with new cuts, equal 0 %
+  batch cap .50 | exposure own 0.37 equal 0.181 oracle 0.098 ratio 0.54 | cut by memory % own 44 equal 0 oracle 0 | ticks with new cuts, equal 17 %
+  batch cap .40 | exposure own 0.51 equal 0.496 oracle 0.414 ratio 0.84 | cut by memory % own 72 equal 0 oracle 0 | ticks with new cuts, equal 32 %
+  batch cap .30 | exposure own 0.70 equal 0.877 oracle 0.871 ratio 0.99 | cut by memory % own 96 equal 3 oracle 3 | ticks with new cuts, equal 34 %
+  serve cap .60 | exposure own 0.22 equal 0.157 oracle 0.096 ratio 0.61 | cut by memory % own 0 equal 0 oracle 0 | ticks with new cuts, equal 34 %
+  serve cap .50 | exposure own 0.34 equal 0.412 oracle 0.339 ratio 0.82 | cut by memory % own 38 equal 0 oracle 0 | ticks with new cuts, equal 66 %
+  serve cap .40 | exposure own 0.48 equal 0.719 oracle 0.676 ratio 0.94 | cut by memory % own 67 equal 0 oracle 0 | ticks with new cuts, equal 89 %
+  serve cap .30 | exposure own 0.68 equal 0.949 oracle 0.947 ratio 1.00 | cut by memory % own 95 equal 54 oracle 54 | ticks with new cuts, equal 99 %
+8K: W4 lengths median 10232, 10 to 90 % 6246 to 12288, run to the end unfinished 34 %
+  batch cap .60 | exposure own 0.17 equal 0.000 oracle 0.000 ratio 0.00 | cut by memory % own 0 equal 0 oracle 0 | ticks with new cuts, equal 0 %
+  batch cap .50 | exposure own 0.27 equal 0.107 oracle 0.054 ratio 0.50 | cut by memory % own 47 equal 0 oracle 0 | ticks with new cuts, equal 12 %
+  batch cap .40 | exposure own 0.34 equal 0.338 oracle 0.277 ratio 0.82 | cut by memory % own 71 equal 0 oracle 0 | ticks with new cuts, equal 25 %
+  batch cap .30 | exposure own 0.40 equal 0.645 oracle 0.637 ratio 0.99 | cut by memory % own 95 equal 1 oracle 1 | ticks with new cuts, equal 36 %
+  serve cap .60 | exposure own 0.15 equal 0.033 oracle 0.009 ratio 0.26 | cut by memory % own 0 equal 0 oracle 0 | ticks with new cuts, equal 5 %
+  serve cap .50 | exposure own 0.25 equal 0.210 oracle 0.120 ratio 0.57 | cut by memory % own 42 equal 0 oracle 0 | ticks with new cuts, equal 23 %
+  serve cap .40 | exposure own 0.31 equal 0.485 oracle 0.382 ratio 0.79 | cut by memory % own 71 equal 0 oracle 0 | ticks with new cuts, equal 41 %
+  serve cap .30 | exposure own 0.37 equal 0.818 oracle 0.799 ratio 0.98 | cut by memory % own 95 equal 16 oracle 16 | ticks with new cuts, equal 58 %
+16K: W4 lengths median 19376, 10 to 90 % 11624 to 24576, run to the end unfinished 32 %
+  batch cap .60 | exposure own 0.14 equal 0.000 oracle 0.000 ratio 0.00 | cut by memory % own 0 equal 0 oracle 0 | ticks with new cuts, equal 0 %
+  batch cap .50 | exposure own 0.22 equal 0.000 oracle 0.000 ratio 0.00 | cut by memory % own 41 equal 0 oracle 0 | ticks with new cuts, equal 0 %
+  batch cap .40 | exposure own 0.27 equal 0.175 oracle 0.103 ratio 0.59 | cut by memory % own 56 equal 0 oracle 0 | ticks with new cuts, equal 11 %
+  batch cap .30 | exposure own 0.33 equal 0.474 oracle 0.434 ratio 0.92 | cut by memory % own 85 equal 0 oracle 0 | ticks with new cuts, equal 23 %
+  serve cap .60 | exposure own 0.11 equal 0.008 oracle 0.001 ratio 0.12 | cut by memory % own 0 equal 0 oracle 0 | ticks with new cuts, equal 1 %
+  serve cap .50 | exposure own 0.19 equal 0.098 oracle 0.029 ratio 0.30 | cut by memory % own 35 equal 0 oracle 0 | ticks with new cuts, equal 9 %
+  serve cap .40 | exposure own 0.25 equal 0.341 oracle 0.215 ratio 0.63 | cut by memory % own 54 equal 0 oracle 0 | ticks with new cuts, equal 23 %
+  serve cap .30 | exposure own 0.31 equal 0.663 oracle 0.594 ratio 0.90 | cut by memory % own 86 equal 3 oracle 3 | ticks with new cuts, equal 36 %

@@ -23092,3 +23092,16 @@
 {"run_id": "E-0194-r5312", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798803785, "from": "log", "start": 1798802799, "gpu_h": 0.2739}
 {"run_id": "E-0194-r5314", "event": "where", "where": "local"}
 {"run_id": "E-0194-r5314", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798803888, "from": "log", "start": 1798802878, "gpu_h": 0.2806}
+{"run_id": "E-0194-r5315", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T22:09:38", "host": "gsai-login-2", "gpus": 1, "hours": 0.8, "on": ["gs14"], "log": "experiments/E-0194/runs/r5315/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' t413.sh t413a", "code_rev": "", "git": "15ddb2235", "status": "running", "note": "step 413: smoke of the page pool under the present drivers, tokens and stored codes against the present engine", "eta": "2027-01-01T22:57"}
+{"run_id": "E-0194-r5315", "event": "started", "pid": 2044331}
+{"run_id": "E-0194-r5315", "event": "snapshot", "on": ["gs14:0"], "code_rev": "20e8256bb2f6b4e6", "code_at": "a7dd30b57b81d8ba0fa68d3f61ae7828431d6083"}
+{"run_id": "E-0194-r5315", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5315", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798810524, "from": "log", "start": 1798808990, "gpu_h": 0.4261}
+{"run_id": "E-0194-r5316", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T22:35:56", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5316/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k413.sh q179r50Og0_413", "code_rev": "", "git": "15ddb2235", "status": "running", "note": "step 413: measured peak at equal ledger with the page pool, 4K .50, 100 slots, q179r50Og0; tokens must be the recorded run's", "eta": "2027-01-01T23:11"}
+{"run_id": "E-0194-r5316", "event": "started", "pid": 2100921}
+{"run_id": "E-0194-r5317", "exp": "E-0194", "event": "launch", "launched": "2027-01-01T22:35:57", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5317/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k413.sh q179r50H0_413", "code_rev": "", "git": "15ddb2235", "status": "running", "note": "step 413: measured peak at equal ledger with the page pool, 4K .50, 100 slots, q179r50H0; tokens must be the recorded run's", "eta": "2027-01-01T23:11"}
+{"run_id": "E-0194-r5317", "event": "started", "pid": 2100945}
+{"run_id": "E-0194-r5316", "event": "snapshot", "on": ["gs14:0"], "code_rev": "2873699a4c86a8b9", "code_at": "e6dc2067e325341c9c9d9d5cd6509a441687a54d"}
+{"run_id": "E-0194-r5317", "event": "snapshot", "on": ["gs14:1"], "code_rev": "2873699a4c86a8b9", "code_at": "e6dc2067e325341c9c9d9d5cd6509a441687a54d"}
+{"run_id": "E-0194-r5317", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5317", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798811116, "from": "log", "start": 1798810579, "gpu_h": 0.1492}
