@@ -1,0 +1,17 @@
+Oa right 45.4 by quarter [86.7, 59.5, 31.8, 3.8] written 75.7 tokens 9963
+On right 42.8 by quarter [86.8, 58.0, 23.5, 2.7] written 74.7 tokens 9969
+OaB right 44.8 by quarter [86.4, 58.2, 30.7, 4.1] written 77.7 tokens 9985
+OnB right 42.3 by quarter [85.3, 55.2, 25.3, 3.3] written 77.0 tokens 9984
+OaM right 44.9 by quarter [86.7, 59.3, 30.2, 3.5] written 76.7 tokens 9985
+OnM right 44.2 by quarter [86.7, 57.6, 28.3, 4.2] written 77.0 tokens 9985
+OaMB right 44.8 by quarter [85.6, 58.2, 30.9, 4.5] written 77.1 tokens 9985
+OnMB right 43.2 by quarter [85.5, 56.9, 27.0, 3.5] written 77.4 tokens 9951
+equal up to the first KV cut of On On OnM 100 of 100
+equal up to the first KV cut of On OnB OnMB 100 of 100
+equal up to the first KV cut of On Oa OaM 100 of 100
+equal up to the first KV cut of On OaB OaMB 100 of 100
+G  waiting, code as it is +2.61 [1.46, 3.72] | both wrote +2.96 [1.82, 4.04]
+GN waiting, one code a width +1.14 [0.16, 2.07] | both wrote +1.53 [0.38, 2.60]
+D = G - GN +1.47 [0.18, 2.77] | VERDICT PATH
+beside: nested fresh code OnM - On +1.19 [0.24, 2.16] | both wrote +1.25 [0.22, 2.29]
+beside: nested fresh code OaM - Oa -0.28 [-1.12, 0.57] | both wrote -0.25 [-1.05, 0.56]

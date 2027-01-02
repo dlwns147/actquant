@@ -1,0 +1,15 @@
+Og right 45.6 by quarter [86.5, 59.6, 30.6, 5.6] written 81.7 tokens 10875
+OgM right 46.4 by quarter [86.5, 59.8, 32.4, 6.8] written 82.2 tokens 10865
+H right 42.0 by quarter [86.5, 55.2, 23.4, 3.1] written 74.8 tokens 9967
+HM right 42.8 by quarter [86.3, 55.8, 25.3, 3.6] written 76.2 tokens 9939
+I right 42.1 by quarter [85.0, 55.7, 25.2, 2.6] written 74.6 tokens 9715
+IM right 41.0 by quarter [84.9, 53.7, 23.2, 2.3] written 74.1 tokens 9708
+N right 40.4 by quarter [86.3, 54.3, 21.0, 0.0] written 70.4 tokens 8961
+NM right 41.2 by quarter [86.0, 54.7, 24.2, 0.0] written 70.8 tokens 8948
+A right 37.7 by quarter [83.7, 48.1, 16.8, 2.2] written 74.9 tokens 10369
+AM right 37.6 by quarter [83.6, 48.2, 15.9, 2.7] written 75.3 tokens 10363
+over H lead with one code +3.61 [1.79, 5.42] | both wrote +2.53 [0.52, 4.41] | loss of lead -0.06 [-1.78, 1.65] | code for the rival +0.73 [-0.41, 1.85] | STANDS
+over I lead with one code +5.36 [3.53, 7.31] | both wrote +4.77 [2.85, 6.72] | loss of lead -1.89 [-3.31, -0.51] | code for the rival -1.10 [-2.27, 0.01] | STANDS
+over N lead with one code +5.17 [3.48, 6.87] | both wrote +4.05 [1.91, 6.14] | loss of lead +0.01 [-1.47, 1.49] | code for the rival +0.81 [-0.36, 1.97] | STANDS
+over A lead with one code +8.77 [6.75, 10.79] | both wrote +8.84 [6.73, 10.96] | loss of lead -0.86 [-2.60, 0.85] | code for the rival -0.06 [-1.38, 1.27] | STANDS
+code for the method +0.80 [-0.31, 1.89]

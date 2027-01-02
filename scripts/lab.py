@@ -1042,13 +1042,13 @@ def status(resume: bool = False, of: str = "") -> int:
 ANGLES = ("decision", "design", "outside")
 
 
-GEMINI_STOP = os.environ.get("KIT_GEMINI_STOP", "")        # "" = in use again; over whatever kit.json says; kit.sh gm reads this line too
+GEMINI_ROLES = ("idea_author", "review")      # what the user has it for (01-02, after the stop of 01-01): proposals (`ideas`, `decide`) and the project review; "partner" is not among them
 
 
 def gemini_off(role: str, floor: int = 1, pace: float = 0) -> str:
     """'' when Gemini takes this role (idea_author, review), else why not: turned off in kit.json, not installed, or less than `floor` % of its weekly
     quota left (pace: or less than `pace` % for each day until it is full again). On by default (user 12-26); kit.json {"gemini": {"on": false}} turns it off. A block without "on" is of the old form and says nothing."""
-    if x := gemini_stopped():
+    if x := gemini_stopped(role):
         return x
     try:
         cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
@@ -1075,17 +1075,9 @@ def gemini_off(role: str, floor: int = 1, pace: float = 0) -> str:
     return ""                                           # unknown: the call itself is skipped when capped
 
 
-GEMINI_STOP_DAY = "2027-01-01"      # moves with every new stop: only what a project's user said after it lifts it
-
-
-def gemini_stopped() -> str:
-    """Why no Gemini call is made here, or ''. A project whose user put it back in use after the stop says so in its kit.json {"gemini": {"on": true, "again": "<the day they said it>"}} (01-02)."""
-    try:
-        g = json.loads(Path("kit.json").read_text()).get("gemini") or {}
-        back = g.get("on") is True and re.fullmatch(r"20\d\d-\d\d-\d\d", str(g.get("again"))) and GEMINI_STOP_DAY < str(g["again"]) <= time.strftime("%Y-%m-%d")
-    except (OSError, ValueError, AttributeError):
-        back = False
-    return "" if back else GEMINI_STOP
+def gemini_stopped(role: str) -> str:
+    """Why the user has no Gemini call made for this role in any project, or ''."""
+    return "" if role in GEMINI_ROLES or "KIT_GEMINI_ALL" in os.environ else f"the user stopped Gemini for all but {' and '.join(GEMINI_ROLES)} (01-01, 01-02)"
 
 
 def angle_text(a: str) -> str:
@@ -1183,7 +1175,7 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
     n = 1 + max([int(x.name[1:]) for x in (d / "ideas").glob("i*") if x.name[1:].isdigit()] or [0])
     base = d / "ideas" / f"i{n}"
     if asks:
-        pick, text = {m: m for m in models if m != "fable" or not gemini_stopped()}, (KIT / "prompts" / ("lab_judge.md" if judge else "lab_decide.md")).read_text()
+        pick, text = {m: m for m in models if m != "fable"}, (KIT / "prompts" / ("lab_judge.md" if judge else "lab_decide.md")).read_text()
         prompt = lambda a: text
         base.mkdir(parents=True)
         (base / "asked.md").write_text(asks + "\n")

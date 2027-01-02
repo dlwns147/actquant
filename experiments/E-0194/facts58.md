@@ -1,0 +1,11 @@
+# Facts for round i59 (measured; no reading of ours). Earlier facts: facts55 to facts57.md
+USER standing (2027-01-02 15:57): progress is only related work -> fundamental gap -> hypothesis -> solution -> method for contributions 1 and 2. 16:28: Gemini also proposes.
+- The engine has two codes of one KV width: a row narrowed 4 > 3 > 2 = top bits of its 4-bit code read at the cell middle (squared error .65 of a row written fresh at 2 bit by KIVI min / max, .88 at 3 bit, gaussian).
+- STEP 439 (Qwen counters .50, 100 texts x 2 draws): KV cut one unit at a time on demand - the same steps in two early lots: +2.61 [1.46, 3.72] lines; with fresh low rows in the narrowed rows' code +1.14 [0.16, 2.07]; difference +1.47 [0.18, 2.77]. That code on the early lots +1.19 [0.24, 2.16], on waiting -0.28 [-1.12, 0.57].
+- STEP 440 (one draw; one code in every arm): the method over PM-KVQ on a GGA+PW state of 5 / 6 / 4 bit and plain 8 bit: +3.61 [1.79, 5.42], +5.36 [3.53, 7.31], +8.77 [6.75, 10.79], +5.17 [3.48, 6.87]; before with two codes +3.55, +3.47, +7.91, +5.19. The code is worth +0.10 [-0.47, 0.67] over the four PM-KVQ forms.
+- The method's solved step lists in eight cells (.50, .60; 4K, 8K, 16K; counters) against the 8K .50 list: rank correlation .980 to .996 inside the state, .998 to .999 inside the KV. State steps done when half the KV steps are taken, .50: 1,311 / 1,045 / 918 of about 2,700 at 4K / 8K / 16K; .60: 1,253 / 1,019 / 872.
+- The lists are solved per cap and length class with prices a token (damage) and bytes; a KV step frees bytes in proportion to the tokens held, a state step a constant.
+- On file: interleaving by our prices against 'state to 5 bit first, then all KV' is level over four draws in answers (+4.9 [0.8, 9.0] at 8K, -4.5 [-9.1, 0.1] at 4K, step 404 / 406); exchange rate x .25 not shown, x 4 worse by 4.5 [1.4, 7.6] (389).
+- On demand with a fixed 5-bit state (Oa) 45.4 / 44.8 against the method 45.6 on the counters; the method over the best fixed state in answers on maths + puzzles +10.0 [5.2, 14.8], by reach.
+- The engine repeats token for token at equal seed and slots.
+LIMITS: one model for 439 / 440; counters are our own diagnostic; about 70 GPU-h left.

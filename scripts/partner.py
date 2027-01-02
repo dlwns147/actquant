@@ -258,7 +258,7 @@ def second(d: Path, kind: str, ts: list, u: dict) -> bool:
         m = json.loads(Path("kit.json").read_text())["partner"]["models"]
     except (OSError, ValueError, KeyError, TypeError):
         return False
-    return "gemini" in m and not lab.gemini_off("review", FLOOR, PACE)
+    return "gemini" in m and not lab.gemini_off("partner", FLOOR, PACE)
 
 
 def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p", seat: str = "") -> str:
@@ -313,7 +313,7 @@ def gemini(a: Path, text: str, name: str) -> subprocess.Popen:
     g.mkdir(parents=True, exist_ok=True)
     (g / "PROMPT.md").write_text(text)
     with (g / "call.log").open("w") as lf:
-        q = subprocess.Popen(["bash", "-c", 'source "$1/kit.sh"; gm "$2" "$2/answer.md" "$2/answer.json" review', "x", str(Path(__file__).resolve().parent), str(g)],
+        q = subprocess.Popen(["bash", "-c", 'source "$1/kit.sh"; gm "$2" "$2/answer.md" "$2/answer.json" partner', "x", str(Path(__file__).resolve().parent), str(g)],
                              stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True, env={**os.environ, "CL_ROOT": str(Path.cwd().resolve())})
     with Path("process/calls_running.txt").open("a") as c:
         c.write(f"{q.pid} lab-partner-{name}-gemini {a}\n")

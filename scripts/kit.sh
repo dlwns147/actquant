@@ -251,12 +251,12 @@ agyro() { local d h=(); d=$(cd "$1" && pwd) || return 1; shift
   (cd "$d" && SSH_CONNECTION="${SSH_CONNECTION:-cron}" bwrap --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp "${h[@]}" --bind "$HOME/.gemini" "$HOME/.gemini" --bind "$d" "$d" \
     --chdir "$d" --die-with-parent "$GEMINI" "$@"); }
 gm() { local role=${4:-idea_author} rnd=${5:-round1} m s r;
-  m=$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import lab; print(lab.gemini_stopped())' "$(dirname "$KITSH")") || m="lab.py does not say whether Gemini may run"; [ -z "$m" ] || { echo "gm: no call: $m" >&2; return 7; }
+  m=$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import lab; print(lab.gemini_stopped(sys.argv[2]))' "$(dirname "$KITSH")" "$role") || m="lab.py does not say whether Gemini may run"; [ -z "$m" ] || { echo "gm: no call: $m" >&2; return 7; }
   [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "gm: agy binary not found (install Antigravity CLI)" >&2; return 7; }
   m=$(gcap "$role" reserve 1 "$rnd") || return $?
   s=$(date -u +%FT%T); slot
   local prompt="Read PROMPT.md and follow it. Read each file once; read only files in this folder${CL_ROOT:+ and the records under $CL_ROOT that PROMPT.md allows}. $ENGLISH"
-  local T=600; case "$role" in idea_author|review) T=1500;; esac     # an author or reviewer that reads the records ran out at 9m30s (261220-0628): the quota was spent, no answer
+  local T=600; case "$role" in idea_author|review|partner) T=1500;; esac     # an author or reviewer that reads the records ran out at 9m30s (261220-0628): the quota was spent, no answer
   GEMINI="$GEMINI" CL_ROOT="${CL_ROOT:-}" timeout $T $LOW bash -c 'source "$0"; d=$1; shift; agyro "$d" "$@"' "$KITSH" "$1" -p "$prompt" ${CL_ROOT:+--add-dir "$CL_ROOT"} \
     --model "$m" --sandbox --disable-slash-commands --print-timeout $((T - 30))s --output-format stream-json < /dev/null > "$3.stream"; r=$?
   sfin agy "$3.stream" "$3" "$2"; CL_MODEL="$m" cstamp "$3" "$s"; [ $r = 0 ] && gresult "$3" "$2"; }
