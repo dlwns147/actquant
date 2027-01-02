@@ -146,3 +146,112 @@ GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
 GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
 GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
 GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['mix'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 8192 tokens, pages (53848, 14592) = 0.219 GiB (the most the 4 hungriest rows can hold together) in place of 1.0 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 4 rows in 4 slots: 699 steps, occupancy 1.000, 2800 tokens, 68 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 2796 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 4
+[pkv179k] pools 224.6 MiB for 4 rows (56.15 a row), least free pages (code, side) [0, 0] of [53848, 14592]; held now 155.0 MiB; beside it table 0.38, exact first tokens 0.03 MiB; BF16 arenas would be 1024 MiB
+[p163] packed store, 4 rows x 8192 tokens: allocated before the slice 10.03, peak from there on 12.35 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 12.35 GiB (weights in it) | ledger: largest row 75612256 B, the 4 largest rows together 0.28 GiB | allocated: KV pages 0.22 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[s207] 4432 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 4432]; queue entries written out at steps 8742; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 0 / 0; folds of single heads in the graph 141069; pending writes folded at width steps 8742
+[j107] check pkv179k lowering: pages = coded values, every other unit of the row untouched: 5 times, largest relative error 0.00e+00, bit for bit 5
+[j107] check pkv179k new K block: pages = its codes: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 0 times; ALL CHECKS PASS
+[verify207] s443e: bytes (264 B a queue entry charged) and KV widths = the table at all 2796 row-tokens, never over the cap; 4432 steps of heads over (bits, K) as in the table; 0 of 4 rows ended by full memory: PASS
+[verify443] s443e: rows each / fill / mix [0, 0, 4], heads under fill a row [384, 691] = the spec, 141069 folds, 859071 codes by heads under each: PASS
+s443e complete
+[w443] heads each / fill a mixed row 77 / 691 | 384 / 384 (4 of 4 rows), folds of fill heads 141069, codes written by each heads 859071, codes of fill heads changed between folds 0 (looked at 6390; that folded 720, changed 720; under each 4410, changed 4410); writes of fill heads 1288257 = 9 x folds + 8742 at width steps + 9894 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not counted, 0
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== s443f 10:02:57
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['each', 'fill', 'mix'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 8192 tokens, pages (53848, 14592) = 0.219 GiB (the most the 4 hungriest rows can hold together) in place of 1.0 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 4 rows in 4 slots: 699 steps, occupancy 1.000, 2800 tokens, 66 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 2796 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 4
+[pkv179k] pools 224.6 MiB for 4 rows (56.15 a row), least free pages (code, side) [0, 0] of [53848, 14592]; held now 155.0 MiB; beside it table 0.38, exact first tokens 0.03 MiB; BF16 arenas would be 1024 MiB
+[p163] packed store, 4 rows x 8192 tokens: allocated before the slice 10.03, peak from there on 12.35 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 12.35 GiB (weights in it) | ledger: largest row 75612256 B, the 4 largest rows together 0.28 GiB | allocated: KV pages 0.22 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[s207] 4432 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 4432]; queue entries written out at steps 8706; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 1 / 1; folds of single heads in the graph 141069; pending writes folded at width steps 8706
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 3 times, largest relative error 0.00e+00, bit for bit 3
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k new K block: pages = its codes: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 0 times; ALL CHECKS PASS
+[verify207] s443f: bytes (264 B a queue entry charged) and KV widths = the table at all 2796 row-tokens, never over the cap; 4432 steps of heads over (bits, K) as in the table; 0 of 4 rows ended by full memory: PASS
+[verify443] s443f: rows each / fill / mix [1, 1, 2], heads under fill a row [0, 384, 691, 768] = the spec, 141069 folds, 859071 codes by heads under each: PASS
+s443f complete
+s443f: note, some cuts went the slow way
+[w443] heads each / fill a mixed row 77 / 691 | 384 / 384 (2 of 4 rows), folds of fill heads 141069, codes written by each heads 859071, codes of fill heads changed between folds 0 (looked at 6229; that folded 701, changed 701; under each 1710, changed 1710); writes of fill heads 1288257 = 9 x folds + 8706 at width steps + 9930 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not counted, 0
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== s443g 10:03:56
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['each', 'fill', 'mix'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 8192 tokens, pages (53848, 14592) = 0.219 GiB (the most the 4 hungriest rows can hold together) in place of 1.0 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 8 rows in 4 slots: 898 steps, occupancy 0.967, 3480 tokens, 54 tokens/s; prompts of refills 2 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 3472 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 8
+[pkv179k] pools 224.6 MiB for 4 rows (56.15 a row), least free pages (code, side) [0, 0] of [53848, 14592]; held now 155.0 MiB; beside it table 0.38, exact first tokens 0.03 MiB; BF16 arenas would be 1024 MiB
+[p163] packed store, 8 rows x 8192 tokens: allocated before the slice 10.03, peak from there on 12.35 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 12.35 GiB (weights in it) | ledger: largest row 75612256 B, the 4 largest rows together 0.28 GiB | allocated: KV pages 0.22 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[s207] 6100 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 6100]; queue entries written out at steps 10130; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 2 / 1; folds of single heads in the graph 173175; pending writes folded at width steps 10130
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 3 times, largest relative error 0.00e+00, bit for bit 3
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k lowering: pages = coded values, every other unit of the row untouched: 1 times, largest relative error 0.00e+00, bit for bit 1
+[j107] check pkv179k new K block: pages = its codes: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 0 times; ALL CHECKS PASS
+[verify207] s443g: bytes (264 B a queue entry charged) and KV widths = the table at all 3472 row-tokens, never over the cap; 6100 steps of heads over (bits, K) as in the table; 0 of 8 rows ended by full memory: PASS
+[verify443] s443g: rows each / fill / mix [2, 1, 5], heads under fill a row [0, 384, 691, 768] = the spec, 171705 folds, 1091305 codes by heads under each: PASS
+s443g complete
+s443g: note, some cuts went the slow way
+[w443] heads each / fill a mixed row 77 / 691 | 384 / 384 (5 of 8 rows), folds of fill heads 171705, codes written by each heads 1091305, codes of fill heads changed between folds 0 (looked at 8080; that folded 1040, changed 1040; under each 2400, changed 2400); writes of fill heads 1575191 = 9 x folds + 10130 at width steps + 19716 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not counted, 1470
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== read 10:05:20
+[t443] 1 wf = [] against an each row: 4 rows, 2800 tokens with their log-probs, 2880 sums over stored codes, scales, queues, slots at 64 lengths, all equal; state heads cut after the prompt's end a row [1071, 1071, 1071, 1071]: PASS
+[t443] 1 wf = all 768 against a fill row: 4 rows, 2800 tokens with their log-probs, 3456 sums over stored codes, scales, queues, slots at 64 lengths, all equal: PASS
+[t443] told: each and fill part at token None, each and mix at token None of a text: the rules do differ
+[t443] 3 each, fill, mix, mix in one batch against each run alone: 1 rows, 700 tokens with their log-probs, 720 sums over stored codes, scales, queues, slots at 16 lengths, all equal | 1 rows, 700 tokens with their log-probs, 864 sums over stored codes, scales, queues, slots at 16 lengths, all equal | 2 rows, 1400 tokens with their log-probs, 1728 sums over stored codes, scales, queues, slots at 32 lengths, all equal: PASS
+[t443] 4 a text in a slot that held a mix (slots 0, 1, 2) or each (3) row against the same text in a fresh slot: 4 rows, 2800 tokens with their log-probs, 1296 sums over stored codes, scales, queues, slots at 24 lengths, all equal: PASS
+[t443] 5 ledger bytes and KV widths of fill and mix rows against the each row: 5592 row-tokens, 0 differ: PASS
+[t443] s443b: [w443] heads each / fill a mixed row 768 / 0 (4 of 4 rows), folds of fill heads 0, codes written by each heads 2147328, codes of fill heads changed between folds 0 (looked at 0; that folded 0, changed 0; under each 11520, changed 11520); writes of fill heads 0 = 9 x folds + 0 at width steps + 0 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not counted, 0
+[t443] s443d: [w443] heads each / fill a mixed row 0 / 768 (4 of 4 rows), folds of fill heads 235136, codes written by each heads 0, codes of fill heads changed between folds 0 (looked at 10356; that folded 1164, changed 1164; under each 0, changed 0); writes of fill heads 2147328 = 9 x folds + 14512 at width steps + 16592 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not counted, 0
+[t443] s443e: [w443] heads each / fill a mixed row 77 / 691 | 384 / 384 (4 of 4 rows), folds of fill heads 141069, codes written by each heads 859071, codes of fill heads changed between folds 0 (looked at 6390; that folded 720, changed 720; under each 4410, changed 4410); writes of fill heads 1288257 = 9 x folds + 8742 at width steps + 9894 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not count
+[t443] s443f: [w443] heads each / fill a mixed row 77 / 691 | 384 / 384 (2 of 4 rows), folds of fill heads 141069, codes written by each heads 859071, codes of fill heads changed between folds 0 (looked at 6229; that folded 701, changed 701; under each 1710, changed 1710); writes of fill heads 1288257 = 9 x folds + 8706 at width steps + 9930 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not count
+[t443] s443g: [w443] heads each / fill a mixed row 77 / 691 | 384 / 384 (5 of 8 rows), folds of fill heads 171705, codes written by each heads 1091305, codes of fill heads changed between folds 0 (looked at 8080; that folded 1040, changed 1040; under each 2400, changed 2400); writes of fill heads 1575191 = 9 x folds + 10130 at width steps + 19716 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not 
+[t443] told, each at 4 slots: 0.0494 s a step, state cuts 8.71 s;  read back whole 0; row-events the old way 28
+[t443] told, fill at 4 slots: 0.0341 s a step, state cuts 3.69 s; s read back whole 0; row-events the old way 0
+[t443] told, mix at 4 slots: 0.0463 s a step, state cuts 4.48 s; s read back whole 0; row-events the old way 0
+test443 read PASS
+s443 SMOKE PASS
+part s443 rc 0
+EXIT 0 1798884323

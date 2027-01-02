@@ -1,0 +1,33 @@
+QUEUED gs14 1798886294
+START 1798886314
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['mix'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 100 slots x 21504 tokens, pages (2127100, 1043200) = 9.109 GiB (the most the 100 hungriest rows can hold together) in place of 65.6 GiB BF16
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[refill] 100 rows in 100 slots: 14335 steps, occupancy 0.859, 1231222 tokens, 1008 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 1231122 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 100
+[pkv179k] pools 9327.7 MiB for 100 rows (93.28 a row), least free pages (code, side) [0, 98816] of [2127100, 1043200]; held now 9026.8 MiB; beside it table 24.63, exact first tokens 0.03 MiB; BF16 arenas would be 67200 MiB
+[p163] packed store, 100 rows x 21504 tokens: allocated before the slice 22.80, peak from there on 39.06 GiB (model load 28.85)
+[pkv179k] memory: torch peak from the decode slice on 39.06 GiB (weights in it) | ledger: largest row 108869728 B, the 100 largest rows together 10.14 GiB | allocated: KV pages 9.11 GiB, two rings of 256 0.78 (ledger 0.39), tables 0.024, engine arena left 0.079
+[s207] 129631 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 129631]; queue entries written out at steps 43827; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[s300] FILL: rows each / fill 0 / 0; folds of single heads in the graph 14175205; pending writes folded at width steps 43827
+[j107] check pkv179k lowering: pages = coded values, every other unit of the row untouched: 64 times, largest relative error 0.00e+00, bit for bit 64
+[j107] check pkv179k new K block: pages = its codes: 95 times, largest relative error 0.00e+00, bit for bit 95
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 80 times; ALL CHECKS PASS
+[verify207] q179kr6CcB: bytes (264 B a queue entry charged) and KV widths = the table at all 1231122 row-tokens, never over the cap; 129631 steps of heads over (bits, K) as in the table; 0 of 100 rows ended by full memory: PASS
+[verify443] q179kr6CcB: rows each / fill / mix [0, 0, 100], heads under fill a row [98] = the spec, 13396385 folds, 824851740 codes by heads under each: PASS
+q179kr6CcB complete
+[w443] heads each / fill a mixed row 670 / 98 (100 of 100 rows), folds of fill heads 13396385, codes written by each heads 824851740, codes of fill heads changed between folds 0 (looked at 91600; that folded 11440, changed 11440; under each 327040, changed 327013); writes of fill heads 120649956 = 9 x folds + 43827 at width steps + 38664 pending at a text's end: True; folds of heads under each 0; folds of idle slots, not counted, 778820
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179kr6CcB rc 0
+EXIT 0 1798887578

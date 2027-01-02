@@ -1,0 +1,14 @@
+# Taken before and not done yet (number, when, from whom)
+- 25 (2026-12-31 06:31, from p165): marginal cuts measured from the same already lowered prefix (KV and state bytes of J held), heads that SP and J order differently, before 'no room at head level' is said
+- 26 (2026-12-31 06:31, from p165): answers reader: U cut at 12,288 tokens on both seeds; KOR logic answers on Nemotron
+- 35 (2026-12-31 15:49, from review 1231-1545 D1 D2 D3): Step 345: Qo / E8 and E8w / E8 name the part, SPi / SP <= .90 with the interval below 1 the repair. Writes: exact u alone, exact B alone, four FP8 / INT8 pairs in the real queue on H1R, then the other hybrids; a format chosen by the stored-path price must beat the best UNIFORM format (INT8 included) on fresh texts at equal bytes. Matrix: 12, 16 bit and an unclipped scale, one KL run. Neither: owed 25
+- 44 (2026-12-31 19:05, from step360): Nemotron: KL of the 8-bit state with the 3 heads that hold 90 % of the error kept exact, before 'a few heads carry the loss' is said
+- 49 (2026-12-31 20:37, from user-2035): PM-KVQ arms (N, A, H, I): per-layer sensitivity + integer program from the public code, per-layer end widths; which cells of .50 .60 .70 .80 change; those measured again, before .70 / .80 are told
+- 58 (2026-12-31 22:21, from p180): 2611.38968 at 16K .80: measured memory with its FP32 scale and zero (8 B a row) and the KV 2 / state 8 alternative told beside the row, before that cell is told
+- 83 (2027-01-01 12:12, from r5204): a prompt's recurrence as one kernel launch, bit-equal to the token loop (292 s for 100 counter prompts), before the next step that runs more than four counter arms
+- 93 (2027-01-01 21:51, from review-0101-2145): the plain published arm (Ot's schedule, PM-KVQ sensitivity order for KV, GGA+PW order for state, built without our price files) as the one simplest rival, before any NEW score is tried in answers
+- 97 (2027-01-02 02:45, from p207): full-distribution reverse KL on saved prefixes for one disputed pair (Of - Og 8K), before D's failure is read as a failure of the objective
+- 106 (2027-01-02 17:09, from p219): the same KV cuts 1,024 tokens earlier, with one code a width, before any statement that damage is time at few bits
+- 107 (2027-01-02 17:29, from step439): the same one-code test on Falcon-H1R (eng322c.kcode has the same two codes): waiting against two lots +4.3, lead +4.6, before either is quoted again
+- 108 (2027-01-02 18:11, from k114): shuffled head assignment of the same size as the passing split, and a selector by decay alone, on the same cell, before a rule a head is called ours
+- 109 (2027-01-02 18:28, from step442): the start of our driver made level with PM-KVQ's (8-bit state until the first table entry, exact first KV token), or the lead quoted in the same driver (+1.99 [0.49, 3.46]), before the content lead is told in a main table
