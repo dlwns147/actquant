@@ -43,7 +43,7 @@ checks; it decides nothing. Run from the project root.
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while the partner's closing turn is
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
-  lab.py choose <review id> <D1|D2|both|"D1 D3"|"own: ..."> --why ".." --test ".." [--for E-NNNN] [--blocker B1=".."]   the one answer to a 6-hour review;
+  lab.py choose <review id> <D1|D2|both|"D1 D3"|"own: ..."> --why ".." --test ".." [--for E-NNNN] [--blocker B1=".."]   the one answer to a twice-daily review;
                                  its test and open blockers are owed by it (`owe` only for what else you take)
   lab.py track take <name> "<the user's words>" [E-NNNN ...]   a direction of work the user gave to this window beside the lead's: its act lines and
                                  its investigations (those named, and each `new` here) are this session's; again after a start that lost it.
@@ -1042,14 +1042,14 @@ def status(resume: bool = False, of: str = "") -> int:
 ANGLES = ("decision", "design", "outside")
 
 
-GEMINI_STOP = os.environ.get("KIT_GEMINI_STOP", "the user stopped Gemini in every project (01-01)")        # "" = in use again; over whatever kit.json says; kit.sh gm reads this line too
+GEMINI_STOP = os.environ.get("KIT_GEMINI_STOP", "")        # "" = in use again; over whatever kit.json says; kit.sh gm reads this line too
 
 
 def gemini_off(role: str, floor: int = 1, pace: float = 0) -> str:
     """'' when Gemini takes this role (idea_author, review), else why not: turned off in kit.json, not installed, or less than `floor` % of its weekly
     quota left (pace: or less than `pace` % for each day until it is full again). On by default (user 12-26); kit.json {"gemini": {"on": false}} turns it off. A block without "on" is of the old form and says nothing."""
-    if GEMINI_STOP:
-        return GEMINI_STOP
+    if x := gemini_stopped():
+        return x
     try:
         cfg = json.loads(Path("kit.json").read_text()).get("gemini") or {}
     except (OSError, ValueError, AttributeError):
@@ -1073,6 +1073,19 @@ def gemini_off(role: str, floor: int = 1, pace: float = 0) -> str:
     if left.get("Weekly", 100) < floor or left.get("Five Hour", 100) < 1:
         return f"Gemini's quota left: {left} % (needs {floor:.0f} % of the week)"
     return ""                                           # unknown: the call itself is skipped when capped
+
+
+GEMINI_STOP_DAY = "2027-01-01"      # moves with every new stop: only what a project's user said after it lifts it
+
+
+def gemini_stopped() -> str:
+    """Why no Gemini call is made here, or ''. A project whose user put it back in use after the stop says so in its kit.json {"gemini": {"on": true, "again": "<the day they said it>"}} (01-02)."""
+    try:
+        g = json.loads(Path("kit.json").read_text()).get("gemini") or {}
+        back = g.get("on") is True and re.fullmatch(r"20\d\d-\d\d-\d\d", str(g.get("again"))) and GEMINI_STOP_DAY < str(g["again"]) <= time.strftime("%Y-%m-%d")
+    except (OSError, ValueError, AttributeError):
+        back = False
+    return "" if back else GEMINI_STOP
 
 
 def angle_text(a: str) -> str:
@@ -1170,7 +1183,7 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
     n = 1 + max([int(x.name[1:]) for x in (d / "ideas").glob("i*") if x.name[1:].isdigit()] or [0])
     base = d / "ideas" / f"i{n}"
     if asks:
-        pick, text = {m: m for m in models if m != "fable" or not GEMINI_STOP}, (KIT / "prompts" / ("lab_judge.md" if judge else "lab_decide.md")).read_text()
+        pick, text = {m: m for m in models if m != "fable" or not gemini_stopped()}, (KIT / "prompts" / ("lab_judge.md" if judge else "lab_decide.md")).read_text()
         prompt = lambda a: text
         base.mkdir(parents=True)
         (base / "asked.md").write_text(asks + "\n")

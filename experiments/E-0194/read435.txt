@@ -1,0 +1,9 @@
+Gs1 right 40.5 by quarter [84.9, 49.4, 21.6, 6.1] written 86.9 tokens 13559 memory full 96
+Gs2 right 40.8 by quarter [86.7, 50.2, 20.8, 5.5] written 87.7 tokens 13534 memory full 94
+Gx1 right 39.9 by quarter [83.7, 48.0, 21.6, 6.2] written 87.1 tokens 13369 memory full 90
+Gx2 right 40.8 by quarter [85.8, 49.1, 21.8, 6.6] written 88.6 tokens 13633 memory full 87
+old80 right 40.6 by quarter [85.2, 49.5, 21.8, 5.9] written 88.1 tokens 13470 memory full 93
+EXACT STATE - STOCHASTIC, inside the method -0.32 [-1.29, 0.56] | both wrote -0.13 [-0.88, 0.62] | VERDICT RETIRE
+draw 1 -0.63 [-2.11, 0.63]
+draw 2 -0.01 [-1.39, 1.21]
+beside: 60 against 80 slots -0.10 [-1.43, 1.09]

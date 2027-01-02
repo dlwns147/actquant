@@ -11,6 +11,10 @@
  "idea_cycle": "2026-12-19 18:05 +0900",
  "mode": "lab",
  "gemini": {
-  "on": false
+  "on": true,
+  "roles": [
+   "idea_author",
+   "review"
+  ]
  }
 }

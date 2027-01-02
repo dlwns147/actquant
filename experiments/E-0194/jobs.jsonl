@@ -23816,3 +23816,48 @@
 {"run_id": "E-0194-r5462", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798873309, "from": "log", "start": 1798872882, "gpu_h": 0.1186}
 {"run_id": "E-0194-r5463", "event": "where", "where": "local"}
 {"run_id": "E-0194-r5463", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798873334, "from": "log", "start": 1798872894, "gpu_h": 0.1222}
+{"run_id": "E-0194-r5464", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5465", "event": "snapshot", "on": ["gs14:5"], "code_rev": "170a3ce20a831d68", "code_at": "d769c53c9b7b60a67d725bf31c0589475376c3e9"}
+{"run_id": "E-0194-r5464", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798873338, "from": "log", "start": 1798872905, "gpu_h": 0.1203}
+{"run_id": "E-0194-r5465", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5465", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798873728, "from": "log", "start": 1798873337, "gpu_h": 0.1086}
+{"run_id": "E-0194-r5453", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5453", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798874375, "from": "log", "start": 1798871058, "gpu_h": 0.9214}
+{"run_id": "E-0194-r5451", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5451", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798874394, "from": "log", "start": 1798870354, "gpu_h": 1.1222}
+{"run_id": "E-0194-r5455", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5455", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798874409, "from": "log", "start": 1798871081, "gpu_h": 0.9244}
+{"run_id": "E-0194-r5454", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5454", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798874513, "from": "log", "start": 1798871070, "gpu_h": 0.9564}
+{"run_id": "E-0194-r5456", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5456", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798874584, "from": "log", "start": 1798871093, "gpu_h": 0.9697}
+{"run_id": "E-0194-r5466", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T16:36:04", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5466/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k439.sh q179kr1OnN", "code_rev": "", "git": "dc64ae1bd", "status": "running", "note": "step 439: two early lots, fresh KV rows in the narrowed rows' code, draw 1", "read": "^\\[nest439\\]|^part|FAIL|Error|\\[w179\\] KVSIGN", "eta": "2027-01-02T17:12"}
+{"run_id": "E-0194-r5466", "event": "started", "pid": 882914}
+{"run_id": "E-0194-r5467", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T16:36:05", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5467/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k439.sh q179kr1OaN", "code_rev": "", "git": "dc64ae1bd", "status": "running", "note": "step 439: one unit at a time, fresh KV rows in the narrowed rows' code, draw 1", "read": "^\\[nest439\\]|^part|FAIL|Error|\\[w179\\] KVSIGN", "eta": "2027-01-02T17:12"}
+{"run_id": "E-0194-r5467", "event": "started", "pid": 882972}
+{"run_id": "E-0194-r5468", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T16:36:05", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5468/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k439.sh q179kr1OnNB", "code_rev": "", "git": "dc64ae1bd", "status": "running", "note": "step 439: as OnN, draw 2", "read": "^\\[nest439\\]|^part|FAIL|Error|\\[w179\\] KVSIGN", "eta": "2027-01-02T17:12"}
+{"run_id": "E-0194-r5468", "event": "started", "pid": 882989}
+{"run_id": "E-0194-r5469", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T16:36:06", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5469/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k439.sh q179kr1OaNB", "code_rev": "", "git": "dc64ae1bd", "status": "running", "note": "step 439: as OaN, draw 2", "read": "^\\[nest439\\]|^part|FAIL|Error|\\[w179\\] KVSIGN", "eta": "2027-01-02T17:12"}
+{"run_id": "E-0194-r5469", "event": "started", "pid": 883048}
+{"run_id": "E-0194-r5470", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T16:36:07", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5470/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179kr1OnB", "code_rev": "", "git": "dc64ae1bd", "status": "running", "note": "step 439: On, draw 2", "read": "^\\[nest439\\]|^part|FAIL|Error|\\[w179\\] KVSIGN", "eta": "2027-01-02T17:12"}
+{"run_id": "E-0194-r5470", "event": "started", "pid": 883165}
+{"run_id": "E-0194-r5471", "exp": "E-0194", "event": "launch", "launched": "2027-01-02T16:36:08", "host": "gsai-login-2", "gpus": 1, "hours": 0.6, "on": ["gs14"], "log": "experiments/E-0194/runs/r5471/log.txt", "cmd": "bash /login2-data/leesangjun/SJ/actquant/rloop/experiments/E-0194/code/gs14d.sh '{gpu}' k371c.sh q179kr1OaB", "code_rev": "", "git": "dc64ae1bd", "status": "running", "note": "step 439: Oa, draw 2", "read": "^\\[nest439\\]|^part|FAIL|Error|\\[w179\\] KVSIGN", "eta": "2027-01-02T17:12"}
+{"run_id": "E-0194-r5471", "event": "started", "pid": 883208}
+{"run_id": "E-0194-r5467", "event": "snapshot", "on": ["gs14:1"], "code_rev": "9cee11af3f7a9607", "code_at": "60607962e4b5f69bc55639182108b25bb938338e"}
+{"run_id": "E-0194-r5468", "event": "snapshot", "on": ["gs14:2"], "code_rev": "9cee11af3f7a9607", "code_at": "60607962e4b5f69bc55639182108b25bb938338e"}
+{"run_id": "E-0194-r5466", "event": "snapshot", "on": ["gs14:0"], "code_rev": "9cee11af3f7a9607", "code_at": "60607962e4b5f69bc55639182108b25bb938338e"}
+{"run_id": "E-0194-r5469", "event": "snapshot", "on": ["gs14:3"], "code_rev": "9cee11af3f7a9607", "code_at": "60607962e4b5f69bc55639182108b25bb938338e"}
+{"run_id": "E-0194-r5470", "event": "snapshot", "on": ["gs14:4"], "code_rev": "9cee11af3f7a9607", "code_at": "60607962e4b5f69bc55639182108b25bb938338e"}
+{"run_id": "E-0194-r5471", "event": "snapshot", "on": ["gs14:5"], "code_rev": "9cee11af3f7a9607", "code_at": "60607962e4b5f69bc55639182108b25bb938338e"}
+{"run_id": "E-0194-r5470", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5466", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5470", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798876664, "from": "log", "start": 1798875419, "gpu_h": 0.3458}
+{"run_id": "E-0194-r5466", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798876665, "from": "log", "start": 1798875376, "gpu_h": 0.3581}
+{"run_id": "E-0194-r5468", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5468", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798876667, "from": "log", "start": 1798875398, "gpu_h": 0.3525}
+{"run_id": "E-0194-r5469", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5469", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798876705, "from": "log", "start": 1798875409, "gpu_h": 0.36}
+{"run_id": "E-0194-r5471", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5471", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798876706, "from": "log", "start": 1798875431, "gpu_h": 0.3542}
+{"run_id": "E-0194-r5467", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5467", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798876707, "from": "log", "start": 1798875387, "gpu_h": 0.3667}

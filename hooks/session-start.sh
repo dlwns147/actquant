@@ -152,9 +152,9 @@ def role():
         say = lambda n: f"{n} ({', '.join(ts[n]['exps']) or 'no investigation yet'})"
         if me:
             OF = ",".join(sorted(me))
-            HEAD[1] = "You are a researcher of this project (CLAUDE.md). RESEARCH.md Now (an incomplete one too), the charter and the 6-hour reviews are the lead's, not yours."
+            HEAD[1] = "You are a researcher of this project (CLAUDE.md). RESEARCH.md Now (an incomplete one too), the charter and the twice-daily reviews are the lead's, not yours."
             if h.stand(".") in me:
-                HEAD[1] = ("You are a researcher of this project (CLAUDE.md). Its lead has no session now: until one is open, the 6-hour reviews (`python3 scripts/lab.py choose <id> ...`), the checks "
+                HEAD[1] = ("You are a researcher of this project (CLAUDE.md). Its lead has no session now: until one is open, the twice-daily reviews (`python3 scripts/lab.py choose <id> ...`), the checks "
                            "and kit steps that come to you are yours to answer, RESEARCH.md too; the lead's own research waits.")
             return [f"THIS SESSION HAS TRACK {'; '.join(say(n) for n in sorted(me))}, not the whole project: \"Two sessions at once\" in CLAUDE.md says what is yours and what is the lead's. "
                     "First compare your investigations' runs, partner/ and prior/ answers with their notebooks: what is newer than the last line about it is still to be read."]
@@ -172,7 +172,7 @@ def role():
         return []
 
 HEAD = [f"# Resume ({dt.datetime.now():%Y-%m-%d %H:%M}) — files win over any summary; act from these",
-        "You are the researcher (CLAUDE.md). A research review comes every 6 h (process/review/<id>/findings.md: read each analysis whole, "
+        "You are the researcher (CLAUDE.md). A research review comes twice a day (noon, midnight; process/review/<id>/findings.md: read each analysis whole, "
         "then `python3 scripts/lab.py choose <id> ...`). CronList: CronDelete any kit check job (the hourly check runs from cron by itself).",
         "REPLIES: plain Korean, answer first, ids and terms in words; quiet wake: no text; result: at most 5 lines; summary: only when the user asks for the state (CLAUDE.md); files in English.",
         "Lab: `python3 scripts/lab.py` (new, prior, log, run, result, ideas, close, choose, status). No wait: ends, reviews and IDLE come by themselves to "

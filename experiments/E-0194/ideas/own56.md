@@ -1,0 +1,9 @@
+# Lead's own answer, round i57 (2027-01-02 16:2x)
+READING OF THE TABLE. On content, in two recurrent families, WHEN a unit is lowered counts (+2.7, +4.3) and WHICH unit does not. All our work on contribution 1 went into which.
+GAP. Published allocators rank units; none explains when ranking is worth anything in a text that fills its own memory. Nobody states the condition under which the order of one-way cuts is irrelevant and only the trigger counts.
+HYPOTHESIS. Damage to content is the time spent at the freed bytes: D = integral of r(F(t)) dt, F(t) = bytes freed by token t, r convex and the same for every sensible order, since each unit's damage a byte at the margin is close to the others'. F(t) is forced by the limit, so every lazy order is near-optimal and every early cut pays r'(F) x tokens held.
+SOLUTION. Spend nothing on ranking; lower as little as the next token needs (smallest step that fits), state and KV alike. The score is then only r'(F), one curve a model, and what it decides is WHEN a step is taken and how small it is.
+KILL TEST. The identity predicts On - Oa and the Falcon pair in advance from r(F) fitted on OTHER runs: dead if forecast and measured gap differ by more than their intervals; dead too if a lazy order with heads permuted loses 1.9 lines or more.
+AGAINST. Lazy lowering is near Downshift; what is ours may be only the explanation. It makes the score, the user's contribution 1, needless; that must be said to them plainly, not hidden. Permuted KV heads did lose 3.8 points, by endings.
+CONTRIBUTION 2. The one content loss with a part that published codes do not give back is Falcon's 8-bit state (+3.1, stochastic gives 1.6). Step 435 says tonight whether it stays inside the method. Before it I propose no code.
+NOT to be done: another price for KV heads; another rounding draw.

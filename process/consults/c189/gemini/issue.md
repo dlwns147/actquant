@@ -1,0 +1,1 @@
+The user of actquant put Gemini back in use (2027-01-02 16:26, 16:28: proposals and the 6-hour review). lab.py GEMINI_STOP is a constant for every project; set to "" in our copy, roles in kit.json. Smallest fix: let kit.json gemini.on = true lift the stop for a project.

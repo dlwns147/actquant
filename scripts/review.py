@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The project's own research review (user 12-20; prompts/lab_review6.md): blind reviewers, Codex astra medium and Claude Fable medium
-(Gemini Neon a third while its weekly quota is above FLOOR %: lab.py gemini_off), read the project from its raw records every 6 hours (fixed
+(Gemini Neon a third while its weekly quota is above FLOOR %: lab.py gemini_off), read the project from its raw records twice a day, at noon and midnight (fixed
 windows from LAB_FIRST) and each recommends one direction (D ids), with blockers (B ids) only for an invalid running step. The merge
 puts each reviewer's whole analysis under its direction, authors hidden; the researcher answers with `lab.py choose`. No decision is made here.
 
@@ -27,8 +27,8 @@ from block import block  # noqa: E402
 
 R = Path("process/review")
 STATE = R / "state.json"
-CAP = int(os.environ.get("REVIEW_CAP", "4"))           # reviews a day at most (tests: 0)
-GAP_H = float(os.environ.get("REVIEW_GAP_H", "6"))     # one review every 6 h, no event triggers (user 12-20)
+CAP = int(os.environ.get("REVIEW_CAP", "2"))           # reviews a day at most (tests: 0)
+GAP_H = float(os.environ.get("REVIEW_GAP_H", "12"))    # twice a day, no event triggers (user 01-02: of 41 at every 6 h both judges called 8 a loss to skip, and the others mostly a delay or nothing: partner and decide hold the same, work/0102-revcheck)
 WHO = ("codex", "claude", "gemini")
 KST = timezone(timedelta(hours=9))
 FLOOR = int(os.environ.get("REVIEW_GEMINI_FLOOR", "20"))  # weekly % left under which Gemini leaves the reviews
@@ -74,7 +74,7 @@ def began(f: Path) -> float:
     return 0.0
 
 
-LAB_FIRST = 1797789600.0    # 2026-12-21 03:00 KST: the first project review in lab mode (user 12-20: the 21:00 one ran in the template)
+LAB_FIRST = 1797778800.0    # 2026-12-21 00:00 KST, the day of the first project review in lab mode: windows at 00:00 and 12:00
 
 
 def due(s: dict) -> str:

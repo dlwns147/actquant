@@ -1,0 +1,1 @@
+{"run": "E-0194-r5466", "t": 1798875447, "util": 38, "samples": 173, "top": [[55, "Family._invoke (families.py:172) -> Module._wrapped_call_impl"], [22, "EngineR.prefill (hyb93hp.py:93) -> Module._wrapped_call_impl"], [5, "library code only"]]}

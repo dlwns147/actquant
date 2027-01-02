@@ -3,7 +3,7 @@
 asked its own script, its notes or its memory). No decisions.
 
   python3 scripts/gpus.py             every server of the `First GPUs:` lines of this machine's block in process/sites.md, now
-  python3 scripts/gpus.py use [hours]   how much the cards our runs held have worked, per investigation and place (runs/rK/gpu_use.json; the 6-hour reviews get it)
+  python3 scripts/gpus.py use [hours]   how much the cards our runs held have worked, per investigation and place (runs/rK/gpu_use.json; the twice-daily reviews get it)
   python3 scripts/gpus.py pick <host> <pid>   (the wrapper of a run given `--on <host>`, never by hand) waits its turn for any card there, prints its number
 
 Free = under 1 GB used, under 5% at work and not held by a `--on` run of this user on this machine (a lock per host:gpu, shared by all projects). lab.py run looks at every launch,

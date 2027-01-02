@@ -1,9 +1,9 @@
-# Research review of this project (lab mode, every 6 hours; one of the blind reviewers)
+# Research review of this project (lab mode, twice a day; one of the blind reviewers)
 
 The user has two concerns: research advances too slowly, and too few good ideas emerge. Which direction offers the greatest credible
-advance toward the user's goal in the next six hours, and what would make progress faster or yield a stronger idea?
+advance toward the user's goal in the next twelve hours, and what would make progress faster or yield a stronger idea?
 
-Independently assess the project whose root folder is in `root.txt`, over the last six hours in the context of the preceding three days. Read only.
+Independently assess the project whose root folder is in `root.txt`, over the last twelve hours in the context of the preceding three days. Read only.
 Run no project code and write nothing. Other reviewers (other models) do the same separately; `event.md` says why this review runs now, and
 `last.md`, when present, holds the last review's directions and the researcher's choice (build on it; repeat a direction only when new
 evidence bears on it). Never read other folders under process/review/ (the other reviewers' answers are there).
@@ -22,7 +22,7 @@ missed opportunity belongs in the answer only if it changes the recommendation. 
 measured, the cheapest observation that could change it, or why none is worth buying.
 
 Return plain English Markdown; the researcher reads all of it. Lead with the recommendation, then the progress: what changed toward the
-goal in six hours and over three days, what the last chosen direction's test established, left open or never tested (judged against the goal,
+goal in twelve hours and over three days, what the last chosen direction's test established, left open or never tested (judged against the goal,
 not as a grade of its `decide`), and the root cause where it stalled. A record that was missed, work bought twice or GPU time lost (hours where known), even if corrected since, comes with why it could
 happen (the project's code, plan or records) and the one change there that ends it, cases with one cause together; nothing of consequence missed is said in one line. That no record shows it was read is not proof that it was ignored. State material uncertainties and cite files and run ids or times alongside claims.
 End with exactly one block:

@@ -251,7 +251,7 @@ agyro() { local d h=(); d=$(cd "$1" && pwd) || return 1; shift
   (cd "$d" && SSH_CONNECTION="${SSH_CONNECTION:-cron}" bwrap --ro-bind / / --dev-bind /dev /dev --proc /proc --tmpfs /tmp "${h[@]}" --bind "$HOME/.gemini" "$HOME/.gemini" --bind "$d" "$d" \
     --chdir "$d" --die-with-parent "$GEMINI" "$@"); }
 gm() { local role=${4:-idea_author} rnd=${5:-round1} m s r;
-  m=${KIT_GEMINI_STOP-$(sed -n 's/^GEMINI_STOP = .*, "\(.*\)").*/\1/p' "$(dirname "$KITSH")/lab.py")}; [ -z "$m" ] || { echo "gm: no call: $m" >&2; return 7; }
+  m=$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import lab; print(lab.gemini_stopped())' "$(dirname "$KITSH")") || m="lab.py does not say whether Gemini may run"; [ -z "$m" ] || { echo "gm: no call: $m" >&2; return 7; }
   [ -n "$GEMINI" ] && [ -x "$GEMINI" ] || { echo "gm: agy binary not found (install Antigravity CLI)" >&2; return 7; }
   m=$(gcap "$role" reserve 1 "$rnd") || return $?
   s=$(date -u +%FT%T); slot

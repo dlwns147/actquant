@@ -1,0 +1,10 @@
+the method                 right 52.6 ended 86.1
+KV never cut, state falls  right 53.6 ended 88.7
+KV cut, state 8 bit        right 52.2 ended 87.5
+neither                    right 54.3 ended 90.1
+DIRECT right +0.96 [-2.40, 4.33] | ended +2.64 [-0.72, 6.01] | both ended 338 +0.30 [-2.08, 2.69]
+INTERACTION right -1.20 [-5.29, 2.88]
+4K 134 right +0.0 ended +3.0
+8K 218 right +0.9 ended +2.3
+16K 64 right +3.1 ended +3.1
+VERDICT OPEN

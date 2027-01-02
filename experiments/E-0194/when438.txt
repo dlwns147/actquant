@@ -1,0 +1,11 @@
+lots of On at new token [2177, 4865] | steps ahead of Oa just after each [np.float64(62.0), np.float64(63.0)] | ahead on average 28.4
+lines both wrote after the first lot 37666 | deficit 4.65, slip excess 1.22 a 100 [0.622, 1.88]
+line deficit on H: slope 5.25e-05 [3.09e-05, 7.35e-05] | slips on f: 0.000336 [0.000216, 0.000467]
+windows of 256: share of lines 0.078, share of the slip excess 0.035, difference [-0.081, 0.006] | slip excess outside 1.28 a 100 [0.639, 1.98]
+tokens 2177 to 3073: steps ahead 51 | deficit -0.44 | slip excess 0.10 a 100 [-0.208, 0.398]
+tokens 3073 to 3969: steps ahead 28 | deficit 1.09 | slip excess 0.37 a 100 [-0.159, 0.902]
+tokens 3969 to 4865: steps ahead 9 | deficit 1.88 | slip excess 0.37 a 100 [-0.277, 0.989]
+tokens 4865 to 6571: steps ahead 50 | deficit 6.36 | slip excess 2.42 a 100 [1.72, 3.16]
+tokens 6571 to 8278: steps ahead 26 | deficit 8.45 | slip excess 2.16 a 100 [0.802, 3.6]
+tokens 8278 to 9985: steps ahead 8 | deficit 7.29 | slip excess 0.35 a 100 [-1.54, 2.35]
+VERDICT exposure stands | burst DEAD

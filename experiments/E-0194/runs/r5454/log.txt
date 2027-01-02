@@ -1,2 +1,24 @@
 QUEUED gs14 1798871047
 START 1798871070
+W0102 06:30:22.852000 1689168 torch/_dynamo/convert_frame.py:2147] triton.compiler.errors.CompilationError: at 173:18:
+W0102 06:30:22.852000 1689168 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+W0102 06:30:24.856000 1689168 torch/_dynamo/convert_frame.py:2147]     raise InductorError(e, currentframe()).with_traceback(
+W0102 06:30:24.856000 1689168 torch/_dynamo/convert_frame.py:2147] torch._inductor.exc.InductorError: SubprocException: An exception occurred in a subprocess:
+W0102 06:30:24.856000 1689168 torch/_dynamo/convert_frame.py:2147] triton.compiler.errors.CompilationError: at 173:18:
+W0102 06:30:24.856000 1689168 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+W0102 06:30:24.856000 1689168 torch/_dynamo/convert_frame.py:2147]     raise InductorError(e, currentframe()).with_traceback(
+W0102 06:30:24.856000 1689168 torch/_dynamo/convert_frame.py:2147] torch._inductor.exc.InductorError: SubprocException: An exception occurred in a subprocess:
+W0102 06:30:24.856000 1689168 torch/_dynamo/convert_frame.py:2147] triton.compiler.errors.CompilationError: at 173:18:
+W0102 06:30:24.856000 1689168 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+W0102 06:30:31.949000 1689168 torch/_dynamo/convert_frame.py:2147]     raise InductorError(e, currentframe()).with_traceback(
+W0102 06:30:31.949000 1689168 torch/_dynamo/convert_frame.py:2147] torch._inductor.exc.InductorError: SubprocException: An exception occurred in a subprocess:
+W0102 06:30:31.949000 1689168 torch/_dynamo/convert_frame.py:2147] triton.compiler.errors.CompilationError: at 173:18:
+W0102 06:30:31.949000 1689168 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+W0102 06:30:31.949000 1689168 torch/_dynamo/convert_frame.py:2147]     raise InductorError(e, currentframe()).with_traceback(
+W0102 06:30:31.949000 1689168 torch/_dynamo/convert_frame.py:2147] torch._inductor.exc.InductorError: SubprocException: An exception occurred in a subprocess:
+W0102 06:30:31.949000 1689168 torch/_dynamo/convert_frame.py:2147] triton.compiler.errors.CompilationError: at 173:18:
+W0102 06:30:31.949000 1689168 torch/_dynamo/convert_frame.py:2147] ValueError('Scalar -209988036480 is out of range for type int32')
+[eng403] stochastic encodes 114478
+[eng323] DONE
+part an435_Gs1 rc 0
+EXIT 0 1798874513
