@@ -1,0 +1,3 @@
+.50 first cut at token 1665 | line where the program is lost: median 644 531 difference +51.4 [22.4, 78.8] leave one out 48.4 to 58.3 later / same / earlier 65 16 19 | right of 100 lines: all +1.8 [0.2, 3.3] before either lost it -0.2 [-1.3, 0.9] after +2.0 [1.1, 3.0] | both wrote +0.2 [-1.2, 1.5] only one wrote +1.6 [1.0, 2.3]
+.60 first cut at token 3713 | line where the program is lost: median 720 556 difference +99.1 [59.4, 136.8] leave one out 94.3 to 107.3 later / same / earlier 69 21 10 | right of 100 lines: all +3.7 [1.9, 5.6] before either lost it +0.4 [-0.8, 1.4] after +3.3 [1.9, 4.9] | both wrote +0.9 [-0.5, 2.2] only one wrote +2.8 [1.6, 4.1]
+kjob: the command ended with 0

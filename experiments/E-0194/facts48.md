@@ -1,0 +1,8 @@
+# Newest measurements (01-02 09:4x), no reading
+- Counters, nothing lowered, lines right of 100: exact state and KV 50.2; once in 9 49.5; matrix rounded every write with waiting writes as written 48.5; all re-coded at every write 46.0 (interval waiting +2.5 [-0.3, 5.2], matrix +1.0 [-0.9, 3.1]).
+- Counters, state and KV falling (lost429.txt, new), once in 9 - every write: .50 +1.8 [0.2, 3.3], .60 +3.7 [1.9, 5.6]; before either run has lost the program -0.2 [-1.3, 0.9] / +0.4 [-0.8, 1.4]; line where the program is lost later by +51 [22, 79] / +99 [59, 137] of about 530 to 720; lines both wrote +0.2 [-1.2, 1.5] / +0.9 [-0.5, 2.2], lines only one wrote +1.6 [1.0, 2.3] / +2.8 [1.6, 4.1].
+- Maths + puzzles .50, falling, two draws: once in 9 - every write at 8K -7.25 right, all by texts that end; -5.7 of it among texts open at the first state cut. Two seeds only, no exact-state reference.
+- Nothing lowered - method at a common deadline, 8K and 16K pooled -0.3 [-5.1, 4.6].
+- Perfect choice between four saved orders by content: +0.75 [0.12, 1.50]; held out +0.12 (maths, puzzles); KOR logic open without a sign.
+- Consult c188 on step 429: both GO WITH repair. Four draws: standard error of a completion gap 1.7 to 1.9 points, interval half-width 4.0 to 4.7 at 98.33 %, so 'level' within 3 points cannot be shown; paired log ratio of length asked as main readout (Claude); new-seed replication of once in 9 under .50 and direct contrasts asked (Codex). Neither found the rolling rule in PACE, LeapQuant, ReplaySSM or GGA+PW (which rolls but re-encodes the left factors every step).
+- Specs and launcher of step 429 written, nothing run. 8 cards free, 105 GPU-h left.
