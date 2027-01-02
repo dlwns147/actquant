@@ -1,0 +1,11 @@
+"""ceil432.py (host, files only; i51's --then: what can the ideal state inside the method earn in ANSWERS at .50, 8K?)
+BOUND from step 429's saved texts: state FP32 exact (Ye Yf), KV 4 bit never cut, counted right only if ended inside the method's own .50 wall, minus THE METHOD (Og Ov) on the same 200 items, same seeds (4 draws). It gives the method an exact state AND uncut KV, so it holds all of: 8-bit coding, state cuts, KV cuts.
+RULE, written before this script was run (read429.txt's unwalled and walled levels were known, so this is post hoc): upper 95 % end < 3: no ideal state code is worth a GPU run on these cells, the swallowed net change is closed as a source of answers there; point >= 3 and lower end > 0: the exact-state arm with the method's KV cuts runs, then the carry from the first cut (p215); else: OPEN, a GPU run only if the point is >= 1.5
+Limits: 60 slots against 100; maths + puzzles; estimate for an exact state, not a proof over all codes (rounding could help by chance); KOR logic and counters beside from files of steps 399, 402, 409 where they exist"""
+import numpy as np,read429 as R
+E,W1,M=(R.load(p) for p in(('Ye','Yf'),('Yw','Yx'),('Og','Ov')));g=np.random.default_rng(432);I=g.integers(200,size=(20000,200));T=R.T
+ci=lambda d:'%+.2f [%.2f, %.2f]'%(d.mean(),*np.percentile(d[g.integers(len(d),size=(20000,len(d)))].mean(1),(2.5,97.5)))
+for n,x in(('exact',E),('W1, nothing cut',W1),('method',M)): print(n,'right inside the wall %.1f, ended inside it %.1f, right by 12,288 %.1f, method counts its own stop'%(x['rwall'].mean(),x['wall'].mean(),x['right'].mean()))
+for n,a,b in(('EXACT at the wall - METHOD',E['rwall'],M['right']),('   same, the method also by this wall',E['rwall'],M['rwall']),('   8-bit every-write coding: exact - W1, both at the wall',E['rwall'],W1['rwall']),('   all cuts: W1 uncut at the wall - method',W1['rwall'],M['right'])):
+    d=(a-b).mean(1);print(n,ci(d),'| maths',ci(d[T=='math']),'| puzzles',ci(d[T!='math']))
+d=(E['rwall']-M['right']).mean(1);h=np.percentile(d[I].mean(1),97.5);l=np.percentile(d[I].mean(1),2.5);print('VERDICT','CLOSED here: upper end < 3' if h<3 else 'GPU ARM' if d.mean()>=3 and l>0 else 'OPEN, '+('GPU run' if d.mean()>=1.5 else 'no GPU run by the rule'))

@@ -1,0 +1,8 @@
+exact right inside the wall 60.6, ended inside it 62.1, right by 12,288 67.4, method counts its own stop
+W1, nothing cut right inside the wall 59.2, ended inside it 61.1, right by 12,288 66.0, method counts its own stop
+method right inside the wall 60.5, ended inside it 62.6, right by 12,288 60.5, method counts its own stop
+EXACT at the wall - METHOD +0.12 [-3.00, 3.25] | maths -4.12 [-9.07, 0.82] | puzzles +3.67 [-0.23, 7.57]
+   same, the method also by this wall +0.12 [-3.00, 3.25] | maths -4.12 [-9.07, 0.55] | puzzles +3.67 [-0.23, 7.57]
+   8-bit every-write coding: exact - W1, both at the wall +1.38 [-1.62, 4.38] | maths -1.10 [-5.77, 3.57] | puzzles +3.44 [-0.23, 7.11]
+   all cuts: W1 uncut at the wall - method -1.25 [-5.00, 2.62] | maths -3.02 [-8.79, 2.75] | puzzles +0.23 [-4.59, 5.28]
+VERDICT OPEN, no GPU run by the rule
