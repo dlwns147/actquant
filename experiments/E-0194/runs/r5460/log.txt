@@ -1,0 +1,22 @@
+QUEUED gs14 1798872761
+START 1798872793
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:23,  5.09it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:03, 106.68it/s]Loading weights:  11%|█         | 45/426 [00:00<00:02, 131.44it/s]Loading weights:  15%|█▌        | 66/426 [00:00<00:02, 152.45it/s]Loading weights:  20%|██        | 87/426 [00:00<00:02, 164.06it/s]Loading weights:  25%|██▍       | 105/426 [00:00<00:01, 163.01it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 181.32it/s]Loading weights:  35%|███▍      | 147/426 [00:00<00:01, 175.98it/s]Loading weights:  39%|███▉      | 168/426 [00:01<00:01, 183.43it/s]Loading weights:  44%|████▍     | 187/426 [00:01<00:01, 172.86it/s]Loading weights:  48%|████▊     | 205/426 [00:01<00:01, 168.69it/s]Loading weights:  53%|█████▎ 
+model 8 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+p4z1940563_79u50Ye1 tokens 6861 | CHECK exact against the module 2.8e-05 | 62 s | D(L) / (L tokens of W1 at L = 1) {1: {'W1': 1.0, 'R1': 0.816, 'W9': 0.124, 'H': 1.0}, 9: {'W1': 5.738, 'R1': 5.08, 'W9': 0.587, 'H': 5.86}, 64: {'W1': 34.212, 'R1': 31.614, 'W9': 3.238, 'H': 34.266}, 512: {'W1': 245.834, 'R1': 234.704, 'W9': 22.368, 'H': 245.306}, 4096: {'W1': 967.15, 'R1': 857.626, 'W9': 89.014, 'H': 960.883}}
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+Traceback (most recent call last):
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy436.py", line 42, in <module>
+    if __name__=='__main__': replay(sys.argv[2])
+                             ^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hy436.py", line 39, in replay
+    q,k,v,a,b=(torch.cat(y,1) for y in I);S0=torch.cat([CP.S[j][0] for j in rec]);Yr=torch.cat([CP.Y[j].float() for j in rec],1);z=torch.cat([torch.nn.functional.silu(ZZ[j].float()).view(N,32,V) for j in rec],1);CP.X,CP.S,CP.Y={},{},{};ZZ.clear();r=text(S0,q,k,v,a,b,z,w,nw,G,Wo,Yr);assert r[5]<2e-3,('exact recurrence against the module',r[5]);O.append([y.cpu().numpy() if torch.is_tensor(y) else y for y in r[:5]]+[N]);d=O[-1][0].sum(-1)/np.maximum(O[-1][4],1)[:,None]
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.00 GiB. GPU 0 has a total capacity of 44.44 GiB of which 2.50 GiB is free. Including non-PyTorch memory, this process has 41.93 GiB memory in use. Of the allocated memory 40.90 GiB is allocated by PyTorch, and 520.43 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+part rq436_2 rc 1
+EXIT 1 1798872871

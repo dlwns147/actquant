@@ -1,0 +1,4 @@
+109 puzzles; reach [15874] [15999] | trunks ended before the fork 13
+uncompressed: right, no limit 74.5; right inside the reach 73.9 by sample [70.6, 77.1, 76.1, 71.6]; ended inside 80.7
+DS right 78.9 ended 85.3 | uncompressed inside the reach - it: right -5.05 [-11.70, 2.06], ended -4.59 [-10.09, 1.15]
+CS right 78.4 ended 85.3 | uncompressed inside the reach - it: right -4.59 [-11.93, 2.98], ended -4.59 [-11.01, 2.06]

@@ -1,0 +1,13 @@
+QUEUED gs14 1798872679
+START 1798872689
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:19,  5.32it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:03, 104.86it/s]Loading weights:  11%|█         | 46/426 [00:00<00:02, 130.85it/s]Loading weights:  18%|█▊        | 75/426 [00:00<00:01, 178.89it/s]Loading weights:  22%|██▏       | 95/426 [00:00<00:01, 170.09it/s]Loading weights:  28%|██▊       | 118/426 [00:00<00:01, 183.57it/s]Loading weights:  32%|███▏      | 138/426 [00:00<00:01, 187.84it/s]Loading weights:  37%|███▋      | 158/426 [00:00<00:01, 180.23it/s]Loading weights:  42%|████▏     | 181/426 [00:01<00:01, 191.19it/s]Loading weights:  47%|████▋     | 201/426 [00:01<00:01, 182.52it/s]Loading weights:  53%|█████▎    | 224/426 [00:01<00:01, 191.28it/s]Loading weights:  57%|███�
+model 7 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+p4z1940390_79u50Ye1 tokens 600 | CHECK exact against the module 1.9e-06 | 10 s | D(L) / (L tokens of W1 at L = 1) {1: {'W1': 1.0, 'R1': 0.656, 'W9': 0.244, 'H': 0.962}, 9: {'W1': 5.025, 'R1': 3.089, 'W9': 0.839, 'H': 5.353}, 64: {'W1': 26.277, 'R1': 15.662, 'W9': 3.572, 'H': 26.343}, 512: {'W1': 120.917, 'R1': 67.518, 'W9': 15.121, 'H': 118.624}}
+[hy436] DONE
+part rq436s rc 0
+EXIT 0 1798872718

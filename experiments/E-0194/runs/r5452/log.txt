@@ -1,0 +1,13 @@
+QUEUED gs14 1798870828
+START 1798870839
+[eng323] 2 rows of at most 9876 cached tokens, 267 MB a row | eng402: state exact FP32, KV coded
+[eng322] 0 texts on file, 2 to run in 2 rows
+[eng322] 30 s, step 238, 478 tokens, 16 tok/s now, 16 mean, rows 2, waiting 0, cached tokens a row 7714, ledger MB a row 236.1, torch peak GB 17.0
+[eng322] 60 s, step 670, 1342 tokens, 29 tok/s now, 22 mean, rows 2, waiting 0, cached tokens a row 8146, ledger MB a row 240.7, torch peak GB 17.0
+[eng322] 90 s, step 1103, 2208 tokens, 29 tok/s now, 25 mean, rows 2, waiting 0, cached tokens a row 8579, ledger MB a row 246.8, torch peak GB 17.0
+[eng322] 120 s, step 1540, 3082 tokens, 29 tok/s now, 26 mean, rows 2, waiting 0, cached tokens a row 9016, ledger MB a row 251.4, torch peak GB 17.0
+[eng322] 150 s, step 1973, 3948 tokens, 29 tok/s now, 26 mean, rows 2, waiting 0, cached tokens a row 9449, ledger MB a row 256.0, torch peak GB 17.0
+[eng322] 179 s, step 2399, 4800 tokens, 30 tok/s now, 27 mean, rows 2, waiting 0, cached tokens a row 0, ledger MB a row 144.2, torch peak GB 17.0
+[eng323] DONE
+part an435_smoke rc 0
+EXIT 0 1798871036

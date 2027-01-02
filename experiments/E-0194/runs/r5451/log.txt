@@ -1,0 +1,56 @@
+QUEUED gs14 1798870342
+START 1798870354
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 60 slots x 6144 tokens, pages (640000, 160000) = 2.594 GiB (the most the 60 hungriest rows can hold together) in place of 11.2 GiB BF16
+[refill] 134 rows in 60 slots: 9328 steps, occupancy 0.656, 367170 tokens, 661 tokens/s; prompts of refills 6 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 367036 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 24 of 134
+[pkv179k] pools 2656.2 MiB for 60 rows (44.27 a row), least free pages (code, side) [263424, 65856] of [640000, 160000]; held now 1562.9 MiB; beside it table 4.23, exact first tokens 0.03 MiB; BF16 arenas would be 11520 MiB
+[p163] packed store, 134 rows x 6144 tokens: allocated before the slice 14.45, peak from there on 22.89 GiB (model load 18.08)
+[pkv179k] memory: torch peak from the decode slice on 22.89 GiB (weights in it) | ledger: largest row 58119776 B, the 60 largest rows together 2.90 GiB | allocated: KV pages 2.59 GiB, two rings of 256 0.47 (ledger 0.23), tables 0.004, engine arena left 0.048
+[j107] check pkv179k new K block: pages = its codes: 43 times, largest relative error 0.00e+00, bit for bit 43
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 16 times, largest relative error 0.00e+00, bit for bit 16
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 149 times; ALL CHECKS PASS
+[verify179] q179kp4Ot: bytes and widths = the table at all 367036 row-tokens, never over the cap; 24 of 134 rows ended by full memory: PASS
+q179kp4Ot complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179kp4Ot rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 60 slots x 14336 tokens, pages (1463296, 365824) = 5.931 GiB (the most the 60 hungriest rows can hold together) in place of 26.2 GiB BF16
+[refill] 218 rows in 60 slots: 31762 steps, occupancy 0.808, 1540787 tokens, 794 tokens/s; prompts of refills 13 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 1540569 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 20 of 218
+[pkv179k] pools 6073.2 MiB for 60 rows (101.22 a row), least free pages (code, side) [624384, 156096] of [1463296, 365824]; held now 3481.8 MiB; beside it table 9.86, exact first tokens 0.03 MiB; BF16 arenas would be 26880 MiB
+[p163] packed store, 218 rows x 14336 tokens: allocated before the slice 17.79, peak from there on 26.21 GiB (model load 21.42)
+[pkv179k] memory: torch peak from the decode slice on 26.21 GiB (weights in it) | ledger: largest row 117103968 B, the 60 largest rows together 5.95 GiB | allocated: KV pages 5.93 GiB, two rings of 256 0.47 (ledger 0.23), tables 0.010, engine arena left 0.048
+[j107] check pkv179k new K block: pages = its codes: 196 times, largest relative error 0.00e+00, bit for bit 196
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 40 times, largest relative error 0.00e+00, bit for bit 40
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 40 times, largest relative error 0.00e+00, bit for bit 40
+[j107] KV code of all widths: rotated KIVI min / max; stored blocks read back 705 times; ALL CHECKS PASS
+[verify179] q179kp8Ot: bytes and widths = the table at all 1540569 row-tokens, never over the cap; 20 of 218 rows ended by full memory: PASS
+q179kp8Ot complete
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+part q179kp8Ot rc 0
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)

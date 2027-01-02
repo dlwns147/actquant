@@ -61,6 +61,19 @@ def last_start(s: dict) -> float:
     return max(ds, default=0.0)
 
 
+def began(f: Path) -> float:
+    """When the review of a file in its folder began. Its id (MMDD-HHMM) has no year: the newest such time that is not ahead of now (by the name
+    alone every January review was given 12-31's as the last one; file times do not survive a clone)."""
+    for y in (0, 1):
+        try:
+            t = datetime.strptime(f"{datetime.fromtimestamp(now(), KST).year - y}-{f.parent.name}", "%Y-%m%d-%H%M").replace(tzinfo=KST).timestamp()
+        except ValueError:
+            continue
+        if t <= now() + 3600:
+            return t
+    return 0.0
+
+
 LAB_FIRST = 1797789600.0    # 2026-12-21 03:00 KST: the first project review in lab mode (user 12-20: the 21:00 one ran in the template)
 
 
@@ -81,7 +94,7 @@ def start(why: str, s: dict) -> str:
     gem = lab.gemini_off("review", FLOOR)      # under the floor what is left is kept for the idea authors
     seats = [m for m in WHO if m != "gemini" or not gem]
     pr = "lab_review6.md"
-    last = sorted(R.glob("*/findings.md"))
+    last = sorted(R.glob("*/findings.md"), key=began)
     try:
         import gpus
         used = "\n".join(gpus.use(24)) + "\n"
@@ -237,7 +250,7 @@ def owed() -> list:
     """Reviews with directions (D ids) no row chooses among, or a blocker (B id) the row does not resolve. Reviews of the old PI process
     (F ids only) are not owed any more (12-21: the PI process was deleted)."""
     ans, out = rows_answering(), []
-    for f in sorted(R.glob("*/findings.md")):
+    for f in sorted(R.glob("*/findings.md"), key=began):
         text = f.read_text(errors="replace")
         bs, ds = set(re.findall(r"^## (B\d+)\b", text, re.M)), re.search(r"^## D\d+\b", text, re.M)
         x = ans.get(f.parent.name) or {}

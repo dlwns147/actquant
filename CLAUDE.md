@@ -188,5 +188,5 @@ window becomes it only when the lead has been gone for 10 minutes, or when the u
   CPU job (`- CPU jobs:` in process/sites.md), your agents' work too. On a login node all your Bash commands together share a few cores and what the user's
   open windows leave of the memory, 2 to 5 GB (scripts/login_cap.sh), whatever `free` says; `Killed` / 137 there means over it: submit it. Reading large outputs is computing too.
 <!-- project:kit -->
-- Kit: f77c6b3
+- Kit: 9cea0a5
 <!-- /project:kit -->
