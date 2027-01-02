@@ -1,0 +1,14 @@
+right, ended {'NT': (np.float64(43.5), np.float64(72.4)), 'AF': (np.float64(46.9), np.float64(78.6)), 'HE': (np.float64(49.8), np.float64(82.5)), 'IW': (np.float64(50.2), np.float64(82.2)), 'Og': (np.float64(52.6), np.float64(86.1)), 'Oz': (np.float64(55.5), np.float64(92.8))} finished mistakes of the method 139 of 358
+ALL
+  NT - method: m -9.13 [-14.42, -3.85] | q x100 1.92 [-3.37, 7.21] (shuffled mean 0.88, share at or above 0.300) | perfect choice at most 2.37 [-5.77, 8.28] | held out -3.61 [-6.37, -0.72] | d not 0: 0.226
+  AF - method: m -5.77 [-10.34, -1.20] | q x100 -0.96 [-5.29, 3.37] (shuffled mean 0.38, share at or above 0.900) | perfect choice at most -2.88 [-4.81, 5.97] | held out -3.37 [-6.01, -0.72] | d not 0: 0.192
+  HE - method: m -2.88 [-7.45, 1.44] | q x100 -2.88 [-7.69, 1.44] (shuffled mean 0.07, share at or above 0.998) | perfect choice at most -1.44 [-3.61, 4.32] | held out -2.88 [-5.65, -0.36] | d not 0: 0.192
+  IW - method: m -2.40 [-7.21, 2.40] | q x100 0.00 [-2.88, 2.40] (shuffled mean 0.09, share at or above 0.593) | perfect choice at most -1.20 [-3.37, 7.27] | held out -1.20 [-3.97, 0.84] | d not 0: 0.188
+  pooled q x100 -0.48, shuffled 0.35, share at or above 0.830
+CONTENT
+  NT - method: m 0.00 [-2.88, 2.88] | q x100 -0.96 [-4.33, 1.92] (shuffled mean -0.00, share at or above 0.983) | perfect choice at most 0.00 [-1.56, 6.69] | held out -0.48 [-2.76, 0.60] | d not 0: 0.077
+  AF - method: m -1.20 [-4.33, 1.92] | q x100 -0.48 [-2.40, 1.44] (shuffled mean -0.01, share at or above 0.885) | perfect choice at most -0.60 [-2.04, 4.78] | held out -0.84 [-2.52, 0.24] | d not 0: 0.089
+  HE - method: m -0.48 [-4.09, 2.88] | q x100 -0.96 [-3.85, 1.92] (shuffled mean 0.03, share at or above 0.932) | perfect choice at most -0.24 [-1.92, 6.45] | held out -0.72 [-3.00, 0.48] | d not 0: 0.111
+  IW - method: m -0.48 [-3.85, 3.12] | q x100 0.00 [-1.44, 1.44] (shuffled mean 0.07, share at or above 0.670) | perfect choice at most -0.24 [-1.92, 5.76] | held out -0.24 [-2.16, 0.48] | d not 0: 0.101
+  pooled q x100 -0.60, shuffled 0.02, share at or above 0.955
+VERDICT (CONTENT) OPEN
