@@ -1,0 +1,18 @@
+QUEUED gs14 1798888608
+START 1798890558
+  all heads, |sum of lags <= L|^2 / |read|^2 {0: 0.044, 8: 0.134, 16: 0.175, 64: 0.262, 256: 0.372, 1024: 0.565}
+p4m305490_79u50Ye1 prompt 71 new 6144 read at 128 tokens | s forward 2 replay 8 | peak GB 17.1
+[t446] (a) writes + far end = q S of the module, worst token and layer of all: 3.24e-05 (limit 0.001), single heads: median 6.2e-07 worst 6.3e-05: PASS
+[t446] (b) read of the recurrence, cast as the module does = own output of the module, mean: 5.15e-05 (limit 0.001), worst 3.2e-03, equal entries 0.9986: PASS
+[t446] (c) state after the prompt, from 0 through every prompt write = the module's, worst layer: 7.33e-07 (limit 0.001), sampled tokens whose 4,096 lags enter the prompt 76 of 128, reach the start 75: PASS
+[t446] (d) parts through norm, gate, out_proj = own output of the layer, mean: 3.59e-03 (limit 0.03): PASS
+  all heads, |sum of lags <= L|^2 / |read|^2 {0: 0.042, 8: 0.144, 16: 0.19, 64: 0.274, 256: 0.38, 1024: 0.571}
+p4m301737_79u50Ye1 prompt 55 new 6144 read at 128 tokens | s forward 2 replay 8 | peak GB 17.1
+[t446] (a) writes + far end = q S of the module, worst token and layer of all: 2.69e-05 (limit 0.001), single heads: median 6.3e-07 worst 1.0e-04: PASS
+[t446] (b) read of the recurrence, cast as the module does = own output of the module, mean: 4.23e-05 (limit 0.001), worst 2.7e-03, equal entries 0.9986: PASS
+[t446] (c) state after the prompt, from 0 through every prompt write = the module's, worst layer: 4.69e-07 (limit 0.001), sampled tokens whose 4,096 lags enter the prompt 77 of 128, reach the start 75: PASS
+[t446] (d) parts through norm, gate, out_proj = own output of the layer, mean: 3.58e-03 (limit 0.03): PASS
+  all heads, |sum of lags <= L|^2 / |read|^2 {0: 0.035, 8: 0.145, 16: 0.187, 64: 0.268, 256: 0.377, 1024: 0.577}
+[hy446] rq446_0 done, 12 texts
+part rq446_0 rc 0
+EXIT 0 1798890700

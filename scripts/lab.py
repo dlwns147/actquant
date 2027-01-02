@@ -24,22 +24,22 @@ checks; it decides nothing. Run from the project root.
                                  when the reserved GPU-h would pass the budget (`lab.py budget E-NNNN <GPU-h>` raises it, logged).
   lab.py result E-NNNN "<numbers against what>" [--run rK]   every scored outcome, failures too (results.jsonl + notebook)
   (by itself, scripts/partner.py: Codex astra reads changed code, ended runs, results and the close)
-  lab.py decide E-NNNN --mine <file> [--facts <file>] ["<question>"]   what to do next, asked of Codex astra, Claude Opus and Gemini Neon (without it Claude Fable) apart, on a frozen packet with the user's
-                                 words, the charter and every result (prompts/lab_decide.md; one of them, in turn, without your question and facts: prompts/lab_direction.md); <file>: your own answer, written first (they are told not to open it); a question of your own is asked beside it
-  lab.py decide E-NNNN iN --take "<what is done now, what you took and declined, with the evidence>" --method "<sentence>"|none [--then "<outcome> -> <question>" ...]   your decision after reading round iN; the first open line of plan.md is what it
-                                 is about; --then "<outcome> -> <question>": what comes first after that outcome, weighed in the same round. GPU runs wait for a decision at the start of an investigation and
-                                 whenever that first line, or the Question line, is another than the last decision covers, one put off earlier included. --method: what you chose is a method of your own, said in one plain sentence: it is compared with published work now (`prior`), and GPU runs wait for that too
-  lab.py owe E-NNNN "<what will be done, and before what>" --from "<pN | iN | user>"   a thing you take from an answer and do not do at once: it stands before you at every GPU run, before the models at every
-                                 `decide`, before the partner and in the Resume until `--done N "<result>"` or `--drop N "<the evidence that it is not needed>"` or `--move N E-MMMM`; alone: the open ones
+  lab.py decide E-NNNN             the course of the investigation: Codex astra and Gemini Neon (without it Claude Opus), apart, say from the user's words and the results what the work rests on, what stands, what is
+                                 given up and which line follows with its first tests (prompts/lab_course.md; they get nothing of yours). Also by itself (`course_due`): twelve hours after the last with new
+                                 results, on a new word of the user on the direction, when the partner finds the work off its course
+  lab.py decide E-NNNN iN --take "<from each answer, what you took and declined, with the evidence>" --method "<sentence>"|none   your decision after reading round iN; the sentence under `## Line` in plan.md is what it
+                                 is about: GPU runs wait at the start of an investigation, when that line or the Question line becomes another, and while an answered round is not decided; every test inside the line is yours.
+                                 --method: the line has a method of your own, said in one plain sentence: it is compared with published work now (`prior`), and GPU runs wait for that too
+  lab.py owe E-NNNN "<what will be done, and before what>" --from "<pN | iN | user>"   a thing you take from an answer and do not do at once: it stands before you at every GPU run, before the partner and in the Resume until `--done N "<result>"` or `--drop N "<the evidence that it is not needed>"` or `--move N E-MMMM`; alone: the open ones
   lab.py decide E-NNNN --user "<their words, as in process/goal_sources.md>" --take "<...>"   the same where the user chose it themselves (--method here too)
-  lab.py decide E-NNNN --method "<sentence>"|none   when a step decided for an outcome (--then) is taken up, or the design became definite since: whether it is a method of your own
+  lab.py decide E-NNNN --method "<sentence>"|none   when the design became definite since: whether it is a method of your own
   lab.py ideas E-NNNN [--angle decision|design|outside|problem]   blind authors, one call each (Codex astra, Claude Opus, Gemini Neon, or
                                  without it Claude Fable, rotating over the angles), on a frozen packet (question, results, charter, user words,
                                  facts.md if you wrote one, papers on file, closed investigations), not the notebook: where gain is possible and how to
                                  take it. The first full round adds `problem`: one author with the goal but without the question looks for
                                  a better problem (prompts/lab_problem.md). Default all three angles; --angle for one. Input only: you decide and log what you take.
   lab.py ideas E-NNNN --judge iN [--facts <file>] [--mine <file>]   each judges all the answers of round iN, unnamed, yours of --mine among them, against
-                                 what was measured since (prompts/lab_judge.md): when they disagree on what you would run, or new facts bear on them (a round of `decide` has yours already)
+                                 what was measured since (prompts/lab_judge.md): when they disagree on what you would run, or new facts bear on them
   lab.py close E-NNNN "<what was learned>"   outcomes.jsonl row; closes at once, provisional while the partner's closing turn is
                                  open; said once more when that turn differs: the last word
                                  (its evidence kept until then)
@@ -1090,7 +1090,6 @@ def angle_text(a: str) -> str:
 def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "", free: bool = False) -> None:
     """What an author gets: frozen copies of the user's words, the charter, the facts, what was tried and the papers on file nearest to them, whole;
     the notebook never (Codex review 12-21: it anchors them on the researcher's favourite)."""
-    import partner
     d = exp(e)
     q, g = asked(d)
     res = (d / "results.jsonl").read_text(errors="replace") if (d / "results.jsonl").is_file() else "(none yet)\n"
@@ -1102,7 +1101,7 @@ def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "", free: 
     p.mkdir(parents=True)
     problem = free or p.name == "problem"                     # gets the goal without the question or the facts (user 12-23): an author of its own,
     #                                                           since the three angles need the measured failure (E-0190 came from it)
-    #                                                           `free`: one author of a decision round, with the results too and without the facts, past decisions and owed list of the researcher (01-01)
+    #                                                           `free`: both authors of a course, with the results too and nothing else of the researcher's (01-02)
     if problem:
         (p / "goal.md").write_text(f"Goal sentence: {g}\n")
         if free:
@@ -1118,14 +1117,10 @@ def packet(p: Path, e: str, prompt: str, asks: str = "", facts: str = "", free: 
         if facts and not problem and dst == "facts.md":
             with (p / dst).open("a") as f:                    # what the question is about, beside the investigation's own
                 f.write(f"\n\n# Facts given with the question ({now()})\n\n{facts}\n")
-    if asks and not free and (rows := jsonl(d / "decided.jsonl")):
-        (p / "decided.md").write_text("".join(f"- {x.get('t')} {partner.decision(x)}\n" for x in rows))
-    if asks and not free and (o := owed(d)):
-        (p / "owed.md").write_text("# Taken before and not done yet (number, when, from whom)\n" + "\n".join(o) + "\n")
     if free:
         near(f"{g} {re.split(r'(?m)^## 2', (p / 'CHARTER.md').read_text(errors='replace'))[0] if (p / 'CHARTER.md').is_file() else ''}", p / "near.md")
     elif not problem:                                         # (12-29: two authors of a hand-written round offered a published method as new; it was on file)
-        near(f"{q} {asks.replace(DECIDE, '')} {(p / 'facts.md').read_text(errors='replace') if (p / 'facts.md').is_file() else ''}", p / "near.md")
+        near(f"{q} {asks} {(p / 'facts.md').read_text(errors='replace') if (p / 'facts.md').is_file() else ''}", p / "near.md")
     (p / "root.txt").write_text(str(Path.cwd().resolve()) + "\n")
     (p / "gap.md").write_text((KIT / "prompts" / "gap.md").read_text())
     subprocess.run([sys.executable, str(HERE / "tried.py"), str(p), e], capture_output=True, timeout=120)   # failed / rejected / untested, nearest first
@@ -1146,11 +1141,11 @@ def author(p: Path, e: str, k: str, m: str) -> None:
     start(["bash", "-c", f"source scripts/kit.sh; {call}"], p, "ideas", e, k)
 
 
-def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = "", mine_: str = "") -> int:
+def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = "", mine_: str = "", why: str = "") -> int:
     """Blind authors, each in its own call on a frozen packet: Codex astra, Claude Opus and a third (Gemini Neon, or where it is off, absent or out
-    of quota Claude Fable; while the user has Gemini stopped a question or a judging goes to the first two alone: a second Claude is no outside view). Three forms: one angle each (prompts/idea_angles.md; user 12-21: all three by default, one when the researcher picks it;
-    the models rotate over them with each full call, process/lab_ideas_turn); `asks`: all the same question, what to do next
-    (`lab.py decide`, user 12-30; mine_: the researcher's own answer, written before); `judge` iN: each judges all the answers of that round, unnamed. A round is a folder iN whatever its form, so one
+    of quota Claude Fable; while the user has Gemini stopped a judging goes to the first two alone: a second Claude is no outside view). Three forms: one angle each (prompts/idea_angles.md; user 12-21: all three by default, one when the researcher picks it;
+    the models rotate over them with each full call, process/lab_ideas_turn); `asks`: the course of the investigation, two authors without anything
+    of the researcher's (`lab.py decide`, user 01-02; why: what started it); `judge` iN: each judges all the answers of that round, unnamed. A round is a folder iN whatever its form, so one
     end line and one reader serve all three. Input only: nothing selects or votes."""
     d = exp(e)
     if only and only not in (*ANGLES, "problem"):
@@ -1158,7 +1153,7 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
     if bool(only) + bool(asks) + bool(judge) > 1:
         return die("one of --angle, --judge")
     if (facts or mine_) and not (asks or judge):
-        return die("--facts and --mine (your own answer) go with --judge or `lab.py decide`")
+        return die("--facts and --mine (your own answer) go with --judge")
     for f in (facts, mine_):
         if f and not Path(f).is_file():
             return die(f"no file {f}")
@@ -1169,21 +1164,20 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
         if len(texts) < 2:
             return die(f"--judge {judge}: two answers or more are needed, ideas/{judge}/ has {len(texts)}")
         texts.sort(key=lambda x: hashlib.sha256(x.encode()).hexdigest())       # an order that names nobody
-        asks = (old / "asked.md").read_text(errors="replace").strip() if (old / "asked.md").is_file() else asked(d)[0]
-    third, free = "fable" if gemini_off("idea_author") else "gemini", ""
+        asks = (old / "asked.md").read_text(errors="replace").strip() if (old / "asked.md").is_file() and not (old / "course").is_file() else asked(d)[0]
+    third = "fable" if gemini_off("idea_author") else "gemini"
     models = ("codex", "claude", third)
     n = 1 + max([int(x.name[1:]) for x in (d / "ideas").glob("i*") if x.name[1:].isdigit()] or [0])
     base = d / "ideas" / f"i{n}"
     if asks:
-        pick, text = {m: m for m in models if m != "fable"}, (KIT / "prompts" / ("lab_judge.md" if judge else "lab_decide.md")).read_text()
+        pick = {m: m for m in (models if judge else ("codex", "claude" if third == "fable" else third)) if m != "fable"}
+        text = (KIT / "prompts" / ("lab_judge.md" if judge else "lab_course.md")).read_text()
         prompt = lambda a: text
         base.mkdir(parents=True)
         (base / "asked.md").write_text(asks + "\n")
-        if not judge and jsonl(d / "results.jsonl"):           # one of them, in turn, finds the problem itself (prompts/lab_direction.md): given the researcher's question and facts, all agree with what these take as settled (01-01)
-            free = list(pick)[len([x for x in (d / "ideas").glob("i*") if (x / "asked.md").is_file() and list(x.glob("*/goal.md"))]) % len(pick)]     # by the rounds that had one, whatever else took a number
-            prompt = lambda a: (KIT / "prompts" / "lab_direction.md").read_text() if a == free else text
-        if mine_ and not judge:
-            (base / "mine.md").write_text(Path(mine_).read_text(errors="replace"))
+        if not judge:                                         # given the researcher's question, facts or past decisions, all agree with what these take as settled (01-01, 01-02)
+            (base / "course").write_text((why or "the researcher asked") + "\n")
+            (d / "partner" / "course").unlink(missing_ok=True)
     else:
         turn_f = Path("process/lab_ideas_turn")
         turn = int(turn_f.read_text().strip() or 0) if turn_f.is_file() else 0
@@ -1194,27 +1188,82 @@ def ideas(e: str, only: str = "", asks: str = "", judge: str = "", facts: str = 
         if not only:
             turn_f.write_text(f"{turn + 1}\n")
     for i, a in enumerate(pick):                              # every packet before the first call: a round ends when all its folders have
-        packet(base / a, e, prompt(a), asks, extra, a == free)
+        packet(base / a, e, prompt(a), asks, extra, bool(asks) and not judge)
         if judge:                                             # each starts at another one: the first read weighs most
             (base / a / "proposals.md").write_text("".join(f"# Proposal {chr(65 + (i + j) % len(texts))}\n\n{texts[(i + j) % len(texts)]}\n\n\n" for j in range(len(texts))))
     for a, m in pick.items():
         author(base / a, e, f"i{n}/{a}", m)
-    who = ", ".join(NAMES[m] + (" (from the goal and the results alone, without your question and facts)" if a == free else "") if asks else f"{a}={NAMES[m]}" for a, m in pick.items())
+    who = ", ".join(NAMES[m] if asks else f"{a}={NAMES[m]}" for a, m in pick.items())
     log(e, f"ideas i{n} started, {f'each judging the {len(texts)} answers of {judge}' if judge else 'blind'}, input only: {who} -> {base}/{'<model>' if asks else '<angle>'}/answer.md; "
-           + (f"asked: {asks}; " if asks and not judge else "") + "note what you take, set aside and why")
-    print(f"ideas i{n}: {who}; answers in {base}/*/answer.md (input only: you decide)" + (f"; 5 to 9 minutes, an ENDED line tells you; read them all beside yours, then `lab.py decide {e} i{n} --take ... --method ...`" if asks and not judge else ""))
+           + (f"on the course ({why or 'asked by hand'}); " if asks and not judge else "") + "note what you take, set aside and why")
+    print(f"ideas i{n}: {who}; answers in {base}/*/answer.md (input only: you decide)" + (f"; 5 to 9 minutes, an ENDED line tells you; then `lab.py decide {e} i{n} --take ... --method ...`" if asks and not judge else ""))
     return 0
 
 
-DECIDE = "What should be done next in this investigation, and why: the cause of what stands in the way, what follows from it, the one test to run first, what is not to be done now, and which earlier decision was wrong?"
+COURSE = "What does this investigation rest on, what do its results mean for that, and which line of work follows?"
+COURSE_H, TURN_H = 12.0, 3.0      # a course lasts half a day of new results; a word of the user on the direction, or the partner's, starts another one this long after the last
 
 
-def ask_all(e: str, own: str, facts: str = "", question: str = "") -> int:
-    """`lab.py decide`: what to do next, asked of three models before it is chosen (user 12-30: they were asked about choices already written, or when the researcher thought of it;
-    three said the second model was not the next step, and 34 minutes later it was started alone). The researcher's answer is written first, so theirs does not become it."""
-    if not own or not Path(own).is_file() or len(Path(own).read_text(errors="replace").split()) < 20:
-        return die(f"lab.py decide {e} --mine <file>: write your own answer first (the cause, what follows, the first test and what kills it, what is not to be done), then ask; the others do not see it")
-    return ideas(e, asks=DECIDE + (f" In particular: {question}" if question else ""), facts=facts, mine_=own)
+def rounds(d: Path) -> list:
+    """The rounds of `lab.py decide` of an investigation, oldest first."""
+    return sorted((x for x in (d / "ideas").glob("i*") if x.name[1:].isdigit() and is_round(x)), key=lambda x: int(x.name[1:]))
+
+
+def ask_all(e: str, why: str = "") -> int:
+    """`lab.py decide`: the course of an investigation, from two models that get the user's words and the results and nothing of the researcher's (user 01-02: in 99 rounds of three days the others answered inside what the
+    researcher had already taken as settled; a limit it had set by hand stood as "the rule" through six of them until the user threw it out; asked this way, two of two named it a day earlier; work/0102-course)."""
+    import fcntl
+    d = exp(e)
+    with (d / "course.lock").open("a") as lk:                # the hourly check, the partner and the researcher may come at once
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        last = (rounds(d) or [None])[-1]
+        if last and "still runs" in round_state(last):
+            return die(f"{e}: {round_state(last)}; an ENDED line tells you")
+        if why_ := open_round(d):
+            return die(f"{e}: {why_}")
+        return ideas(e, asks=COURSE, why=why)
+
+
+def open_round(d: Path) -> str:
+    """Why the last course waits for the researcher ('' when none does)."""
+    last = (rounds(d) or [None])[-1]
+    if not last or not (last / "course").is_file() or last.name in [x.get(k) for x in jsonl(d / "decided.jsonl") for k in ("round", "over")] or round_state(last) or not answers(last):
+        return ""
+    return (f"the answers on the course are there and not decided on: read ideas/{last.name}/*/answer.md whole, then `lab.py decide {d.name} {last.name} --take \"<from each answer, what you took and declined, with the evidence>\" "
+            f"--method \"<sentence>\"|none`")
+
+
+def directions(since: float) -> list:
+    """The user's words on the direction written down after `since` (process/goal_sources.md: `- <date time> ... [for: ...; direction]`)."""
+    f, out = Path("process/goal_sources.md"), []
+    for ln in f.read_text(errors="replace").splitlines() if f.is_file() else []:
+        m = re.match(r"- (?:\([^)]*\) )?(\d{4}-\d\d-\d\d \d\d:\d)([\dx])", ln)
+        if m and re.search(r"\bdirection\b[^\[\]]*\]", ln):
+            try:
+                if time.mktime(time.strptime(m[1] + m[2].replace("x", "9"), "%Y-%m-%d %H:%M")) > since:
+                    out.append(ln)
+            except ValueError:
+                pass
+    return out
+
+
+def course_due(d: Path) -> str:
+    """Why another course is asked for now, without the researcher having to think of it ('' = not): the partner says the work is off its course (its `course:` line, kept in partner/course until a round starts), the user said something on the direction, or results came in and the last is
+    COURSE_H old. Never while one runs or waits for the researcher, nor TURN_H after the last; an investigation at rest is left alone."""
+    import partner
+    rs, res = rounds(d), jsonl(d / "results.jsonl")
+    if partner.OFF or not partner.ran(d) or not res or open_round(d) or rs and "still runs" in round_state(rs[-1]):
+        return ""
+    off = f.read_text().strip() if (f := d / "partner" / "course").is_file() else ""
+    at = (rs[-1] / "asked.md").stat().st_mtime if rs else 0
+    stamp = lambda s: time.strftime("%Y-%m-%d %H:%M", time.localtime(s))
+    if time.time() - at < TURN_H * 3600 or max(str(x.get("t") or "") for x in res) < stamp(time.time() - 24 * 3600):
+        return ""
+    if off:
+        return f"the partner: {off}"
+    if at and directions(at):
+        return "the user said something on the direction since the last one"
+    return f"new results, {COURSE_H:g} h after the last one" if time.time() - at >= COURSE_H * 3600 and any(str(x.get("t") or "") > stamp(at) for x in res) else ""
 
 
 def owed(d: Path) -> list:
@@ -1258,15 +1307,19 @@ def owe(e: str, what: str = "", source: str = "", over_: str = "", how: str = ""
     return 0
 
 
+def is_round(r: Path) -> bool:
+    return (r / "course").is_file() or (r / "mine.md").is_file() and (r / "asked.md").is_file()      # mine.md: a round of before 01-02
+
+
 def round_state(r: Path) -> str:
     """"" when a round of `decide` can be decided on, else why not."""
-    if not (r / "mine.md").is_file():
+    if not is_round(r):
         return f"ideas/{r.name} is no round of `lab.py decide`"
     open_ = [x for x in r.iterdir() if x.is_dir() and not (x / "ended").is_file()]
     if open_ and time.time() - max((r / "asked.md").stat().st_mtime, 0) < PRIOR_DEAD:
         return f"round {r.name} still runs: {', '.join(x.name for x in open_)}"
     if not answers(r):                                        # nobody said anything: asked once more, and never a lock
-        had = [x for x in r.parent.glob("i*") if x != r and (x / "mine.md").is_file()]
+        had = [x for x in r.parent.glob("i*") if x != r and is_round(x)]
         last = max(had, key=lambda x: int(x.name[1:]), default=None)
         if last is None or answers(last) or time.time() - (last / "asked.md").stat().st_mtime > 6 * 3600:
             return f"round {r.name} brought no answer (the logs in ideas/{r.name}/*/ say why): ask once more; if that brings none either, you decide alone and say so"
@@ -1306,61 +1359,53 @@ def said_method(m: str, e: str = "") -> str:
 
 
 def branch(e: str, method: str) -> int:
-    """`lab.py decide E --method ...` alone: what is first now was weighed as a branch of the last decision (or its design became definite since): whether it is a method is said when it is known."""
-    import partner
+    """`lab.py decide E --method ...` alone: the design of the line became definite since its decision."""
     d, m = exp(e), said_method(method, e)
-    rows, first = jsonl(d / "decided.jsonl"), (partner.course(d)["open"] or [""])[0]
+    rows = jsonl(d / "decided.jsonl")
     if not m:
         return die(METHOD)
-    k = next((k for k, c in enumerate(rows[-1]["covers"]) if first and partner.same(first, c)), None) if rows else None
-    if k is None:
-        return die(f"{e}: what plan.md has first is not covered by the last decision: a round first (`lab.py decide {e} --mine <file>`)")
-    x = rows[-1]
-    add(d / "decided.jsonl", {**x, "t": now(), "said": sorted({*x.get("said", [0]), k}), "method": m})
-    log(e, f"method of \"{first}\": {m}")
+    if not rows:
+        return die(f"{e}: nothing is decided yet: `lab.py decide {e}` first")
+    add(d / "decided.jsonl", {**rows[-1], "t": now(), "method": m})
+    log(e, f"method of \"{rows[-1]['covers'][0]}\": {m}")
     if m != "none":
         compare(e, m)
     return 0
 
 
-def take(e: str, r: str, what: str, then: list, user: str = "", method: str | None = None) -> int:
-    """The researcher's decision after a round, or on the user's own choice: a row of decided.jsonl with the questions it covers. It says whether what is chosen is a method of its own: that one is
+def line_of(d: Path) -> str:
+    """The sentence under `## Line` of the plan: the problem, its cause, the method or measurement that follows, and what ends it."""
+    m = re.search(r"^## Line[^\n]*\n(.*?)(?=^## |\Z)", (d / "plan.md").read_text(errors="replace") if (d / "plan.md").is_file() else "", re.S | re.M)
+    return " ".join(m.group(1).split()) if m else ""
+
+
+def take(e: str, r: str, what: str, user: str = "", method: str | None = None) -> int:
+    """The researcher's decision after a round, or on the user's own choice: a row of decided.jsonl with the line it is about. It says whether the line has a method of the researcher's own: that one is
     compared with published work now, and its runs wait for it (prior_gate)."""
-    import partner
     d, one = exp(e), lambda x: " ".join(x.split())
-    now_ = partner.course(d)
     if len(what.split()) < 5:
-        return die("--take \"<what is done now, what you took and declined, with the evidence>\"")
-    m = said_method(method, e)
+        return die("--take \"<from each answer, what you took and declined, with the evidence>\"")
+    m, line = said_method(method, e), line_of(d)
     if not m:
         return die(METHOD)
-    then = [one(x) for x in then if one(x)]
-    if bad := next((x for x in then if not re.match(r"\S.*\s->\s+\S", x)), None):
-        return die(f"--then \"{bad}\": \"<the outcome of what is done now, with its number> -> <the question that comes first then>\"; without an outcome it is a thing put off, and taking it up is a new decision")
-    if not now_["open"]:
-        return die(f"{e}: put what is decided first in experiments/{e}/plan.md `## Open decisions` (question | choice and reason | what would reverse it | cheapest test), then take it")
+    if len(line.split()) < 5:
+        return die(f"{e}: write the line in experiments/{e}/plan.md first, above `## Open decisions`: `## Line`, then one sentence: the problem, its most likely cause, the method or measurement that follows, and what would end it")
     if user:
         words = Path("process/goal_sources.md")
         if one(user) not in one(words.read_text(errors="replace") if words.is_file() else ""):
             return die("--user: these words are not in process/goal_sources.md: write the user's quote there first, as it was said")
     elif not re.fullmatch(r"i\d+", r) or not (d / "ideas" / r).is_dir():
         return die(f"lab.py decide {e} iN --take: which round? (ideas/iN)")
-    elif why := (f"round {r} was decided on already: what comes after it is asked again" if r in [x.get("round") for x in jsonl(d / "decided.jsonl")] else round_state(d / "ideas" / r)):
+    elif why := (f"round {r} was decided on already: another line is asked about again" if r in [x.get("round") for x in jsonl(d / "decided.jsonl")] else
+                f"{rounds(d)[-1].name} came after {r}: decide on that one" if rounds(d) and rounds(d)[-1].name != r and answers(rounds(d)[-1]) else round_state(d / "ideas" / r)):
         return die(why)
-    last = (jsonl(d / "decided.jsonl") or [{}])[-1]
-    if user and last.get("then") and partner.same(now_["question"], last["question"]) and partner.same(now_["open"][0], last["covers"][0]):
-        then += [x for x in last["then"] if x not in then]    # the user added something beside it: what was weighed before still stands
-    row = {"t": now(), **({"user": one(user)} if user else {"round": r}), "question": now_["question"], "covers": [now_["open"][0], *[x.split(" -> ", 1)[1].strip() for x in then]], "then": then, "take": one(what), "method": m}
-    if r and not user:
-        end = max([f.stat().st_mtime for f in (d / "ideas" / r).glob("*/ended")] or [0])
-        row["answers"] = answers(d / "ideas" / r)
-        if new := [x for x in jsonl(d / "results.jsonl") if end and str(x.get("t") or "") > time.strftime("%Y-%m-%d %H:%M", time.localtime(end))]:
-            print(f"{len(new)} result(s) came after the answers: where one of them bears on this choice, say in the notebook why it does not change it, or ask again", file=sys.stderr)
+    row = {"t": now(), **({"user": one(user), **({"over": rounds(d)[-1].name} if rounds(d) else {})} if user else {"round": r, "answers": answers(d / "ideas" / r)}), "question": asked(d)[0], "line": line, "covers": [line], "take": one(what), "method": m}
     add(d / "decided.jsonl", row)
-    log(e, f"DECIDED ({'the user: ' + one(user) if user else r}): {now_['open'][0]} -> {one(what)}" + (f" | then: {'; '.join(then)}" if then else ""))
+    log(e, f"DECIDED ({'the user: ' + one(user) if user else r}): {line} -> {one(what)}")
     if m != "none":
         compare(e, m)
-    print((f"{e} still owes:\n" + "\n".join(o) + "\n" if (o := owed(d)) else "") + f"what you took from this round for later: `lab.py owe {e} \"<what, and before what>\" --from {r or 'user'}`", file=sys.stderr)
+    print((f"{e} still owes:\n" + "\n".join(o) + "\n" if (o := owed(d)) else "") + f"what you took from this round for later: `lab.py owe {e} \"<what, and before what>\" --from {r or 'user'}`"
+          + ("" if user else "\nnow tell the user in plain Korean: what each model says the work rests on and gives up, what you chose, and where you differ from one of them and why"), file=sys.stderr)
     return 0
 
 
@@ -1371,30 +1416,31 @@ def underway(d: Path) -> bool:
 
 
 def decide_gate(d: Path) -> str:
-    """'' when what the plan has first was decided with the other models (or by the user), else why a GPU run waits. One under way before this rule starts from where it is."""
+    """'' when a GPU run may start: the line it belongs to was decided on with the other models (or by the user) and no answers wait to be read, else why not. Tests inside the line are the researcher's. One decided before
+    01-02 has no line on record: it goes on, its question unchanged, until its next course."""
     import partner
     if partner.OFF:
         return ""
-    e, now_, rows = d.name, partner.course(d), jsonl(d / "decided.jsonl")
-    first = (now_["open"] or [""])[0]
-    if underway(d) or rows and rows[-1].get("round", "") is None and not rows[-1]["covers"][0] and first and partner.same(now_["question"], rows[-1]["question"]):
-        add(d / "decided.jsonl", {"t": now(), "round": None, "question": now_["question"], "covers": [first], "take": "under way before `lab.py decide`"})
+    e, rows = d.name, jsonl(d / "decided.jsonl")
+    if underway(d):
+        add(d / "decided.jsonl", {"t": now(), "round": None, "question": asked(d)[0], "covers": [""], "take": "under way before `lab.py decide`"})
         return ""
-    how = (f"write your own answer in a file, `lab.py decide {e} --mine <file> --facts <file with the newest measurements>`, read the three answers (5 to 9 minutes; go on with other work), put what you choose first in plan.md, "
-           f"`lab.py decide {e} iN --take \"...\"`, then run this again. What the user chose themselves: `lab.py decide {e} --user \"<their words>\" --take \"...\"`; both with `--method`")
+    if why := open_round(d):
+        return f"{e}: {why}"
+    how = f"`lab.py decide {e}` (two models, 5 to 9 minutes; go on with other work), then the line in plan.md and `--take`. What the user chose themselves: `lab.py decide {e} --user \"<their words>\" --take \"...\" --method ...`"
+    if rs := rounds(d):
+        if "still runs" in round_state(rs[-1]):
+            how = f"ideas/{rs[-1].name} is being answered: an ENDED line tells you"
     if not rows:
-        return f"{e}: how it starts is decided with the other models before its first GPU run: {how}"
-    if partner.same(now_["question"], rows[-1]["question"]):
-        if (k := next((k for k, c in enumerate(rows[-1]["covers"]) if partner.same(first, c)), None)) and "method" in rows[-1] and k not in rows[-1].get("said", [0]):
-            return (f"{e}: this step was decided for an outcome ({rows[-1]['then'][k - 1]}); it needs no new round. Now that it is taken up: `lab.py decide {e} --method \"<sentence>\"|none`, and in the notebook the "
-                    f"result that showed the outcome; then run this again. {METHOD}")
-        if k:
-            print(f"{e}: decided for this outcome: {rows[-1]['then'][k - 1]} | the notebook says which result showed it", file=sys.stderr)
-        if k is not None:
-            return ""
-        if not first:
-            return f"{e}: plan.md has no open line first under `## Open decisions`: put there what this run is for (decided last, {rows[-1]['t']}: \"{rows[-1]['covers'][0]}\"). Another question is decided with the other models first: {how}"
-    return f"{e}: the work turned: \"{first or now_['question']}\" is not what was decided last ({rows[-1]['t']}: \"{rows[-1]['covers'][0]}\"). What comes next is decided with the other models first: {how}"
+        return f"{e}: what it rests on and how it starts is decided with the other models before its first GPU run: {how}"
+    last, line = rows[-1], line_of(d)
+    asks = partner.same(asked(d)[0], last["question"])
+    if asks and ("line" not in last or line == last["line"]):     # word for word: a cause or a bar changes in two words, and the sentence is written by a decision only
+        return ""
+    if asks and line:
+        how = "put that sentence back, or " + how
+    what = f"the line of work is another (\"{line or 'no `## Line` in plan.md'}\") than what was decided last ({last['t']}: \"{last['line']}\")" if asks else f"the Question line is another than when it was decided last ({last['t']}: \"{last['question']}\")"
+    return f"{e}: {what}. A new one is decided with the other models first: {how}"
 
 
 def questions() -> list:
@@ -1694,8 +1740,9 @@ def ended(kind: str, e: str, k: str) -> None:
         (d / "ideas" / r / a / "ended").write_text(now() + "\n")
         if all((x / "ended").is_file() for x in (d / "ideas" / r).iterdir() if x.is_dir()):
             got = sum(1 for x in (d / "ideas" / r).glob("*/answer.md") if x.stat().st_size > 200)
-            news(f"ENDED {at} ideas {e} {r} ({got} answers): read ideas/{r}/*/answer.md" + (f" whole, beside your own (mine.md): where one differs from you, its evidence or a word of the user decides, one alone is enough; put the choice first in plan.md, then `lab.py decide {e} {r} --take \"...\" --method \"<sentence>\"|none` (GPU runs of a new question wait for it)"
-                 if (d / "ideas" / r / "mine.md").is_file() else "; the notebook says what you take, set aside and why"))
+            news(f"ENDED {at} ideas {e} {r} ({got} answers): read ideas/{r}/*/answer.md" + (f" whole: what the work rests on, what is given up and which line follows, by models that saw nothing of yours ({(d / 'ideas' / r / 'course').read_text().strip()}). Where they differ from what you do, the user's words or the evidence decide, one answer alone is enough; write the line under "
+                 f"`## Line` in plan.md and its tests first in `## Open decisions`, then `lab.py decide {e} {r} --take \"...\" --method \"<sentence>\"|none` (new GPU runs wait for it), and tell the user what each said and what you chose"
+                 if (d / "ideas" / r / "course").is_file() else "; the notebook says what you take, set aside and why"))
     elif kind == "prior":
         p = (PRIOR_NEW if e == "new" else d / "prior") / k
         v, way = verdicts(p), f"{PRIOR_NEW if e == 'new' else 'prior'}/{k}"
@@ -1838,24 +1885,21 @@ def main(a: list) -> int:
     if c == "ideas" and r:
         o = [opt(k, "") or "" for k in ("--angle", "--judge", "--facts", "--mine")]
         if "--ask" in r:
-            return die(f"lab.py ideas --ask is `lab.py decide {r[0]} \"<question>\" --mine <your own answer> [--facts <file>]` now (12-30)")
+            return die(f"lab.py ideas --ask is gone: what the work rests on is `lab.py decide {r[0]}`; how to take one measured loss, `lab.py ideas {r[0]}`")
         if len(r) > 1:                                  # a word nobody reads starts no paid round
             return die(f"lab.py ideas: not understood: {' '.join(r[1:])} (`lab.py ideas --help`)")
         return ideas(r[0], o[0], "", *o[1:])
     if c == "decide" and r:
-        then = []
-        while "--then" in r:
-            then.append(opt("--then", "") or "")
-        what, user, own, facts, method = (opt(k) for k in ("--take", "--user", "--mine", "--facts", "--method"))
-        if method is not None and what is None and user is None and not (own or facts or then or len(r) > 1):
+        what, user, method = (opt(k) for k in ("--take", "--user", "--method"))
+        if method is not None and what is None and user is None and len(r) == 1:
             return branch(r[0], method)
         if what is not None or user is not None:
-            if own or facts or len(r) > (1 if user else 2):
-                return die("lab.py decide E-NNNN iN --take \"...\" --method \"...\"|none [--then \"...\"] | --user \"...\" --take \"...\" --method \"...\"|none")
-            return take(r[0], r[1] if len(r) > 1 else "", what or "", then, user or "", method)
-        if then or method is not None or len(r) > 2:
-            return die(f"lab.py decide: not understood: {' '.join(r[1:])} (`lab.py decide --help`)")
-        return ask_all(r[0], own or "", facts or "", " ".join(" ".join(r[1:]).split()))
+            if len(r) > (1 if user else 2):
+                return die("lab.py decide E-NNNN iN --take \"...\" --method \"...\"|none | --user \"...\" --take \"...\" --method \"...\"|none (the tests and what follows each outcome stand in plan.md)")
+            return take(r[0], r[1] if len(r) > 1 else "", what or "", user or "", method)
+        if method is not None or len(r) > 1:
+            return die(f"lab.py decide: not understood: {' '.join(r[1:])} (the two models get the user's words and the results, nothing of yours; a cause or a method of a result to think about: `lab.py ideas`)")
+        return ask_all(r[0])
     if c == "owe" and r:
         src = opt("--from")
         for flag, word in (("--done", "done"), ("--drop", "dropped"), ("--move", "moved")):

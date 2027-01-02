@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The partner of an investigation (user 12-22): Codex astra reads what the researcher relies on, by itself, from the first run to
-the close (what to do next is decided with three models before it: `lab.py decide`, 12-30; until then a `plan` turn judged a plan already written); it replaces the step review, the reading beside the researcher and the finding check on every investigation (12-23: also those that
+the close (the line of work is decided with two other models before it: `lab.py decide`); it replaces the step review, the reading beside the researcher and the finding check on every investigation (12-23: also those that
 were under way before it: they join at their next run or hourly check, `p0`, with one turn at once when a run of theirs is open, and are read from there on; the backlog and closed ones are not).
 Nothing is queued: what is new is read from the investigation's own records (jobs.jsonl, results.jsonl, the closing row) past the point
 the last answer reached (partner/pN.json), so a crash loses nothing. One worker per investigation (a lock); lab.py starts it at a run,
@@ -295,7 +295,7 @@ def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p", seat: str = "") -> 
                    f"Your first turn on an investigation already under way: earlier runs are not listed. Open when you joined: {', '.join(ts[-1].get('live') or []) or 'none'}. Start with what the open and new "
                    "runs rest on, whatever its age, and the last day's results: is each compared method what it is said to be (its code and settings against its source), and can this comparison answer the question?")
         if row := (lab.jsonl(d / "decided.jsonl") or [None])[-1]:
-            out.append(f"What the work does now was decided before it began (experiments/{e}/decided.jsonl, last row{'; their answers: experiments/' + e + '/ideas/' + row['round'] + '/' if row.get('round') else '; the user chose it' if row.get('user') else '; it was under way before that'}). Say it when the runs do something else than was decided.")
+            out.append(f"What the work does now was decided before it began (experiments/{e}/decided.jsonl, last row{'; their answers: experiments/' + e + '/ideas/' + row['round'] + '/' if row.get('round') else '; the user chose it' if row.get('user') else '; it was under way before that'}). Judge the runs against it. Only when the work has left that line (what runs or is planned next pursues another cause or another method than it names, or a result has ended it and the work goes on) write the line `course: <which, in one plain sentence>` just before your last line: two other models then look at where the investigation goes. The cutoff, design or reading of a single test is no such thing, it belongs in your answer; most turns have none.")
         if o := lab.owed(d):
             out.append("Taken from earlier answers and reviews and not done yet:\n" + "\n".join(o) + "\nSay it when what now runs, or a result, rests on one of them.")
         new = elsewhere(d, was[-1]["t"])
@@ -395,6 +395,11 @@ def turn(d: Path, kind: str) -> bool:
             if k := lab.compare(e, lab.said_method(m[-1])):       # one that is built and no comparison covers: its next run waits for it
                 ks.append(k)
                 lab.log(e, f"the partner ({n}) found a method no comparison covers; prior/{k} compares it: {lab.said_method(m[-1])}")
+    off = next((z for x in (t, two or "") if kind != "close" for z in re.findall(r"^\W*course:\s*(\S.*)", x, re.M | re.I) if z.strip("`*. ").lower() not in ("", "none", "no")), "")
+    if off:
+        (d / "partner" / "course").write_text(off + "\n")       # kept until a round starts: too soon after the last, the hourly check takes it up
+    if off and (why := lab.course_due(d)):
+        lab.ask_all(e, why)
     named = "".join(f"; it found a method of yours that no comparison covers, and that is being compared now, prior/{k}: where you decide on the same one, `--method {k}`, no second comparison in your words" for k in ks)
     if kind == "close" and tell:
         lab.news(act(e, n, yes))

@@ -1,0 +1,4 @@
+56 pairs in 20 layers; half life medians [29.9 23.9] first cut medians [11137.  7809.]
+maths + puzzles F medians 98 / controls / slowest 77 [0.1692 0.1941 0.0138] | matched log ratio +0.105 [-0.052, 0.302] | at equal first cut +0.119 [-0.063, 0.347] | unmatched +0.082
+counters F medians 98 / controls / slowest 77 [0.1477 0.162  0.0002] | matched log ratio +0.535 [0.085, 1.162] | at equal first cut +0.574 [0.182, 1.086] | unmatched +0.476
+VERDICT NOT

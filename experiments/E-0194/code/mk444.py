@@ -1,6 +1,13 @@
-"""mk444.py [write] (host; PREPARED 2027-01-02 19:3x for round i61, not decided yet). Every write on 98 heads, once in 9 on the other 670: 8K maths + puzzles .50, 200 items x 4 draws, k443.sh, 100 slots
+"""mk444.py [write] (host; step 444, decided in i61, FROZEN 2027-01-02 20:0x before output; step 445 replicated). Every write on 98 heads, once in 9 on the other 670: 8K maths + puzzles .50, 200 items x 4 draws, k443.sh, 100 slots
  Cn / Cm  every write on the 98 structure heads (seeds of Of = Og / of Oi = Ov)      Kn / Km  every write on their 98 controls (mk443.py)
-Same table, KV, cap, seeds as Og, Ov (every write) and Of, Oi (once in 9), which are on file"""
+Same table, KV, cap, seeds as Og, Ov (every write) and Of, Oi (once in 9), which are on file
+Reading (read444.py): right, four draws a side, 200 items resampled, 95 %; maths + puzzles together
+ PASS    (Cn, Cm) - (Kn, Km) >= 3 points with lower end > 0 AND (Cn, Cm) - (Og, Ov) lower end > -3
+ DEAD    upper end of (Cn, Cm) - (Kn, Km) < 3
+ else OPEN: told with its interval, no more draws
+Beside: - (Of, Oi), ended, right among texts both ended, each task. Ending sooner alone is no content claim
+THEN  PASS -> the rule from derived quantities, no cut-off by hand, then the same arms with its heads; DEAD -> no write rule a head on maths and puzzles: what once in 9 loses there is not in these heads
+The 98 are a hand-set test group, never the method. Forecast (lead): Cn - Kn +3, Cn - Og -3, PASS 30 %"""
 import json,sys
 P='/data-store1/leesangjun/SSD/SJ/actquant_rloop/E-0191/specs/'
 for c,n in(('Ch','C'),('Cc','K')):

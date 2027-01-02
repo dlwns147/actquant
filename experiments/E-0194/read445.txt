@@ -1,0 +1,8 @@
+Og right 47.0 by quarter [86.1, 59.4, 32.2, 10.4] written 87.5 right of the written 53.7 tokens 12463
+Of right 50.7 by quarter [86.3, 59.5, 36.7, 20.2] written 97.7 right of the written 51.9 tokens 12276
+Ch right 46.1 by quarter [84.9, 56.5, 30.2, 12.8] written 90.8 right of the written 50.8 tokens 12346
+Cc right 49.9 by quarter [87.1, 61.4, 36.2, 15.1] written 91.4 right of the written 54.6 tokens 12338
+ChB right 47.7 by quarter [86.6, 56.4, 32.1, 15.6] written 92.8 right of the written 51.4 tokens 12274
+CcB right 51.3 by quarter [88.4, 63.1, 38.8, 15.0] written 90.9 right of the written 56.4 tokens 12312
+NEW DRAW Ch - Cc -3.63 [-5.66, -1.71] | both wrote -4.02 [-5.80, -2.32] | VERDICT REPLICATES
+first draw -3.87 [-6.29, -1.47] | two draws -3.75 [-5.37, -2.21] both wrote -3.85 [-5.12, -2.61] | slips 'another counter', new draw +0.01 [-0.03, 0.06]

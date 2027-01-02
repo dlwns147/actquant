@@ -853,6 +853,9 @@ def maintain(lines: list, gpu: str = "") -> int:
     for d in Path("experiments").glob("E-*"):                    # what was under way before `lab.py decide` starts from what its plan has first now, not at its next run
         if (d / "log.md").is_file() and lab.underway(d) and d.name not in lab.closed_exps():
             lab.decide_gate(d)
+    for d in Path("experiments").glob("E-*"):                    # the course is asked for by the clock and the user's words, not by the researcher thinking of it (01-02)
+        if (d / "log.md").is_file() and d.name not in lab.closed_exps() and (why := lab.course_due(d)):
+            lab.ask_all(d.name, why)
     act, seen, done = [], set(), []
     for ln in lines:            # what needs an act, once each, reviews first (12-21: the Resume cut the news at 1200 chars; three equal
         if ln in seen:
