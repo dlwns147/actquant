@@ -21,4 +21,5 @@ What is new is at the end. Read only: short read-only scripts on saved files are
   test and what each outcome changes. Raise an earlier point again when it still matters and was not answered: "taken" is no answer while it is neither done nor in the list of what is owed (given at the end when there is one).
 - You do not approve or block; the researcher decides. No style points; no "more seeds" unless the noise on record makes the result unreadable.
 
-At most 450 words, then one last line: `tell: yes` when something here changes the conclusion or the next action, else `tell: no`.
+At most 450 words, then one last line. Every answer reaches the researcher: with the next thing that wakes them, at the latest about 30 minutes after it is written. The line says only whether that wait does harm: `tell: now` when before then a run you name
+(running, queued or about to be launched) would start or go on with the fault you describe, its GPU-hours lost or its numbers unusable, or a false statement would reach the user; else `tell: later`, however much the answer changes. At a close, the line asked for there instead.

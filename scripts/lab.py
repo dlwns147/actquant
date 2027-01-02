@@ -1008,7 +1008,7 @@ def status(resume: bool = False, of: str = "") -> int:
         age = (time.time() - (d / "log.md").stat().st_mtime) / 3600
         rs = runs(d)
         live = [r for r, x in rs.items() if run_state(x)[0] == "live"]
-        cs = [f"{x['n']} {x['kind']}{' FAILED' if x.get('failed') else ' differs' if x['tell'] else ''}" for x in partner.turns(d)[-4:] if x['kind'] != 'join']
+        cs = [f"{x['n']} {x['kind']}{' FAILED' if x.get('failed') else ' differs' if x['tell'] and x['kind'] == 'close' else ''}" for x in partner.turns(d)[-4:] if x['kind'] != 'join']
         tr = track_of(d.name)
         shown += 1
         other = bool(of) and (tr or "lead") not in of.split(",")

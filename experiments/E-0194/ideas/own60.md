@@ -1,0 +1,8 @@
+# Lead's own answer, round i60 (2027-01-02 18:1x)
+CAUSE. Coding the whole state by one write rule forces one compromise. Every write re-codes the matrix at each token: a small net change is rounded away, old content of slow heads wears off (counters -3.5 lines with nothing lowered). Once in 9 keeps content and the running procedure, and on maths and puzzles texts end later (-4.5 against exact, -7.0 under falling widths). Every write is level with the exact state there. So the two effects may sit in different heads.
+GAP. Published write rules (PACE, LeapQuant) set the period from the error's size or a head's decay; none asks which heads change how a text goes on. Not checked beyond the papers on file.
+HYPOTHESIS. Content is carried by the slow heads (half life in the hundreds and more), the later endings by the fast ones (or the other way round). If they part, one rule a head gives both, with no extra bytes: all heads hold 8 waiting slots already.
+FIRST TEST. Two crossed arms, slow heads once in 9 + fast every write, and the reverse, inside the method: counters .60 and .50 (content) and 8K maths + puzzles .50 (endings, right).
+KILL. Neither arm has at least 1.9 lines over every write on counters AND a loss whose interval excludes 3 points at 8K.
+U. Once in 9 under the method is worth +1.8 / +3.7 lines at .50 / .60: at .50 the gain is already under the bar. So .60 decides, and the worth is small even if it holds.
+DOUBT. A period by decay is PACE's ground: a split by half life may be no contribution. If the others see that, a split chosen by effect on the text needs a label-free measure we do not have.

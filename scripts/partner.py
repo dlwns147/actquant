@@ -286,7 +286,7 @@ def ask(d: Path, kind: str, u: dict, ts: list, n: str = "p", seat: str = "") -> 
         q = re.search(r"^- Question: (.*)", (d / "log.md").read_text(errors="replace"), re.M)
         out.append(f"The investigation is closed. Answer its question from the raw records: {q.group(1) if q else '?'}\nBefore opening log.md, results.jsonl, knowledge/outcomes.jsonl or anything under partner/, state in "
                    f"one message the strongest conclusion the records support and its limits. Then open experiments/{e}/partner/closing.txt (the researcher's sentence; no other file there) and "
-                   "compare. `tell: yes` if that sentence claims more, less or something different than the records support. Give the supported sentence and the decisive evidence.")
+                   "compare. Last line `tell: yes` if that sentence claims more, less or something different than the records support, else `tell: no`. Give the supported sentence and the decisive evidence.")
     elif ts:
         mine = [t for t in ts if t["kind"] != "join" and (d / "partner" / f"{t['n']}{seat}.md").is_file()]
         out.append("Your earlier answers (open them after your own reading): " + ", ".join(f"experiments/{e}/partner/{t['n']}{seat}.md" for t in mine) if mine else
@@ -321,8 +321,8 @@ def gemini(a: Path, text: str, name: str) -> subprocess.Popen:
 
 
 def said(t: str) -> list:
-    """The `tell:` answers of a text."""
-    return [x.lower() == "yes" for x in re.findall(r"^\W*tell:\W*(yes|no)\b", t, re.M | re.I)]
+    """The `tell:` answers of a text: at a close whether the sentence differs (yes / no), else whether the researcher must be woken for it (now / later)."""
+    return [x.lower() in ("yes", "now") for x in re.findall(r"^\W*tell:\W*(yes|no|now|later)\b", t, re.M | re.I)]
 
 
 def wait(q: subprocess.Popen, s: float) -> None:
@@ -383,13 +383,13 @@ def turn(d: Path, kind: str) -> bool:
     if two:
         os.replace(a, p / f"{n}.gemini.md")
         row["gemini"] = json.loads(g_.read_text()) if (g_ := a.parent / "given.json").is_file() else {}
-    yes = [f"{n}{x}.md" for x, y in (("", t), (".gemini", two)) if y and said(y)[-1]]     # the answers that would change something
-    tell = bool(yes)
+    yes = [f"{n}{x}.md" for x, y in (("", t), (".gemini", two)) if y and said(y)[-1]]     # of a close: those that differ; else those that cannot wait
+    tell, every = bool(yes), yes if kind == "close" else [f"{n}{x}.md" for x, y in (("", t), (".gemini", two)) if y]
     if kind != "close" and (p / f"{n}.plan").is_file():
         row["plan"] = f"{n}.plan"                             # what the next turn's plan is compared with
     lg = p / f"{n}.log"                                       # its own messages and its tokens stay (megabytes of file reads do not go into git)
     lg.write_text("".join(ln + "\n" for ln in lg.read_text(errors="replace").splitlines() if '"agent_message"' in ln or '"turn.completed"' in ln))
-    e, f, ks = d.name, " and ".join(f"experiments/{d.name}/partner/{x}" for x in yes), []
+    e, f, ks = d.name, " and ".join(f"experiments/{d.name}/partner/{x}" for x in every), []
     for x in (t, two or "") if kind != "close" else ():
         if (m := re.findall(r"^\W*method:\s*(\S.*)", x, re.M | re.I)) and lab.said_method(m[-1]) not in ("", "none"):
             if k := lab.compare(e, lab.said_method(m[-1])):       # one that is built and no comparison covers: its next run waits for it
@@ -398,8 +398,8 @@ def turn(d: Path, kind: str) -> bool:
     named = "".join(f"; it found a method of yours that no comparison covers, and that is being compared now, prior/{k}: where you decide on the same one, `--method {k}`, no second comparison in your words" for k in ks)
     if kind == "close" and tell:
         lab.news(act(e, n, yes))
-    elif tell:
-        lab.news(f"ENDED {at} partner {e} {n}: it would change a conclusion or the next step: read {f} whole, decide, and write in the notebook what you take or not and why; what you take and do not do at once: `lab.py owe {e} \"<what, and before what>\" --from {n}`{named}")
+    elif kind != "close":                                     # every answer; one that can wait is held for an idle session by the status hook, which knows it by these words
+        lab.news(f"ENDED {at} partner {e} {n}{': it cannot wait' if tell else ' (can wait)'}: read {f} whole, decide, and write in the notebook what you take or not and why; what you take and do not do at once: `lab.py owe {e} \"<what, and before what>\" --from {n}`{named}")
     # recorded after it is told: a worker killed between the two tells twice, never leaves the researcher waiting
     (p / f"{n}.json").write_text(json.dumps({**row, "t": time.time(), "tell": tell, "yes": yes}) + "\n")
     if kind == "close" and not tell:

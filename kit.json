@@ -12,6 +12,7 @@
  "mode": "lab",
  "gemini": {
   "on": true,
+  "again": "2027-01-02",
   "roles": [
    "idea_author",
    "review"

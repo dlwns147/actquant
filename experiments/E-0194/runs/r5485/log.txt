@@ -1,0 +1,75 @@
+QUEUED gs14 1798882399
+START 1798882409
+== specs 09:33:33
+[t443] specs s443a .. g: {'a': [('each', 0, 700), ('each', 0, 700), ('each', 0, 700), ('each', 0, 700)], 'b': [('mix', 0, 700), ('mix', 0, 700), ('mix', 0, 700), ('mix', 0, 700)], 'c': [('fill', 0, 700), ('fill', 0, 700), ('fill', 0, 700), ('fill', 0, 700)], 'd': [('mix', 768, 700), ('mix', 768, 700), ('mix', 768, 700), ('mix', 768, 700)], 'e': [('mix', 384, 700), ('mix', 384, 700), ('mix', 384, 700), ('mix', 691, 700)], 'f': [('each', 0, 700), ('fill', 0, 700), ('mix', 384, 700), ('mix', 691, 700)], 'g': [('mix', 384, 140), ('mix', 691, 160), ('mix', 691, 180), ('each', 0, 200), ('each', 0, 700), ('fill', 0, 700), ('mix', 384, 700), ('mix', 691, 700)]} prompt 6655, cap 75556448; (token, state heads, KV units) going down [(6655, 37, 0), (6656, 222, 0), (6784, 158, 2), (6912, 205, 7), (7040, 157, 24), (7168, 174, 42), (7296, 155, 23)]
+== unit 09:33:33
+[s300] write rules of this run: ['each', 'fill'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[d399] nearest level at every width, no dither, no read-shaped rounding, in both write rules
+[s300] inputs of a write q, k, v, g, beta: ('torch.bfloat16', 'torch.bfloat16', 'torch.bfloat16', 'torch.float32', 'torch.bfloat16'); the ring keeps k as BF16
+[t443] 2 one stored state, one input, all rows: fill heads of mixed rows = the fill row, the others = the each row: 36 writes, 37 looks, 3 mixed rows, heads a layer 32, folds a row [0, 288, 132, 144, 156], heads cut a row 144, 786957120 bytes compared, 0 differ  ; control, each against fill row 3063579 bytes differ: PASS
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[t443] 2 the mixed row alone, programs only for the heads of each rule, width cuts made together, against the same row above: 523709824 bytes, 0 differ  ; cuts held against the old functions 3; launches a token of 3 layers 124 against 126 for all heads: PASS
+[t443] unit 101 + 86 s
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[k183] the driver has another xl_layer than joint161 / joint164m: it stays as it is
+[t443] 6 state write a token at 100 rows in a CUDA graph, 24 x one layer, heads over 8 6 4 3 2 bit: each 45.5 ms (21 launches a layer), fill 18.6 ms (22 launches a layer), mix, half of the heads fill 39.8 ms (42 launches a layer), mix, all but a tenth fill 32.8 ms (36 launches a layer); slowest mix / slower rule 0.88: PASS
+test443 unit PASS
+[d399] plain codec, both write rules: launches 9135, at 2 bit 1794, with a dither 0 ; encodes of fits 461 , grouped cuts 27
+== s443a 09:38:23
+GPU 0: NVIDIA L40S (UUID: GPU-c8ae58ab-8e24-555a-75e1-2abc42769dc7)
+GPU 1: NVIDIA L40S (UUID: GPU-1abcfa85-2c44-2f99-84c0-097a0cae6d8d)
+GPU 2: NVIDIA L40S (UUID: GPU-c8bba52d-214b-6f72-39f0-cdf33236574f)
+GPU 3: NVIDIA L40S (UUID: GPU-0d28dca5-188d-af1f-7ac5-2aad86334087)
+GPU 4: NVIDIA L40S (UUID: GPU-c67e79fe-b9e5-06ef-e040-409d1e3f45b0)
+GPU 5: NVIDIA L40S (UUID: GPU-9b9d2d36-5360-912f-4257-269391bec1cf)
+GPU 6: NVIDIA L40S (UUID: GPU-fcd96e76-1b09-5aa4-3dde-88d8465d9347)
+GPU 7: NVIDIA L40S (UUID: GPU-a83bf21c-792f-432b-28cc-be61b9825dd8)
+[s300] write rules of this run: ['each'] (each = the stored matrix rounded at every write; fill = once in 9); dither phase of fill codes: fold
+[w179] KVSIGN 1: KV basis D H, one +-1 pattern a question, layer and role
+[pkv179k] packed KV store: 4 slots x 8192 tokens, pages (53848, 14592) = 0.219 GiB (the most the 4 hungriest rows can hold together) in place of 1.0 GiB BF16
+[refill] 4 rows in 4 slots: 699 steps, occupancy 1.000, 2800 tokens, 66 tokens/s; prompts of refills 0 s
+[w179] KVSIGN 1; window: K n % 128, V 128 tokens; 2796 V tokens left it one by one; 0 looks at stored values against ref179, attention looked at 0 times between block ends; most held / charged KV 0.0000; rows ended by full memory 0 of 4
+[pkv179k] pools 224.6 MiB for 4 rows (56.15 a row), least free pages (code, side) [0, 0] of [53848, 14592]; held now 155.0 MiB; beside it table 0.38, exact first tokens 0.03 MiB; BF16 arenas would be 1024 MiB
+[p163] packed store, 4 rows x 8192 tokens: allocated before the slice 10.02, peak from there on 12.33 GiB (model load 14.74)
+[pkv179k] memory: torch peak from the decode slice on 12.33 GiB (weights in it) | ledger: largest row 75612256 B, the 4 largest rows together 0.28 GiB | allocated: KV pages 0.22 GiB, two rings of 256 0.03 (ledger 0.02), tables 0.000, engine arena left 0.003
+[s207] 4432 steps of heads over (bits, K) = the table: True; steps to K 0 / 2 / 4 / 8: [0, 0, 0, 4432]; queue entries written out at steps 0; heads that start at 8 bit with K 0 / 2 / 4 / 8: [0, 0, 0, 768]
+[j107] check pkv179k K to 2 bit: pages = coded values, every other unit of the row untouched: 3 times, largest relative error 0.00e+00, bit for bit 3
+[j107] check pkv179k K to 3 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k V to 2 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k V to 3 bit: pages = coded values, every other unit of the row untouched: 4 times, largest relative error 0.00e+00, bit for bit 4
+[j107] check pkv179k new K block: pages = its codes: 6 times, largest relative error 0.00e+00, bit for bit 6
+[j107] check pkv179k prompt K: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+[j107] check pkv179k prompt V: what a reader sees = win179.code, exact tail kept: 8 times, largest relative error 0.00e+00, bit for bit 8
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go399.py", line 4, in <module>
+    exec(compile(_u.replace('import fuse207 as Z; Z.on()','import fuse300 as Z,d399; d399.on(Z); Z.on()').replace('fuse207','fuse300').replace('coded writes: kern207.py','coded writes: kern207.py / kern300.py'),os.path.join(_h,'go207.py'),'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go207.py", line 5, in <module>
+    exec(compile(_q,os.path.join(_h,'go183.py'),'exec'),globals())
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/go183.py", line 16, in <module>
+    sys.argv = sys.argv[1:]; __file__ = os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[0]); exec(compile(open(__file__).read(), __file__, 'exec'), globals())
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179kq.py", line 5, in <module>
+    _e=os.path.join(_p,'refill179k.py');__file__=_e;exec(compile(open(_e).read(),_e,'exec'),globals())
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/refill179k.py", line 20, in <module>
+    if __name__=='__main__': _z=_q[_q.index("if __name__=='__main__':"):];exec(compile(_z,'refill179k main','exec'),globals())
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "refill179k main", line 3, in <module>
+  File "refill162c(joint443.py)", line 433, in main
+  File "/SSD/actquant_rloop/work/rloop/experiments/E-0194/code/hook346.py", line 67, in finish
+    mark();report(out,g);f0(out)
+                         ^^^^^^^
+  File "refill162c(joint443.py)", line 375, in finish
+AssertionError
+[d399] plain codec, both write rules: launches 824, at 2 bit 192, with a dither 0 ; encodes of fits 1588 , grouped cuts 0
+[d170] DM 1 joins {"rows": 4, "layers_checked": 96} ORD {"calls": 0, "enc_values": 0, "enc_stage_differ": 0, "enc_full_differ": 0, "enc_full_heads": 0, "enc_full_heads_differ": 0, "rf_c_heads_differ": 0, "dec_values": 0, "dec_differ": 0, "dec_max": 0.0, "step_values": 0, "step_big": 0, "step_max_rel": 0.0, "step_nonzero": 0, "rows": 0}
+[ls126] LS 1073741824 STATS {'switches': 0, 'reencode_s': 0.0, 'calls': 0, 'chk_bytes': 0, 'chk_differ': 0, 'join_bytes': 0, 'join_differ': 0}
+[k183] launched by python: {'fused': 48, 'fused_row': 0, 'old': 0, 'f32': 48, 'launches': 872, 'direct': 240, 'loss_in_kernel': 1}
+[k355] prompt attention passes on exact K and V: 8; state pieces carried on exact: 1224, coded at a prompt's end: 24
+s443a FAIL
+s443a FAIL
+s443a did not end well
+s443 SMOKE FAIL
+part s443 rc 1
+EXIT 1 1798882766

@@ -22,7 +22,8 @@ import time
 
 QUIET = "[확인 필요]"                                      # how hourly.unheard starts its line, the first of a project's status.txt
 POLL_S = float(os.environ.get("KIT_STATUS_POLL_S", "30"))
-HOLD_S = float(os.environ.get("KIT_ENDED_HOLD_S", "180"))   # runs that end, and partner answers that come, within about three minutes wake the session once (user 12-31; replay in work/1231-usage2)
+HOLD_S = float(os.environ.get("KIT_ENDED_HOLD_S", "180"))   # runs that end within about three minutes wake the session once (user 12-31; replay in work/1231-usage2)
+IDLE_S = float(os.environ.get("KIT_PARTNER_HOLD_S", "1800"))   # a partner answer that can wait never wakes an idle session alone before this (user 01-02: 65 such wakes a day; work/0102-tell)
 WHOLE = int(os.environ.get("KIT_NEWS_WHOLE", "60000"))      # characters of answers and readings given with one wake (66,000 reached a session whole, 01-02)
 READ_S = float(os.environ.get("KIT_NEWS_READ_S", "60"))      # for the logs of all runs of one wake
 LOCKS = os.path.join(os.path.expanduser("~"), ".cache", "rloop", "watch")
@@ -85,14 +86,43 @@ def act(ln: str) -> bool:
     return ln.startswith(("REVIEW", "CHECK E-", "ENDED ", "IDLE ", "TOLD ", "GPU IDLE ", "GPU LOSS ", "GPU WAIT ", "MAINT ", "storage over", "KIT RULES", "KIT TO DO")) and not ln.startswith("REVIEW FAILED")
 
 
-def soon(lines: list) -> bool:
-    """Only runs that ended well (or were withdrawn) and partner answers, the oldest under HOLD_S old by its own time: they wait for what ends beside them. A failure, an answer a run
-    waits for (a comparison, a round) or any other act line gives them all at once; so does a date ahead of now (the turn of the year)."""
+def idle(f: str) -> bool:
+    """Whether the session of this transcript has ended its turn: its last message is an answer that ended one. Not known: no, and nothing is held for it."""
     try:
-        at = [time.mktime(time.strptime(f"{time.localtime().tm_year}-{ln[6:17]}", "%Y-%m-%d %H:%M")) for ln in lines if re.match(r"ENDED \S+ \S+ (?:E-|partner )", ln) and not re.search(r"\b(?:failed|unknown|FAILED)\b|rc=(?!0\b|None)", ln)]
-    except ValueError:
+        with open(f, "rb") as h:
+            h.seek(max(0, os.path.getsize(f) - 4_000_000))
+            tail = h.read().splitlines()
+    except (OSError, TypeError):
         return False
-    return len(at) == len(lines) > 0 and 0 <= time.time() - min(at) < HOLD_S
+    for ln in reversed(tail):
+        if b'"type":"user"' in ln or b'"type":"assistant"' in ln:
+            try:
+                x = json.loads(ln)
+            except ValueError:
+                continue
+            if x.get("type") in ("user", "assistant") and not x.get("isSidechain"):
+                return x["type"] == "assistant" and (x.get("message") or {}).get("stop_reason") == "end_turn"
+    return False
+
+
+def soon(lines: list, f: str = "") -> bool:
+    """Whether all these lines can wait for what comes beside them: runs that ended well (or were withdrawn) HOLD_S from their own time; partner answers that can wait IDLE_S while the session
+    (its transcript f) is idle, where they would wake it alone, and not at all while it works: they come in on a turn that runs anyway, before what it launches next. The first line whose time is up gives them all; so does any other act line
+    (a failure, an answer that cannot wait or that a run waits for) and a date ahead of now (the turn of the year)."""
+    still = None
+    for ln in lines:
+        p = re.match(r"ENDED \S+ \S+ partner E-\d+ p\d+ \(can wait\)", ln)
+        if not p and (not re.match(r"ENDED \S+ \S+ E-", ln) or re.search(r"\b(?:failed|unknown|FAILED)\b|rc=(?!0\b|None)", ln)):
+            return False
+        try:
+            age = time.time() - time.mktime(time.strptime(f"{time.localtime().tm_year}-{ln[6:17]}", "%Y-%m-%d %H:%M"))
+        except ValueError:
+            return False
+        if p and still is None:
+            still = idle(f)
+        if not 0 <= age < (HOLD_S if not p else IDLE_S if still else 0):
+            return False
+    return bool(lines)
 
 
 def tracks(r: str) -> dict:
@@ -156,7 +186,7 @@ def whole(r: str, msg: str) -> str:
         return msg
 
 
-def news(r: str, seen: str, who: set) -> str:
+def news(r: str, seen: str, who: set, chat: str = "") -> str:
     """Act lines of process/check_news.txt (a review to answer, a failure) not yet given to this session, once each: those of its roles (`who`:
     "" the lead, a track's name, STAND the lead's while it has no session); the lead also gets those of a track that has no session, but not the words
     said to it, and the other way round. Only the lines given
@@ -194,7 +224,7 @@ def news(r: str, seen: str, who: set) -> str:
         if give and size + len(ln) > 8000:        # the rest at the next turn end, whole
             break
         give.append(ln); size += len(ln)
-    if not give or soon([ln for ln in dict.fromkeys(lines) if ln not in told]):
+    if not give or soon([ln for ln in dict.fromkeys(lines) if ln not in told], chat):
         return ""
     try:
         t = f"{seen}.tmp{os.getpid()}"
@@ -463,7 +493,7 @@ def watch(e: dict) -> int:
         if current(cc) != shown:
             return 0                                    # /clear or /resume since: this session was left
         room()
-        msg = owned(r, sid, cc, lambda who: news(r, key + ".told", who))
+        msg = owned(r, sid, cc, lambda who: news(r, key + ".told", who, e.get("transcript_path") or ""))
         if msg:
             print(whole(r, msg), file=sys.stderr)
             return 2
