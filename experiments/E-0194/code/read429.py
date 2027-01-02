@@ -27,5 +27,8 @@ if __name__=='__main__':
         c=x['s']*y['s'];bo=100*((x['r']-y['r'])*c).sum(1);n=c.sum(1);z=bo[I].sum(1)/n[I].sum(1)
         print(a,'-',b,'| length x %.3f [%.3f, %.3f]'%(u.mean()/v.mean(),lo,hi),V[a,b],'(maths %.3f, puzzles %.3f)'%tuple(u[T==t].mean()/v[T==t].mean() for t in('math','zebra')),'|',*(f"{t} {pm(x[m].mean(1)-y[m].mean(1))} |" for t,m in(('ended','end'),('ended by the wall','wall'),('ended by the first cut','cut'),('right','right'),('right by the wall','rwall'))),'right, both ended %+.2f [%.2f, %.2f]'%(bo.sum()/n.sum(),*q(z,P)))
     print('VERDICT W1 %s, R1 %s, W9 %s against the exact state; W9 against W1 %s'%(V['W1','E'],V['R1','E'],V['W9','E'],V['W9','W1']))
+    print('SENSITIVITY (p213), the second draw of the first seeds left out of every arm (u50Ye1 missed the recurrence bar by 2 %):')
+    for a,b in(('W1','E'),('R1','E'),('W9','E'),('R1','W1'),('W9','R1'),('W9','W1')):
+        u,v=(np.delete(X[k]['n'],1,1).mean(1) for k in(a,b));t=u[I].mean(1)/v[I].mean(1);m=u.mean()/v.mean();lo,hi=q(t,P);print('  ',a,'-',b,'x %.3f [%.3f, %.3f]'%(m,lo,hi),'LEVEL' if lo>=.95 and hi<=1.05 else 'LONGER' if lo>1 and m>1.05 else 'SHORTER' if hi<1 and m<.95 else 'UNCLEAR')
     N,O=load(('Oi',)),load(('Ov',));a=N['right'].mean(1)-O['right'].mean(1);lo,hi=q(a[I].mean(1),2.5);print('FALLING .50, new seeds: right',pm(a,2.5),'REPEATS' if a.mean()<=-3 and hi<0 else 'DRAWS' if lo>-3 else 'OPEN','| ended',pm(N['end'].mean(1)-O['end'].mean(1),2.5))
     F,G=load(('Of','Oi')),load(('Og','Ov'));e=F['end'].mean(1)-G['end'].mean(1);w=X['W9']['wall'].mean(1)-X['W1']['wall'].mean(1);print('four draws: right',pm(F['right'].mean(1)-G['right'].mean(1),2.5),'| ended',pm(e,2.5),'| INTERACTION with falling widths',pm(e-w,2.5))

@@ -23598,3 +23598,31 @@
 {"run_id": "E-0194-r5412", "event": "where", "where": "local"}
 {"run_id": "E-0194-r5412", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798851637, "from": "log", "start": 1798849372, "gpu_h": 0.6292}
 {"run_id": "E-0194-r5420", "event": "snapshot", "on": ["gs14:5"], "code_rev": "290353b8bb9a5621", "code_at": "c8c19e96c63a02c17d2d63693b1fb34af9e9cae5"}
+{"run_id": "E-0194-r5409", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5409", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798851921, "from": "log", "start": 1798849338, "gpu_h": 0.7175}
+{"run_id": "E-0194-r5421", "event": "snapshot", "on": ["gs14:2"], "code_rev": "64f09c2c4662f797", "code_at": "d16b9958ebb6f48510c4369d50b112d2fd1dc773"}
+{"run_id": "E-0194-r5413", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5413", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798851963, "from": "log", "start": 1798849385, "gpu_h": 0.7161}
+{"run_id": "E-0194-r5422", "event": "snapshot", "on": ["gs14:6"], "code_rev": "64f09c2c4662f797", "code_at": "d16b9958ebb6f48510c4369d50b112d2fd1dc773"}
+{"run_id": "E-0194-r5415", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5415", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798852829, "from": "log", "start": 1798851035, "gpu_h": 0.4983}
+{"run_id": "E-0194-r5423", "event": "snapshot", "on": ["gs14:3"], "code_rev": "64f09c2c4662f797", "code_at": "d16b9958ebb6f48510c4369d50b112d2fd1dc773"}
+{"run_id": "E-0194-r5418", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5418", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798852991, "from": "log", "start": 1798851311, "gpu_h": 0.4667}
+{"run_id": "E-0194-r5424", "event": "snapshot", "on": ["gs14:4"], "code_rev": "dc50443b2bd23380", "code_at": "1ad0c8dd896c41a0162f312d1669da0218b24c60"}
+{"run_id": "E-0194-r5416", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5416", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798853354, "from": "log", "start": 1798851168, "gpu_h": 0.6072}
+{"run_id": "E-0194-r5419", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5419", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798853517, "from": "log", "start": 1798851623, "gpu_h": 0.5261}
+{"run_id": "E-0194-r5422", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5422", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798853765, "from": "log", "start": 1798852021, "gpu_h": 0.4844}
+{"run_id": "E-0194-r5417", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5417", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798853810, "from": "log", "start": 1798851240, "gpu_h": 0.7139}
+{"run_id": "E-0194-r5420", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5420", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798853966, "from": "log", "start": 1798851695, "gpu_h": 0.6308}
+{"run_id": "E-0194-r5421", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5421", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798854600, "from": "log", "start": 1798851949, "gpu_h": 0.7364}
+{"run_id": "E-0194-r5423", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5423", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "done", "rc": 0, "end": 1798855252, "from": "log", "start": 1798852876, "gpu_h": 0.66}
+{"run_id": "E-0194-r5424", "event": "where", "where": "local"}
+{"run_id": "E-0194-r5424", "exp": "E-0194", "event": "end", "by": "watch.py --reconcile", "status": "failed", "rc": 1, "end": 1798855334, "from": "log", "start": 1798853007, "gpu_h": 0.6464}
