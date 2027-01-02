@@ -1,0 +1,18 @@
+QUEUED gs14 1798857651
+START 1798857718
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+p4z1940065_79u50Ye1 prompt 870 tokens 8192 | CHECK captured pass KL 0.00051, exact recurrence against the module 3.1e-05 | s forward 4 replay 61 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.0016, 'A': -0.00104, 'AK': -0.00043, 'R1': -0.0003, 'W9': -0.00023} read error {'W1': 0.00093, 'A': 0.00047, 'AK': 0.00028, 'R1': 0.00031, 'W9': 0.00018}
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+p4z1940565_79u50Ye1 prompt 974 tokens 7294 | CHECK captured pass KL 0.00000, exact recurrence against the module 3.1e-05 | s forward 2 replay 52 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.00164, 'A': -0.00105, 'AK': -0.00046, 'R1': -0.00028, 'W9': -0.00023} read error {'W1': 0.00092, 'A': 0.00047, 'AK': 0.00028, 'R1': 0.00031, 'W9': 0.00018}
+p4z1940149_79u50Ye1 prompt 1032 tokens 8192 | CHECK captured pass KL 0.00029, exact recurrence against the module 3.7e-05 | s forward 3 replay 58 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.00154, 'A': -0.00107, 'AK': -0.00043, 'R1': -0.00028, 'W9': -0.00023} read error {'W1': 0.00095, 'A': 0.00049, 'AK': 0.00027, 'R1': 0.00032, 'W9': 0.00017}
+p4z1940396_79u50Ye1 prompt 832 tokens 8192 | CHECK captured pass KL 0.00024, exact recurrence against the module 2.5e-05 | s forward 3 replay 58 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.00153, 'A': -0.00102, 'AK': -0.00044, 'R1': -0.0003, 'W9': -0.00022} read error {'W1': 0.00086, 'A': 0.00047, 'AK': 0.00027, 'R1': 0.00031, 'W9': 0.00017}
+p4z1940014_79u50Ye1 prompt 950 tokens 8192 | CHECK captured pass KL 0.00032, exact recurrence against the module 3.6e-05 | s forward 3 replay 58 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.00162, 'A': -0.00106, 'AK': -0.00047, 'R1': -0.00031, 'W9': -0.00026} read error {'W1': 0.00088, 'A': 0.00048, 'AK': 0.00028, 'R1': 0.00031, 'W9': 0.00018}
+p4z1940569_79u50Ye1 prompt 1001 tokens 4850 | CHECK captured pass KL 0.00000, exact recurrence against the module 2.2e-05 | s forward 2 replay 35 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.00147, 'A': -0.00105, 'AK': -0.00043, 'R1': -0.00026, 'W9': -0.00022} read error {'W1': 0.00088, 'A': 0.00049, 'AK': 0.00027, 'R1': 0.00031, 'W9': 0.00017}
+s2m306962_79u50Ye1 prompt 59 tokens 8192 | CHECK captured pass KL 0.00007, exact recurrence against the module 2.2e-05 | s forward 2 replay 58 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.00155, 'A': -0.00103, 'AK': -0.00048, 'R1': -0.00028, 'W9': -0.00024} read error {'W1': 0.00099, 'A': 0.00049, 'AK': 0.00029, 'R1': 0.00033, 'W9': 0.00018}
+p4m302830_79u50Ye1 prompt 80 tokens 8192 | CHECK captured pass KL 0.00071, exact recurrence against the module 3.1e-05 | s forward 2 replay 58 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.00166, 'A': -0.00105, 'AK': -0.00044, 'R1': -0.00026, 'W9': -0.00024} read error {'W1': 0.00085, 'A': 0.00043, 'AK': 0.00026, 'R1': 0.0003, 'W9': 0.00017}
+fm300426_79u50Ye1 prompt 143 tokens 8192 | CHECK captured pass KL 0.00035, exact recurrence against the module 2.5e-05 | s forward 2 replay 58 | peak GB 35.1 | median <E,S>/|S|^2 {'W1': -0.00156, 'A': -0.00107, 'AK': -0.0005, 'R1': -0.00033, 'W9': -0.00025} read error {'W1': 0.00096, 'A': 0.00049, 'AK': 0.00029, 'R1': 0.00033, 'W9': 0.00018}
+[hy430] DONE
+part rq430_5 rc 0
+EXIT 0 1798858263

@@ -1,0 +1,7 @@
+# Own answer (lead), 01-02 11:3x
+Cause I hold likely: two errors of opposite sign. Rounding the matrix at 8 bit LENGTHENS texts, in proportion to how often it is done (every write 10 %, once in 9 3 %), as 'Lost in Rounding' (2611.12127) reports for nearest rounding of whole states; re-encoding the left vectors of the waiting writes SHORTENS them by about as much; the every-write code is level with the exact state only because the two cancel. Then a smaller read error or KL (both add up, no sign) cannot order codes, and when widths fall the matrix part grows while the other does not, so the balance breaks.
+Rival causes: (b) a fault of the replay path (ring read, BF16 k, FP8 v) that grows with the number of waiting writes read (8, 4 on average, 0); (c) what matters is time: errors that stay in the matrix against errors fresh at each write.
+First test: 2 x 2 on the same items and draws, nothing lowered: matrix exact or rounded at every write, waiting writes as written or re-encoded. R1 and W1 are two cells on file. New: M0 = matrix exact, waiting writes as written (also tests the replay path: must be LEVEL with E) and L1 = matrix exact, waiting writes re-encoded (I forecast SHORTER by 5 % or more). If M0 is LONGER the replay path is at fault and every once-in-9 row must be read again.
+Then, only if the matrix part is the cause: an unbiased rounding of the matrix (stochastic is published) inside R1, and under falling widths.
+Not to be done: adopt by length; another score.
+Doubt: I closed 'rounding' on KL (step 410, 418) although KL has no sign.

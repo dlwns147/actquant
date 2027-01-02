@@ -1,0 +1,15 @@
+QUEUED gs14 1798857550
+START 1798857562
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:33,  4.54it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:04, 99.50it/s]Loading weights:  11%|█         | 46/426 [00:00<00:03, 124.62it/s]Loading weights:  16%|█▌        | 67/426 [00:00<00:02, 146.95it/s]Loading weights:  20%|█▉        | 85/426 [00:00<00:02, 141.92it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:02, 140.68it/s]Loading weights:  30%|███       | 128/426 [00:00<00:01, 169.13it/s]Loading weights:  35%|███▍      | 147/426 [00:01<00:01, 171.22it/s]Loading weights:  39%|███▉      | 168/426 [00:01<00:01, 180.32it/s]Loading weights:  44%|████▍     | 187/426 [00:01<00:01, 160.57it/s]Loading weights:  48%|████▊     | 205/426 [00:01<00:01, 158.29it/s]Loading weights:  55%|█████▍  
+model 8 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5TextModel.forward`. Use `cache` instead.
+  outputs = func(self, *args, **kwargs)
+/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py:322: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+p4z1940390_79u50Ye1 prompt 770 tokens 600 | CHECK captured pass KL 0.00039, exact recurrence against the module 1.9e-06 | s forward 2 replay 43 | peak GB 11.5 | median <E,S>/|S|^2 {'W1': -0.00148, 'A': -0.00118, 'AK': -0.00045, 'R1': -0.00021, 'W9': -0.00014} read error {'W1': 0.00062, 'A': 0.00037, 'AK': 0.00023, 'R1': 0.00025, 'W9': 0.00011}
+[hy430] DONE
+part rq430s rc 0
+EXIT 0 1798857624

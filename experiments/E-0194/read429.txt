@@ -1,0 +1,20 @@
+E mean tokens 9597 | ended 69.4, by the wall 62.1 | right 67.4, by the wall 60.6 | maths / puzzles right 40.9 / 89.4
+W1 mean tokens 9733 | ended 68.1, by the wall 61.1 | right 66.0, by the wall 59.2 | maths / puzzles right 41.5 / 86.5
+R1 mean tokens 10530 | ended 51.6, by the wall 45.2 | right 50.0, by the wall 44.0 | maths / puzzles right 28.3 / 68.1
+W9 mean tokens 9916 | ended 64.4, by the wall 56.6 | right 62.9, by the wall 55.1 | maths / puzzles right 39.0 / 82.8
+W1 - E | length x 1.014 [0.994, 1.035] LEVEL (maths 0.997, puzzles 1.031) | ended -1.25 [-5.00, 2.62] | ended by the wall -1.00 [-4.50, 2.62] | ended by the first cut +1.12 [-0.88, 3.38] | right -1.38 [-5.12, 2.50] | right by the wall -1.38 [-4.88, 2.25] | right, both ended -0.65 [-1.94, 0.44]
+R1 - E | length x 1.097 [1.074, 1.121] LONGER (maths 1.052, puzzles 1.142) | ended -17.75 [-22.00, -13.62] | ended by the wall -16.88 [-21.00, -12.75] | ended by the first cut -1.00 [-2.38, 0.38] | right -17.38 [-21.75, -13.00] | right by the wall -16.62 [-20.62, -12.62] | right, both ended -0.27 [-2.16, 1.87]
+W9 - E | length x 1.033 [1.012, 1.055] UNCLEAR (maths 1.000, puzzles 1.066) | ended -5.00 [-9.12, -0.88] | ended by the wall -5.50 [-9.75, -1.38] | ended by the first cut +0.38 [-1.25, 2.25] | right -4.50 [-8.75, -0.38] | right by the wall -5.50 [-9.75, -1.38] | right, both ended +0.00 [-0.76, 0.85]
+R1 - W1 | length x 1.082 [1.058, 1.107] LONGER (maths 1.055, puzzles 1.107) | ended -16.50 [-20.62, -12.46] | ended by the wall -15.88 [-20.12, -11.75] | ended by the first cut -2.12 [-4.50, 0.00] | right -16.00 [-20.12, -11.88] | right by the wall -15.25 [-19.50, -11.12] | right, both ended +0.27 [-1.42, 2.08]
+W9 - R1 | length x 0.942 [0.922, 0.961] SHORTER (maths 0.950, puzzles 0.934) | ended +12.75 [8.50, 16.88] | ended by the wall +11.38 [7.00, 15.75] | ended by the first cut +1.38 [-0.12, 3.12] | right +12.88 [8.75, 16.88] | right by the wall +11.12 [6.84, 15.38] | right, both ended +0.57 [-1.49, 2.48]
+W9 - W1 | length x 1.019 [0.997, 1.042] LEVEL (maths 1.003, puzzles 1.034) | ended -3.75 [-8.12, 0.62] | ended by the wall -4.50 [-9.25, 0.12] | ended by the first cut -0.75 [-2.88, 1.25] | right -3.12 [-7.50, 1.12] | right by the wall -4.12 [-8.88, 0.50] | right, both ended +0.46 [-0.51, 1.66]
+VERDICT W1 LEVEL, R1 LONGER, W9 UNCLEAR against the exact state; W9 against W1 LEVEL
+SENSITIVITY (p213), the second draw of the first seeds left out of every arm (u50Ye1 missed the recurrence bar by 2 %):
+   W1 - E x 1.012 [0.987, 1.037] LEVEL
+   R1 - E x 1.098 [1.072, 1.125] LONGER
+   W9 - E x 1.027 [1.004, 1.051] UNCLEAR
+   R1 - W1 x 1.085 [1.057, 1.116] LONGER
+   W9 - R1 x 0.936 [0.913, 0.958] SHORTER
+   W9 - W1 x 1.016 [0.991, 1.041] LEVEL
+FALLING .50, new seeds: right -6.75 [-12.00, -1.50] REPEATS | ended -7.25 [-12.50, -2.25]
+four draws: right -7.00 [-10.50, -3.50] | ended -8.00 [-11.50, -4.50] | INTERACTION with falling widths -3.50 [-8.50, 1.50]

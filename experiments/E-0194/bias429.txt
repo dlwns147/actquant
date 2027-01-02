@@ -1,0 +1,6 @@
+W1 - E texts 702 tokens 122952 | entropy -0.20 [-0.54, 0.14] size 9.0 | log q chosen +0.17 [-0.81, 1.12] size 18.3 | log q </think> -13.79 [-17.66, -9.64] size 120.5 | (x 1e-3 nats)
+R1 - E texts 702 tokens 134458 | entropy +0.44 [0.14, 0.74] size 8.3 | log q chosen -0.30 [-1.01, 0.44] size 17.3 | log q </think> +22.74 [18.67, 26.83] size 111.7 | (x 1e-3 nats)
+W9 - E texts 701 tokens 149269 | entropy +0.06 [-0.22, 0.35] size 7.5 | log q chosen +0.15 [-0.56, 0.88] size 15.3 | log q </think> +5.68 [3.20, 8.19] size 92.3 | (x 1e-3 nats)
+R1 - W1 texts 705 tokens 120287 | entropy +0.63 [0.26, 0.99] size 9.3 | log q chosen -0.72 [-1.65, 0.17] size 19.0 | log q </think> +34.15 [28.84, 39.53] size 131.6 | (x 1e-3 nats)
+control Oz - W1 texts 400 tokens 796744 | entropy +0.00 [0.00, 0.00] size 0.0 | log q chosen +0.00 [0.00, 0.00] size 0.0 | log q </think> +0.00 [0.00, 0.00] size 0.0 | (x 1e-3 nats)
+kjob: the command ended with 0
