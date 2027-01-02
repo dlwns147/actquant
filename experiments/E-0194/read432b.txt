@@ -1,0 +1,5 @@
+state kept at 8 bit: right 58.0 ended 59.5 | the method: right 60.5 ended 62.6
+right -2.50 [-5.50, 0.50] | maths -1.10 [-5.49, 3.30] | puzzles -3.67 [-7.80, 0.46] | new seeds alone -1.50 [-5.50, 2.50]
+ended -3.12 [-6.12, -0.12]
+right, both ended +0.98 [0.00, 2.31] | draws alike in length 254 of 800
+VERDICT NO COST

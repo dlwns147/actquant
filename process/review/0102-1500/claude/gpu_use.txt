@@ -1,0 +1,12 @@
+GPU use, last 24 h: the cards our runs held, one look every 5 min (runs of a few minutes, arrays and jobs on several nodes are not seen). Slow = at work, but under 40 % utilization and half of the power; loading, CPU phases and latency measurements can be right as they are.
+E-0194 gs14: 79.2 card-hours seen, mean utilization 78 %, power 71 %; did nothing 1 %, slow 12 % of them; 17.7 card-hours lost
+E-0194 Slurm: 3.1 card-hours seen, mean utilization 64 %, power 30 %; did nothing 0 %, slow 51 % of them; 1.1 card-hours lost
+lost most: E-0194 k371c.sh: 3.3 of 15.8 card-hours, utilization 79 %
+lost most: E-0194 k413.sh: 2.2 of 5.6 card-hours, utilization 61 %
+lost most: E-0194 k417.sh: 1.9 of 3.2 card-hours, utilization 41 %
+lost most: E-0194 k420.sh: 1.6 of 5.7 card-hours, utilization 71 %
+lost most: E-0194 k399.sh: 1.5 of 10.4 card-hours, utilization 85 %
+lost most: E-0194 k429.sh: 1.5 of 9.2 card-hours, utilization 84 %
+lost most: E-0194 k418b.sh: 1.4 of 2.1 card-hours, utilization 35 %
+lost most: E-0194 k410.sh: 1.1 of 2.8 card-hours, utilization 61 %
+no look on record: E-0178 1 run(s), E-0194 23 run(s)

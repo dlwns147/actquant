@@ -1,0 +1,6 @@
+KV never cut right by the wall 54.1 ended 89.9
+KV cut as the method right by the wall 51.9 ended 87.3
+right +2.16 [-0.96, 5.29]
+ended +2.64 [-0.48, 5.77]
+right, both ended (348) +0.57 [-2.07, 3.41]
+texts alike up to the first cut 416 of 416

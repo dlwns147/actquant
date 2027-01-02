@@ -1,0 +1,4 @@
+state kept at 8 bit right 52.2 ended 87.5
+the method right 52.6 ended 86.1
+right -0.48 [-3.37, 2.16] | ended +1.4 | alike in length 130 of 416 | NO COST
+both ended 339 right +0.0
