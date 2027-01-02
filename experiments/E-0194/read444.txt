@@ -1,0 +1,11 @@
+C right 52.6 ended 53.6 maths 31.6 puzzles 70.2 draws [50.0, 56.0, 53.5, 51.0]
+K right 51.7 ended 53.2 maths 33.2 puzzles 67.2 draws [51.5, 53.5, 53.0, 49.0]
+W1 right 60.5 ended 62.6 maths 39.0 puzzles 78.4 draws [61.5, 62.5, 58.5, 59.5]
+W9 right 53.5 ended 54.6 maths 31.0 puzzles 72.2 draws [50.0, 59.5, 53.0, 51.5]
+C - K right +0.88 [-2.50, 4.25] | ended +0.38 [-3.12, 3.75] | maths -1.65 [-6.87, 3.57] puzzles +2.98 [-1.52, 7.47] | right among draws both ended -0.32 of 312
+C - W1 right -7.88 [-11.25, -4.50] | ended -9.00 [-12.38, -5.62] | maths -7.42 [-12.50, -2.37] puzzles -8.26 [-12.95, -3.66] | right among draws both ended +0.85 of 353
+C - W9 right -0.88 [-4.38, 2.63] | ended -1.00 [-4.50, 2.62] | maths +0.55 [-4.55, 5.83] puzzles -2.06 [-6.78, 2.80] | right among draws both ended -0.31 of 325
+K - W1 right -8.75 [-12.25, -5.25] | ended -9.38 [-12.88, -6.00] | maths -5.77 [-11.30, -0.27] puzzles -11.24 [-15.50, -7.01] | right among draws both ended +0.29 of 342
+K - W9 right -1.75 [-5.62, 2.12] | ended -1.38 [-5.12, 2.50] | maths +2.20 [-3.78, 8.33] puzzles -5.05 [-9.96, -0.00] | right among draws both ended -0.95 of 316
+W9 - W1 right -7.00 [-10.38, -3.62] | ended -8.00 [-11.38, -4.62] | maths -7.97 [-13.51, -2.47] puzzles -6.19 [-10.47, -1.99] | right among draws both ended +1.39 of 359
+VERDICT OPEN

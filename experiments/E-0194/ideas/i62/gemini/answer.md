@@ -1,0 +1,50 @@
+**1. User quotes (later replaces earlier)**
+The user wants a general method across hybrid architectures that dynamically and optimally shrinks KV cache and recurrent state under a fixed runtime memory cap as generation grows (12-24: *"정해진 메모리에서 토큰수가 점차 늘어나니까 state / kv cache 를 동적으로 최적으로 줄이는 형태로 할당 으로 목표를 설정하자 그냥"*; 12-31: *"하이브리드 모델들에 일반적으로 통용되는 방법을 제안하는기 목표임"*). Target contributions (12-30): *(1) "kv, state dynamic optimal mixed precision 을 위한 효과적, 효율적인 score 및 탐색 방법"*, *(2) "state dynamic optimal mixed precision 을 위한 효과적인 양자화 방법"*, *(3) "기타 중요한 점"*. Only progress in (1) or (2) counts (01-02: *"내가 말한 기여에서 진행이 잇지 않는 이상 진행이 없는 거나 마찬가지임"*), following literature → gap → hypothesis → solution → method, evaluated on MATH, ZebraLogic, and KOR-Bench logic at .50/.60 caps (01-01). The user asks whether non-KL/non-gradient scores can work (01-02: *"KL 기반이면 결국 gradient 로 근사하는 방향아닌가? 아예 다른 방향은 잘 안되나?"*).
+Ruled out: widening the menu/setting (V < 2 bit, 01-02; token-level/eviction, 12-29; multi-text pools, 12-28; .70/.80 caps, 01-01), forced-end scoring (12-26), accuracy-fitted scores (12-28), unit grouping (12-27), heuristics/hand-picked cut-offs like "slowest 77" or hand-added forgetting (12-28, 01-02). Doubted: that termination-only gains are general (12-29), that the write-rule split is new or worthwhile (01-02: *"의미가 있나? 예전에 진행했던거 아닌가?"*), and that contribution 1 truly has no room (01-02).
+
+**2. What the work rests on now**
+- **Method (`Og`)**: One greedy queue over state heads (8→2 bit, GGA+PW published cost) and KV heads (4→2 bit, first-order gradient price), lowering one unit on demand; plain nearest+PW state codec rounded every write (`W1`), KIVI+rotation KV. *Origin*: Assembled after our state codec (step 376) and state price (step 383) were retired. *Evidence*: Beats PM-KVQ+@5 by +5.53 [2.52, 8.62] at .50 equal measured peak (step 420); ties at .60 (+2.9 [-0.7, 6.4], step 409). *User match*: No—mixing published parts is not a contribution (12-28).
+- **Stated cause**: Additive output-closeness (gradient/KL) prices for allocation; head-dependent `W1`/`W9` write-cadence trade-off for state coding. *Origin*: GGA+PW/RateQuant; step 399d/443 post-hoc contrast. *Evidence*: Both fail—KL and own-text divergence `D` rank `W9` over `W1` and `Op` over `Og`, opposite to answers (steps 387, 423); the 98-head `W1`/`W9` split loses -7.88 [-11.25, -4.50] vs `W1` on 8K .50 (step 444). *User match*: No.
+- **Bar**: Natural accuracy at .50/.60 equal measured peak on Qwen3.5-4B (3 tasks + counters; M = 3.0 pp main, 1.9 pp counters) plus second hybrids. *User match*: Yes, though .50/.60 are dominated by hitting the memory wall rather than content.
+- **Line pursued**: Per-head `W1`/`W9` split (steps 443–446). *User match*: No (doubted 01-02; heuristic head sets).
+
+**3. What the results mean**
+- **Stands**: `Og` beats PM-KVQ+@5 at .50 equal peak (+5.53 pp, step 420) via longer reach (only +1.8 [-2.2, 5.8] inside @5's reach, pool202) and on counters (+2.93 pp, step 442) via delaying KV cuts (+1.14 after nested-code fix, step 439). Starting codes (`W1` 8-bit state + 4-bit KV) cause the main content loss on counters (+3.50 pp Qwen step 399b; +3.88 Falcon-H1R step 402).
+- **Given up**: Per-head `W1`/`W9` split (loses -7.88 pp on 8K .50, step 444; unmatched half-lives in 443/445); KL/gradient/D as sufficient answer rankers (steps 387, 423); new state codec on Falcon-H1R counters (exact minus published SR = -0.32 [-1.29, 0.56], step 435).
+- **Underpowered conclusions (max missed effect)**: Per-text allocation (step 415/428) left perfect-chooser upper CIs of 6.5 pp (4K), 3.8 pp (8K), and 4.8–6.7 pp (KOR); KOR uncut-KV/W4 comparisons (steps 409, 433, 434) left upper CIs of 4.3–6.0 pp; Falcon-H1R puzzles (109 items, step 335) has ~8–10 pp half-width.
+- **Never shown**: Any score of ours beating GGA+PW/PM-KVQ on answers; any dynamic state codec beating plain nearest (Qwen) or published SR (Falcon-H1R); any non-closeness score tested as an allocator.
+- **Room (M = 3.0 pp main, 1.9 pp counters)**:
+  - `.60` main: W4-alone − `Og` = -1.3 [-4.3, 1.6] (step 409) → **U = 1.6 < M** (closed).
+  - `.50` main inside `Og`'s wall: W4-alone − `Og` = +1.78 [-1.17, 4.72] (step 422); state-kept-8-bit − `Og` = -2.50 / -0.48 (step 432) → **U ≤ 2.2 < M** for state-cut distortion, **U ≤ 4.7** (unresolved) for total fidelity inside the wall. Across the wall, W4-alone − `Og` = +6.0 [2.8, 9.1] (step 409) → **U up to 9.1** if length inflation is reducible; **unknown** until split into wall-exceeding vs lengthened items.
+  - Counters `.50`: exact − `W1` = +3.50 [1.77, 5.27] (Qwen, step 399b) → **U = 5.3 > M = 1.9**.
+
+**4. Approaches to the goal**
+- *Output-closeness (KL/JSD/gradient, GGA+PW, RateQuant, stored-path)*: Run extensively; fails to rank free answers.
+- *Surrogate/AutoML search (AMQ, EvolKV)*: Set aside until a non-KL objective exists (step 294 failed on KL).
+- *Token eviction/multi-text pooling/rank pruning (BreadthKV, Gossamer, Downshift, SPARE)*: Set aside per user scope rules (12-28, 12-29, 01-02).
+- *Never run here and fits*: (a) **Non-closeness decision-margin / full-byte-cost scoring** (ThinKV's length-inflation byte cost + task-aware logit-margin stability at branch tokens, 2510.01290 / 2611.07946 / MixKVQ); (b) **Loud-channel-aware state quantization** directly targeting step 410f's finding (one value channel carries 51–58% of column-scaled state error).
+
+**5. Line to follow now**
+Problem: under fixed .50 memory, `Og` trails W4-alone by 6.0 pp on reasoning and 3.5 pp on counters because closeness scores ignore length/decision flips and column-scaled `W1` state quantization corrupts one loud channel per head; rival account: the 6.0 pp gap is an unavoidable physical wall (W4 itself exceeds .50) leaving U < 3 pp inside the fixed menu, which a saved-output ceiling decomposition and .40 oracle test will end.
+
+1. **Saved-output wall decomposition (0 GPU-h, CPU)**: On saved W4-alone and `Og` runs (steps 407–409, 420, 422), split the 6.0 pp .50 gap into (a) W4 length > `Og`'s wall, (b) W4 finishes inside wall but `Og` hits wall, (c) both finish inside wall, W4 right/`Og` wrong. *Kill*: 95% upper CI of (b)+(c) < 3.0 pp. *Next*: If killed, close fidelity-only scoring on Qwen .50 and run Test 2; if ≥ 3.0 pp, go straight to Test 3 on .50.
+2. **Tighter-cap (.40) ideal-oracle room check (~2 GPU-h, only if Test 1 kills .50)**: On Qwen 8K maths+puzzles (200x1) and KOR 8K (100x1), run `Og`, `Og`+exact-KV, `Og`+exact-state at .40 vs saved W4-alone truncated at `Og`'s .40 wall. *Kill*: W4-in-wall − `Og` upper CI < 5.0 pp (point < 3.0). *Next*: If killed, stop static-menu scoring on Qwen and escalate regime change to user; else adopt .40 for Test 3.
+3. **Non-KL decision-margin score (~2 GPU-h)**: Price each KV/state unit per freed byte by mean top-2 logit-margin drop `max(0, Δ(z_(1)-z_(2))) / (z_(1)-z_(2))` over high-entropy tokens (`H > 1.0` nat) on 32 calibration traces (single cuts from uncut). Gate on saved pairs (`W1`/`W9`, `Og`/`Op`, `Og`/`KVx4`, `Og`/`KV-perm`; 0.5 GPU-h); if ≥ 3/4 ordered right, run greedy queue vs `Og` on active cap + counters .50 (1.5 GPU-h). *Kill*: < 3/4 pairs right, or accuracy gain upper CI < 3.0 pp (main) / < 1.9 pp (counters). *Next*: If passed, run full 3-task + Falcon-H1R equal-peak verdict; if killed, retire per-unit scoring in this menu.
+4. **Ideal loud-channel state check (~1.5 GPU-h)**: On Qwen counters .50 (100x1) and 8K .50 (200x2), keep the single largest-norm value channel per head in FP16 with `W1` on the remaining 127 channels vs plain `W1` and `W9`. *Kill*: counters gain < 1.9 pp (upper CI < 2.5) OR 8K loss > 2.0 pp vs `W1`. *Next*: If passed, design an equal-byte hardware-friendly 1-channel split-scale codec and test on Qwen + Falcon-H1R; if killed, close the loud-channel codec line.
+
+**6. What NOT to do meanwhile**
+Do not run more `W1`/`W9` head splits, more KL/gradient/JSD variants, more order-swap ablations on Qwen .50/.60, more .70/.80 cap sweeps, V < 2 bit, token-level eviction, or multi-text pooling.
+
+**7. Tell the user today**
+Our current dynamic method (`Og`) beats PM-KVQ at .50 equal peak (+5.5 pp) only by combining published parts and extending token reach, and it already matches uncompressed W4 at .60 and within ~1.8 pp inside the .50 memory wall. The per-head `W1`/`W9` write-rule split failed on main tasks (-7.9 pp) and is dropped. Next, we will check in minutes on saved files whether the .50 gap is physically recoverable, then test a non-KL decision-margin score and a 1-channel outlier state fix.
+**Question for the user**: If saved outputs confirm that Qwen's .50/.60 caps leave under 3 pp of recoverable room inside the {2,3,4} KV × {2..8} state menu, should we move to a tighter cap (e.g., .40) where precision cuts actually lose content, or allow length-aware/eviction actions?
+
+Requirements:
+- 2026-12-24 ("정해진 메모리에서 토큰수가 점차 늘어나니까 state / kv cache 를 동적으로 최적으로 줄이는 형태로 할당"): kept fixed-memory dynamic joint KV+state shrinking as the sole problem frame.
+- 2026-12-30 ("1. ... score 및 탐색 방법 2. state ... 양자화 방법"): restricted all proposed tests to Contribution 1 (Test 3) and Contribution 2 (Test 4) after ceiling checks.
+- 2026-12-31 ("하이브리드 모델들에 일반적으로 통용되는 방법"): required Falcon-H1R-7B validation on any passing test and cited Falcon-H1R results.
+- 2027-01-01 ("80%까지는 당장 재지 말고", "KOR logic main"): barred .70/.80 sweeps and included KOR-Bench logic in ceiling and oracle tests.
+- 2027-01-02 ("KL 기반이면 결국 gradient 로 근사하는 방향아닌가? 아예 다른 방향은 잘 안되나?"): dropped KL/gradient/D scoring and proposed a non-closeness decision-margin score (Test 3).
+- 2027-01-02 ("v 내리는 거 하지마셈... 방법적인 개선으로 해야지"): excluded menu widening, token eviction, and multi-text pooling.
+- 2027-01-02 ("의미가 있나? 예전에 진행했던거 아닌가?", "가장 느린 77개가 뭐지? 왜 휴리스틱하게 보이지"): dropped the per-head `W1`/`W9` split and all hand-set head cut-offs.
+- 2027-01-02 ("내가 말한 기여에서 진행이 잇지 않는 이상 진행이 없는 거나 마찬가지임"): reported `Og`'s mixed-parts status honestly and tied every test directly to Contributions 1–2.

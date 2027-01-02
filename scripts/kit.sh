@@ -97,9 +97,10 @@ p = subprocess.Popen(sys.argv[3:], stdin=subprocess.DEVNULL, stdout=out, stderr=
 print(p.pid)' "$o" "$e" "$@"; }
 
 # slot [file]: wait until the machine can take another model call (scripts/slots.py: calls, load, memory), then
-# start it at low CPU and disk priority (its tools inherit it). Every launcher below goes through it.
+# start it at low CPU and disk priority (its tools inherit it), on a capped login node inside the kit's shared memory limit, also when cron
+# started it (login_cap.sh; where it cannot be set the call runs all the same). Every launcher below goes through it.
 SLOTS="${SLOTS:-$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)/slots.py}"
-slot() { python3 "$SLOTS" wait ${1:+--touch "$1"}; }
+slot() { timeout 5 bash "$(dirname "$SLOTS")/login_cap.sh" "$BASHPID" > /dev/null 2>&1 < /dev/null || :; python3 "$SLOTS" wait ${1:+--touch "$1"}; }
 LOW="nice -n 10 ionice -c2 -n7"
 # bg <owner> <name> <hours> <cmd...>: start a background helper (a watch loop, queue driver, poller, sync) that is
 # not a model call or a run: low priority, its own session, ended after <hours> by `timeout`, registered in

@@ -1,0 +1,13 @@
+W1f  right 60.5 | marked 28.2 | of right texts 21.9 %, of failed 38.0 % | MF +15.00 [11.50, 18.62] (120 of 800; maths 30.2, puzzles 2.3) | LOOP at the stop and failed +0.00 [0.00, 0.00], and right 0.00 | mark at token, median 4067
+W9f  right 53.5 | marked 30.2 | of right texts 22.2 %, of failed 39.5 % | MF +18.38 [14.62, 22.25] (147 of 800; maths 36.8, puzzles 3.0) | LOOP at the stop and failed +0.25 [0.00, 0.62], and right 0.25 | mark at token, median 4160
+E    right 60.6 | marked 28.9 | of right texts 20.4 %, of failed 41.9 % | MF +16.50 [12.75, 20.38] (132 of 800; maths 34.6, puzzles 1.4) | LOOP at the stop and failed +0.25 [0.00, 0.62], and right 0.00 | mark at token, median 4249
+W1   right 59.2 | marked 28.9 | of right texts 21.3 %, of failed 39.9 % | MF +16.25 [12.62, 20.12] (130 of 800; maths 33.0, puzzles 2.3) | LOOP at the stop and failed +0.00 [0.00, 0.00], and right 0.00 | mark at token, median 4606
+W9   right 55.1 | marked 31.0 | of right texts 22.4 %, of failed 41.5 % | MF +18.62 [14.75, 22.62] (149 of 800; maths 36.3, puzzles 3.9) | LOOP at the stop and failed +0.00 [0.00, 0.00], and right 0.00 | mark at token, median 4277
+R1   right 44.0 | marked 31.6 | of right texts 23.9 %, of failed 37.7 % | MF +21.12 [16.88, 25.62] (169 of 800; maths 40.7, puzzles 4.8) | LOOP at the stop and failed +0.12 [0.00, 0.38], and right 0.00 | mark at token, median 4656
+MF W1f - E -1.50 [-4.12, 1.00]
+MF W9f - W1f +3.38 [0.50, 6.38]
+MF W1 - E -0.25 [-3.00, 2.50]
+MF W9 - E +2.12 [-0.50, 4.88]
+MF R1 - E +4.62 [1.75, 7.62]
+VERDICT KILL 2
+kjob: the command ended with 0

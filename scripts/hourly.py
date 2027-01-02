@@ -774,6 +774,57 @@ def gpu_line(probe: str, free: dict | None = None) -> str:
     return "GPU: " + ", ".join(f"{g} {say(v, g)}" for g, v in sorted(per.items()))
 
 
+EDITORS_GB = 9.5      # from here the kit's own share falls under 2 GB; at about 12 every window stands still (01-02, docs/PROCESS_history.md)
+
+
+def windows(proc: str = "/proc") -> str:
+    """'' or one line for the user's status (01-02): on a login node that caps the user, what is open outside the kit's limit passes EDITORS_GB. Only the editors grow
+    without end (0.45 GB a day), and only reloading a window gives it back: the largest one by name, and what its sessions do now (Claude Code's own record, ~/.claude/sessions)."""
+    try:
+        r = subprocess.run(["bash", str(HERE / "login_cap.sh"), "--outside"], capture_output=True, text=True, timeout=10)
+        gb = int(r.stdout) / 2**30 if r.returncode == 0 else 0
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return ""
+    if gb < EDITORS_GB:
+        return ""
+    kids, hosts, args = {}, {}, {}
+    for d in Path(proc).glob("[0-9]*"):
+        try:
+            if d.stat().st_uid != os.getuid():
+                continue
+            args[d.name] = (d / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace")
+            st = dict(ln.split(":", 1) for ln in (d / "status").read_text().splitlines() if ":" in ln)
+            kids.setdefault(st["PPid"].strip(), []).append(d.name)
+            if "--type=extensionHost" in args[d.name]:
+                hosts[d.name] = int(st["RssAnon"].split()[0]) / 2**20
+        except (OSError, KeyError, ValueError):
+            continue
+    head = f"편집기 메모리 {gb:.1f} GB (12 GB쯤이면 모든 창이 멈춥니다): "
+    if not hosts:
+        return head + "안 쓰는 창을 닫아 주세요"
+    h = max(hosts, key=hosts.get)
+    where, says = {}, []
+    for k in kids.get(h, []):
+        try:
+            c = os.readlink(f"{proc}/{k}/cwd")
+            if c != str(Path.home()) and not c.startswith(f"{Path.home()}/."):
+                where[c] = where.get(c, 0) + 1
+        except OSError:
+            pass
+        if "/claude" not in args.get(k, "").split(" ")[0]:
+            continue
+        try:
+            s = json.loads((Path.home() / f".claude/sessions/{k}.json").read_text())
+            state = {"idle": "쉬는 중", "busy": "일하는 중"}.get(s.get("status"), "상태 모름")
+        except (OSError, ValueError):
+            s, state = {}, "상태 모름"
+        n = sum(1 for x in kids.get(k, []) if "shell-snapshots" in args.get(x, ""))
+        says.append(f"{s.get('name') or '이름 없음'} {state}" + (f", 명령 {n}개 실행 중" if n else ""))
+    name = "/".join(Path(max(where, key=where.get)).parts[-2:]) if where else f"pid {h}"
+    return (head + f"가장 큰 Cursor 창 {name} ({hosts[h]:.1f} GB)을 쉬는 때에 새로 고쳐 주세요 (Ctrl+Shift+P, Reload Window; 그 뒤 세션마다 '계속')"
+            + (f". 지금 그 창의 세션: {' / '.join(says)}" if says else ""))
+
+
 def unheard(act: list) -> str:
     """'' or one line for the user's status: act lines wait and the owning session gets none (12-25: a researcher sat 14 h in an open window while every
     hourly check wrote to it). From what is there: the lease its watcher renews (process/owner.json), the lines it has given (.told), and the session's
@@ -898,7 +949,7 @@ def maintain(lines: list, gpu: str = "") -> int:
     todo += [f"사용자님 답을 기다리는 질문 {len(wait)}"] if wait else []
     tmp = Path("process/status.txt.tmp")
     q = unheard(act)
-    tmp.write_text((q + "\n" if q else "") + f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n"
+    tmp.write_text((q + "\n" if q else "") + f"[{time.strftime('%H:%M')} 매시 점검] {b}\n{gpu or 'GPU: 측정 없음'}\n할 일: {', '.join(todo) or '없음'} (process/check_news.txt)\n" + (w + "\n" if (w := windows()) else "")
                    + "".join(f"질문 ({r['t'][5:]}부터{f', 갈래 ' + r['track'] if r.get('track') else ''}): {r['q']}{lab.beside(r, chr(10) + '  추천: ', chr(10) + '  그동안: ')}\n" for r in wait))
     tmp.replace("process/status.txt")
     print("\n".join(act + out))

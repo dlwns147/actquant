@@ -455,4 +455,8 @@ def wake(e: str) -> None:
 
 
 if __name__ == "__main__":
+    try:                                                      # started again by cron too: its call stays inside the login node's shared limit (01-02)
+        subprocess.run(["bash", str(Path(__file__).resolve().parent / "login_cap.sh"), str(os.getpid())], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
     sys.exit(work(sys.argv[1]))

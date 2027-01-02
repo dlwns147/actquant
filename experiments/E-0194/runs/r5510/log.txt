@@ -1,0 +1,16 @@
+QUEUED gs14 1798892146
+START 1798892157
+  return forward_call(*args, **kwargs)
+cnt_002_U prompt 6655 tokens 300 | CHECK exact row against the model's own forward, 256 tokens: KL 0.00000 (largest 0.0001) | s {'own forward': 1.2, 'prompt, start codes': 1.8, 'steps': 31.8, 'of a step, ms: state': 54.1, 'of a step, ms: all': 106.4} | peak GB 10.0
+  state widths entered [8, 6, 4, 3, 2] ; mean width at the end of each quarter [4.66, 4.38, 3.94, 2.45]
+  KL m nats a token {'exact': 0.0, 'P/1': 0.0020000000949949026, 'L/1': 0.004000000189989805, 'C/1': 0.0020000000949949026, 'J/1': 0.0010000000474974513, 'P/9': 0.008999999612569809}
+[hy377] DONE 54 s
+P/1 |E|^2/|S|^2 [0.0268] | loud share [0.445] | read error [0.0067]
+L/1 |E|^2/|S|^2 [0.0151] | loud share [0.17] | read error [0.0045]
+C/1 |E|^2/|S|^2 [0.0246] | loud share [0.475] | read error [0.0068]
+J/1 |E|^2/|S|^2 [0.0124] | loud share [0.857] | read error [0.0024]
+P/9 |E|^2/|S|^2 [0.0227] | loud share [0.469] | read error [0.0064]
+loudest channel as at the token before, share by arm [[0.9434530030657748, 0.9369164576365663, 0.9453473383500557, 0.947873118729097]] ['P/1', 'L/1', 'C/1', 'J/1']
+[hy447] DONE
+part rq447s rc 0
+EXIT 0 1798892227
